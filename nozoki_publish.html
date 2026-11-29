@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>実家の隣</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#17140f; }
+  body { position:fixed; inset:0; width:100%; touch-action:none; overscroll-behavior:none;
+         font-family:sans-serif; color:#e8e0cf; -webkit-user-select:none; user-select:none; }
+  html { overscroll-behavior:none; }
+  #cv { display:block; width:100vw; height:100vh; touch-action:none; }
+  .hud { position:fixed; left:0; right:0; pointer-events:none; z-index:5; }
+  #topbar { top:0; display:flex; justify-content:space-between; align-items:flex-start;
+            padding:10px 12px; font-size:11px; letter-spacing:.08em; color:#b8ab8d; }
+  #topbar .ttl { font-size:12px; color:#d9cdaa; }
+  #counters { text-align:right; line-height:1.7; }
+  #counters b { color:#f0e6c8; font-size:13px; }
+  #bottombar { bottom:0; padding:0 16px 58px; text-align:center; }
+  #stage { font-size:21px; font-weight:bold; letter-spacing:.22em; color:#f2e9d2;
+           text-shadow:0 2px 10px rgba(0,0,0,.7); min-height:28px; }
+  #meterwrap { width:min(62vw,260px); height:5px; margin:10px auto 0; background:rgba(255,255,255,.14);
+               border-radius:99px; overflow:hidden; }
+  #meter { height:100%; width:0%; background:#e8c96a; border-radius:99px; transition:width .05s linear; }
+  #hint { margin-top:11px; font-size:12px; color:#a99c7e; letter-spacing:.1em; transition:opacity .8s; }
+  #metmsg { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+            pointer-events:none; z-index:6; opacity:0; transition:opacity .18s; }
+  #metmsg span { font-size:30px; font-weight:bold; letter-spacing:.3em; color:#fff;
+                 text-shadow:0 0 22px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.8); }
+  #metmsg.on { opacity:1; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="topbar">
+  <div class="ttl">実家 ― となりの部屋</div>
+  <div id="counters">のぞいた <b id="cPeek">0</b> 回<br>目が合った <b id="cMet">0</b> 回</div>
+</div>
+<div id="metmsg"><span>目が合った。</span></div>
+<div class="hud" id="bottombar">
+  <div id="stage">しずか</div>
+  <div id="meterwrap"><div id="meter"></div></div>
+  <div id="hint">がめんの はし から スワイプして のぞく</div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   となりの部屋（試作） nozoki_proto
+   法則の当て方：「媒体そのものを素材にする」
+   画面端スワイプ（本来はページが閉じる／戻る危険な動き）を
+   捕捉し、「隣の部屋を覗く」入力そのものに転用する。
+   ジェスチャガード（touch-action:none 等）は公開中のおもちゃと同構成。
+   ============================================================ */
+
+// ---- gesture guard (established pattern) ----
+document.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---- state ----
+const S = {
+  peek: 0,            // 0..1 current opening
+  target: 0,          // 0..1 target opening (drag)
+  side: null,         // 'L' | 'R' active side
+  dragging: false,
+  startX: 0,
+  sessionCounted: false,
+  peeks: 0,
+  met: 0,
+  rare: null,         // null | 'water' | 'upside'  (this session's room variant)
+  rareRolled: false,
+  metState: 'idle',   // idle | staring | slamming
+  metT: 0,            // timer for met event
+  metTimer: -1,       // scheduled time (ms) or -1
+  cooldown: 0,        // sessions immune to met event
+  shake: 0,
+  t: 0,               // global time ms
+};
+const rand = (a,b)=> a + Math.random()*(b-a);
+
+// ---- input: edge swipe = peek ----
+const EDGE = 34;            // px from edge that counts as "edge start"
+const OPEN_DIST = ()=> W * 0.52;  // drag distance for full peek
+
+function onDown(x){
+  if (S.metState === 'slamming') return;
+  let side = null;
+  if (x <= EDGE) side = 'L';
+  else if (x >= W - EDGE) side = 'R';
+  if (!side) return;
+  S.side = side; S.dragging = true; S.startX = x; S.sessionCounted = false;
+  // low-probability: the room is different this time
+  if (!S.rareRolled){
+    S.rareRolled = true;
+    const r = Math.random();
+    S.rare = (r < 0.035) ? 'water' : (r < 0.06) ? 'upside' : null;
+  }
+}
+function onMove(x){
+  if (!S.dragging || !S.side) return;
+  const inward = (S.side === 'L') ? (x - S.startX) : (S.startX - x);
+  S.target = Math.max(0, Math.min(1, inward / OPEN_DIST()));
+  if (S.target > 0.15 && !S.sessionCounted){
+    S.sessionCounted = true; S.peeks++;
+    document.getElementById('hint').style.opacity = '0';
+    // schedule a possible "looked back" event
+    if (S.cooldown > 0){ S.cooldown--; }
+    else if (S.metTimer < 0 && Math.random() < 0.38){
+      S.metTimer = S.t + rand(650, 1300);
+    }
+    updateCounters();
+  }
+}
+function onUp(){
+  if (!S.dragging) return;
+  S.dragging = false; S.target = 0;
+  S.rareRolled = false; // next peek re-rolls the room (rare ends when you stop)
+  if (S.metState === 'idle') S.rare = null;
+}
+
+cv.addEventListener('pointerdown', e => { onDown(e.clientX); });
+window.addEventListener('pointermove', e => { onMove(e.clientX); });
+window.addEventListener('pointerup', onUp);
+window.addEventListener('pointercancel', onUp);
+
+// ---- met (looked back) event ----
+function triggerMet(){
+  if (S.metState !== 'idle') return;
+  S.metState = 'staring'; S.metT = S.t;
+  document.getElementById('metmsg').classList.add('on');
+}
+function updateMet(){
+  if (S.metTimer > 0 && S.t >= S.metTimer){
+    S.metTimer = -1;
+    if (S.peek > 0.45 && S.metState === 'idle') triggerMet();
+  }
+  if (S.metState === 'staring' && S.t - S.metT > 850){
+    S.metState = 'slamming'; S.metT = S.t; S.met++;
+    S.cooldown = 2; S.rare = null;
+    document.getElementById('metmsg').classList.remove('on');
+    updateCounters();
+  }
+  if (S.metState === 'slamming'){
+    const k = (S.t - S.metT) / 130;
+    S.peek = Math.max(0, S.peek * 0.55);
+    S.target = 0; S.shake = Math.max(0, 5 * (1 - k));
+    if (k >= 1){ S.metState = 'idle'; S.peek = 0; S.shake = 0; S.dragging = false; }
+  }
+}
+function updateCounters(){
+  document.getElementById('cPeek').textContent = S.peeks;
+  document.getElementById('cMet').textContent = S.met;
+}
+
+// ---- drawing: the neighboring room ----
+function drawRoom(gapSide, gapPx){
+  // parallax: room shifts slightly against the opening, scales a touch
+  const par = (gapSide === 'L' ? -1 : 1) * S.peek * 10;
+  ctx.save();
+  ctx.translate(W/2 + par, H/2);
+  const sc = 1 + S.peek * 0.03;
+  ctx.scale(sc, sc);
+  if (S.rare === 'upside') ctx.scale(1, -1);
+  ctx.translate(-W/2, -H/2);
+
+  // back wall
+  const wg = ctx.createLinearGradient(0, 0, 0, H);
+  wg.addColorStop(0, '#54432e'); wg.addColorStop(0.68, '#5d4a33'); wg.addColorStop(0.681, '#4c5a3a'); wg.addColorStop(1, '#42502f');
+  ctx.fillStyle = wg; ctx.fillRect(-30, -30, W + 60, H + 60);
+  // tatami lines
+  ctx.strokeStyle = 'rgba(20,26,12,.5)'; ctx.lineWidth = 2;
+  for (let i = 1; i < 4; i++){ const y = H*0.68 + (H*0.32)*(i/4); ctx.beginPath(); ctx.moveTo(-30, y); ctx.lineTo(W+30, y); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(W*0.5, H*0.68); ctx.lineTo(W*0.5, H+30); ctx.stroke();
+
+  if (S.rare === 'water'){
+    // the room is full of water; a goldfish crosses
+    ctx.fillStyle = 'rgba(38,84,110,.55)'; ctx.fillRect(-30, -30, W+60, H+60);
+    ctx.fillStyle = 'rgba(160,210,235,.25)';
+    for (let i = 0; i < 14; i++){
+      const bx = (i * 67 + S.t * 0.012) % (W + 40) - 20, by = H*0.15 + (i % 5) * H*0.13 + Math.sin(S.t*0.001 + i)*6;
+      ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, 7); ctx.fill();
+    }
+    const fx = ((S.t * 0.045) % (W + 160)) - 80, fy = H*0.44 + Math.sin(S.t*0.0022)*16;
+    ctx.save(); ctx.translate(fx, fy);
+    ctx.fillStyle = '#e8873a';
+    ctx.beginPath(); ctx.ellipse(0, 0, 17, 8.5, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(-27, -9); ctx.lineTo(-27, 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(9, -2.5, 3.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(10, -2.5, 1.8, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  // window with moonlight (back wall, right)
+  const wx = W*0.60, wy = H*0.14, ww = W*0.30, wh = H*0.30;
+  ctx.fillStyle = '#22344d'; ctx.fillRect(wx, wy, ww, wh);
+  ctx.fillStyle = '#31496a'; ctx.fillRect(wx+4, wy+4, ww-8, wh-8);
+  ctx.fillStyle = '#e9e4c8'; ctx.beginPath(); ctx.arc(wx + ww*0.68, wy + wh*0.3, 13, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#2c2115'; ctx.lineWidth = 4;
+  ctx.strokeRect(wx, wy, ww, wh);
+  ctx.beginPath(); ctx.moveTo(wx + ww/2, wy); ctx.lineTo(wx + ww/2, wy + wh); ctx.stroke();
+
+  // hanging scroll (left)
+  ctx.fillStyle = '#ddd3b8'; ctx.fillRect(W*0.10, H*0.12, W*0.13, H*0.34);
+  ctx.fillStyle = '#8a7a52'; ctx.fillRect(W*0.10, H*0.12, W*0.13, 7); ctx.fillRect(W*0.10, H*0.12 + H*0.34 - 7, W*0.13, 7);
+  ctx.strokeStyle = 'rgba(40,36,28,.75)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(W*0.135, H*0.40); ctx.quadraticCurveTo(W*0.165, H*0.26, W*0.20, H*0.19); ctx.stroke();
+
+  // ceiling lamp glow
+  const lampX = W*0.42, lampY = H*0.10;
+  const lg = ctx.createRadialGradient(lampX, lampY, 4, lampX, lampY, W*0.5);
+  lg.addColorStop(0, 'rgba(255,214,130,.5)'); lg.addColorStop(1, 'rgba(255,214,130,0)');
+  ctx.fillStyle = lg; ctx.fillRect(-30, -30, W+60, H+60);
+  ctx.fillStyle = '#f4d98c'; ctx.beginPath(); ctx.arc(lampX, lampY, 9, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#241a10'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(lampX, 0); ctx.lineTo(lampX, lampY - 9); ctx.stroke();
+
+  // low table + teapot + cups
+  const tx = W*0.40, ty = H*0.70;
+  ctx.fillStyle = '#3a2a18';
+  ctx.fillRect(tx - 62, ty + 16, 10, 20); ctx.fillRect(tx + 52, ty + 16, 10, 20);
+  ctx.fillStyle = '#54391f';
+  ctx.beginPath(); ctx.ellipse(tx, ty + 14, 74, 15, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#6b4a26';
+  ctx.beginPath(); ctx.ellipse(tx, ty + 9, 74, 15, 0, 0, 7); ctx.fill();
+  // teapot
+  ctx.fillStyle = '#7d8288';
+  ctx.beginPath(); ctx.ellipse(tx - 8, ty - 2, 15, 10, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tx + 5, ty - 6); ctx.quadraticCurveTo(tx + 22, ty - 10, tx + 24, ty - 2); ctx.lineTo(tx + 6, ty - 1); ctx.fill();
+  ctx.fillRect(tx - 11, ty - 14, 6, 4);
+  // steam
+  ctx.strokeStyle = 'rgba(240,240,235,.4)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 2; i++){
+    const ph = (S.t * 0.0011 + i * 0.5) % 1;
+    ctx.globalAlpha = 0.4 * (1 - ph);
+    ctx.beginPath();
+    ctx.moveTo(tx - 8 + Math.sin(ph*5 + i)*3, ty - 14 - ph*26);
+    ctx.quadraticCurveTo(tx - 4 + Math.sin(ph*5 + i + 1)*4, ty - 22 - ph*26, tx - 8 + Math.sin(ph*5 + i + 2)*3, ty - 30 - ph*26);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // cups
+  ctx.fillStyle = '#cfc4a4';
+  ctx.beginPath(); ctx.ellipse(tx + 34, ty + 2, 7, 4.5, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(tx - 44, ty + 4, 7, 4.5, 0, 0, 7); ctx.fill();
+
+  // sleeping cat
+  const cx = W*0.74, cy = H*0.80, br = 1 + Math.sin(S.t*0.0016)*0.03;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(1, br);
+  ctx.fillStyle = '#8d8578';
+  ctx.beginPath(); ctx.ellipse(0, 0, 27, 13, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(22, -4, 10.5, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(16, -12); ctx.lineTo(19, -19); ctx.lineTo(23, -13); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(25, -13); ctx.lineTo(30, -19); ctx.lineTo(32, -11); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#8d8578'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-24, 2); ctx.quadraticCurveTo(-36, -2, -33, -12); ctx.stroke();
+  ctx.restore();
+
+  // zabuton
+  ctx.fillStyle = '#5d3f56';
+  ctx.beginPath(); ctx.ellipse(tx - 4, H*0.845, 40, 10, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#4c5d74';
+  ctx.beginPath(); ctx.ellipse(W*0.70, H*0.66, 34, 8, 0, 0, 7); ctx.fill();
+
+  ctx.restore();
+
+  // eyes adjusting: room is darker until you peek properly
+  ctx.fillStyle = `rgba(6,5,8,${0.38 * (1 - S.peek)})`;
+  if (gapSide === 'L') ctx.fillRect(0, 0, gapPx, H); else ctx.fillRect(W - gapPx, 0, gapPx, H);
+}
+
+// ---- drawing: your side (the wall with the sliding panel) ----
+function drawWall(gapSide, gapPx){
+  // wall face
+  ctx.fillStyle = '#2b251d';
+  if (gapSide === 'L') ctx.fillRect(gapPx, 0, W - gapPx, H);
+  else ctx.fillRect(0, 0, W - gapPx, H);
+  // subtle plaster streaks
+  ctx.fillStyle = 'rgba(255,240,200,.028)';
+  for (let i = 0; i < 7; i++){
+    const x = ((i * 89) % Math.max(1, W));
+    if (gapSide === 'L' && x < gapPx) continue;
+    if (gapSide === 'R' && x > W - gapPx) continue;
+    ctx.fillRect(x, 0, 22, H);
+  }
+  // the slid panel slab at the gap boundary + shadow (depth)
+  const bx = (gapSide === 'L') ? gapPx : W - gapPx;
+  const sh = ctx.createLinearGradient(bx - 16, 0, bx + 16, 0);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(0,0,0,.5)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sh; ctx.fillRect(bx - 16, 0, 32, H);
+  ctx.fillStyle = '#4a3823';
+  if (gapSide === 'L') ctx.fillRect(bx, 0, 13, H); else ctx.fillRect(bx - 13, 0, 13, H);
+  ctx.fillStyle = '#5d4830';
+  if (gapSide === 'L') ctx.fillRect(bx + 2, 0, 3, H); else ctx.fillRect(bx - 5, 0, 3, H);
+  // handle （引手）
+  ctx.fillStyle = '#1d150c';
+  const hx = (gapSide === 'L') ? bx + 6.5 : bx - 6.5;
+  ctx.beginPath(); ctx.ellipse(hx, H*0.46, 3.4, 12, 0, 0, 7); ctx.fill();
+  // top/bottom rails
+  ctx.fillStyle = '#20180f'; ctx.fillRect(0, 0, W, 10); ctx.fillRect(0, H - 10, W, 10);
+}
+
+// ---- drawing: eyes looking back ----
+function drawEyes(gapSide, gapPx){
+  const k = Math.min(1, (S.t - S.metT) / 220);       // approach
+  const sc = 0.8 + 0.3 * k;
+  const ex = (gapSide === 'L') ? gapPx * 0.52 : W - gapPx * 0.52;
+  const ey = H * 0.40;
+  ctx.save(); ctx.translate(ex, ey); ctx.scale(sc, sc);
+  // faint face shadow
+  ctx.fillStyle = 'rgba(10,8,6,.35)';
+  ctx.beginPath(); ctx.ellipse(0, 6, 46, 58, 0, 0, 7); ctx.fill();
+  for (const dx of [-19, 19]){
+    ctx.fillStyle = '#f2ead8';
+    ctx.beginPath(); ctx.ellipse(dx, 0, 13.5, 8, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#17110a';
+    ctx.beginPath(); ctx.arc(dx, 0.5, 4.6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(dx + 1.4, -1.2, 1.5, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// ---- idle edge light leak (invitation) ----
+function drawLeak(){
+  if (S.peek > 0.02 || S.dragging) return;
+  const a = 0.06 + 0.05 * (0.5 + 0.5 * Math.sin(S.t * 0.0022));
+  for (const side of ['L', 'R']){
+    const g = (side === 'L') ? ctx.createLinearGradient(0, 0, 14, 0) : ctx.createLinearGradient(W, 0, W - 14, 0);
+    g.addColorStop(0, `rgba(255,214,130,${a + 0.05})`); g.addColorStop(1, 'rgba(255,214,130,0)');
+    ctx.fillStyle = g;
+    if (side === 'L') ctx.fillRect(0, 0, 14, H); else ctx.fillRect(W - 14, 0, 14, H);
+  }
+}
+
+// ---- main loop ----
+const stageEl = document.getElementById('stage');
+const meterEl = document.getElementById('meter');
+function stageText(){
+  if (S.metState === 'staring') return '……！';
+  if (S.rare === 'water' && S.peek > 0.1) return '…なんか ちがう';
+  if (S.rare === 'upside' && S.peek > 0.1) return '…さかさまだ';
+  if (S.peek <= 0.01) return 'しずか';
+  if (S.peek < 0.3) return 'ちらり';
+  if (S.peek < 0.65) return 'こっそり';
+  return 'がっつり';
+}
+function frame(now){
+  S.t = now;
+  updateMet();
+  if (S.metState !== 'slamming'){
+    const rate = S.dragging ? 0.4 : 0.10;   // closes slower than it opens
+    S.peek += (S.target - S.peek) * rate;
+    if (Math.abs(S.target - S.peek) < 0.001) S.peek = S.target;
+  }
+  const gapPx = S.peek * W * 0.56;
+  const side = S.side || 'L';
+  ctx.save();
+  if (S.shake > 0) ctx.translate(rand(-S.shake, S.shake), rand(-S.shake, S.shake));
+  ctx.clearRect(-8, -8, W + 16, H + 16);
+  ctx.fillStyle = '#17140f'; ctx.fillRect(-8, -8, W + 16, H + 16);
+  if (gapPx > 0.5){
+    ctx.save();
+    ctx.beginPath();
+    if (side === 'L') ctx.rect(0, 0, gapPx, H); else ctx.rect(W - gapPx, 0, gapPx, H);
+    ctx.clip();
+    drawRoom(side, gapPx);
+    ctx.restore();
+  }
+  drawWall(side, gapPx);
+  drawLeak();
+  if (S.metState === 'staring') drawEyes(side, Math.max(gapPx, W * 0.3));
+  ctx.restore();
+
+  stageEl.textContent = stageText();
+  meterEl.style.width = Math.round(S.peek * 100) + '%';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// debug / verification hooks
+window.__nozoki = {
+  get peek(){ return S.peek; },
+  get stage(){ return stageText(); },
+  get peeks(){ return S.peeks; },
+  get met(){ return S.met; },
+  get rare(){ return S.rare; },
+  get metState(){ return S.metState; },
+  forceMet(){ S.cooldown = 0; triggerMet(); },
+  forceRare(kind){ S.rare = kind || 'water'; S.rareRolled = true; },
+};
+</script>
+
+<style>
+.site-foot{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:7px 10px 9px;text-align:center;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:11.5px;color:#8d8271;background:rgba(16,13,9,.75)}
+.site-foot a{color:#d9cdaa;font-weight:700;text-decoration:none;margin:0 10px;white-space:nowrap}
+</style>
+<footer class="site-foot">
+  <a href="index.html">トップへ</a><a href="asobiba.html">あそびば一覧へ</a>
+  <span class="copy">© しょっつる / SHOTTOOL</span>
+</footer>
+</body>
+</html>
