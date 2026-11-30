@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>どこでも覗き</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E19GY0SMLN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-E19GY0SMLN');
+</script>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#0b0b10; }
+  html { overscroll-behavior:none; }
+  body { position:fixed; inset:0; width:100%; touch-action:none; overscroll-behavior:none;
+         font-family:sans-serif; color:#eee; -webkit-user-select:none; user-select:none; }
+  #wrap { position:fixed; inset:0; overflow:hidden; touch-action:none; }
+  #wrap.shake { animation:shk .3s linear; }
+  @keyframes shk {
+    0%,100% { transform:translate(0,0); } 20% { transform:translate(-6px,3px); }
+    40% { transform:translate(5px,-4px); } 60% { transform:translate(-4px,-2px); } 80% { transform:translate(4px,2px); }
+  }
+  .scene { position:absolute; inset:0; opacity:0; transition:opacity .45s ease; pointer-events:none; }
+  .scene.on { opacity:1; }
+  .scene svg { display:block; width:100%; height:100%; }
+  /* residents: eyes hidden until "turned" */
+  .res { transition:transform .35s ease; transform-box:fill-box; transform-origin:center; }
+  .res .eyes { opacity:0; transition:opacity .18s ease; }
+  .turned .res { transform:scale(1.07); }
+  .turned .res.big { transform:scale(1.3); }
+  .turned .eyes { opacity:1; }
+  .lureGlow { transition:opacity .3s; }
+  .turned .lureGlow { opacity:.85 !important; }
+  .drift { animation:drift 26s linear infinite alternate; }
+  @keyframes drift { from { transform:translateX(-14px); } to { transform:translateX(14px); } }
+  .bob { animation:bob 3.6s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform:translateY(0); } to { transform:translateY(-9px); } }
+  .bob2 { animation:bob 4.7s ease-in-out infinite alternate-reverse; }
+  /* the cover (what you hide behind) */
+  #cover { position:absolute; top:0; left:0; width:100vw; height:100%; will-change:transform; z-index:3; }
+  #cover.cov-savanna { background:linear-gradient(100deg,#201305,#38220e 55%,#271806); }
+  #cover.cov-alley   { background:linear-gradient(100deg,#0a0c11,#151a24 55%,#090b0f); }
+  #cover.cov-sea     { background:linear-gradient(100deg,#091320,#132636 55%,#070f18); }
+  #cover.cov-cats    { background:repeating-linear-gradient(90deg,#2e2115 0 36px,#211810 36px 40px); }
+  #edge { position:absolute; top:0; width:70px; height:100%; z-index:4; will-change:left; pointer-events:none; }
+  #edge svg { position:absolute; inset:0; width:100%; height:100%; display:none; }
+  #edge svg.on { display:block; }
+  #gapShadow { position:absolute; top:0; width:30px; height:100%; z-index:2; pointer-events:none;
+               background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.5), rgba(0,0,0,0)); }
+  .leak { position:fixed; top:0; width:16px; height:100%; z-index:5; pointer-events:none; opacity:0; transition:opacity .4s; }
+  #leakL { left:0; background:linear-gradient(90deg, rgba(255,220,150,.4), rgba(255,220,150,0)); }
+  #leakR { right:0; background:linear-gradient(-90deg, rgba(255,220,150,.4), rgba(255,220,150,0)); }
+  body.idle .leak { opacity:1; animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { filter:brightness(.75); } 50% { filter:brightness(1.25); } }
+  #title { position:fixed; top:10px; left:12px; z-index:6; pointer-events:none;
+           font-size:12px; letter-spacing:.16em; color:rgba(255,255,255,.88); text-shadow:0 1px 6px rgba(0,0,0,.85); }
+  #gaugewrap { position:fixed; left:50%; transform:translateX(-50%); bottom:62px; z-index:6; pointer-events:none;
+               width:min(62vw,260px); height:6px; background:rgba(255,255,255,.16); border-radius:99px; overflow:hidden; }
+  #gauge { height:100%; width:0%; background:#e8c96a; border-radius:99px; }
+  /* result modal */
+  #modal { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+           background:rgba(4,4,9,.55); opacity:0; pointer-events:none; transition:opacity .3s; }
+  #modal.on { opacity:1; pointer-events:auto; }
+  #card { background:rgba(19,17,24,.94); border:1px solid rgba(255,255,255,.14); border-radius:18px;
+          padding:26px 34px 28px; text-align:center; min-width:228px; box-shadow:0 18px 50px rgba(0,0,0,.65); }
+  #mCaught { font-size:13px; letter-spacing:.3em; color:#e8a0a0; }
+  #mTime { margin-top:8px; font-size:42px; font-weight:800; color:#f4ecd8; letter-spacing:.04em; }
+  #mTime small { font-size:18px; font-weight:700; }
+  #mStage { margin-top:6px; font-size:14px; color:#bdb096; letter-spacing:.12em; }
+  #again { margin-top:20px; font-size:16px; font-weight:700; letter-spacing:.08em;
+           padding:12px 28px; border:none; border-radius:99px; background:#e8c96a; color:#241a05; cursor:pointer; }
+  #again:active { transform:scale(.97); }
+  .site-foot{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:7px 10px 9px;text-align:center;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:11.5px;color:#8d8271;background:rgba(16,13,9,.75)}
+  .site-foot a{color:#d9cdaa;font-weight:700;text-decoration:none;margin:0 10px;white-space:nowrap}
+</style>
+<meta property="og:title" content="どこでも覗き">
+<meta property="og:description" content="画面のはしからスワイプすると、知らない場所がのぞける。覗くたびに景色が変わる。のぞきすぎると、向こうからも覗き返される。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/dokodemo.html">
+<meta property="og:image" content="https://syotturu.github.io/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="wrap">
+
+  <!-- ===== Stage 1: サバンナの木陰 ===== -->
+  <div class="scene" data-i="0">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="svSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd98a"/><stop offset=".55" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e2603f"/>
+        </linearGradient>
+        <linearGradient id="svGnd" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5527"/><stop offset="1" stop-color="#54320f"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="800" fill="url(#svSky)"/>
+      <circle cx="302" cy="150" r="82" fill="#ffdf9e" opacity=".35"/>
+      <circle cx="302" cy="150" r="44" fill="#fff3c4"/>
+      <path d="M0,520 Q110,472 225,502 T400,492 L400,540 L0,540 Z" fill="#b0622f" opacity=".75"/>
+      <rect y="520" width="400" height="280" fill="url(#svGnd)"/>
+      <!-- distant acacia -->
+      <g stroke="#6b3d16" fill="none" stroke-linecap="round">
+        <path d="M58,540 C68,478 64,428 56,368" stroke-width="12"/>
+        <path d="M56,380 C84,362 108,356 138,352" stroke-width="7"/>
+        <path d="M56,392 C36,376 22,368 4,362" stroke-width="6"/>
+      </g>
+      <ellipse cx="72" cy="336" rx="98" ry="19" fill="#5d3a14"/>
+      <ellipse cx="140" cy="352" rx="58" ry="13" fill="#5d3a14"/>
+      <!-- giraffe -->
+      <g class="res" fill="#331f0d" stroke="#331f0d">
+        <rect x="230" y="452" width="9" height="138" stroke="none"/>
+        <rect x="247" y="452" width="9" height="138" stroke="none"/>
+        <rect x="282" y="452" width="9" height="138" stroke="none"/>
+        <rect x="298" y="452" width="9" height="138" stroke="none"/>
+        <rect x="222" y="398" width="100" height="54" rx="25" stroke="none"/>
+        <path d="M246,412 L288,296" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M322,412 q16,32 8,62" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g>
+          <ellipse cx="297" cy="284" rx="18" ry="10" transform="rotate(-24 297 284)" stroke="none"/>
+          <path d="M288,272 L284,258 M300,270 L300,255" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="283" cy="256" r="3.6" stroke="none"/><circle cx="300" cy="253" r="3.6" stroke="none"/>
+        </g>
+        <g class="eyes" stroke="none">
+          <circle cx="303" cy="280" r="4.4" fill="#fff8ea"/><circle cx="303" cy="280" r="2.2" fill="#140b04"/>
+          <circle cx="292" cy="286" r="4.4" fill="#fff8ea"/><circle cx="292" cy="286" r="2.2" fill="#140b04"/>
+        </g>
+      </g>
+      <!-- elephant -->
+      <g class="res" fill="#2e1c0a" stroke="#2e1c0a">
+        <rect x="66" y="556" width="14" height="70" stroke="none"/>
+        <rect x="92" y="556" width="14" height="70" stroke="none"/>
+        <rect x="126" y="556" width="14" height="70" stroke="none"/>
+        <rect x="148" y="556" width="14" height="70" stroke="none"/>
+        <ellipse cx="112" cy="522" rx="64" ry="42" stroke="none"/>
+        <path d="M50,508 q-12,22 -5,42" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="168" cy="512" r="27" stroke="none"/>
+        <ellipse cx="148" cy="508" rx="15" ry="23" fill="#3d2712" stroke="none"/>
+        <path d="M188,522 q18,28 9,58" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <g class="eyes" stroke="none">
+          <circle cx="176" cy="504" r="4.6" fill="#fff8ea"/><circle cx="176" cy="504" r="2.3" fill="#140b04"/>
+          <circle cx="163" cy="506" r="4.6" fill="#fff8ea"/><circle cx="163" cy="506" r="2.3" fill="#140b04"/>
+        </g>
+      </g>
+      <!-- antelopes -->
+      <g class="res" fill="#331f0d" stroke="#331f0d">
+        <rect x="196" y="492" width="4.6" height="46" stroke="none"/><rect x="206" y="492" width="4.6" height="46" stroke="none"/>
+        <rect x="232" y="492" width="4.6" height="46" stroke="none"/><rect x="242" y="492" width="4.6" height="46" stroke="none"/>
+        <ellipse cx="220" cy="480" rx="31" ry="15" stroke="none"/>
+        <path d="M196,474 L182,448" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="178" cy="444" rx="10" ry="6" transform="rotate(-18 178 444)" stroke="none"/>
+        <path d="M172,438 q-4,-12 -10,-16 M180,436 q0,-13 -5,-19" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g class="eyes" stroke="none">
+          <circle cx="182" cy="442" r="3" fill="#fff8ea"/><circle cx="182" cy="442" r="1.5" fill="#140b04"/>
+          <circle cx="173" cy="446" r="3" fill="#fff8ea"/><circle cx="173" cy="446" r="1.5" fill="#140b04"/>
+        </g>
+      </g>
+      <g class="res" fill="#331f0d" stroke="#331f0d" opacity=".85">
+        <rect x="306" y="512" width="4" height="38" stroke="none"/><rect x="315" y="512" width="4" height="38" stroke="none"/>
+        <rect x="338" y="512" width="4" height="38" stroke="none"/><rect x="347" y="512" width="4" height="38" stroke="none"/>
+        <ellipse cx="327" cy="501" rx="26" ry="13" stroke="none"/>
+        <path d="M350,494 L362,472" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="366" cy="468" rx="9" ry="5.4" transform="rotate(-18 366 468)" stroke="none"/>
+        <path d="M360,462 q-3,-10 -8,-14 M368,461 q1,-11 -3,-16" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g class="eyes" stroke="none">
+          <circle cx="370" cy="466" r="2.6" fill="#fff8ea"/><circle cx="370" cy="466" r="1.3" fill="#140b04"/>
+          <circle cx="361" cy="470" r="2.6" fill="#fff8ea"/><circle cx="361" cy="470" r="1.3" fill="#140b04"/>
+        </g>
+      </g>
+      <!-- birds -->
+      <g stroke="#7a3c14" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">
+        <path d="M96,120 q7,-7 14,0 q7,-7 14,0"/><path d="M150,88 q6,-6 12,0 q6,-6 12,0"/><path d="M52,168 q5,-5 10,0 q5,-5 10,0"/>
+      </g>
+      <!-- foreground grass -->
+      <path d="M0,800 L0,742 q14,-16 22,2 q10,-24 20,-4 q12,-18 22,0 q10,-22 20,-2 q14,-16 24,0 q10,-20 20,-2 q12,-18 22,0 q10,-24 20,-4 q14,-16 22,2 q10,-20 20,-2 q12,-18 22,0 q10,-22 20,-2 q14,-16 24,0 q10,-20 20,-2 q12,-18 22,0 L400,742 L400,800 Z" fill="#241503"/>
+    </svg>
+  </div>
+
+  <!-- ===== Stage 2: 追われてる路地 ===== -->
+  <div class="scene" data-i="1">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="alFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#33415e"/><stop offset="1" stop-color="#1a2233"/>
+        </linearGradient>
+        <radialGradient id="alLamp" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffd98c" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="800" fill="#0a0d14"/>
+      <rect x="148" y="0" width="116" height="800" fill="url(#alFar)"/>
+      <circle cx="206" cy="120" r="30" fill="#aebfe0" opacity=".28"/>
+      <circle cx="206" cy="120" r="17" fill="#cfdaf2" opacity=".5"/>
+      <!-- buildings -->
+      <path d="M0,0 L150,0 L150,800 L0,800 Z" fill="#11151f"/>
+      <path d="M400,0 L262,0 L262,800 L400,800 Z" fill="#0d1017"/>
+      <g fill="#d8a84e">
+        <rect x="34" y="96" width="20" height="28" opacity=".85"/><rect x="86" y="170" width="18" height="26" opacity=".5"/>
+        <rect x="30" y="300" width="20" height="28" opacity=".35"/><rect x="318" y="120" width="20" height="28" opacity=".8"/>
+        <rect x="342" y="262" width="18" height="26" opacity=".45"/><rect x="306" y="392" width="20" height="28" opacity=".3"/>
+      </g>
+      <g fill="#05070a">
+        <rect x="88" y="92" width="20" height="28"/><rect x="36" y="200" width="18" height="26"/>
+        <rect x="92" y="330" width="20" height="28"/><rect x="330" y="180" width="18" height="26"/><rect x="300" y="300" width="20" height="28"/>
+      </g>
+      <!-- streetlamp -->
+      <circle cx="330" cy="298" r="52" fill="url(#alLamp)"/>
+      <rect x="327" y="298" width="5" height="262" fill="#05070a"/>
+      <circle cx="330" cy="294" r="8" fill="#ffe2a0"/>
+      <!-- ground -->
+      <path d="M0,640 L400,640 L400,800 L0,800 Z" fill="#080a0f"/>
+      <ellipse cx="206" cy="700" rx="120" ry="26" fill="#ffffff" opacity=".05"/>
+      <ellipse cx="330" cy="640" rx="60" ry="12" fill="#ffd98c" opacity=".08"/>
+      <!-- pursuer -->
+      <g class="res big">
+        <ellipse cx="206" cy="572" rx="36" ry="7" fill="#000" opacity=".55"/>
+        <g fill="#04060a" stroke="#04060a">
+          <path d="M189,478 q-12,42 -7,88" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M223,478 q12,42 7,88" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M182,570 L188,452 Q206,436 224,452 L230,570 Q206,579 182,570 Z" stroke="none"/>
+          <circle cx="206" cy="426" r="15.5" stroke="none"/>
+          <rect x="185" y="415" width="42" height="5.4" stroke="none"/>
+          <rect x="194" y="400" width="24" height="16" stroke="none"/>
+        </g>
+        <g class="eyes">
+          <circle cx="200" cy="426" r="5.6" fill="#ff5f4d" opacity=".35"/>
+          <circle cx="212" cy="426" r="5.6" fill="#ff5f4d" opacity=".35"/>
+          <circle cx="200" cy="426" r="2.7" fill="#ffd9d2"/>
+          <circle cx="212" cy="426" r="2.7" fill="#ffd9d2"/>
+        </g>
+      </g>
+      <!-- trash bags / boxes near walls -->
+      <g fill="#0b0e14">
+        <ellipse cx="120" cy="612" rx="26" ry="17"/><ellipse cx="88" cy="622" rx="19" ry="13"/>
+        <rect x="282" y="586" width="42" height="34"/><rect x="292" y="556" width="30" height="28"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== Stage 3: 深海 ===== -->
+  <div class="scene" data-i="2">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="seaBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#07304e"/><stop offset=".5" stop-color="#041c33"/><stop offset="1" stop-color="#010a18"/>
+        </linearGradient>
+        <radialGradient id="seaLure" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#bfeaff" stop-opacity=".9"/><stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="800" fill="url(#seaBg)"/>
+      <g fill="#ffffff">
+        <polygon points="60,0 96,0 150,800 96,800" opacity=".045"/>
+        <polygon points="180,0 204,0 268,800 226,800" opacity=".035"/>
+        <polygon points="300,0 316,0 356,800 330,800" opacity=".04"/>
+      </g>
+      <g fill="#cfe8ff" opacity=".35">
+        <circle cx="70" cy="140" r="1.8"/><circle cx="150" cy="90" r="1.3"/><circle cx="250" cy="180" r="1.6"/>
+        <circle cx="330" cy="110" r="1.2"/><circle cx="110" cy="300" r="1.4"/><circle cx="290" cy="330" r="1.7"/>
+        <circle cx="190" cy="240" r="1.1"/><circle cx="350" cy="430" r="1.4"/><circle cx="50" cy="470" r="1.5"/>
+      </g>
+      <!-- distant giant silhouette -->
+      <g class="drift" opacity=".16" fill="#9fd0ff">
+        <ellipse cx="215" cy="180" rx="118" ry="30"/>
+        <path d="M318,158 L372,126 L360,182 L372,238 L318,206 Q330,182 318,158 Z"/>
+      </g>
+      <!-- anglerfish -->
+      <g class="res">
+        <path d="M96,392 q30,12 64,3 q-9,17 -31,21 q-23,3 -33,-24 Z" fill="#010a18"/>
+        <g fill="#cfe8ff">
+          <path d="M104,396 l6,9 l5,-8 Z"/><path d="M120,401 l6,9 l5,-8 Z"/><path d="M136,403 l6,8 l5,-8 Z"/><path d="M152,402 l5,8 l5,-7 Z"/>
+        </g>
+        <path d="M88,384 q8,-48 60,-52 q44,-3 58,22 l30,-18 q-6,46 4,92 l-32,-20 q-12,24 -56,26 q-54,2 -64,-50 Z" fill="#0d2f49"/>
+        <path d="M96,420 q26,10 52,2 q-24,14 -52,-2 Z" fill="#0a263c"/>
+        <path d="M150,334 q4,-28 28,-34" stroke="#7fd4ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle class="lureGlow" cx="182" cy="298" r="20" fill="url(#seaLure)" opacity=".45"/>
+        <circle cx="182" cy="298" r="6.5" fill="#dff6ff"/>
+        <g class="eyes">
+          <circle cx="128" cy="360" r="4.6" fill="#dff6ff"/><circle cx="128" cy="360" r="2.1" fill="#02101f"/>
+          <circle cx="148" cy="354" r="4.6" fill="#dff6ff"/><circle cx="148" cy="354" r="2.1" fill="#02101f"/>
+        </g>
+      </g>
+      <!-- jellyfish -->
+      <g class="res bob">
+        <path d="M262,238 a34,27 0 0 1 68,0 Z" fill="rgba(150,200,255,.34)"/>
+        <g stroke="rgba(150,200,255,.5)" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M272,240 q-5,26 2,48"/><path d="M288,242 q-4,28 2,54"/><path d="M304,242 q3,28 -2,52"/><path d="M320,240 q5,25 -1,46"/>
+        </g>
+        <g class="eyes"><circle cx="286" cy="226" r="3.4" fill="#eaf8ff"/><circle cx="306" cy="226" r="3.4" fill="#eaf8ff"/></g>
+      </g>
+      <g class="res bob2">
+        <path d="M52,508 a24,19 0 0 1 48,0 Z" fill="rgba(150,200,255,.28)"/>
+        <g stroke="rgba(150,200,255,.42)" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <path d="M60,510 q-4,20 1,38"/><path d="M74,512 q-3,22 1,42"/><path d="M88,510 q3,20 -1,36"/>
+        </g>
+        <g class="eyes"><circle cx="68" cy="498" r="2.7" fill="#eaf8ff"/><circle cx="84" cy="498" r="2.7" fill="#eaf8ff"/></g>
+      </g>
+      <!-- fish school -->
+      <g fill="#0a2438">
+        <g transform="translate(268,470)"><path d="M0,0 q11,-8 26,0 q-15,8 -26,0 Z"/><path d="M24,0 l10,-7 l0,14 Z"/></g>
+        <g transform="translate(300,502) scale(.8)"><path d="M0,0 q11,-8 26,0 q-15,8 -26,0 Z"/><path d="M24,0 l10,-7 l0,14 Z"/></g>
+        <g transform="translate(238,506) scale(.7)"><path d="M0,0 q11,-8 26,0 q-15,8 -26,0 Z"/><path d="M24,0 l10,-7 l0,14 Z"/></g>
+        <g transform="translate(316,440) scale(.65)"><path d="M0,0 q11,-8 26,0 q-15,8 -26,0 Z"/><path d="M24,0 l10,-7 l0,14 Z"/></g>
+      </g>
+      <!-- seabed -->
+      <path d="M0,800 L0,716 q40,-20 84,-8 q30,-26 74,-14 q44,-18 84,-4 q38,-22 80,-8 q42,-14 78,2 L400,716 L400,800 Z" fill="#020609"/>
+      <g stroke="#0e2c44" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M60,724 q-4,-18 -12,-26 M66,726 q2,-20 10,-30 M330,716 q-2,-16 -9,-24 M338,718 q3,-18 11,-26"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== Stage 4: 猫の集会 ===== -->
+  <div class="scene" data-i="3">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="catBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#182040"/><stop offset=".6" stop-color="#0b1024"/><stop offset="1" stop-color="#05070f"/>
+        </linearGradient>
+        <radialGradient id="catMoon" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#e8ecff" stop-opacity=".5"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/>
+        </radialGradient>
+        <g id="catBack">
+          <path d="M20,28 q24,4 28,-14" stroke="#1a2340" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M-23,36 Q-27,4 -14,-10 Q-7,-17 0,-17 Q7,-17 14,-10 Q27,4 23,36 Q0,45 -23,36 Z"/>
+          <circle cx="0" cy="-26" r="13.5"/>
+          <path d="M-12,-34 L-13,-47 L-3,-38 Z"/>
+          <path d="M12,-34 L13,-47 L3,-38 Z"/>
+        </g>
+      </defs>
+      <rect width="400" height="800" fill="url(#catBg)"/>
+      <g fill="#ffffff">
+        <circle cx="60" cy="90" r="1.6" opacity=".8"/><circle cx="140" cy="150" r="1.2" opacity=".6"/><circle cx="230" cy="70" r="1.4" opacity=".7"/>
+        <circle cx="90" cy="230" r="1.1" opacity=".5"/><circle cx="330" cy="220" r="1.3" opacity=".6"/><circle cx="180" cy="270" r="1" opacity=".45"/>
+        <circle cx="30" cy="330" r="1.2" opacity=".5"/><circle cx="370" cy="330" r="1.1" opacity=".5"/>
+      </g>
+      <circle cx="118" cy="118" r="66" fill="url(#catMoon)"/>
+      <circle cx="118" cy="118" r="33" fill="#e8ecff"/>
+      <circle cx="106" cy="108" r="6" fill="#cdd6f5" opacity=".7"/><circle cx="130" cy="130" r="4.4" fill="#cdd6f5" opacity=".6"/>
+      <!-- distant houses -->
+      <g fill="#04060d">
+        <path d="M0,560 L0,486 L52,486 L52,462 L104,462 L104,560 Z"/>
+        <path d="M296,560 L296,474 L348,474 L348,450 L400,450 L400,560 Z"/>
+      </g>
+      <g fill="#d8a84e"><rect x="66" y="486" width="11" height="14" opacity=".75"/><rect x="330" y="492" width="11" height="14" opacity=".6"/></g>
+      <!-- yard -->
+      <ellipse cx="200" cy="660" rx="215" ry="130" fill="#0b1226"/>
+      <!-- cats in a circle (backs to viewer) -->
+      <g fill="#1a2340" stroke="rgba(150,170,230,.30)" stroke-width="1.1">
+        <g transform="translate(138,566) scale(.92)"><g class="res">
+          <use href="#catBack"/>
+          <g class="eyes" stroke="none"><circle cx="-5.4" cy="-26" r="2.6" fill="#ffb347"/><circle cx="5.4" cy="-26" r="2.6" fill="#ffb347"/></g>
+        </g></g>
+        <g transform="translate(262,562) scale(.88)"><g class="res">
+          <use href="#catBack"/>
+          <g class="eyes" stroke="none"><circle cx="-5.4" cy="-26" r="2.6" fill="#ffb347"/><circle cx="5.4" cy="-26" r="2.6" fill="#ffb347"/></g>
+        </g></g>
+        <g transform="translate(88,634) scale(1.18)"><g class="res">
+          <use href="#catBack"/>
+          <g class="eyes" stroke="none"><circle cx="-5.4" cy="-26" r="2.6" fill="#ffb347"/><circle cx="5.4" cy="-26" r="2.6" fill="#ffb347"/></g>
+        </g></g>
+        <g transform="translate(200,646) scale(1.34)"><g class="res">
+          <use href="#catBack"/>
+          <g class="eyes" stroke="none"><circle cx="-5.4" cy="-26" r="2.8" fill="#ffb347"/><circle cx="5.4" cy="-26" r="2.8" fill="#ffb347"/></g>
+        </g></g>
+        <g transform="translate(314,630) scale(1.14)"><g class="res">
+          <use href="#catBack"/>
+          <g class="eyes" stroke="none"><circle cx="-5.4" cy="-26" r="2.6" fill="#ffb347"/><circle cx="5.4" cy="-26" r="2.6" fill="#ffb347"/></g>
+        </g></g>
+      </g>
+      <!-- foreground grass -->
+      <path d="M0,800 L0,756 q12,-18 20,-2 q8,-24 18,-4 q10,-18 20,0 q8,-22 18,-2 q12,-16 22,0 q8,-20 18,-2 q10,-18 20,0 q8,-24 18,-4 q12,-16 20,2 q8,-20 18,-2 q10,-18 20,0 q8,-22 18,-2 q12,-18 22,0 q8,-20 18,-2 q10,-16 20,0 L400,756 L400,800 Z" fill="#03040a"/>
+    </svg>
+  </div>
+
+  <div id="gapShadow"></div>
+  <div id="cover" class="cov-savanna"></div>
+  <div id="edge">
+    <svg data-edge="0" viewBox="0 0 70 800" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="72" cy="26" rx="74" ry="46" fill="#1c1006"/>
+      <path d="M36,800 C40,620 34,430 39,250 C40,170 37,80 42,0 L70,0 L70,800 Z" fill="#1c1006"/>
+      <path d="M36,800 q-14,-26 -30,-34 M40,800 q4,-30 18,-44" stroke="#1c1006" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg data-edge="1" viewBox="0 0 70 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M30,0 L70,0 L70,800 L30,800 Z" fill="#04060a"/>
+      <rect x="27" y="0" width="3.4" height="800" fill="rgba(255,255,255,.14)"/>
+    </svg>
+    <svg data-edge="2" viewBox="0 0 70 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M18,0 Q58,400 18,800 L70,800 L70,0 Z" fill="#050c14"/>
+      <g fill="#2b4356">
+        <circle cx="33" cy="60" r="3"/><circle cx="37" cy="128" r="3"/><circle cx="39" cy="196" r="3"/><circle cx="40" cy="264" r="3"/>
+        <circle cx="40" cy="332" r="3"/><circle cx="40" cy="400" r="3"/><circle cx="40" cy="468" r="3"/><circle cx="39" cy="536" r="3"/>
+        <circle cx="37" cy="604" r="3"/><circle cx="35" cy="672" r="3"/><circle cx="33" cy="740" r="3"/>
+      </g>
+    </svg>
+    <svg data-edge="3" viewBox="0 0 70 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M24,26 L46,26 L46,800 L24,800 Z" fill="#150e07"/>
+      <path d="M24,26 L35,2 L46,26 Z" fill="#150e07"/>
+      <path d="M6,800 q2,-34 -6,-52 M60,800 q-2,-30 6,-46" stroke="#0d1307" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<div class="leak" id="leakL"></div>
+<div class="leak" id="leakR"></div>
+<div id="title">どこでも覗き</div>
+<div id="gaugewrap"><div id="gauge"></div></div>
+
+<div id="modal">
+  <div id="card">
+    <div id="mCaught">気づかれた！</div>
+    <div id="mTime">0.0<small> 秒</small></div>
+    <div id="mStage">舞台：―</div>
+    <button id="again" type="button">もう一回のぞく</button>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <a href="index.html">トップへ</a><a href="asobiba.html">あそびば一覧へ</a>
+  <span class="copy">© しょっつる / SHOTTOOL</span>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   どこでも覗き v1
+   端スワイプで覗く仕組みは「実家の隣」(nozoki) を踏襲。
+   舞台はラウンドごとにランダムで変わる。
+   覗き込むほど気づかれゲージが上がり、上限で住人が一斉に
+   こちらを向く（覗き返し）→ 結果モーダル。
+   ============================================================ */
+
+// ---- gesture guard (established pattern) ----
+document.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+const wrap = document.getElementById('wrap');
+const cover = document.getElementById('cover');
+const edgeEl = document.getElementById('edge');
+const shadowEl = document.getElementById('gapShadow');
+const gaugeEl = document.getElementById('gauge');
+const modal = document.getElementById('modal');
+const sceneEls = Array.from(document.querySelectorAll('.scene'));
+const edgeSvgs = Array.from(document.querySelectorAll('#edge svg'));
+
+const STAGES = [
+  { id:'savanna', name:'サバンナの木陰' },
+  { id:'alley',   name:'追われてる路地' },
+  { id:'sea',     name:'深海' },
+  { id:'cats',    name:'猫の集会' },
+];
+
+const S = {
+  stage: 0,
+  state: 'play',        // play | staring | slam | modal
+  peek: 0, target: 0,
+  side: null, dragging: false, startX: 0,
+  gauge: 0,             // 0..100
+  peekTime: 0,          // seconds spent peeking this round
+  stateT: 0, t: 0,
+  rounds: 0,
+};
+const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
+
+function setStage(i){
+  S.stage = i;
+  sceneEls.forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+  edgeSvgs.forEach(el => el.classList.toggle('on', +el.dataset.edge === i));
+  cover.className = 'cov-' + STAGES[i].id;
+  wrap.classList.remove('turned');
+}
+function nextStage(){
+  let n = S.stage;
+  while (n === S.stage) n = Math.floor(Math.random() * STAGES.length);
+  setStage(n);
+}
+setStage(Math.floor(Math.random() * STAGES.length));
+
+// ---- input: edge swipe = peek (same feel as nozoki) ----
+const EDGE = 34;
+const OPEN_DIST = ()=> window.innerWidth * 0.52;
+
+function onDown(x){
+  if (S.state !== 'play') return;
+  let side = null;
+  if (x <= EDGE) side = 'L';
+  else if (x >= window.innerWidth - EDGE) side = 'R';
+  if (!side) return;
+  S.side = side; S.dragging = true; S.startX = x;
+}
+function onMove(x){
+  if (!S.dragging || !S.side || S.state !== 'play') return;
+  const inward = (S.side === 'L') ? (x - S.startX) : (S.startX - x);
+  S.target = clamp(inward / OPEN_DIST(), 0, 1);
+}
+function onUp(){
+  if (!S.dragging) return;
+  S.dragging = false; S.target = 0;
+}
+wrap.addEventListener('pointerdown', e => { onDown(e.clientX); });
+window.addEventListener('pointermove', e => { onMove(e.clientX); });
+window.addEventListener('pointerup', onUp);
+window.addEventListener('pointercancel', onUp);
+
+// ---- round flow ----
+function triggerNoticed(){
+  S.state = 'staring'; S.stateT = S.t;
+  wrap.classList.add('turned');
+}
+function showModal(){
+  S.state = 'modal';
+  document.getElementById('mTime').innerHTML = S.peekTime.toFixed(1) + '<small> 秒</small>';
+  document.getElementById('mStage').textContent = '舞台：' + STAGES[S.stage].name;
+  modal.classList.add('on');
+}
+document.getElementById('again').addEventListener('click', () => {
+  modal.classList.remove('on');
+  S.gauge = 0; S.peekTime = 0; S.peek = 0; S.target = 0; S.dragging = false;
+  S.rounds++;
+  nextStage();
+  S.state = 'play';
+});
+
+// ---- main loop ----
+let last = 0;
+function frame(now){
+  S.t = now;
+  const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+  last = now;
+  const W = window.innerWidth;
+
+  if (S.state === 'play'){
+    const rate = S.dragging ? 0.4 : 0.10;
+    const k = 1 - Math.pow(1 - rate, dt * 60);
+    S.peek += (S.target - S.peek) * k;
+    if (Math.abs(S.target - S.peek) < 0.001) S.peek = S.target;
+    if (S.peek > 0.2) S.peekTime += dt;
+    S.gauge = clamp(S.gauge + dt * (S.peek * 38 - 9), 0, 100);
+    if (S.gauge >= 100) triggerNoticed();
+  } else if (S.state === 'staring'){
+    if (now - S.stateT > 950){
+      S.state = 'slam'; S.stateT = now;
+      wrap.classList.add('shake');
+      setTimeout(()=> wrap.classList.remove('shake'), 320);
+    }
+  } else if (S.state === 'slam'){
+    S.peek *= Math.pow(0.45, dt * 60);
+    S.target = 0;
+    if (S.peek < 0.01 || now - S.stateT > 200){
+      S.peek = 0;
+      wrap.classList.remove('turned');
+      showModal();
+    }
+  }
+
+  // cover / edge / shadow placement
+  const gapPx = S.peek * W * 0.56;
+  const side = S.side || 'L';
+  cover.style.transform = (side === 'L')
+    ? `translateX(${gapPx}px)` : `translateX(${-gapPx}px)`;
+  const boundary = (side === 'L') ? gapPx : W - gapPx;
+  edgeEl.style.left = (boundary - 35) + 'px';
+  edgeEl.style.transform = (side === 'L') ? 'none' : 'scaleX(-1)';
+  shadowEl.style.left = (boundary - 15) + 'px';
+  shadowEl.style.opacity = S.peek > 0.01 ? '1' : '0';
+  const sc = sceneEls[S.stage];
+  if (sc){
+    const par = (side === 'L' ? -1 : 1) * S.peek * 10;
+    sc.style.transform = `translateX(${par}px) scale(${1 + S.peek * 0.03})`;
+  }
+  gaugeEl.style.width = S.gauge + '%';
+  gaugeEl.style.background = `hsl(${45 - S.gauge * 0.45} 85% 55%)`;
+  document.body.classList.toggle('idle', S.state === 'play' && S.peek < 0.02 && !S.dragging);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// debug / verification hooks
+window.__dokodemo = {
+  get stage(){ return STAGES[S.stage].name; },
+  get stageIndex(){ return S.stage; },
+  get gauge(){ return S.gauge; },
+  get peek(){ return S.peek; },
+  get peekTime(){ return S.peekTime; },
+  get state(){ return S.state; },
+  get rounds(){ return S.rounds; },
+  forceStage(i){ setStage(i); },
+  setGauge(v){ S.gauge = v; },
+};
+</script>
+</body>
+</html>
