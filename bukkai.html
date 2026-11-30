@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぶっ壊し式 ― 固有名詞・数字・キー破壊文具</title>
+<!--
+棚ゲート
+- 蒸留ライブラリ「iPod 初代（Apple、2001／MoMA収蔵）」: 「機能を足すのではなく、操作を1つの輪に圧縮する」→ 貼る・壊す・コピーの1動作に圧縮した、単一ファイルの文具にした
+- 蒸留ライブラリ「モノとして扱う（オブジェクトUIと段階的開示）」: 「表面は最小、奥行きはオンデマンド」→ メイン画面は入力・出力・実行だけに絞り、対応表と復元は折り畳みに格納した
+-->
+<style>
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0; padding: 16px; background: #f4f4f2; color: #222; }
+main { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 19px; margin: 4px 0 2px; }
+.sub { color: #666; font-size: 12px; margin-bottom: 10px; }
+label { font-size: 13px; font-weight: 600; display: block; margin: 12px 0 5px; }
+textarea { width: 100%; border: 1px solid #bbb; border-radius: 8px; padding: 9px; font-size: 14px; line-height: 1.55; background: #fff; }
+#inText, #outText { height: 140px; }
+#outText { background: #fbfbf7; }
+#wordList { height: 64px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; margin: 6px 0; }
+.opts label { font-weight: 400; margin: 0; display: inline-flex; align-items: center; gap: 4px; }
+button { border: 0; border-radius: 8px; padding: 10px 16px; font-size: 14px; cursor: pointer; }
+#btnBreak { background: #222; color: #fff; width: 100%; margin-top: 8px; font-weight: 700; }
+.row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.row button { background: #e4e4de; color: #222; font-size: 12.5px; padding: 8px 12px; }
+#btnForget { background: #b3261e; color: #fff; }
+.stat { font-size: 12.5px; color: #555; margin-top: 7px; min-height: 1.3em; }
+details { margin-top: 14px; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 9px 13px; }
+summary { font-size: 13px; font-weight: 600; cursor: pointer; }
+.keybox { font-family: ui-monospace, monospace; font-size: 12.5px; word-break: break-all; background: #fff8e1; border: 1px dashed #c9a227; border-radius: 8px; padding: 9px; margin-top: 8px; }
+.warn { color: #b3261e; font-size: 12px; }
+.note { color: #666; font-size: 12px; line-height: 1.6; }
+table { border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+td, th { border: 1px solid #ddd; padding: 3px 7px; text-align: left; }
+.gone { color: #b3261e; font-weight: 700; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>ぶっ壊し式</h1>
+<div class="sub">固有名詞・数字・ID・トークン・キーを壊して、相談できる形にする文具。完全ローカル、通信なし。</div>
+
+<label for="inText">元の文章</label>
+<textarea id="inText" placeholder="ここに貼る"></textarea>
+
+<label for="wordList">壊す固有名詞（1行に1つ、この端末だけに保存）</label>
+<textarea id="wordList" placeholder="会社名・人名・製品名など"></textarea>
+
+<div class="opts">
+<label><input type="checkbox" id="optSecret" checked> キー・ID・コード</label>
+<label><input type="checkbox" id="optContact" checked> メール・電話・URL</label>
+<label><input type="checkbox" id="optDate" checked> 日付</label>
+<label><input type="checkbox" id="optMoney" checked> 金額</label>
+<label><input type="checkbox" id="optNum" checked> 数字</label>
+<label><input type="checkbox" id="optBand" checked> 桁だけ残す</label>
+<label><input type="checkbox" id="optShred"> 完全破壊（対応表なし）</label>
+</div>
+
+<button id="btnBreak">ぶっ壊す</button>
+<div class="stat" id="stat"></div>
+
+<label for="outText">壊れた文章</label>
+<textarea id="outText" readonly></textarea>
+<div class="row">
+<button id="btnCopy">コピー</button>
+<button id="btnSaveBlob">封印を保存</button>
+<button id="btnForget">鍵を忘れる</button>
+</div>
+<div id="keyArea"></div>
+
+<details>
+<summary>対応表</summary>
+<div id="mapArea"><p class="note">まだ壊していません。</p></div>
+</details>
+
+<details>
+<summary>復元（封印＋鍵がある時だけ）</summary>
+<p class="note">壊れた文章を「元の文章」に貼り、封印と鍵を指定。鍵を忘れた後は戻せません。</p>
+<div class="row"><input type="file" id="blobFile" accept=".json"></div>
+<label for="keyIn">鍵</label>
+<textarea id="keyIn" style="height:40px" placeholder="鍵を貼る"></textarea>
+<div class="row"><button id="btnRestore">復元する</button></div>
+<div class="stat" id="restoreStat"></div>
+</details>
+</main>
+<script>
+// ==CORE START==
+// 隅付き括弧はエスケープで組み立てる（記法上の都合）
+var LB = '\u3010', RB = '\u3011';
+function W(s) { return LB + s + RB;}
+
+// ---------- 数字の桁バンド化 ----------
+function bandMoney(v) {
+if (!isFinite(v) || v <= 0) return W('金額');
+if (v < 100) return W('金額：100円未満');
+var digits = String(Math.floor(v)).length;
+var band = Math.floor(v / Math.pow(10, digits - 1)) * Math.pow(10, digits - 1);
+if (band >= 10000) return W('金額：' + (band / 10000) + '万円台');
+if (band >= 1000) return W('金額：' + (band / 1000) + '千円台');
+return W('金額：' + (band / 100) + '百円台');
+}
+function bandNum(v) {
+if (!isFinite(v) || v <= 0) return W('数');
+var digits = String(Math.floor(v)).length;
+return W('数：' + digits + '桁');
+}
+
+// ---------- 破壊本体 ----------
+function sanitize(text, opts, words) {
+var mapping = [];
+var counters = {};
+function ph(kind) {
+counters[kind] = (counters[kind] || 0) + 1;
+return W(kind + counters[kind]);
+}
+function rep(kind, orig, fixed) {
+var p = fixed || ph(kind);
+mapping.push({ ph: p, orig: orig, kind: kind});
+return p;
+}
+var t = text;
+
+if (opts.secret) {
+t = t.replace(/\b(sk-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{10,}|gho_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{20,})\b/g,
+function (m) { return rep('キー', m);});
+t = t.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,
+function (m) { return rep('トークン', m);});
+t = t.replace(/\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b/g,
+function (m) { return rep('ID', m);});
+t = t.replace(/((?:パスワード|password|passwd|secret|token|api[-_]?key|キー|秘密鍵)\s*[:：=]\s*)(\S+)/gi,
+function (m, label, val) { return label + rep('キー', val);});
+t = t.replace(/#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b/g,
+function (m) { return rep('コード', m);});
+t = t.replace(/\b(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{20,}\b/g,
+function (m) { return rep('トークン', m);});
+t = t.replace(/\b\d[\d-]{14,}\d\b/g, function (m) { return rep('ID', m);});
+}
+
+if (opts.contact) {
+t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (m) { return rep('メール', m);});
+t = t.replace(/https?:\/\/[^\s「」『』（）()<>]+/g, function (m) { return rep('URL', m);});
+t = t.replace(/\b0\d{1,4}-\d{1,4}-\d{3,4}\b/g, function (m) { return rep('電話', m);});
+t = t.replace(/\b0\d{9,10}\b/g, function (m) { return rep('電話', m);});
+t = t.replace(/\d{3}-\d{4}\b/g, function (m) { return rep('郵便番号', m);});
+}
+
+if (opts.date) {
+t = t.replace(/\d{4}年\d{1,2}月\d{1,2}日/g, function (m) { return rep('日付', m);});
+t = t.replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g, function (m) { return rep('日付', m);});
+t = t.replace(/\d{1,2}月\d{1,2}日/g, function (m) { return rep('日付', m);});
+}
+
+if (opts.money) {
+t = t.replace(/(¥|￥)\s?(\d{1,3}(?:,\d{3})+|\d+)|(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?(億円|万円|円)/g,
+function (m, s, n1, n2, unit) {
+if (n1 !== undefined) return rep('金額', m, opts.band? bandMoney(parseFloat(n1.replace(/,/g, ''))): W('金額'));
+var mult = unit === '億円'? 1e8: unit === '万円'? 1e4: 1;
+var v = parseFloat(n2.replace(/,/g, '')) * mult;
+return rep('金額', m, opts.band? bandMoney(v): W('金額'));
+});
+}
+
+t = t.replace(/(株式会社|有限会社|合同会社|一般社団法人|一般財団法人)[^\s、。「」『』（）()]{1,16}/g,
+function (m) { return rep('会社', m);});
+t = t.replace(/[^\s、。「」『』（）()]{1,16}(株式会社|有限会社|合同会社)/g,
+function (m) { return rep('会社', m);});
+
+var ws = (words || []).map(function (w) { return w.trim();}).filter(function (w) { return w.length > 0;})
+.sort(function (a, b) { return b.length - a.length;});
+for (var i = 0; i < ws.length; i++) {
+var w = ws[i];
+if (t.includes(w)) {
+var p = ph('名詞');
+mapping.push({ ph: p, orig: w, kind: '名詞'});
+t = t.split(w).join(p);
+}
+}
+
+if (opts.secret) {
+t = t.replace(/\b\d{6,}\b/g, function (m) { return rep('ID', m);});
+}
+
+if (opts.num) {
+var uniq = [];
+for (var ui = 0; ui < mapping.length; ui++) if (uniq.indexOf(mapping[ui].ph) < 0) uniq.push(mapping[ui].ph);
+for (var uj = 0; uj < uniq.length; uj++) t = t.split(uniq[uj]).join('\uE000' + String.fromCharCode(0xE100 + uj) + '\uE001');
+t = t.replace(/\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?/g,
+function (m) { return rep('数', m, opts.band? bandNum(parseFloat(m.replace(/,/g, ''))): W('数'));});
+for (var uk = 0; uk < uniq.length; uk++) t = t.split('\uE000' + String.fromCharCode(0xE100 + uk) + '\uE001').join(uniq[uk]);
+}
+return { text: t, mapping: mapping};
+}
+
+// ---------- 復元 ----------
+// 同じ表示の置換（日付・金額バンド等）は、出現順に1つずつ戻す
+function restore(text, mapping) {
+var t = text;
+for (var i = 0; i < mapping.length; i++) {
+var e = mapping[i];
+if (!e.ph || e.ph.length === 0) continue;
+var idx = t.indexOf(e.ph);
+if (idx >= 0) t = t.slice(0, idx) + e.orig + t.slice(idx + e.ph.length);
+}
+return t;
+}
+
+// ---------- 暗号（AES-GCM） ----------
+async function encryptJSON(obj) {
+var key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256}, true, ['encrypt', 'decrypt']);
+var iv = crypto.getRandomValues(new Uint8Array(12));
+var data = new TextEncoder().encode(JSON.stringify(obj));
+var cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv}, key, data);
+var raw = await crypto.subtle.exportKey('raw', key);
+function b64(buf) {
+var bytes = new Uint8Array(buf); var s = '';
+for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+return btoa(s);
+}
+return { blob: { iv: b64(iv), data: b64(cipher)}, keyStr: b64(raw)};
+}
+async function decryptJSON(blob, keyStr) {
+function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0);});}
+var key = await crypto.subtle.importKey('raw', unb64(keyStr), { name: 'AES-GCM', length: 256}, false, ['decrypt']);
+var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(blob.iv)}, key, unb64(blob.data));
+return JSON.parse(new TextDecoder().decode(plain));
+}
+// ==CORE END==
+var state = { blob: null, keyStr: null, mapping: null };
+function $(id) { return document.getElementById(id); }
+function loadWords() { try { return localStorage.getItem('bukkai_words'); } catch (e) { return null; } }
+function saveWords(v) { try { localStorage.setItem('bukkai_words', v); } catch (e) {} }
+var sw = loadWords();
+if (sw) $('wordList').value = sw;
+$('wordList').addEventListener('change', function () { saveWords($('wordList').value); });
+
+$('btnBreak').addEventListener('click', async function () {
+  try {
+    var opts = {
+      secret: $('optSecret').checked, contact: $('optContact').checked,
+      date: $('optDate').checked, money: $('optMoney').checked,
+      num: $('optNum').checked, band: $('optBand').checked, shred: $('optShred').checked
+    };
+    var r = sanitize($('inText').value, opts, $('wordList').value.split('\n'));
+    $('outText').value = r.text;
+    $('stat').textContent = '壊した箇所：' + r.mapping.length + '件';
+    state.mapping = r.mapping;
+    if (r.mapping.length) {
+      var html = '<table><tr><th>置換後</th><th>元</th><th>種別</th></tr>';
+      for (var i = 0; i < r.mapping.length; i++) html += '<tr><td></td><td></td><td></td></tr>';
+      html += '</table>';
+      $('mapArea').innerHTML = html;
+      var rows = $('mapArea').querySelectorAll('tr');
+      r.mapping.forEach(function (e, i) {
+        var cells = rows[i + 1].querySelectorAll('td');
+        cells[0].textContent = e.ph; cells[1].textContent = e.orig; cells[2].textContent = e.kind;
+      });
+    } else {
+      $('mapArea').innerHTML = '<p class="note">壊す箇所はありませんでした。</p>';
+    }
+    if (opts.shred) {
+      state.blob = null; state.keyStr = null;
+      $('keyArea').innerHTML = '<p class="gone">完全破壊：対応表はありません。復元できません。</p>';
+      return;
+    }
+    try {
+      var enc = await encryptJSON(r.mapping);
+      state.blob = enc.blob; state.keyStr = enc.keyStr;
+      $('keyArea').innerHTML = '';
+      var kb = document.createElement('div');
+      kb.className = 'keybox'; kb.textContent = '鍵：' + enc.keyStr;
+      var wp = document.createElement('p');
+      wp.className = 'warn'; wp.textContent = '鍵は一度だけ表示。忘れたら開けません。';
+      $('keyArea').appendChild(kb); $('keyArea').appendChild(wp);
+    } catch (e2) {
+      $('keyArea').innerHTML = '<p class="warn">この環境では封印を作れませんでした。文章の破壊は完了しています。</p>';
+    }
+  } catch (e) {
+    $('stat').textContent = 'エラー：' + e.message;
+  }
+});
+
+$('btnCopy').addEventListener('click', async function () {
+  try { await navigator.clipboard.writeText($('outText').value); $('stat').textContent = 'コピーしました。'; }
+  catch (e) { $('outText').select(); document.execCommand('copy'); $('stat').textContent = 'コピーしました。'; }
+});
+
+$('btnSaveBlob').addEventListener('click', function () {
+  if (!state.blob) { $('stat').textContent = '封印はまだありません。'; return; }
+  var blob = new Blob([JSON.stringify(state.blob)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bukkai-seal.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$('btnForget').addEventListener('click', function () {
+  state.keyStr = null; state.mapping = null;
+  $('keyArea').innerHTML = '<p class="gone">鍵を忘れました。もう開錠できません。</p>';
+  $('mapArea').innerHTML = '<p class="note">対応表は破棄されました。</p>';
+});
+
+$('btnRestore').addEventListener('click', async function () {
+  var f = $('blobFile').files[0];
+  var key = $('keyIn').value.trim();
+  if (!f || !key) { $('restoreStat').textContent = '封印ファイルと鍵の両方が必要です。'; return; }
+  try {
+    var blob = JSON.parse(await f.text());
+    var mapping = await decryptJSON(blob, key);
+    $('outText').value = restore($('inText').value, mapping);
+    $('restoreStat').textContent = '復元しました。';
+  } catch (e) {
+    $('restoreStat').textContent = '開けませんでした。鍵が違うか、封印が壊れています。';
+  }
+});
+
+
+// ==CORE END==
+</script>
+</body>
+</html>
