@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>過集中タイマー v1 — 相棒ぽみもち</title>
+<style>
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{
+    margin:0; height:100dvh; overflow:hidden; touch-action:none; overscroll-behavior:none;
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    background:#f2e7cd;
+  }
+  .room{ position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 90% 62% at 50% 42%, rgba(255,255,255,.38), rgba(255,255,255,0) 60%),
+               radial-gradient(ellipse 120% 40% at 50% 108%, rgba(80,55,20,.16), rgba(0,0,0,0) 70%); }
+  main{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  canvas.stage{ width:min(94vw, 62dvh, 540px); aspect-ratio:1; display:block; image-rendering:pixelated; cursor:pointer; }
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  /* 吹き出し：作中に浮かぶホログラム札。数字は出さない、平たい言葉だけ */
+  .bubble{
+    position:fixed; left:50%; top:12dvh; transform:translate(-50%,6px);
+    max-width:min(84vw, 340px); padding:10px 16px; border-radius:14px;
+    background:rgba(255,251,238,.92); color:#4a3a28; font-size:15px; line-height:1.65;
+    box-shadow:0 6px 24px rgba(60,40,10,.18); border:1px solid rgba(255,255,255,.7);
+    opacity:0; pointer-events:none; transition:opacity .35s, transform .35s; text-align:center;
+  }
+  .bubble::after{ content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%) rotate(45deg);
+    width:14px; height:14px; background:rgba(255,251,238,.92); }
+  .bubble.show{ opacity:1; transform:translate(-50%,0); }
+  /* 詳細への退避口：右下隅の小さな点だけ */
+  .dot{ position:fixed; right:16px; bottom:16px; width:16px; height:16px; border-radius:50%;
+    border:0; padding:0; background:rgba(90,70,40,.38); cursor:pointer; }
+  .dot:focus-visible{ outline:2px solid #ffb86b; outline-offset:2px; }
+  /* 詳細シート（主画面ではない。数字と検証データはここにだけ置く） */
+  .sheet{ position:fixed; inset:0; background:rgba(23,26,38,.55); display:none; z-index:5; }
+  .sheet.open{ display:block; }
+  .sheet-inner{ position:absolute; left:0; right:0; bottom:0; max-height:88dvh; overflow:auto;
+    background:#22263a; color:#f2ead8; border-radius:20px 20px 0 0; padding:20px 18px 28px;
+    max-width:640px; margin:0 auto; font-size:14px; line-height:1.7; }
+  .sheet-inner h2{ font-size:16px; margin:0 0 4px; }
+  .sheet-inner .mut{ color:#9aa3c0; font-size:12px; }
+  .sheet-inner dl{ display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:12px 0; }
+  .sheet-inner dt{ color:#9aa3c0; } .sheet-inner dd{ margin:0; }
+  .sheet-inner .prompt{ background:#2c3350; border-left:4px solid #ffb86b; border-radius:8px; padding:10px 12px; }
+  .sheet-inner input[type=range]{ width:100%; accent-color:#ffb86b; }
+  .sheet-inner .close{ background:#ffb86b; border:0; border-radius:999px; padding:8px 18px; font-size:14px; cursor:pointer; }
+  .stage-name{ display:inline-block; padding:1px 10px; border-radius:999px; background:#2c3350; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="room"></div>
+<main id="scene">
+  <h1 class="sr-only">過集中タイマー — 相棒ぽみもち</h1>
+  <canvas class="stage" id="stage" width="360" height="360" aria-label="相棒ぽみもち。状態は姿で分かります。タップで声かけ、長押しで休ませます。"></canvas>
+</main>
+<div class="bubble" id="bubble" role="status"></div>
+<button class="dot" id="detailDot" aria-label="詳細を開く"></button>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-inner">
+    <h2>詳細（退避先）</h2>
+    <div class="mut">主画面には数字を出しません。検証データと開発用の調整はここにだけ置きます。</div>
+    <p>いまの段階：<span class="stage-name" id="stageName">—</span></p>
+    <dl>
+      <dt>検証日</dt><dd>2026-11-30（実測）</dd>
+      <dt>稼働スパン</dt><dd>08:26:54 → 23:50:03 ＝ 15.39時間</dd>
+      <dt>発言数</dt><dd>228件</dd>
+      <dt>最長ブロック</dt><dd>15:18 → 23:50 ＝ 8.52時間（60分以上の間隔で分割）</dd>
+      <dt>もう一つの山</dt><dd>08:26 → 13:29 ＝ 5.05時間</dd>
+      <dt>最大の間隔</dt><dd>109分（13:29 → 15:18）</dd>
+      <dt>23時以降の発言</dt><dd>21件</dd>
+    </dl>
+    <div class="prompt">区切りの提案：今日は08:26から15時間超、発言228件。最長ブロックは8.52時間。「疲れてない」は過集中の標準装備だから、数字の側で止めよう。今のタスクの状態を保存して『次に開いたら最初にやること』を1行残せば、いつでも戻れる形で今日を閉じられる。</div>
+    <p style="margin:16px 0 4px">集中度（開発用の見た目確認スライダー）</p>
+    <input type="range" id="scoreSlider" min="0" max="100" value="25">
+    <p><button class="close" id="sheetClose">閉じる</button></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ================= 状態（判定の分離：集中度は内部だけに持ち、主画面には出さない） =================
+const qs = new URLSearchParams(location.search);
+let focus = qs.has("f") ? Math.max(0, Math.min(100, +qs.get("f"))) : 25; // 内部の集中度 0..100
+const frozen = qs.has("f") || qs.has("rested");                            // 検証用パラメータ時は自動上昇を止める
+if(qs.has("rested")) focus = 10;
+let resting = false;          // 休ませ中アニメーション
+let restFrom = 0, restT0 = 0; // 休ませアニメーションの起点
+let bloom = qs.has("rested") ? 0.7 : 0;  // 回復直後の弾け（1→0に減衰。rested指定時は静止画用に固定）
+const bloomFrozen = qs.has("rested");
+let tapT = -1e9;              // 声かけ反応の時刻
+let angle = 0.6;
+
+const stageOf = f => f < 30 ? "genki" : f < 55 ? "normal" : f < 80 ? "deep" : "limit";
+const STAGE_JA = { genki:"元気", normal:"普通", deep:"深い集中", limit:"限界" };
+const LINES = {
+  genki:  "ぽみもち、元気。まだ大丈夫そう。",
+  normal: "少し集中してきた。水か肩、どっちかだけ。",
+  deep:   "深くなってきた。そろそろ区切りを用意しようか。",
+  limit:  "もう限界の垂れ方。いったん置こう。戻るときは、最初にやること1行から。",
+  rest:   "すっきり。休むのも、続けるのうち。"
+};
+
+// ================= 体積 → 真上スライス（v0 のスプライトスタッキングを継続） =================
+const W = 18, H = 14, LAYERS = 11;
+const PAL = { B:[255,233,201], W:[255,248,235], P:[255,178,178], E:[255,214,165] };
+function dullMix([r,g,b], d){ // 集中が深まるほど彩度を落として沈める
+  const lum = 0.35*r + 0.5*g + 0.15*b;
+  const k = 1 - 0.16*d;
+  return [ (r+(lum-r)*d)*k, (g+(lum-g)*d)*k, (b+(lum*1.03-b)*d)*k ];
+}
+function buildSlices(dull){
+  const slices = [];
+  for(let z=0; z<LAYERS; z++){
+    const t = z/(LAYERS-1);
+    const squashR = Math.sin(Math.min(t*1.15,1)*Math.PI*0.62);
+    const rx = 3.2 + 5.4*squashR, ry = 2.6 + 4.4*squashR;
+    const grid = [];
+    for(let y=0; y<H; y++){
+      let row = "";
+      for(let x=0; x<W; x++){
+        const dx = (x-W/2+0.5)/rx, dy = (y-H/2+0.5)/ry;
+        let c = ".";
+        if(dx*dx+dy*dy <= 1){
+          c = "B";
+          if(y > H/2+1.5 && Math.abs(x-W/2) < 3.4) c = "W";      // お腹（前面=下側）
+          if(Math.abs(x-W/2) > rx*0.62 && y > H/2) c = "P";      // ほっぺ
+        }
+        if(z >= LAYERS-3){                                        // 耳: 上層だけ
+          const ex = (z-(LAYERS-3))*0.4;
+          if((Math.abs(x-(W/2-4.6+ex))<1.1 || Math.abs(x-(W/2+3.6-ex))<1.1) && Math.abs(y-(H/2-3.4))<1.3) c = "E";
+        }
+        row += c;
+      }
+      grid.push(row);
+    }
+    slices.push(grid);
+  }
+  return slices.map((grid,z)=>{
+    const cv = document.createElement("canvas"); cv.width=W; cv.height=H;
+    const cx = cv.getContext("2d");
+    const shade = 0.72 + 0.28*(z/(LAYERS-1));       // 下の層ほど少し暗く（太陽固定の陰影）
+    grid.forEach((row,y)=>{ [...row].forEach((ch,x)=>{
+      if(ch===".") return;
+      const [r,g,b] = dullMix(PAL[ch], dull).map(v=>v*shade);
+      cx.fillStyle = `rgb(${r|0},${g|0},${b|0})`;
+      cx.fillRect(x,y,1,1);
+    });});
+    return cv;
+  });
+}
+let sliceKey = -1, slices = null;
+function currentSlices(dull){
+  const key = Math.round(dull*20);
+  if(key !== sliceKey){ sliceKey = key; slices = buildSlices(key/20); }
+  return slices;
+}
+
+// ================= スタック描画（スプライト1枚にまとめ、呼吸は合成側で付ける） =================
+const stage = document.getElementById("stage");
+const ctx = stage.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+const SCALE = 13, SQUASH_Y = 0.75;
+const sprite = document.createElement("canvas"); sprite.width = 360; sprite.height = 360;
+
+function star(b, x, y, r, alpha){
+  b.save(); b.globalAlpha = alpha; b.fillStyle = "#fff3c4";
+  b.beginPath();
+  for(let i=0; i<8; i++){
+    const a = i*Math.PI/4 - Math.PI/2, rr = i%2 ? r*0.34 : r;
+    const px = x + Math.cos(a)*rr, py = y + Math.sin(a)*rr;
+    i ? b.lineTo(px,py) : b.moveTo(px,py);
+  }
+  b.closePath(); b.fill(); b.restore();
+}
+
+function renderSprite(now){
+  const f = focus;
+  const droop = Math.min(f/100, 1);
+  const dull = Math.max(0, Math.min(1, (f-18)/82));
+  const sl = currentSlices(dull);
+  const b = sprite.getContext("2d"); b.imageSmoothingEnabled = false;
+  b.clearRect(0,0,360,360);
+  // 影は1回だけ半透明で
+  b.save(); b.globalAlpha = 0.26; b.fillStyle = "#40301c";
+  b.beginPath(); b.ellipse(180, 268, 92 - droop*10, 20, 0, 0, Math.PI*2); b.fill(); b.restore();
+  const spacing = (1 - droop*0.55);
+  for(let z=0; z<sl.length; z++){
+    b.save();
+    b.translate(Math.round(180), Math.round(238 - z*spacing*SCALE*0.42 + droop*16));
+    b.rotate(angle);
+    b.scale(SCALE, SCALE*SQUASH_Y*(1 - droop*0.10));
+    b.drawImage(sl[z], -W/2, -H/2);
+    b.restore();
+  }
+  // ---- 顔と小さなサイン（重ねた後に1回だけ） ----
+  const fy = 196 + droop*20, fx = 180;
+  const lid = resting ? 1 : droop;                       // まぶたの垂れ 0..1
+  b.fillStyle = "#4a3428"; b.strokeStyle = "#4a3428";
+  if(lid > 0.92){ // 休ませ中：閉じ目
+    b.lineWidth = 2.4; b.beginPath();
+    b.arc(fx-30, fy+2, 6, Math.PI*0.15, Math.PI*0.85); b.stroke();
+    b.beginPath(); b.arc(fx+30, fy+2, 6, Math.PI*0.15, Math.PI*0.85); b.stroke();
+  } else {
+    const eyeH = Math.max(2.0, 9*(1-lid*0.85));
+    b.beginPath(); b.ellipse(fx-30, fy, 5.4, eyeH, 0, 0, Math.PI*2); b.fill();
+    b.beginPath(); b.ellipse(fx+30, fy, 5.4, eyeH, 0, 0, Math.PI*2); b.fill();
+    if(lid < 0.45){ // 元気なときは目の光
+      b.fillStyle = "#fff8ea";
+      b.beginPath(); b.ellipse(fx-31.5, fy-eyeH*0.32, 1.6, 1.6, 0, 0, Math.PI*2); b.fill();
+      b.beginPath(); b.ellipse(fx+28.5, fy-eyeH*0.32, 1.6, 1.6, 0, 0, Math.PI*2); b.fill();
+      b.fillStyle = "#4a3428";
+    }
+  }
+  b.lineWidth = 2.4; b.beginPath();
+  if(resting || bloom > 0.25){ b.arc(fx, fy+11, 8, Math.PI*0.15, Math.PI*0.85); }        // 安心の笑口
+  else if(f >= 80){ b.arc(fx, fy+24, 6, Math.PI*1.15, Math.PI*1.85); }                     // への字
+  else if(f >= 55){ b.moveTo(fx-4, fy+17); b.lineTo(fx+4, fy+17); }                        // 真一文字
+  else { b.arc(fx, fy+12, 7, Math.PI*0.15, Math.PI*0.85); }                                // 笑口
+  b.stroke();
+  if(f >= 55 && !resting){ // 深い集中から Zzz
+    b.font = "bold 20px sans-serif"; b.fillStyle = `rgba(74,52,40,${0.55 + 0.2*Math.sin(now*0.0016)})`;
+    b.fillText("z", fx+52, fy-18); b.fillText("z", fx+66, fy-34);
+  }
+  if(f >= 80 && !resting){ // 限界では汗
+    const wy = fy - 26 + Math.sin(now*0.0022)*2.5;
+    b.save(); b.fillStyle = "rgba(127,182,217,.92)";
+    b.beginPath(); b.moveTo(fx+74, wy-9);
+    b.bezierCurveTo(fx+81, wy+2, fx+80, wy+8, fx+74, wy+8);
+    b.bezierCurveTo(fx+68, wy+8, fx+67, wy+2, fx+74, wy-9); b.fill();
+    b.fillStyle = "rgba(255,255,255,.75)";
+    b.beginPath(); b.ellipse(fx+71.5, wy+3, 1.5, 2.4, 0, 0, Math.PI*2); b.fill(); b.restore();
+  }
+  const spark = resting ? 0 : Math.max(bloom, f < 25 ? (25-f)/25 : 0); // 元気／回復のきらめき
+  if(spark > 0.03){
+    const tw = 0.55 + 0.45*Math.sin(now*0.003);
+    star(b, fx-80, fy-56, 8, spark*tw);
+    star(b, fx+84, fy-38, 6, spark*(1.05-tw));
+    if(bloom > 0.4){ star(b, fx+58, fy-72, 5, bloom*tw); star(b, fx-52, fy-84, 5, bloom*(1.05-tw)); }
+  }
+  // 輪郭: スプライトのマスクから暗色を4方向へずらして背面に1回だけ
+  const sil = document.createElement("canvas"); sil.width = 360; sil.height = 360;
+  const sctx = sil.getContext("2d"); sctx.drawImage(sprite,0,0);
+  sctx.globalCompositeOperation = "source-in"; sctx.fillStyle = "#3a2c22"; sctx.fillRect(0,0,360,360);
+  const out = document.createElement("canvas"); out.width = 360; out.height = 360;
+  const o = out.getContext("2d"); o.globalAlpha = 0.5;
+  [[-2,0],[2,0],[0,-2],[0,2]].forEach(([ox,oy])=> o.drawImage(sil, ox, oy));
+  o.globalAlpha = 1; o.drawImage(sprite,0,0);
+  return out;
+}
+
+// ================= 呼吸と背景（部屋）の色 =================
+function lerp(a,b,t){ return a+(b-a)*t; }
+function lerpCol(c1,c2,t){ return [lerp(c1[0],c2[0],t)|0, lerp(c1[1],c2[1],t)|0, lerp(c1[2],c2[2],t)|0]; }
+const BG_STOPS = [ [247,236,212], [233,222,196], [86,84,98] ]; // 元気→普通→限界（夕暮れの沈み）
+function bgColor(f){
+  const c = f < 55 ? lerpCol(BG_STOPS[0], BG_STOPS[1], f/55) : lerpCol(BG_STOPS[1], BG_STOPS[2], (f-55)/45);
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const dot = document.getElementById("detailDot");
+
+let lastT = performance.now();
+function frame(now){
+  const dt = Math.min(100, now - lastT); lastT = now;
+  if(resting){ // 休ませアニメーション：1.4秒で集中度を戻す
+    const p = Math.min(1, (now - restT0)/1400);
+    const e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+    focus = lerp(restFrom, 8, e);
+    if(p >= 1){ resting = false; bloom = 1; showBubble(LINES.rest); }
+  } else if(!frozen){
+    focus = Math.min(96, focus + dt*0.0001); // 試作の進行：開いている間ゆっくり深まる
+  }
+  if(bloom > 0 && !bloomFrozen) bloom = Math.max(0, bloom - dt/1600);
+  angle += 0.0022;
+  const spr = renderSprite(now);
+  // 呼吸：元気なほど深くゆっくり、深い集中ほど浅く速く。限界では引っかかりが入る
+  const f = focus;
+  const period = lerp(3800, 1200, f/100);
+  const ampBase = lerp(0.055, 0.006, f/100);
+  let amp = ampBase;
+  if(f >= 80) amp *= 0.72 + 0.28*Math.sin(now*0.0011)*Math.sin(now*0.00037+1.7);
+  const br = Math.sin(now/period * Math.PI*2);
+  const bob = br * lerp(5, 0.5, f/100);                                  // 体全体の上下（呼吸の見える化）
+  let extra = bloom > 0 ? Math.sin((1-bloom)*Math.PI)*0.05 : 0;         // 回復の弾み
+  const tapP = (now - tapT)/450;
+  if(tapP >= 0 && tapP < 1) extra += Math.sin(tapP*Math.PI)*0.03;        // 声かけへの小さな反応
+  ctx.clearRect(0,0,360,360);
+  ctx.save();
+  ctx.translate(180, 302);
+  ctx.scale(1 + amp*br*0.6 + extra*0.5, 1 + amp*br + extra);
+  ctx.translate(-180, -302);
+  ctx.drawImage(spr, 0, bob);
+  ctx.restore();
+  document.body.style.background = bgColor(f);
+  dot.style.background = f > 70 ? "rgba(255,244,220,.55)" : "rgba(90,70,40,.38)";
+  stageNameEl.textContent = STAGE_JA[stageOf(f)];
+  if(document.activeElement !== slider) slider.value = Math.round(f);
+  requestAnimationFrame(frame);
+}
+
+// ================= 操作：世界の中の行為 =================
+const bubble = document.getElementById("bubble");
+let bubbleTimer = null;
+function showBubble(text, ms = 3600){
+  bubble.textContent = text;
+  bubble.classList.add("show");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(()=> bubble.classList.remove("show"), ms);
+}
+let downT = 0, downX = 0, downY = 0, longTimer = null, longFired = false;
+stage.addEventListener("pointerdown", e=>{
+  downT = performance.now(); downX = e.clientX; downY = e.clientY; longFired = false;
+  clearTimeout(longTimer);
+  longTimer = setTimeout(()=>{ // 長押し＝そっと休ませる
+    longFired = true;
+    if(!resting && focus > 12){ resting = true; restFrom = focus; restT0 = performance.now(); bubble.classList.remove("show"); }
+  }, 550);
+});
+stage.addEventListener("pointermove", e=>{
+  if(Math.hypot(e.clientX-downX, e.clientY-downY) > 12) clearTimeout(longTimer);
+});
+stage.addEventListener("pointerup", ()=>{
+  clearTimeout(longTimer);
+  if(longFired || resting) return;
+  tapT = performance.now();                       // タップ＝声をかける
+  showBubble(LINES[stageOf(focus)]);
+});
+stage.addEventListener("pointercancel", ()=> clearTimeout(longTimer));
+stage.addEventListener("contextmenu", e=> e.preventDefault());
+document.addEventListener("touchmove", e=> e.preventDefault(), { passive:false });
+document.addEventListener("gesturestart", e=> e.preventDefault());
+
+// ================= 詳細（退避先） =================
+const sheet = document.getElementById("sheet");
+const slider = document.getElementById("scoreSlider");
+const stageNameEl = document.getElementById("stageName");
+function openSheet(){ sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); }
+function closeSheet(){ sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true"); }
+dot.addEventListener("click", openSheet);
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+sheet.addEventListener("click", e=>{ if(e.target === sheet) closeSheet(); });
+slider.addEventListener("input", e=>{ focus = +e.target.value; resting = false; });
+if(qs.has("detail")) openSheet();
+if(qs.has("bubble")) showBubble(LINES[stageOf(focus)], 100000);
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
