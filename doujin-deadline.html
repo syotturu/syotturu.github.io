@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>同人誌印刷所 C109入稿締切ボード</title>
-<meta name="description" content="C109（コミックマーケット109）向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボード。掲載のない印刷所さまの情報も募集しております。">
+<meta name="description" content="同人誌印刷所のイベント入稿締切を、会社ごとに1本のバーで見比べるボード。掲載のない印刷所さまの情報も募集しております。">
 <meta property="og:title" content="同人誌印刷所 C109入稿締切ボード">
-<meta property="og:description" content="C109向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボード。情報も募集しております。">
+<meta property="og:description" content="同人誌印刷所のイベント入稿締切を、会社ごとに1本のバーで見比べるボード。情報も募集しております。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://syotturu.github.io/doujin-deadline.html">
 <style>
@@ -41,6 +41,12 @@
   }
   .method-note b { color: #1971c2; }
 
+  .events { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+  .events button {
+    border: 2px solid #adb5bd; background: #fff; border-radius: 999px; padding: 6px 12px;
+    font-size: 13px; font-weight: 800; cursor: pointer; color: #343a40; line-height: 1.3;
+  }
+  .events button.on { border-color: #212529; background: #212529; color: #fff; }
   .days { display: flex; gap: 8px; margin: 8px 0 4px; position: sticky; top: 0; z-index: 5; padding: 4px 0; background: #f4f5f7; }
   .days button {
     flex: 1; border: 3px solid #adb5bd; background: #fff; border-radius: 14px;
@@ -156,9 +162,9 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>同人誌印刷所 C109入稿締切ボード</h1>
-    <div class="desc">C109向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボードです。</div>
-    <div class="sub">コミックマーケット109 ｜ 2026年12月29日（火）〜31日（木）東京ビッグサイト</div>
+    <h1 id="evTitle">同人誌印刷所 C109入稿締切ボード</h1>
+    <div class="desc">同人誌印刷所のイベント入稿締切を、会社ごとに1本のバーで見比べるボードです。</div>
+    <div class="sub" id="evSub">コミックマーケット109 ｜ 2026年12月29日（火）〜31日（木）東京ビッグサイト</div>
     <div class="now-line">いま：<span class="clock" id="clock">—</span></div>
     <div class="summary" id="summary">—</div>
     <div class="legend">
@@ -170,6 +176,8 @@
     </div>
     <div class="method-note">届く場所のちがい：<b>スペースまで届く</b>＝印刷会社が自分のスペースまで届ける ／ <b>荷物置き場まで（取りに行く）</b>＝会場の荷物置き場までで、本人が取りに行く（運ぶ分だけ締切も早め） ／ <b>自宅に届く</b>＝自宅へ届く</div>
   </header>
+
+  <div class="events" id="events"></div>
 
   <div class="days" id="days"></div>
 
@@ -191,7 +199,7 @@
   <footer>
     <h3>出典（各社公式ページ・2026-12-03 確認、要確認項目は 2026-12-04 再確認）</h3>
     <ul id="sources"></ul>
-    <p style="margin-top:8px">掲載している締切は、各社公式サイトの公開情報をもとにしています。締切はセット・仕様・オプションで前後します。代表的なセットの締切を表示していますので、必ず公式ページで最終確認をしてください。日付を確認できなかった項目は「要確認」として、確認できなかった理由を添えて表示しています（推測で日付は作っていません）。</p>
+    <p style="margin-top:8px">掲載している締切は、各社公式サイトの公開情報をもとにしています。締切はセット・仕様・オプションで前後します。代表的なセットの締切を表示していますので、必ず公式ページで最終確認をしてください。日付を確認できなかった項目は「要確認」として、確認できなかった理由を添えて表示しています（推測で日付は作っていません）。C109以外のイベントの締切は2026-12-04に各社公式ページで確認しました。</p>
     <p style="margin-top:8px">このページは、個人が各社公式サイトの公開情報をまとめた非公式のボードです。</p>
     <p class="updated">最終更新日：2026年12月4日</p>
   </footer>
@@ -218,11 +226,34 @@ const METHODS = [
   { key: "home",     label: "自宅に届く", short: "自宅", official: "自宅納品", color: "#0ca678",
     pattern: "radial-gradient(circle, rgba(255,255,255,.55) 1.3px, rgba(255,255,255,0) 1.9px)", patternSize: "6px 6px" },
 ];
-const DAYS = [
-  { key: "d1", label: "1日目", date: "12/29（火）" },
-  { key: "d2", label: "2日目", date: "12/30（水）" },
-  { key: "d3", label: "3日目", date: "12/31（木）" },
+const EVENTS = [
+  { id: "comitia158", name: "COMITIA158", short: "コミティア158", tab: "コミティア158｜12/13",
+    sub: "COMITIA158 ｜ 2026年12月13日（日）東京ビッグサイト",
+    days: [ { key: "d1", label: "開催日", date: "12/13（日）" } ],
+    ganttEnd: "2026-12-14T00:00:00+09:00" },
+  { id: "dozen2026", name: "DOZEN ROSE FES 2026", short: "DOZEN ROSE FES 2026", tab: "DOZEN ROSE FES｜12/20",
+    sub: "DOZEN ROSE FES 2026 ｜ 2026年12月20日（日）東京ビッグサイト",
+    days: [ { key: "d1", label: "開催日", date: "12/20（日）" } ],
+    ganttEnd: "2026-12-21T00:00:00+09:00" },
+  { id: "c109", name: "コミックマーケット109", short: "C109", tab: "C109｜12/29〜31",
+    sub: "コミックマーケット109 ｜ 2026年12月29日（火）〜31日（木）東京ビッグサイト",
+    days: [
+      { key: "d1", label: "1日目", date: "12/29（火）" },
+      { key: "d2", label: "2日目", date: "12/30（水）" },
+      { key: "d3", label: "3日目", date: "12/31（木）" },
+    ],
+    ganttEnd: "2027-01-01T00:00:00+09:00" },
+  { id: "scck2027", name: "SUPER COMIC CITY 関西 2027", short: "SCC関西 2027", tab: "SCC関西｜1/10",
+    sub: "SUPER COMIC CITY 関西 2027 ｜ 2027年1月10日（日）インテックス大阪",
+    days: [ { key: "d1", label: "開催日", date: "1/10（日）" } ],
+    ganttEnd: "2027-01-11T00:00:00+09:00" },
 ];
+let currentEvent = "c109";
+function currentEv() { return EVENTS.find(e => e.id === currentEvent) || EVENTS[0]; }
+function evDays() { return currentEv().days; }
+function currentPrinters() {
+  return DATA[currentEvent].map(en => Object.assign({}, PRINTERS.find(x => x.id === en.printer), en));
+}
 const OK = (normal, final, note) => ({ status: "ok", normal, final, note });
 const CHECK = (note) => ({ status: "check", note });
 const NA = (note) => ({ status: "na", note });
@@ -352,6 +383,195 @@ const PRINTERS = [
   },
 ];
 
+/* ---------- 複数イベント対応：会社マスタとイベント別締切データの分離 ----------
+   PRINTERS は会社マスタ（name／contact／extras／methodOfficial）として残し、
+   source・sourceLabel・days は DATA[eventId] 側のエントリへ移す。
+   新イベントの数値は other_events_research_2026-12-04.md の実測値のみを使う。 */
+const FOOT_VENUE_ONLY = "このイベントで掲載しているのは会場搬入の締切です。宅配搬入・自宅納品の締切は公式ページでご確認ください。";
+const DATA = {
+  c109: PRINTERS.map(p => ({ printer: p.id, source: p.source, sourceLabel: p.sourceLabel, days: p.days })),
+};
+PRINTERS.forEach(p => { delete p.source; delete p.sourceLabel; delete p.days; });
+
+DATA.comitia158 = [
+  {
+    printer: "sunrise",
+    source: "https://www.sunrisep.co.jp/nyukou/20261213-2/",
+    sourceLabel: "サンライズ 開催日別締切ページ（12/13分）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-09T09:00+09:00", "2026-12-11T09:00+09:00", "フルカラー表紙セットの締切（通常／最終は特急20%で本文・オン表紙）。オフ表紙は12/10 9:00まで。オールカラー本セットは通常12/7 9:00・特急10% 12/8 9:00（特急20%の設定なし）。締切はすべて午前9時") },
+    },
+  },
+  {
+    printer: "printon",
+    source: "https://www.print-on.jp/doujin/comic/schedule/2026/1213.html",
+    sourceLabel: "プリントオン 締切スケジュール（納品日別）",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "プリントオンはイベント専用の締切ページを作らず、納品日別の締切スケジュールで全イベントを案内する方式です（締切は一律お昼12時）。2026-12-04の調査では納品日ページの内容を取得できませんでしたが、この方式はC109でも同じでした。納品希望日に合わせて公式スケジュールでご確認ください。",
+  },
+  {
+    printer: "popls",
+    source: "https://www2.popls.co.jp/pop/hannyu/day/shime261213_1.html",
+    sourceLabel: "ポプルス COMITIA158締切ページ（直接搬入）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-09T12:00+09:00", "2026-12-11T12:00+09:00", "スタンダードセット・直接搬入の締切。通常締切は区分（表紙・本文など）により12/8 12:00〜12/9 12:00と異なるため、最も遅い値を表示しています（内訳は公式の原表でご確認ください）。最終は快速本の12/11 12:00") },
+    },
+  },
+  {
+    printer: "pentaro",
+    source: "https://pentaro.jp/products/eventloadinplan/comitia/comitia_musenpp/",
+    sourceLabel: "ペンタロー ビッグサイトイベント搬入プラン（COMITIA158）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-07T23:59+09:00", "2026-12-10T23:59+09:00", "ビッグサイトイベント搬入プラン（無線綴じPP／中綴じ共通）。段階は良い子12/3 23:59・駆込12/7 23:59・超特急12/10 23:59で、通常欄には駆込を表示しています。締切はいずれもデータ校了（データチェック完了と入金確認が揃った状態）の締切で、入稿そのものの締切ではありません") },
+    },
+  },
+  {
+    printer: "bros",
+    source: "https://www.bros-comic.co.jp/shimekiri/schedule/20261213.html",
+    sourceLabel: "BRO'S 締切ページ（12/13分）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-09T13:00+09:00", "2026-12-10T09:00+09:00", "オフセット主要セット・本文の締切。特割（20%引）12/2・早割1 12/8・通常12/9 13:00・特急（要予約）12/10 9:00。最終欄には特急を表示していますが、このほかに「1日本」（要予約）が12/11にあります（時刻は公式ページでご確認ください）。オンデマンド表紙セット・本文は通常12/9 13:00・20%割増（要予約）12/11。直接搬入予定表に「東京ビッグサイト - 東京コミティア158」と明記されています") },
+    },
+  },
+  {
+    printer: "shippo",
+    source: "https://www.shippo.co.jp/neko/schedule/event202612.shtml",
+    sourceLabel: "ねこのしっぽ 2026年12月 優遇イベント〆切表",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-04T13:00+09:00", "2026-12-04T13:00+09:00", "同日の汎用表（本文オフセット1色／オンデマンド／クラフトぱっく無線綴じ）の締切です。早割20% 11/24・早割10% 11/28・通常12/4。特急は要相談。オンライン申込は当日10:00まで、原稿アップロードは13:00まで。COMITIA158の専用〆切表も別にありますが、画像主体の表で数値を読み取れなかったため、専用表の数値がこの汎用表と同一かどうかは未確認です") },
+    },
+  },
+  {
+    printer: "eikou",
+    source: "https://www.eikou.com/",
+    sourceLabel: "栄光 公式サイト",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "栄光は通常期、イベント専用の締切を設定していません（専用締切はコミックマーケット等の繁忙期のみ）。締切は商品ページの「開催日から営業日を逆算する表（17:00締切）」でご確認ください。COMITIA158向けの専用ページは公式にありませんでした（2026-12-04確認）。",
+  },
+];
+
+DATA.dozen2026 = [
+  {
+    printer: "sunrise",
+    source: "https://www.sunrisep.co.jp/nyukou/",
+    sourceLabel: "サンライズ イベント別締切一覧",
+    days: {
+      d1: { venue: CHECK("サンライズのイベント別締切一覧に、2026年12月20日（DOZEN ROSE FES 2026等）の日付ページがあることは確認できましたが、今回の調査（2026-12-04）では締切の数値まで読み取れませんでした。公式ページでご確認ください") },
+    },
+  },
+  {
+    printer: "printon",
+    source: "https://www.print-on.jp/doujin/comic/schedule/2026/1220.html",
+    sourceLabel: "プリントオン 締切スケジュール（納品日別）",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "プリントオンはイベント専用の締切ページを作らず、納品日別の締切スケジュールで全イベントを案内する方式です（締切は一律お昼12時）。納品希望日に合わせて公式スケジュールでご確認ください。",
+  },
+  {
+    printer: "popls",
+    source: "https://www2.popls.co.jp/pop/hannyu/index.html",
+    sourceLabel: "ポプルス イベント搬入リスト",
+    days: {
+      d1: { venue: CHECK("ポプルスのイベント搬入リストにDOZEN ROSE FES 2026（直接搬入）が掲載され、締切ページがあることは確認できましたが、今回の調査（2026-12-04）では締切の数値まで読み取れませんでした。公式ページでご確認ください") },
+    },
+  },
+  {
+    printer: "pentaro",
+    source: "https://pentaro.jp/products/eventloadinplan/dozen_roze_fes/dozen_roze_musenpp/",
+    sourceLabel: "ペンタロー ビッグサイトイベント搬入プラン（DOZEN ROSE FES）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-14T23:59+09:00", "2026-12-17T23:59+09:00", "ビッグサイトイベント搬入プラン。段階は激安早割12/7 23:59・良い子12/10 23:59・駆込12/14 23:59・超特急12/17 23:59で、通常欄には駆込を表示しています。締切はいずれもデータ校了（データチェック完了と入金確認が揃った状態）の締切です") },
+    },
+  },
+  {
+    printer: "bros",
+    source: "https://www.bros-comic.co.jp/shimekiri/schedule/20261220.html",
+    sourceLabel: "BRO'S 締切ページ（12/20分）",
+    days: {
+      d1: { venue: CHECK("BRO'Sは開催日別の締切ページ制で、2026年12月20日分のページが相当するはずですが、今回の調査（2026-12-04）ではそのページを開いて確認できていません（存在しないと確認したわけではありません）。公式ページでご確認ください") },
+    },
+  },
+  {
+    printer: "shippo",
+    source: "https://www.shippo.co.jp/neko/schedule/event202612.shtml",
+    sourceLabel: "ねこのしっぽ 2026年12月 優遇イベント〆切表",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2026-12-10T13:00+09:00", "2026-12-10T13:00+09:00", "同日の汎用表（ベーシック無線綴じ）の締切です。早割10% 12/5・通常12/10。特急は要相談。オンライン申込は当日10:00まで、原稿アップロードは13:00まで（同月の汎用表の案内）。DOZEN ROSE FES 2026の専用〆切表も別にありますが、画像主体の表で数値は読み取れませんでした") },
+    },
+  },
+  {
+    printer: "eikou",
+    source: "https://www.eikou.com/",
+    sourceLabel: "栄光 公式サイト",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "栄光は繁忙期以外、イベント専用の締切を設定しない運用です。DOZEN ROSE FES 2026向けの専用締切は確認できませんでした（2026-12-04調査）。締切は開催日から営業日を逆算する常時締切（17:00）でご確認ください。",
+  },
+];
+
+DATA.scck2027 = [
+  {
+    printer: "sunrise",
+    source: "https://www.sunrisep.co.jp/nyukou/20270110-2/",
+    sourceLabel: "サンライズ 開催日別締切ページ（1/10分）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2027-01-05T09:00+09:00", "2027-01-09T08:00+09:00", "フルカラー表紙セットの締切。最終は特急40%（本文・オン表紙）で、特急30・40は午前8時締切です。オールカラー本セットは通常12/27 9:00・特急10% 12/28 9:00。特殊加工は12/16 9:00が事実上の締切、用紙の取り寄せは12/24 9:00まで") },
+    },
+  },
+  {
+    printer: "printon",
+    source: "https://www.print-on.jp/doujin/comic/schedule/2027/0110.html",
+    sourceLabel: "プリントオン 締切スケジュール（納品日別）",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "プリントオンはイベント専用の締切ページを作らず、納品日別の締切スケジュールで全イベントを案内する方式です（締切は一律お昼12時）。納品希望日に合わせて公式スケジュールでご確認ください。",
+  },
+  {
+    printer: "popls",
+    source: "https://www2.popls.co.jp/pop/hannyu/day/shime270110_1.html",
+    sourceLabel: "ポプルス SCC関西締切ページ（直接搬入）",
+    footNote: FOOT_VENUE_ONLY,
+    days: {
+      d1: { venue: OK("2027-01-06T12:00+09:00", "2027-01-06T12:00+09:00", "スタンダードセット・直接搬入の締切。通常締切は区分により1/4 12:00〜1/6 12:00と異なるため、最も遅い値を表示しています（内訳は公式の原表でご確認ください）。快速本も1/6 12:00です") },
+    },
+  },
+  {
+    printer: "pentaro",
+    source: "https://pentaro.jp/",
+    sourceLabel: "ペンタロー 公式サイト",
+    noticeTitle: "関西イベント向けの会場搬入プランはありません",
+    notice: "ペンタローの会場搬入プランは東京ビッグサイト開催のイベント向けのみで、関西のイベント向けのプランはありませんでした（2026-12-04に公式の商品ページを確認）。関西のイベントは通常商品（納品日指定・受付日から営業日計算）での対応になります。",
+  },
+  {
+    printer: "bros",
+    source: "https://www.bros-comic.co.jp/shimekiri/schedule/20270110.html",
+    sourceLabel: "BRO'S 締切ページ（1/10分）",
+    days: {
+      d1: { venue: CHECK("BRO'Sは開催日別の締切ページ制です。2027年1月10日分のページは、今回の調査（2026-12-04）では確認できていません。公式ページでご確認ください") },
+    },
+  },
+  {
+    printer: "shippo",
+    source: "https://www.shippo.co.jp/neko/schedule/event202701.shtml",
+    sourceLabel: "ねこのしっぽ 2027年1月 優遇イベント〆切表",
+    days: {
+      d1: { venue: CHECK("ねこのしっぽの2027年1月の優遇イベントに、SUPER COMIC CITY 関西 2027（インテックス大阪）のオンリー群が掲載され、日付汎用の締切表があることは確認できましたが、今回の調査（2026-12-04）では締切の数値まで読み取れていません。公式ページでご確認ください") },
+    },
+  },
+  {
+    printer: "eikou",
+    source: "https://www.eikou.com/",
+    sourceLabel: "栄光 公式サイト",
+    noticeTitle: "イベント専用の締切は公表されていません",
+    notice: "栄光は通常期、イベント専用の締切を設定していません（専用締切はコミックマーケット等の繁忙期のみ）。SUPER COMIC CITY 関西 2027向けの専用締切は公表されておらず、締切は開催日から営業日を逆算する常時締切（17:00）でご確認ください。",
+  },
+];
+
 /* ---------- 状態判定（現在日時との差で自動で変わる） ---------- */
 const WD = ["日","月","火","水","木","金","土"];
 const dtf = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -384,7 +604,7 @@ function jstDayStart(d) {
   const p = Object.fromEntries(dtfDay.formatToParts(d).map(x => [x.type, x.value]));
   return new Date(`${p.year}-${p.month}-${p.day}T00:00:00+09:00`);
 }
-const GANTT_END = new Date("2027-01-01T00:00:00+09:00"); // イベント最終日 12/31 の終わり
+function ganttEndDate() { return new Date(currentEv().ganttEnd); } // ガントの右端＝イベント最終日の終わり
 /* バーは会社ごとに1本だけ（v4）。バーはその会社の「間に合う窓」全体を表す：
    代表点は 通常＝最も遅い通常締切、最終＝最も遅い最終締切（方法別データの最大値）。
    バーの色は状態色（v2 の考え方）：受付中=緑／間近=橙の実色、通常締切の位置に
@@ -395,7 +615,10 @@ const STATE_TEXT = { open: "#2b8a3e", soon: "#e67700", express: "#e67700", exsoo
 const STATE_BAR = { open: "#2f9e44", soon: "#f08c00" };
 const EXT_HATCH = "repeating-linear-gradient(45deg, #ffa94d 0 5px, #ffcf99 5px 10px)";
 function ganttRow(p, day, now, pct) {
-  const cells = METHODS.map(m => ({ m, cell: p.days[day][m.key] }));
+  if (!p.days) {
+    return `<div class="g-row" data-target="card-${p.id}"><div class="g-lab">${p.name}</div><div class="g-track"><div class="g-lane"><div class="g-none">イベント専用締切なし</div></div></div></div>`;
+  }
+  const cells = METHODS.map(m => ({ m, cell: p.days[day][m.key] || { status: "none" } }));
   const oks = cells.filter(x => x.cell.status === "ok");
   let inner = "";
   if (oks.length) {
@@ -442,22 +665,24 @@ function ganttRow(p, day, now, pct) {
   return `<div class="g-row" data-target="card-${p.id}"><div class="g-lab">${p.name}</div><div class="g-track"><div class="g-lane">${inner}</div></div></div>`;
 }
 function renderGantt(now) {
-  const start = jstDayStart(now);
-  const span = GANTT_END - start;
+  let start = jstDayStart(now);
+  const end = ganttEndDate();
+  if (start >= end) start = new Date(end.getTime() - 14 * 86400000);
+  const span = end - start;
   const pct = (t) => Math.max(0, Math.min(1, (new Date(t) - start) / span)) * 100;
   const leftCalc = (f) => `calc(88px + (100% - 88px) * ${f})`;
 
   // 横軸の目盛り（開始日・7日ごと・最終日）
   const ticks = [];
-  for (let d = new Date(start); d < GANTT_END; d = new Date(d.getTime() + 7 * 86400000)) ticks.push(new Date(d));
-  ticks.push(new Date(GANTT_END.getTime() - 86400000));
+  for (let d = new Date(start); d < end; d = new Date(d.getTime() + 7 * 86400000)) ticks.push(new Date(d));
+  ticks.push(new Date(end.getTime() - 86400000));
   document.getElementById("gAxis").innerHTML = ticks.map(t => {
     const pp = parts(dtf, t);
     return `<span class="g-tick" style="left:${pct(t)}%">${Number(pp.month)}/${Number(pp.day)}</span>`;
   }).join("");
 
   // 行は印刷所ごとに1行・バー1本（会社名は1回だけ）
-  const rows = PRINTERS.map(p => ganttRow(p, currentDay, now, pct));
+  const rows = currentPrinters().map(p => ganttRow(p, currentDay, now, pct));
   const nowFrac = (now - start) / span;
   document.getElementById("gBody").innerHTML =
     rows.join("") + `<div class="g-now" style="left:${leftCalc(nowFrac)}"></div>`;
@@ -476,6 +701,13 @@ function getNow() {
   return sim ? new Date(sim.replace(/ /g, "+")) : new Date();
 }
 let currentDay = "d1";
+function setEvent(id) {
+  if (!EVENTS.some(e => e.id === id)) return;
+  currentEvent = id;
+  currentDay = currentEv().days[0].key;
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  render();
+}
 let sortByFinal = false;
 
 function contactHref(p) {
@@ -509,24 +741,32 @@ function renderRow(p, m, cell, now) {
 function earliestFinal(p, day, now) {
   let best = null;
   for (const m of METHODS) {
-    const c = p.days[day][m.key];
-    if (c.status === "ok") { const f = new Date(c.final); if (!best || f < best) best = f; }
+    const c = p.days && p.days[day] ? p.days[day][m.key] : null;
+    if (c && c.status === "ok") { const f = new Date(c.final); if (!best || f < best) best = f; }
   }
   return best;
 }
 function render() {
   const now = getNow();
+  const ev = currentEv();
+  document.getElementById("evTitle").textContent = `同人誌印刷所 ${ev.short}入稿締切ボード`;
+  document.getElementById("evSub").textContent = ev.sub;
+  document.title = `同人誌印刷所 ${ev.short}入稿締切ボード`;
+  const evEl = document.getElementById("events");
+  evEl.innerHTML = EVENTS.map(e => `<button data-ev="${e.id}" class="${e.id === currentEvent ? "on" : ""}">${e.tab}</button>`).join("");
+  evEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setEvent(b.dataset.ev)));
   const cp = parts(dtfClock, now);
   document.getElementById("clock").textContent =
     `${cp.year}/${cp.month}/${cp.day}（${cp.weekday}）${cp.hour}:${cp.minute}` +
     (params.get("now") ? "（シミュレーション時刻）" : "");
 
   const daysEl = document.getElementById("days");
-  daysEl.innerHTML = DAYS.map(d =>
+  daysEl.style.display = ev.days.length > 1 ? "" : "none";
+  daysEl.innerHTML = ev.days.map(d =>
     `<button data-day="${d.key}" class="${d.key === currentDay ? "on" : ""}">${d.label}<span class="d">${d.date}</span></button>`).join("");
   daysEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { currentDay = b.dataset.day; render(); }));
 
-  let list = [...PRINTERS];
+  let list = currentPrinters();
   if (sortByFinal) {
     list.sort((a, b) => {
       const fa = earliestFinal(a, currentDay), fb = earliestFinal(b, currentDay);
@@ -537,8 +777,15 @@ function render() {
 
   let aliveCount = 0;
   document.getElementById("grid").innerHTML = list.map(p => {
-    const rows = METHODS.map(m => renderRow(p, m, p.days[currentDay][m.key], now)).join("");
-    const alive = METHODS.some(m => ["open","soon","express","exsoon"].includes(cellState(p.days[currentDay][m.key], now).key));
+    let rows, alive = false;
+    if (p.notice) {
+      rows = `<div class="row st-check"><div class="big">${p.noticeTitle || "イベント専用の締切は公表されていません"}</div><div class="note">${p.notice}</div><a class="cta" href="${p.source}">公式ページで確認する</a></div>`;
+    } else {
+      const dayCells = p.days[currentDay];
+      rows = METHODS.filter(m => dayCells[m.key]).map(m => renderRow(p, m, dayCells[m.key], now)).join("") +
+        (p.footNote ? `<div style="font-size:12px;margin-top:8px;line-height:1.5;color:#495057">${p.footNote}</div>` : "");
+      alive = METHODS.some(m => dayCells[m.key] && ["open","soon","express","exsoon"].includes(cellState(dayCells[m.key], now).key));
+    }
     if (alive) aliveCount++;
     const tel = p.contact.tel ? `<div class="tel">問い合わせ：<a href="tel:${p.contact.tel}">${p.contact.telDisp}</a></div>` : "";
     const extras = (p.extras && p.extras.length)
@@ -547,16 +794,21 @@ function render() {
     return `<section class="card" id="card-${p.id}"><h2>${p.name}<a href="${p.source}">公式ページ</a></h2>${tel}${rows}${extras}</section>`;
   }).join("");
 
-  const dayLabel = DAYS.find(d => d.key === currentDay);
+  const dayLabel = ev.days.find(d => d.key === currentDay);
+  const when = ev.days.length > 1 ? `${dayLabel.label}（${dayLabel.date}）参加なら` : `${ev.name}（${dayLabel.date}）なら`;
   document.getElementById("summary").innerHTML =
-    `${dayLabel.label}（${dayLabel.date}）参加なら、いま間に合う印刷所は <b>${aliveCount} 社</b> です`;
+    `${when}、いま間に合う印刷所は <b>${aliveCount} 社</b> です`;
 
-  document.getElementById("sources").innerHTML = PRINTERS.map(p =>
+  document.getElementById("sources").innerHTML = currentPrinters().map(p =>
     `<li>${p.name}：<a href="${p.source}">${p.sourceLabel}</a></li>`).join("");
 
   renderGantt(now);
 }
 document.getElementById("sortBtn").addEventListener("click", () => { sortByFinal = !sortByFinal; render(); });
+(function () {
+  const h = location.hash.replace("#", "");
+  if (EVENTS.some(e => e.id === h)) { currentEvent = h; currentDay = currentEv().days[0].key; }
+})();
 render();
 setInterval(render, 60000);
 </script>
