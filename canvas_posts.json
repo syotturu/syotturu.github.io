@@ -1,0 +1,991 @@
+{
+ "updated": "2026-12-04",
+ "source": "x_samples_with_ids_2026-12-04_likes1000.csv",
+ "note": "実測サンプルに含まれる投稿のうち、比率ごとにいいね数の多い順に収録した投稿例リストです。週次実測に合わせて差し替えます。",
+ "groups": {
+  "median_t": [
+   {
+    "url": "https://x.com/khyleri/status/1853478071594336498",
+    "likes": 320741
+   },
+   {
+    "url": "https://x.com/Dino_illus/status/1515685801593556993",
+    "likes": 318703
+   },
+   {
+    "url": "https://x.com/_D_A_S_H_I_/status/1966201224618819747",
+    "likes": 315895
+   },
+   {
+    "url": "https://x.com/x_cast_x/status/1817712532800626880",
+    "likes": 309186
+   },
+   {
+    "url": "https://x.com/Classic_W_/status/1588848242972033025",
+    "likes": 281202
+   },
+   {
+    "url": "https://x.com/sikisikiya/status/1541591492170375174",
+    "likes": 280515
+   },
+   {
+    "url": "https://x.com/HimeHinghoi/status/1965395958684103118",
+    "likes": 279613
+   },
+   {
+    "url": "https://x.com/zekkyon/status/1952203667748364448",
+    "likes": 261716
+   },
+   {
+    "url": "https://x.com/wengwengchim/status/1519346320741330944",
+    "likes": 238584
+   },
+   {
+    "url": "https://x.com/_D_A_S_H_I_/status/1915109770601570446",
+    "likes": 216889
+   },
+   {
+    "url": "https://x.com/masoq095/status/2085101181806743612",
+    "likes": 214603
+   },
+   {
+    "url": "https://x.com/chicken_utk/status/1477596374133018625",
+    "likes": 208366
+   },
+   {
+    "url": "https://x.com/uhuhudayo505/status/1490264011556159491",
+    "likes": 203814
+   },
+   {
+    "url": "https://x.com/khyleri/status/1774831094577385638",
+    "likes": 200757
+   },
+   {
+    "url": "https://x.com/TorinoAqua/status/1514182943383584771",
+    "likes": 199204
+   },
+   {
+    "url": "https://x.com/khyleri/status/1897322888920998237",
+    "likes": 196533
+   },
+   {
+    "url": "https://x.com/masoq095/status/1844119852086329804",
+    "likes": 195537
+   },
+   {
+    "url": "https://x.com/khyleri/status/1857460132042649715",
+    "likes": 192994
+   },
+   {
+    "url": "https://x.com/khyleri/status/2012204173891440775",
+    "likes": 187580
+   },
+   {
+    "url": "https://x.com/masoq095/status/2086554580985205185",
+    "likes": 187408
+   }
+  ],
+  "a_t": [
+   {
+    "url": "https://x.com/horikoshiko/status/1629380150445088769",
+    "likes": 403340
+   },
+   {
+    "url": "https://x.com/khyleri/status/1570804707387445249",
+    "likes": 192748
+   },
+   {
+    "url": "https://x.com/khyleri/status/1595447090632527874",
+    "likes": 186129
+   },
+   {
+    "url": "https://x.com/redteneri/status/2102398387194626330",
+    "likes": 184173
+   },
+   {
+    "url": "https://x.com/khyleri/status/1582763512899964929",
+    "likes": 183679
+   },
+   {
+    "url": "https://x.com/gyoukan000/status/1723628606033911903",
+    "likes": 177663
+   },
+   {
+    "url": "https://x.com/khyleri/status/1609942594292785155",
+    "likes": 167946
+   },
+   {
+    "url": "https://x.com/DL_6ix/status/1719346467603992768",
+    "likes": 160322
+   },
+   {
+    "url": "https://x.com/reiquant/status/1836510953111982276",
+    "likes": 158412
+   },
+   {
+    "url": "https://x.com/ELDENRING/status/1793643208800436397",
+    "likes": 151652
+   },
+   {
+    "url": "https://x.com/raikko_9/status/1945272262308864164",
+    "likes": 150277
+   },
+   {
+    "url": "https://x.com/khyleri/status/1615740928437755907",
+    "likes": 149030
+   },
+   {
+    "url": "https://x.com/khyleri/status/1526231006885257222",
+    "likes": 140388
+   },
+   {
+    "url": "https://x.com/khyleri/status/1746925214615712079",
+    "likes": 131033
+   },
+   {
+    "url": "https://x.com/ninomaeinanis/status/1378477784528392196",
+    "likes": 129675
+   },
+   {
+    "url": "https://x.com/khyleri/status/1587836948051243008",
+    "likes": 129012
+   },
+   {
+    "url": "https://x.com/jonsunk/status/1508322997655904264",
+    "likes": 127997
+   },
+   {
+    "url": "https://x.com/pacpoi/status/1847771850727960646",
+    "likes": 123598
+   },
+   {
+    "url": "https://x.com/DaKaeya_/status/1816506747806535950",
+    "likes": 121162
+   },
+   {
+    "url": "https://x.com/mh5jta/status/1356889634626670592",
+    "likes": 121111
+   }
+  ],
+  "r34_t": [
+   {
+    "url": "https://x.com/khyleri/status/1760337380576518611",
+    "likes": 230398
+   },
+   {
+    "url": "https://x.com/smaii_i/status/1889703180310634829",
+    "likes": 223825
+   },
+   {
+    "url": "https://x.com/khyleri/status/1877759953093693933",
+    "likes": 213950
+   },
+   {
+    "url": "https://x.com/VlizzyVlizz117/status/2105348196683943972",
+    "likes": 201369
+   },
+   {
+    "url": "https://x.com/khyleri/status/1900585362164248717",
+    "likes": 199621
+   },
+   {
+    "url": "https://x.com/_maiqo/status/1417579365433548804",
+    "likes": 180240
+   },
+   {
+    "url": "https://x.com/CesarZebrah/status/1898314244895977712",
+    "likes": 179401
+   },
+   {
+    "url": "https://x.com/bongftah/status/1944762730273214939",
+    "likes": 173997
+   },
+   {
+    "url": "https://x.com/bongftah/status/1913954724254224611",
+    "likes": 167797
+   },
+   {
+    "url": "https://x.com/yunayuispink/status/2107018089489719625",
+    "likes": 167303
+   },
+   {
+    "url": "https://x.com/khyleri/status/1863623008533020843",
+    "likes": 164755
+   },
+   {
+    "url": "https://x.com/sea_Pall/status/1865565985102496021",
+    "likes": 163792
+   },
+   {
+    "url": "https://x.com/khyleri/status/1753086048505356672",
+    "likes": 159959
+   },
+   {
+    "url": "https://x.com/1728inaniwa/status/1846232034370621790",
+    "likes": 155739
+   },
+   {
+    "url": "https://x.com/pcmaniac88/status/1546939872648130560",
+    "likes": 142664
+   },
+   {
+    "url": "https://x.com/siosionagasu_/status/1877567419268452629",
+    "likes": 139550
+   },
+   {
+    "url": "https://x.com/Niai_Serie/status/1609494154459115520",
+    "likes": 137033
+   },
+   {
+    "url": "https://x.com/bongftah/status/1916134969292034368",
+    "likes": 123903
+   },
+   {
+    "url": "https://x.com/minori_chigusa/status/1544608544422789121",
+    "likes": 122180
+   },
+   {
+    "url": "https://x.com/takesinobu/status/1611508837416304641",
+    "likes": 122099
+   }
+  ],
+  "square": [
+   {
+    "url": "https://x.com/tabakko/status/1518533574953107456",
+    "likes": 374238
+   },
+   {
+    "url": "https://x.com/x_cast_x/status/2086764232750825767",
+    "likes": 370605
+   },
+   {
+    "url": "https://x.com/lem00001/status/2106892863455764721",
+    "likes": 160310
+   },
+   {
+    "url": "https://x.com/MYVia_MOKOLS/status/1810109033199857733",
+    "likes": 159984
+   },
+   {
+    "url": "https://x.com/x_subcast_x/status/2002863364503121980",
+    "likes": 156259
+   },
+   {
+    "url": "https://x.com/raflizi26/status/1665547644918431744",
+    "likes": 147347
+   },
+   {
+    "url": "https://x.com/GenshinImpact/status/1485462362836459522",
+    "likes": 133397
+   },
+   {
+    "url": "https://x.com/Quilm3/status/1921872624935682231",
+    "likes": 123386
+   },
+   {
+    "url": "https://x.com/khyleri/status/1821229826554147311",
+    "likes": 118611
+   },
+   {
+    "url": "https://x.com/steohmochi/status/1623417765204746243",
+    "likes": 100172
+   },
+   {
+    "url": "https://x.com/murgoten/status/1524043044823126016",
+    "likes": 98762
+   },
+   {
+    "url": "https://x.com/GenshinImpact/status/1584756637906108417",
+    "likes": 97691
+   },
+   {
+    "url": "https://x.com/KuroiJArt/status/1965395372144296097",
+    "likes": 95349
+   },
+   {
+    "url": "https://x.com/bessiebee3/status/1412149131943071746",
+    "likes": 88622
+   },
+   {
+    "url": "https://x.com/lilillililXX/status/1524616301943005185",
+    "likes": 85932
+   },
+   {
+    "url": "https://x.com/mellymelly_luv/status/1876926764561158402",
+    "likes": 79001
+   },
+   {
+    "url": "https://x.com/CenturiiC/status/1655231691844390912",
+    "likes": 76810
+   },
+   {
+    "url": "https://x.com/NeitheYAGI/status/1804503836796895680",
+    "likes": 76136
+   },
+   {
+    "url": "https://x.com/tsuki_nonono/status/1662790830346862592",
+    "likes": 73163
+   },
+   {
+    "url": "https://x.com/decrilus/status/1959441576129888559",
+    "likes": 68822
+   }
+  ],
+  "r45_t": [
+   {
+    "url": "https://x.com/khyleri/status/1801645782774538678",
+    "likes": 230904
+   },
+   {
+    "url": "https://x.com/kadeart/status/1525207995172282368",
+    "likes": 221321
+   },
+   {
+    "url": "https://x.com/khyleri/status/1592910370225676288",
+    "likes": 194942
+   },
+   {
+    "url": "https://x.com/khyleri/status/1837161212439842829",
+    "likes": 187607
+   },
+   {
+    "url": "https://x.com/natsukko_0606/status/1582063346714521600",
+    "likes": 176966
+   },
+   {
+    "url": "https://x.com/VivianValenArt/status/1920937507555815449",
+    "likes": 153340
+   },
+   {
+    "url": "https://x.com/MaryDjiang/status/2029527354406793581",
+    "likes": 141803
+   },
+   {
+    "url": "https://x.com/khyleri/status/1811444438474064258",
+    "likes": 129469
+   },
+   {
+    "url": "https://x.com/04119__snail/status/1574430031853473792",
+    "likes": 126185
+   },
+   {
+    "url": "https://x.com/khyleri/status/1917980537026908248",
+    "likes": 124095
+   },
+   {
+    "url": "https://x.com/khyleri/status/1751998659028484605",
+    "likes": 120776
+   },
+   {
+    "url": "https://x.com/NeitheYAGI/status/1941242272915521587",
+    "likes": 114668
+   },
+   {
+    "url": "https://x.com/khyleri/status/1683507341222879232",
+    "likes": 114436
+   },
+   {
+    "url": "https://x.com/khyleri/status/1819765171482661014",
+    "likes": 110988
+   },
+   {
+    "url": "https://x.com/khyleri/status/1820489954218439148",
+    "likes": 108513
+   },
+   {
+    "url": "https://x.com/Fianfn1/status/1809964029898850333",
+    "likes": 105176
+   },
+   {
+    "url": "https://x.com/xyanaid/status/1575696103231455233",
+    "likes": 103882
+   },
+   {
+    "url": "https://x.com/O_Hyatsu_4/status/1568704772697628673",
+    "likes": 97234
+   },
+   {
+    "url": "https://x.com/papyuuno/status/1744737375681761711",
+    "likes": 95674
+   },
+   {
+    "url": "https://x.com/hikosan333/status/1338175360031059968",
+    "likes": 85601
+   }
+  ],
+  "r23_t": [
+   {
+    "url": "https://x.com/ryosuketarou/status/1552621425747689472",
+    "likes": 268130
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1531048923539701760",
+    "likes": 148486
+   },
+   {
+    "url": "https://x.com/tabakko/status/1734071074072220102",
+    "likes": 141821
+   },
+   {
+    "url": "https://x.com/Typpo8/status/1395272351529398272",
+    "likes": 132817
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1652811752634200065",
+    "likes": 130767
+   },
+   {
+    "url": "https://x.com/ryosuketarou/status/1604465583591940096",
+    "likes": 118340
+   },
+   {
+    "url": "https://x.com/EnnHentai/status/1748010704899334640",
+    "likes": 117777
+   },
+   {
+    "url": "https://x.com/S2_Datsha/status/1777127763474067684",
+    "likes": 104033
+   },
+   {
+    "url": "https://x.com/minori_chigusa/status/1546392980785070080",
+    "likes": 100403
+   },
+   {
+    "url": "https://x.com/cloba377/status/1514833700252389382",
+    "likes": 100230
+   },
+   {
+    "url": "https://x.com/iluvei2/status/1903001231850680493",
+    "likes": 97289
+   },
+   {
+    "url": "https://x.com/Jourd4n_/status/1806529505231802530",
+    "likes": 93894
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1837415933004206130",
+    "likes": 93544
+   },
+   {
+    "url": "https://x.com/hood_x_art/status/1708089889420607917",
+    "likes": 90446
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1855911622717649015",
+    "likes": 81960
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1849035057895444504",
+    "likes": 81506
+   },
+   {
+    "url": "https://x.com/jeonghee1414/status/1817900215313293548",
+    "likes": 79363
+   },
+   {
+    "url": "https://x.com/mao_diosa/status/1815128869965291758",
+    "likes": 77085
+   },
+   {
+    "url": "https://x.com/fkey123/status/1627663759266439174",
+    "likes": 77009
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1847571076978499790",
+    "likes": 74504
+   }
+  ],
+  "median_l": [
+   {
+    "url": "https://x.com/salty_vi/status/1828562806322737245",
+    "likes": 657339
+   },
+   {
+    "url": "https://x.com/khyleri/status/1913986022234530052",
+    "likes": 284214
+   },
+   {
+    "url": "https://x.com/VERTIGRIS_ART/status/1459715075636350979",
+    "likes": 202379
+   },
+   {
+    "url": "https://x.com/khyleri/status/1825570340333883886",
+    "likes": 189073
+   },
+   {
+    "url": "https://x.com/khyleri/status/1814329369986531658",
+    "likes": 182990
+   },
+   {
+    "url": "https://x.com/keenbiscuit/status/1943719484902015442",
+    "likes": 163457
+   },
+   {
+    "url": "https://x.com/keenbiscuit/status/1965447724901564913",
+    "likes": 158503
+   },
+   {
+    "url": "https://x.com/narklos/status/1833923635276644451",
+    "likes": 155808
+   },
+   {
+    "url": "https://x.com/khyleri/status/1833179171016863961",
+    "likes": 152682
+   },
+   {
+    "url": "https://x.com/inoitoh/status/1664435535698620416",
+    "likes": 150317
+   },
+   {
+    "url": "https://x.com/extra_minta/status/1480216015346802691",
+    "likes": 150206
+   },
+   {
+    "url": "https://x.com/dingotoad/status/1851226649066381701",
+    "likes": 149855
+   },
+   {
+    "url": "https://x.com/KurenaizV2/status/2106068556475670629",
+    "likes": 146488
+   },
+   {
+    "url": "https://x.com/OmarvinG94/status/1632093495723696128",
+    "likes": 138700
+   },
+   {
+    "url": "https://x.com/M4HCHE3ZY/status/1539560075328737280",
+    "likes": 137448
+   },
+   {
+    "url": "https://x.com/khyleri/status/1830636818397847780",
+    "likes": 136995
+   },
+   {
+    "url": "https://x.com/GeGeGek_/status/1728369756389216608",
+    "likes": 136181
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1632516498664333312",
+    "likes": 136028
+   },
+   {
+    "url": "https://x.com/Chloraide/status/1852087852420731048",
+    "likes": 135119
+   },
+   {
+    "url": "https://x.com/tabakko/status/1732135371587416557",
+    "likes": 133726
+   }
+  ],
+  "a_l": [
+   {
+    "url": "https://x.com/khyleri/status/1491441762602303491",
+    "likes": 244059
+   },
+   {
+    "url": "https://x.com/x_cast_x/status/1861711565210484749",
+    "likes": 217316
+   },
+   {
+    "url": "https://x.com/xinzoruo/status/1653735496017915904",
+    "likes": 175393
+   },
+   {
+    "url": "https://x.com/raikoart/status/1741866702772863180",
+    "likes": 113954
+   },
+   {
+    "url": "https://x.com/Rila_anipoke/status/1504065764378099715",
+    "likes": 99317
+   },
+   {
+    "url": "https://x.com/MOCHIUSASA_/status/1943903597994901727",
+    "likes": 82999
+   },
+   {
+    "url": "https://x.com/BTR_anime/status/1588914768651644929",
+    "likes": 82894
+   },
+   {
+    "url": "https://x.com/am88121/status/1565239596799397888",
+    "likes": 80964
+   },
+   {
+    "url": "https://x.com/mullmull02/status/1486353218901012482",
+    "likes": 79530
+   },
+   {
+    "url": "https://x.com/khyleri/status/1835349828861354280",
+    "likes": 78093
+   },
+   {
+    "url": "https://x.com/KhoaPhan96/status/1754543556948283903",
+    "likes": 77588
+   },
+   {
+    "url": "https://x.com/pukeygoddess/status/2049078106187764112",
+    "likes": 71972
+   },
+   {
+    "url": "https://x.com/diforland/status/1786014859496431694",
+    "likes": 69119
+   },
+   {
+    "url": "https://x.com/mo13tto/status/1604043976549355522",
+    "likes": 60866
+   },
+   {
+    "url": "https://x.com/ZetaVisualWorks/status/2105083377183514995",
+    "likes": 58566
+   },
+   {
+    "url": "https://x.com/Sarasenia92/status/1965390046439383321",
+    "likes": 52964
+   },
+   {
+    "url": "https://x.com/nocknockTT/status/1723482269086876038",
+    "likes": 50665
+   },
+   {
+    "url": "https://x.com/khyleri/status/1776278729905586655",
+    "likes": 49356
+   },
+   {
+    "url": "https://x.com/Jourd4n_/status/1340825476755980289",
+    "likes": 48531
+   },
+   {
+    "url": "https://x.com/Candel645/status/2029269966126756311",
+    "likes": 47443
+   }
+  ],
+  "r169_l": [
+   {
+    "url": "https://x.com/Qi2341/status/1606607600065589249",
+    "likes": 175705
+   },
+   {
+    "url": "https://x.com/mrmiguelart/status/1493314038003994629",
+    "likes": 112812
+   },
+   {
+    "url": "https://x.com/inoitoh/status/1673987099358531585",
+    "likes": 112352
+   },
+   {
+    "url": "https://x.com/Dino_illus/status/2066477052501631046",
+    "likes": 109838
+   },
+   {
+    "url": "https://x.com/pj_sekai/status/1577313845198176256",
+    "likes": 97277
+   },
+   {
+    "url": "https://x.com/inoitoh/status/1625686410899623937",
+    "likes": 81588
+   },
+   {
+    "url": "https://x.com/ninomaeinanis/status/1501351699314741250",
+    "likes": 77301
+   },
+   {
+    "url": "https://x.com/Dino_illus/status/1577358286021607424",
+    "likes": 66879
+   },
+   {
+    "url": "https://x.com/Qi2341/status/1693232224999817626",
+    "likes": 66457
+   },
+   {
+    "url": "https://x.com/tabakko/status/1837745649410101355",
+    "likes": 55856
+   },
+   {
+    "url": "https://x.com/freezeex/status/1706657029522063410",
+    "likes": 52626
+   },
+   {
+    "url": "https://x.com/ninomaeinanis/status/1737271493179183261",
+    "likes": 51301
+   },
+   {
+    "url": "https://x.com/ninomaeinanis/status/1304979032149078016",
+    "likes": 48468
+   },
+   {
+    "url": "https://x.com/spaz141/status/2104218558087807258",
+    "likes": 44862
+   },
+   {
+    "url": "https://x.com/huajiuhuajiu/status/1432193201239068672",
+    "likes": 44384
+   },
+   {
+    "url": "https://x.com/asayuki101/status/1686216930062168064",
+    "likes": 42954
+   },
+   {
+    "url": "https://x.com/kuzuko0503/status/1914683776611049573",
+    "likes": 41471
+   },
+   {
+    "url": "https://x.com/_maiqo/status/1435291756682219521",
+    "likes": 35849
+   },
+   {
+    "url": "https://x.com/Noy_0_0/status/1573869110240628736",
+    "likes": 34050
+   },
+   {
+    "url": "https://x.com/SD_BigPie/status/1349272511456845825",
+    "likes": 33348
+   }
+  ],
+  "r169_t": [
+   {
+    "url": "https://x.com/khyleri/status/2013294701542326644",
+    "likes": 108665
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1486927782492127233",
+    "likes": 94547
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1482548353078464515",
+    "likes": 90639
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1489012024659308546",
+    "likes": 87215
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1577109544055889921",
+    "likes": 79024
+   },
+   {
+    "url": "https://x.com/yohan1754/status/1421778351186866180",
+    "likes": 76405
+   },
+   {
+    "url": "https://x.com/NSlacka/status/1474690722058043392",
+    "likes": 73186
+   },
+   {
+    "url": "https://x.com/MaaNu4893/status/1893267088032022898",
+    "likes": 71915
+   },
+   {
+    "url": "https://x.com/Guchico77/status/1598251474181840898",
+    "likes": 71090
+   },
+   {
+    "url": "https://x.com/y_o_m_y_o_m/status/1540104355189518337",
+    "likes": 68927
+   },
+   {
+    "url": "https://x.com/LIMART05/status/1690044511857127432",
+    "likes": 63775
+   },
+   {
+    "url": "https://x.com/mo13tto/status/1757732359930359951",
+    "likes": 58486
+   },
+   {
+    "url": "https://x.com/JinOne_02/status/1621115351756058624",
+    "likes": 56352
+   },
+   {
+    "url": "https://x.com/guaisanmu/status/1677530918549065728",
+    "likes": 53804
+   },
+   {
+    "url": "https://x.com/AZZ0422/status/1939335209071317446",
+    "likes": 51211
+   },
+   {
+    "url": "https://x.com/ttosom58/status/1711991646588637644",
+    "likes": 48839
+   },
+   {
+    "url": "https://x.com/akitake_a/status/1638218018722582528",
+    "likes": 46499
+   },
+   {
+    "url": "https://x.com/Guchico77/status/1598251332712136704",
+    "likes": 44500
+   },
+   {
+    "url": "https://x.com/Guchico77/status/1600792374023966720",
+    "likes": 44280
+   },
+   {
+    "url": "https://x.com/mhunter_45/status/1669449734027718658",
+    "likes": 43664
+   }
+  ],
+  "golden_t": [
+   {
+    "url": "https://x.com/raikoart/status/1850138220174143844",
+    "likes": 413365
+   },
+   {
+    "url": "https://x.com/thijikoy/status/1714039760438640938",
+    "likes": 196260
+   },
+   {
+    "url": "https://x.com/hoshina_yoi/status/1518193990645993472",
+    "likes": 187201
+   },
+   {
+    "url": "https://x.com/MyungYi_/status/1607630225135005697",
+    "likes": 132515
+   },
+   {
+    "url": "https://x.com/necomi_info/status/1525295442329686017",
+    "likes": 131729
+   },
+   {
+    "url": "https://x.com/TorinoAqua/status/1651891019292766208",
+    "likes": 111461
+   },
+   {
+    "url": "https://x.com/TorinoAqua/status/1551874863190593536",
+    "likes": 107663
+   },
+   {
+    "url": "https://x.com/idonum/status/1971860580702306388",
+    "likes": 93764
+   },
+   {
+    "url": "https://x.com/Reia_76/status/1622505493934768129",
+    "likes": 92427
+   },
+   {
+    "url": "https://x.com/TorinoAqua/status/1460189871998267393",
+    "likes": 87197
+   },
+   {
+    "url": "https://x.com/S2_Datsha/status/1780082171530949082",
+    "likes": 85533
+   },
+   {
+    "url": "https://x.com/k_rity/status/1751556617018208377",
+    "likes": 80765
+   },
+   {
+    "url": "https://x.com/hews__/status/1990845404301193251",
+    "likes": 71081
+   },
+   {
+    "url": "https://x.com/namikare4/status/1869382696021180699",
+    "likes": 56886
+   },
+   {
+    "url": "https://x.com/Reia_76/status/1621418319252451329",
+    "likes": 54985
+   },
+   {
+    "url": "https://x.com/zo3mie/status/1783058394229985377",
+    "likes": 50479
+   },
+   {
+    "url": "https://x.com/miyase_mahiro/status/1530021999359107072",
+    "likes": 42996
+   },
+   {
+    "url": "https://x.com/icwine/status/1576409558691770368",
+    "likes": 42085
+   },
+   {
+    "url": "https://x.com/umedashiso/status/1914319461030777156",
+    "likes": 41255
+   },
+   {
+    "url": "https://x.com/tomose_shunsaku/status/1474311387174236161",
+    "likes": 40658
+   }
+  ],
+  "r32_l": [
+   {
+    "url": "https://x.com/MarybuNni/status/1879306447428973040",
+    "likes": 91658
+   },
+   {
+    "url": "https://x.com/SirRappa/status/1861107675003564083",
+    "likes": 70826
+   },
+   {
+    "url": "https://x.com/waaasabi610/status/1544275845145317376",
+    "likes": 69420
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1912462933168128339",
+    "likes": 63009
+   },
+   {
+    "url": "https://x.com/nmgmkn/status/1469611742984810501",
+    "likes": 61916
+   },
+   {
+    "url": "https://x.com/Daraz18aka/status/1603398843248570368",
+    "likes": 60296
+   },
+   {
+    "url": "https://x.com/HimeHinghoi/status/2105356083963515083",
+    "likes": 58735
+   },
+   {
+    "url": "https://x.com/erotipop/status/1670917683313819648",
+    "likes": 55657
+   },
+   {
+    "url": "https://x.com/sizucla_kairi/status/1624764969861656577",
+    "likes": 53842
+   },
+   {
+    "url": "https://x.com/noaharbre/status/1537119965782093824",
+    "likes": 48901
+   },
+   {
+    "url": "https://x.com/cluhob/status/1802452103467831718",
+    "likes": 38898
+   },
+   {
+    "url": "https://x.com/AC______/status/1218461795788054533",
+    "likes": 30394
+   },
+   {
+    "url": "https://x.com/k_cnw/status/1658810480344059905",
+    "likes": 30181
+   },
+   {
+    "url": "https://x.com/OmyChan2/status/1295517616380039176",
+    "likes": 29730
+   },
+   {
+    "url": "https://x.com/HwendaJun/status/1849279214186303520",
+    "likes": 28140
+   },
+   {
+    "url": "https://x.com/NotSorapoi/status/1597667066638897153",
+    "likes": 25222
+   },
+   {
+    "url": "https://x.com/m5eistr913/status/1801914018363211959",
+    "likes": 22619
+   },
+   {
+    "url": "https://x.com/YuGiOh_OCG_INFO/status/1504789714456350721",
+    "likes": 18723
+   },
+   {
+    "url": "https://x.com/popopoka_/status/1334843824313610244",
+    "likes": 17263
+   },
+   {
+    "url": "https://x.com/TheSafeAnnaAnon/status/1769880456152154458",
+    "likes": 14789
+   }
+  ]
+ }
+}
