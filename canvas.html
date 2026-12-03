@@ -414,19 +414,43 @@ footer{margin:56px 0 0;padding-top:16px;border-top:1px solid var(--line);font-si
       });
     });
   });
-  // ---- example posts: pick one at random per ratio from canvas_posts.json ----
+  // ---- example posts: pick per ratio from canvas_posts.json ----
+  // 直近に出た投稿を避けるクールダウン付き一様ランダム。
+  // 履歴は比率ごとにメモリ保持し、上限は min(15件, プールの40%)。
+  // 履歴で候補が枯渇したら、その比率の履歴をリセットして全件から選び直す。
+  var RECENT_CAP = 15;
+  var RECENT_RATIO = 0.4;
+  var recentByKey = {};
+  function pickWithCooldown(key, list){
+    if (!list.length) return null;
+    var cooldown = list.length <= 1 ? 0
+      : Math.min(RECENT_CAP, Math.max(1, Math.floor(list.length * RECENT_RATIO)));
+    var recent = recentByKey[key] || [];
+    var recentSet = {};
+    recent.forEach(function(id){ recentSet[id] = true; });
+    var candidates = list.filter(function(it){ return !recentSet[it.id]; });
+    if (!candidates.length){ recent = []; candidates = list; }
+    var picked = candidates[Math.floor(Math.random() * candidates.length)];
+    recent.push(picked.id);
+    while (recent.length > cooldown) recent.shift();
+    recentByKey[key] = recent;
+    return picked;
+  }
   fetch("canvas_posts.json", { cache: "no-cache" })
     .then(function(r){ if (!r.ok) throw new Error("canvas_posts"); return r.json(); })
     .then(function(data){
       var groups = (data && data.groups) || {};
       document.querySelectorAll(".postbtn[data-key]").forEach(function(btn){
-        var list = groups[btn.getAttribute("data-key")] || [];
-        var urls = list.map(function(it){ return typeof it === "string" ? it : it.url; }).filter(Boolean);
-        if (!urls.length) return; // 投稿例のない比率はボタンを無効のままにします
+        var key = btn.getAttribute("data-key");
+        var list = (groups[key] || []).map(function(it){
+          if (typeof it === "string") return { id: it, url: it };
+          return { id: it.id || it.url, url: it.url };
+        }).filter(function(it){ return !!it.url; });
+        if (!list.length) return; // 投稿例のない比率はボタンを無効のままにします
         btn.disabled = false;
         btn.addEventListener("click", function(){
-          var u = urls[Math.floor(Math.random() * urls.length)];
-          window.open(u, "_blank", "noopener");
+          var picked = pickWithCooldown(key, list);
+          if (picked) window.open(picked.url, "_blank", "noopener");
         });
       });
     })
