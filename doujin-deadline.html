@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同人誌印刷所 C109入稿締切ボード</title>
+<meta name="description" content="C109（コミックマーケット109）向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボード。掲載のない印刷所さまの情報も募集しております。">
+<meta property="og:title" content="同人誌印刷所 C109入稿締切ボード">
+<meta property="og:description" content="C109向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボード。情報も募集しております。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/doujin-deadline.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f4f5f7; color: #212529; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 12px 12px 40px; }
+
+  header { padding: 6px 2px 2px; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+  .sub { font-size: 13px; color: #495057; margin-top: 1px; }
+  .desc { font-size: 14px; font-weight: 700; color: #343a40; margin-top: 5px; line-height: 1.5; }
+  .now-line { margin-top: 5px; font-size: 13px; font-weight: 700; }
+  .now-line .clock { font-variant-numeric: tabular-nums; }
+  .summary {
+    margin-top: 7px; background: #212529; color: #fff; border-radius: 12px;
+    padding: 9px 12px; font-size: 15px; font-weight: 700; line-height: 1.45;
+  }
+  .summary b { font-size: 21px; color: #69db7c; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 2px; }
+  .legend span {
+    font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #fff;
+    border: 2px solid #dee2e6;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .method-note {
+    margin: 6px 0 2px; background: #fff; border: 2px solid #dee2e6; border-radius: 12px;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #343a40;
+  }
+  .method-note b { color: #1971c2; }
+
+  .days { display: flex; gap: 8px; margin: 8px 0 4px; position: sticky; top: 0; z-index: 5; padding: 4px 0; background: #f4f5f7; }
+  .days button {
+    flex: 1; border: 3px solid #adb5bd; background: #fff; border-radius: 14px;
+    padding: 6px 4px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.25; color: #343a40;
+  }
+  .days button .d { display: block; font-size: 17px; }
+  .days button.on { border-color: #212529; background: #212529; color: #fff; }
+
+  .sortbar { display: flex; justify-content: flex-end; margin: 2px 0 8px; }
+  .sortbar button {
+    border: 2px solid #adb5bd; background: #fff; border-radius: 999px; padding: 6px 12px;
+    font-size: 13px; font-weight: 700; cursor: pointer; color: #343a40;
+  }
+  .sortbar button.on { border-color: #1971c2; color: #1971c2; background: #e7f5ff; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { scroll-margin-top: 84px; }
+  .card.flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0%,55% { box-shadow: 0 0 0 4px #1971c2; } 100% { box-shadow: 0 1px 4px rgba(0,0,0,.08); } }
+
+  /* ---------- ガントチャート（ファーストビュー） ---------- */
+  .gantt { background: #fff; border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 8px 10px 6px; margin: 2px 0 10px; }
+  .g-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+  .g-title { font-size: 14px; font-weight: 900; }
+  .g-note { font-size: 11px; color: #868e96; font-weight: 700; }
+  .g-axis { position: relative; height: 13px; margin-left: 88px; border-bottom: 2px solid #dee2e6; }
+  .g-tick { position: absolute; bottom: 1px; transform: translateX(-50%); font-size: 9px; font-weight: 700; color: #868e96; white-space: nowrap; }
+  .g-tick:first-child { transform: none; }
+  .g-body { position: relative; }
+  .g-row { display: flex; align-items: stretch; cursor: pointer; border-radius: 5px; padding: 3px 0; }
+  .g-row + .g-row { border-top: 1px solid #f1f3f5; }
+  .g-row:active { background: #e7f5ff; }
+  .g-lab { width: 88px; flex: none; display: flex; align-items: center; font-size: 11.5px; font-weight: 800; line-height: 1.15; padding-right: 4px; white-space: nowrap; overflow: hidden; }
+  .g-track { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .g-lane { position: relative; height: 16px; }
+  .g-bar { position: absolute; top: 0; height: 16px; border-radius: 3px; min-width: 2px; }
+  .g-bar.g-soon { animation: gbarPulse 1.2s infinite; }
+  .g-bar.g-exsoon { animation: gbarPulseR 1s infinite; }
+  @keyframes gbarPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(240,140,0,0); } 50% { box-shadow: 0 0 0 2.5px rgba(240,140,0,.55); } }
+  @keyframes gbarPulseR { 0%,100% { box-shadow: 0 0 0 0 rgba(224,49,49,0); } 50% { box-shadow: 0 0 0 2.5px rgba(224,49,49,.55); } }
+  .g-sep { position: absolute; top: 0; width: 2px; height: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(33,37,41,.5); z-index: 2; pointer-events: none; }
+  .g-mtick { position: absolute; top: -2px; width: 2px; height: 20px; background: #495057; opacity: .55; border-radius: 1px; z-index: 2; pointer-events: none; }
+  .g-check { position: absolute; top: 0; left: 0; right: 0; height: 16px; border: 1.5px dashed #adb5bd; border-radius: 3px; font-size: 9.5px; font-weight: 700; color: #868e96; display: flex; align-items: center; padding-left: 6px; padding-right: 3px; background: #f8f9fa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-none { position: absolute; top: 0; left: 0; right: 0; height: 16px; font-size: 9.5px; font-weight: 700; color: #adb5bd; display: flex; align-items: center; padding-left: 6px; }
+  .g-closed { color: #c92a2a; }
+  .g-dl { position: absolute; top: 2px; font-size: 9px; font-weight: 800; white-space: nowrap; padding-left: 3px; }
+  .g-now { position: absolute; top: 0; bottom: 0; width: 2px; background: #e03131; z-index: 3; pointer-events: none; }
+  .g-now::before { content: "いま"; position: absolute; top: -13px; left: 3px; font-size: 9px; font-weight: 900; color: #e03131; }
+
+  .card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .card h2 { font-size: 21px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card h2 a { font-size: 12px; font-weight: 700; color: #1971c2; text-decoration: none; border: 1.5px solid #1971c2; padding: 2px 8px; border-radius: 999px; }
+  .card .tel { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .card .tel a { color: #c92a2a; text-decoration: none; }
+
+  /* その他の受け取り方・届け方（公式確認済みオプション。締切日付は無いので締切データには混ぜない） */
+  .extras { margin-top: 12px; background: #f8f9fa; border: 1.5px solid #dee2e6; border-radius: 12px; padding: 10px 12px; }
+  .extras .extras-h { font-size: 13px; font-weight: 800; letter-spacing: .03em; color: #343a40; }
+  .extras ul { list-style: none; margin-top: 5px; }
+  .extras li { font-size: 13px; font-weight: 600; line-height: 1.45; padding: 2px 0 2px 14px; position: relative; color: #343a40; }
+  .extras li::before { content: "・"; position: absolute; left: 0; }
+  .extras .extras-note { font-size: 11.5px; margin-top: 6px; line-height: 1.5; color: #868e96; font-weight: 700; }
+
+  .row { margin-top: 10px; border-radius: 12px; padding: 10px 12px; border: 2px solid transparent; }
+  .row .m { font-size: 13px; font-weight: 800; letter-spacing: .04em; opacity: .85; }
+  .row .m .m-off { font-size: 11px; font-weight: 700; opacity: .65; margin-left: 6px; letter-spacing: 0; }
+  .row .big { font-size: 17px; font-weight: 800; margin-top: 2px; line-height: 1.35; }
+  .row .remain { font-size: 30px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .row .dates { font-size: 14px; font-weight: 700; margin-top: 2px; line-height: 1.5; }
+  .row .note { font-size: 12px; margin-top: 4px; line-height: 1.5; opacity: .85; }
+  .row .cta {
+    display: block; margin-top: 8px; text-align: center; text-decoration: none;
+    font-size: 16px; font-weight: 900; padding: 10px; border-radius: 10px;
+  }
+
+  .st-open   { background: #e6fcf0; border-color: #2f9e44; }
+  .st-open .remain { color: #2b8a3e; }
+  .st-soon   { background: #fff4d6; border-color: #f08c00; animation: pulse 1.2s infinite; }
+  .st-soon .remain { color: #e67700; }
+  .st-express{ background: #ffecdf; border-color: #e8590c; }
+  .st-express .remain { color: #d9480f; }
+  .st-exsoon { background: #ffe0e0; border-color: #e03131; animation: pulse 1s infinite; }
+  .st-exsoon .remain { color: #c92a2a; }
+  .st-closed { background: #e9ecef; border-color: #868e96; }
+  .st-closed .big { color: #c92a2a; }
+  .st-closed .cta { background: #c92a2a; color: #fff; }
+  .st-check  { background: #f8f9fa; border-color: #adb5bd; border-style: dashed; }
+  .st-check .cta { background: #fff; color: #1971c2; border: 2px solid #1971c2; }
+  .st-na     { background: #f1f3f5; border-color: #dee2e6; color: #868e96; }
+
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,49,49,.0);} 50% { box-shadow: 0 0 0 4px rgba(240,140,0,.25);} }
+
+  footer { margin-top: 26px; font-size: 12px; color: #495057; line-height: 1.7; }
+  footer h3 { font-size: 14px; color: #212529; margin-bottom: 4px; }
+  footer a { color: #1971c2; }
+  footer ul { list-style: none; }
+  .proto { margin-top: 10px; font-weight: 700; color: #c92a2a; }
+  .updated { margin-top: 8px; font-weight: 700; }
+
+  /* ---------- 情報募集 ---------- */
+  .recruit {
+    margin-top: 26px; background: #fff; border: 3px solid #1971c2; border-radius: 16px;
+    padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  .recruit h2 { font-size: 19px; font-weight: 800; color: #1971c2; }
+  .recruit p { font-size: 14px; line-height: 1.7; margin-top: 8px; color: #343a40; }
+  .recruit .xbtn {
+    display: block; margin-top: 12px; text-align: center; text-decoration: none;
+    background: #212529; color: #fff; font-size: 16px; font-weight: 900;
+    padding: 12px; border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>同人誌印刷所 C109入稿締切ボード</h1>
+    <div class="desc">C109向け同人誌印刷所の搬入締切を、会社ごとに1本のバーで見比べるボードです。</div>
+    <div class="sub">コミックマーケット109 ｜ 2026年12月29日（火）〜31日（木）東京ビッグサイト</div>
+    <div class="now-line">いま：<span class="clock" id="clock">—</span></div>
+    <div class="summary" id="summary">—</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#2f9e44"></i>受付中</span>
+      <span><i class="dot" style="background:#f08c00"></i>締切間近</span>
+      <span><i class="dot" style="background:#e8590c"></i>特急のみ受付中</span>
+      <span><i class="dot" style="background:#868e96"></i>受付終了→問い合わせ</span>
+      <span><i class="dot" style="background:#fff;border:2px dashed #adb5bd"></i>要確認</span>
+    </div>
+    <div class="method-note">届く場所のちがい：<b>スペースまで届く</b>＝印刷会社が自分のスペースまで届ける ／ <b>荷物置き場まで（取りに行く）</b>＝会場の荷物置き場までで、本人が取りに行く（運ぶ分だけ締切も早め） ／ <b>自宅に届く</b>＝自宅へ届く</div>
+  </header>
+
+  <div class="days" id="days"></div>
+
+  <section class="gantt" id="ganttSec">
+    <div class="g-head"><span class="g-title">📊 締切ガント（一覧）</span><span class="g-note">バー1本＝会社の窓全体／刻み＝方法別の締切｜行をタップ → 詳細へ</span></div>
+    <div class="g-axis" id="gAxis"></div>
+    <div class="g-body" id="gBody"></div>
+  </section>
+
+  <div class="sortbar"><button id="sortBtn">並び替え：最終締切が近い順</button></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="recruit">
+    <h2>情報を募集しております</h2>
+    <p>このボードに載っていない印刷所さまの締切や、掲載内容の訂正・追加の情報を募集しております。お持ちの方は、X（@SHOTTOOL）へのリプライやDMでお知らせいただけると助かります。いただいた情報は公式ページで確認してから反映します。みんなで締切に間に合いましょう。</p>
+    <a class="xbtn" href="https://x.com/SHOTTOOL" target="_blank" rel="noopener">X @SHOTTOOL へ（リプライ／DM）</a>
+  </section>
+
+  <footer>
+    <h3>出典（各社公式ページ・2026-12-03 確認）</h3>
+    <ul id="sources"></ul>
+    <p style="margin-top:8px">掲載している締切は、各社公式サイトの公開情報をもとにしています。締切はセット・仕様・オプションで前後します。代表的なセットの締切を表示していますので、必ず公式ページで最終確認をしてください。日付を確認できなかった項目は「要確認」として、確認できなかった理由を添えて表示しています（推測で日付は作っていません）。</p>
+    <p style="margin-top:8px">このページは、個人が各社公式サイトの公開情報をまとめた非公式のボードです。</p>
+    <p class="updated">最終更新日：2026年12月3日</p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   締切データ（差し替え・自動更新はこの配列だけを編集する）
+   status: "ok" = 日付確認済み / "check" = 要確認 / "na" = 非対応
+   normal = 通常締切, final = 最終締切（特急の最終段階）
+   日時はすべて日本時間（+09:00）。出典は source に保持。
+   extras = その他の受け取り方・届け方（公式確認済み、出典は terminology_research2.md）。
+   締切日付が公式に無い形態なので、締切データ・ガントには混ぜずカード内の注記欄でのみ表示する。
+   ============================================================ */
+/* 方法ラベルはここで一元管理する（用語が変わったらこの配列だけ差し替える）。
+   主ラベルは案B（行動ベースの言い換え、2026-12-03 semb 決定：「混乱してたら違いを演算する余裕がない」）。
+   official は公式の呼び方で、詳細カードの見出しに小さく併記する（各社の固有呼称は
+   PRINTERS 側の methodOfficial で上書きできる）。color/pattern は v3 までの方法別レーン用で、
+   v4 のガント（会社1本化）では使わないが、差し替え時の参照として残してある。 */
+const METHODS = [
+  { key: "venue",    label: "スペースまで届く", short: "スペースまで", official: "直接搬入", color: "#1971c2", pattern: "", patternSize: "" },
+  { key: "delivery", label: "荷物置き場まで（取りに行く）", short: "荷物置き場まで", official: "宅配搬入", color: "#7048e8",
+    pattern: "repeating-linear-gradient(45deg, rgba(255,255,255,.38) 0 4px, rgba(255,255,255,0) 4px 8px)", patternSize: "" },
+  { key: "home",     label: "自宅に届く", short: "自宅", official: "自宅納品", color: "#0ca678",
+    pattern: "radial-gradient(circle, rgba(255,255,255,.55) 1.3px, rgba(255,255,255,0) 1.9px)", patternSize: "6px 6px" },
+];
+const DAYS = [
+  { key: "d1", label: "1日目", date: "12/29（火）" },
+  { key: "d2", label: "2日目", date: "12/30（水）" },
+  { key: "d3", label: "3日目", date: "12/31（木）" },
+];
+const OK = (normal, final, note) => ({ status: "ok", normal, final, note });
+const CHECK = (note) => ({ status: "check", note });
+const NA = (note) => ({ status: "na", note });
+
+const PRINTERS = [
+  {
+    id: "sunrise", name: "サンライズ",
+    source: "https://www.sunrisep.co.jp/event/202612comiket/",
+    sourceLabel: "サンライズ C109イベントページ",
+    contact: { label: "公式サイトで問い合わせる", url: "https://www.sunrisep.co.jp/event/202612comiket/" },
+    extras: ["店頭受取（大阪）", "書店納品（とらのあな・メロンブックス・booth他）", "ホテル・友人宅など自宅以外への発送", "店頭入稿（大阪本社）"],
+    days: {
+      d1: { venue: OK("2026-12-22T09:00+09:00", "2026-12-26T08:00+09:00", "フルカラー表紙セットの締切"),
+            delivery: CHECK("宅配の日付は公式に未掲載（大幅に早まるとの注記のみ）"),
+            home: CHECK("自宅納品の日付は公式で未確認（12/21〜27到着分は設定なしとの注記）") },
+      d2: { venue: OK("2026-12-23T09:00+09:00", "2026-12-27T08:00+09:00", "フルカラー表紙セットの締切"),
+            delivery: CHECK("宅配の日付は公式に未掲載（大幅に早まるとの注記のみ）"),
+            home: CHECK("自宅納品の日付は公式で未確認（12/21〜27到着分は設定なしとの注記）") },
+      d3: { venue: OK("2026-12-24T09:00+09:00", "2026-12-28T08:00+09:00", "フルカラー表紙セットの締切"),
+            delivery: CHECK("宅配の日付は公式に未掲載（大幅に早まるとの注記のみ）"),
+            home: CHECK("自宅納品の日付は公式で未確認（12/21〜27到着分は設定なしとの注記）") },
+    },
+  },
+  {
+    id: "printon", name: "プリントオン",
+    source: "https://www.print-on.jp/doujin/comic/schedule/2026/1231.html",
+    sourceLabel: "プリントオン C109 3日目締切ページ",
+    contact: { label: "公式サイトで問い合わせる", url: "https://www.print-on.jp/doujin/comic/schedule/2026/1231.html" },
+    extras: ["指定住所納品（ホテル等）", "預かりは行っていない（公式Q&A）"],
+    days: {
+      d1: { venue: CHECK("1日目の日付は公式の日別ページで確認できませんでした"), delivery: CHECK("1日目の日付は公式の日別ページで確認できませんでした"), home: CHECK("1日目の日付は公式の日別ページで確認できませんでした") },
+      d2: { venue: CHECK("2日目の日付は公式の日別ページで確認できませんでした"), delivery: CHECK("2日目の日付は公式の日別ページで確認できませんでした"), home: CHECK("2日目の日付は公式の日別ページで確認できませんでした") },
+      d3: { venue: OK("2026-12-18T12:00+09:00", "2026-12-24T12:00+09:00", "通常セットの締切。最終は超特急本セット（事前予約制）"),
+            delivery: NA("C109・3日目は宅配搬入を行いません（公式）"),
+            home: OK("2026-12-21T12:00+09:00", "2026-12-23T12:00+09:00", "表紙のみ印刷・12/30までに自宅納品の場合") },
+    },
+  },
+  {
+    id: "popls", name: "ポプルス",
+    source: "https://www2.popls.co.jp/pop/hannyu/index.html",
+    sourceLabel: "ポプルス イベント搬入リスト",
+    contact: { label: "直接搬入時の緊急連絡先に電話", tel: "09072521304", telDisp: "090-7252-1304（直接搬入時のみ）" },
+    extras: ["店頭受け渡し", "自宅とは別の場所にお届け", "店頭への直接入稿（紙原稿）"],
+    days: {
+      d1: { venue: OK("2026-12-18T12:00+09:00", "2026-12-24T12:00+09:00", "スタンダードセット・直接搬入の締切。快速本・モノクロ特快は 12/25 まで"),
+            delivery: NA("直接搬入対応イベントのため宅配搬入なし（公式）"),
+            home: CHECK("自宅納品の日付は公式に未掲載（公式は「お問合せください」）") },
+      d2: { venue: OK("2026-12-19T12:00+09:00", "2026-12-25T12:00+09:00", "スタンダードセット・直接搬入の締切。快速本・モノクロ特快は 12/26 まで"),
+            delivery: NA("直接搬入対応イベントのため宅配搬入なし（公式）"),
+            home: CHECK("自宅納品の日付は公式に未掲載（公式は「お問合せください」）") },
+      d3: { venue: OK("2026-12-22T12:00+09:00", "2026-12-26T12:00+09:00", "スタンダードセット・直接搬入の締切。快速本・モノクロ特快は 12/27 まで"),
+            delivery: NA("直接搬入対応イベントのため宅配搬入なし（公式）"),
+            home: CHECK("自宅納品の日付は公式に未掲載（公式は「お問合せください」）") },
+    },
+  },
+  {
+    id: "pentaro", name: "ペンタロー",
+    methodOfficial: { venue: "会場搬入プラン" },
+    source: "https://pentaro.jp/products/event_comiket/comiket_day1/comiket109musenpp_d1/",
+    sourceLabel: "ペンタロー C109会場搬入プラン（1日目）",
+    contact: { label: "サポートセンターに電話", tel: "05055266562", telDisp: "050-5526-6562" },
+    extras: ["バイク便（最速特急印刷便・当日/翌日納品、東京23区内）", "来店（船堀工場・事前連絡制）", "営業所止めは不可（公式明記）"],
+    days: {
+      d1: { venue: OK("2026-12-21T23:59+09:00", "2026-12-26T11:00+09:00", "会場搬入プラン（無線綴じ・PP加工あり）。締切はデータ校了できた注文が対象"),
+            delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+      d2: { venue: OK("2026-12-21T23:59+09:00", "2026-12-27T11:00+09:00", "会場搬入プラン（無線綴じ・PP加工あり）。締切はデータ校了できた注文が対象"),
+            delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+      d3: { venue: CHECK("3日目プランの日付は公式ページで確認できませんでした"), delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+    },
+  },
+  {
+    id: "bros", name: "BRO'S",
+    source: "https://www.bros-comic.co.jp/shimekiri/schedule/20261229.html",
+    sourceLabel: "BRO'S 締切ページ（1日目）",
+    contact: { label: "公式サイトで問い合わせる", url: "https://www.bros-comic.co.jp/shimekiri/schedule/20261229.html" },
+    extras: ["書店発送", "在庫預かり"],
+    days: {
+      d1: { venue: OK("2026-12-22T13:00+09:00", "2026-12-27T09:00+09:00", "オフセット主要セット・本文の締切。特急は要予約"),
+            delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+      d2: { venue: CHECK("2日目の日付は締切ページで確認できませんでした"), delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+      d3: { venue: OK("2026-12-23T13:00+09:00", "2026-12-28T09:00+09:00", "オフセット主要セット・本文の締切。特急は要予約"),
+            delivery: CHECK("公式ページに該当する記載が確認できませんでした"), home: CHECK("公式ページに該当する記載が確認できませんでした") },
+    },
+  },
+  {
+    id: "shippo", name: "ねこのしっぽ",
+    methodOfficial: { venue: "イベント搬入" },
+    source: "https://www.shippo.co.jp/neko/schedule/c109_limit.shtml",
+    sourceLabel: "ねこのしっぽ C109専用入稿〆切表",
+    contact: { label: "公式〆切表で確認・問い合わせ", url: "https://www.shippo.co.jp/neko/schedule/c109_limit.shtml" },
+    extras: ["店頭引取", "直接入稿（新丸子受付窓口）", "書店定期便納品", "預かり在庫"],
+    days: {
+      d1: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+            delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていません（この表は会場直接搬入用）"),
+            home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式）。コミケ時期合わせ分は12/26までに発送予定") },
+      d2: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+            delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていません（この表は会場直接搬入用）"),
+            home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式）。コミケ時期合わせ分は12/26までに発送予定") },
+      d3: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+            delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていません（この表は会場直接搬入用）"),
+            home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式）。コミケ時期合わせ分は12/26までに発送予定") },
+    },
+  },
+  {
+    id: "eikou", name: "栄光",
+    source: "https://www.eikou.com/order/delivery/",
+    sourceLabel: "栄光 納品と送料について",
+    contact: { label: "電話で問い合わせる", tel: "0849540124", telDisp: "084-954-0124" },
+    extras: ["書店納品（虎の穴・メロンブックス・フロマージュ）", "預かり在庫（本のみ・無料6ヶ月）"],
+    days: {
+      d1: { venue: CHECK("C109向けの日付は公式サイトに未掲載でした"), delivery: CHECK("C109向けの日付は公式サイトに未掲載でした"), home: CHECK("C109向けの日付は公式サイトに未掲載でした") },
+      d2: { venue: CHECK("C109向けの日付は公式サイトに未掲載でした"), delivery: CHECK("C109向けの日付は公式サイトに未掲載でした"), home: CHECK("C109向けの日付は公式サイトに未掲載でした") },
+      d3: { venue: CHECK("C109向けの日付は公式サイトに未掲載でした"), delivery: CHECK("C109向けの日付は公式サイトに未掲載でした"), home: CHECK("C109向けの日付は公式サイトに未掲載でした") },
+    },
+  },
+];
+
+/* ---------- 状態判定（現在日時との差で自動で変わる） ---------- */
+const WD = ["日","月","火","水","木","金","土"];
+const dtf = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+const dtfClock = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+function parts(dtfObj, dt) { return Object.fromEntries(dtfObj.formatToParts(new Date(dt)).map(x => [x.type, x.value])); }
+function fmt(dt) {
+  const p = parts(dtf, dt);
+  return `${p.month}/${p.day}（${p.weekday}）${p.hour}:${p.minute}`;
+}
+function remainText(target, now) {
+  const ms = new Date(target) - now;
+  const min = Math.floor(ms / 60000);
+  if (min < 60) return `あと ${Math.max(min,0)} 分`;
+  const h = Math.floor(min / 60);
+  if (h < 48) return `あと ${h} 時間`;
+  return `あと ${Math.ceil(ms / 86400000)} 日`;
+}
+function cellState(cell, now) {
+  if (cell.status === "na") return { key: "na" };
+  if (cell.status === "check") return { key: "check" };
+  const normal = new Date(cell.normal), final = new Date(cell.final);
+  if (now > final) return { key: "closed" };
+  if (now > normal) return { key: (final - now <= 48*3600*1000) ? "exsoon" : "express", target: cell.final };
+  return { key: (normal - now <= 48*3600*1000) ? "soon" : "open", target: cell.normal };
+}
+
+/* ---------- ガントチャート（ファーストビュー） ---------- */
+const dtfDay = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" });
+function jstDayStart(d) {
+  const p = Object.fromEntries(dtfDay.formatToParts(d).map(x => [x.type, x.value]));
+  return new Date(`${p.year}-${p.month}-${p.day}T00:00:00+09:00`);
+}
+const GANTT_END = new Date("2027-01-01T00:00:00+09:00"); // イベント最終日 12/31 の終わり
+/* バーは会社ごとに1本だけ（v4）。バーはその会社の「間に合う窓」全体を表す：
+   代表点は 通常＝最も遅い通常締切、最終＝最も遅い最終締切（方法別データの最大値）。
+   バーの色は状態色（v2 の考え方）：受付中=緑／間近=橙の実色、通常締切の位置に
+   白い区切りマーカーを置き、そこから最終までは橙斜線の延長部になる。
+   特急のみ=全体が橙斜線／終了=グレー／要確認=点線＋理由。
+   代表点以外の方法別締切は、バー上の小さなティック（刻み）として落とす。 */
+const STATE_TEXT = { open: "#2b8a3e", soon: "#e67700", express: "#d9480f", exsoon: "#c92a2a" };
+const STATE_BAR = { open: "#2f9e44", soon: "#f08c00" };
+const EXT_HATCH = "repeating-linear-gradient(45deg, #ffa94d 0 5px, #ffcf99 5px 10px)";
+function ganttRow(p, day, now, pct) {
+  const cells = METHODS.map(m => ({ m, cell: p.days[day][m.key] }));
+  const oks = cells.filter(x => x.cell.status === "ok");
+  let inner = "";
+  if (oks.length) {
+    const repNormal = new Date(Math.max(...oks.map(x => +new Date(x.cell.normal))));
+    const repFinal  = new Date(Math.max(...oks.map(x => +new Date(x.cell.final))));
+    let key;
+    if (now > repFinal) key = "closed";
+    else if (oks.some(x => now <= new Date(x.cell.normal))) key = (repNormal - now <= 48 * 3600 * 1000) ? "soon" : "open";
+    else key = (repFinal - now <= 48 * 3600 * 1000) ? "exsoon" : "express";
+    if (key === "closed") {
+      inner = `<div class="g-none g-closed">✕ 終了 → 問い合わせ</div>`;
+    } else {
+      const np = pct(repNormal), fp = pct(repFinal);
+      // 代表点と一致しない方法別締切をティックで落とす（同一位置は1本にまとめる）
+      const seen = new Set(); let ticks = "";
+      for (const x of oks) {
+        for (const [t, kind] of [[x.cell.normal, "通常"], [x.cell.final, "最終"]]) {
+          const d = new Date(t);
+          if (+d === +repNormal || +d === +repFinal) continue;
+          const pos = pct(d).toFixed(2);
+          if (seen.has(pos)) continue;
+          seen.add(pos);
+          ticks += `<span class="g-mtick" style="left:${pos}%" title="${x.m.label} ${kind} ${fmt(t)}"></span>`;
+        }
+      }
+      const dl = parts(dtf, repFinal);
+      const dlLabel = `<span class="g-dl" style="left:${fp}%;color:${STATE_TEXT[key]}">${Number(dl.month)}/${Number(dl.day)}</span>`;
+      if (key === "open" || key === "soon") {
+        const cls = key === "soon" ? " g-soon" : "";
+        inner = `<div class="g-bar${cls}" style="left:0;width:${np}%;background-color:${STATE_BAR[key]}"></div>` +
+                `<div class="g-bar" style="left:${np}%;width:${Math.max(fp - np, 0)}%;background-image:${EXT_HATCH}"></div>` +
+                `<span class="g-sep" style="left:${np}%"></span>` + ticks + dlLabel;
+      } else {
+        const cls = key === "exsoon" ? " g-exsoon" : "";
+        inner = `<div class="g-bar${cls}" style="left:0;width:${fp}%;background-image:${EXT_HATCH}"></div>` + ticks + dlLabel;
+      }
+    }
+  } else {
+    const chk = cells.find(x => x.cell.status === "check");
+    inner = chk
+      ? `<div class="g-check">？ ${chk.cell.note || "要確認"}</div>`
+      : `<div class="g-none">― 非対応</div>`;
+  }
+  return `<div class="g-row" data-target="card-${p.id}"><div class="g-lab">${p.name}</div><div class="g-track"><div class="g-lane">${inner}</div></div></div>`;
+}
+function renderGantt(now) {
+  const start = jstDayStart(now);
+  const span = GANTT_END - start;
+  const pct = (t) => Math.max(0, Math.min(1, (new Date(t) - start) / span)) * 100;
+  const leftCalc = (f) => `calc(88px + (100% - 88px) * ${f})`;
+
+  // 横軸の目盛り（開始日・7日ごと・最終日）
+  const ticks = [];
+  for (let d = new Date(start); d < GANTT_END; d = new Date(d.getTime() + 7 * 86400000)) ticks.push(new Date(d));
+  ticks.push(new Date(GANTT_END.getTime() - 86400000));
+  document.getElementById("gAxis").innerHTML = ticks.map(t => {
+    const pp = parts(dtf, t);
+    return `<span class="g-tick" style="left:${pct(t)}%">${Number(pp.month)}/${Number(pp.day)}</span>`;
+  }).join("");
+
+  // 行は印刷所ごとに1行・バー1本（会社名は1回だけ）
+  const rows = PRINTERS.map(p => ganttRow(p, currentDay, now, pct));
+  const nowFrac = (now - start) / span;
+  document.getElementById("gBody").innerHTML =
+    rows.join("") + `<div class="g-now" style="left:${leftCalc(nowFrac)}"></div>`;
+  document.querySelectorAll(".g-row").forEach(r => r.addEventListener("click", () => {
+    const el = document.getElementById(r.dataset.target);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }));
+}
+
+/* ---------- 描画 ---------- */
+const params = new URLSearchParams(location.search);
+function getNow() {
+  const sim = params.get("now"); // 時刻シミュレーション（例 ?now=2026-12-25T10:00+09:00）
+  return sim ? new Date(sim.replace(/ /g, "+")) : new Date();
+}
+let currentDay = "d1";
+let sortByFinal = false;
+
+function contactHref(p) {
+  return p.contact.tel ? `tel:${p.contact.tel}` : p.contact.url;
+}
+function renderRow(p, m, cell, now) {
+  const st = cellState(cell, now);
+  let inner = "";
+  if (st.key === "open" || st.key === "soon") {
+    inner = `<div class="big">${st.key === "soon" ? "⚠ 締切間近・受付中" : "● 受付中"}</div>
+      <div class="remain">${remainText(cell.normal, now)}</div>
+      <div class="dates">通常：${fmt(cell.normal)} まで<br>最終（特急）：${fmt(cell.final)} まで</div>`;
+  } else if (st.key === "express" || st.key === "exsoon") {
+    inner = `<div class="big">▲ 通常は終了・特急のみ受付中</div>
+      <div class="remain">${remainText(cell.final, now)}</div>
+      <div class="dates">最終（特急）：${fmt(cell.final)} まで</div>`;
+  } else if (st.key === "closed") {
+    inner = `<div class="big">✕ 受付終了</div>
+      <div class="dates">過ぎたら問い合わせください</div>
+      <a class="cta" href="${contactHref(p)}">${p.contact.label}</a>`;
+  } else if (st.key === "check") {
+    inner = `<div class="big">？ 要確認</div>
+      <a class="cta" href="${p.source}">公式ページで確認する</a>`;
+  } else {
+    inner = `<div class="big">― この搬入方法はなし</div>`;
+  }
+  const note = cell.note ? `<div class="note">${cell.note}</div>` : "";
+  const off = (p.methodOfficial && p.methodOfficial[m.key]) || m.official;
+  return `<div class="row st-${st.key === "exsoon" ? "exsoon" : st.key}"><div class="m">${m.label}<span class="m-off">公式では「${off}」</span></div>${inner}${note}</div>`;
+}
+function earliestFinal(p, day, now) {
+  let best = null;
+  for (const m of METHODS) {
+    const c = p.days[day][m.key];
+    if (c.status === "ok") { const f = new Date(c.final); if (!best || f < best) best = f; }
+  }
+  return best;
+}
+function render() {
+  const now = getNow();
+  const cp = parts(dtfClock, now);
+  document.getElementById("clock").textContent =
+    `${cp.year}/${cp.month}/${cp.day}（${cp.weekday}）${cp.hour}:${cp.minute}` +
+    (params.get("now") ? "（シミュレーション時刻）" : "");
+
+  const daysEl = document.getElementById("days");
+  daysEl.innerHTML = DAYS.map(d =>
+    `<button data-day="${d.key}" class="${d.key === currentDay ? "on" : ""}">${d.label}<span class="d">${d.date}</span></button>`).join("");
+  daysEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { currentDay = b.dataset.day; render(); }));
+
+  let list = [...PRINTERS];
+  if (sortByFinal) {
+    list.sort((a, b) => {
+      const fa = earliestFinal(a, currentDay), fb = earliestFinal(b, currentDay);
+      if (!fa && !fb) return 0; if (!fa) return 1; if (!fb) return -1; return fa - fb;
+    });
+  }
+  document.getElementById("sortBtn").classList.toggle("on", sortByFinal);
+
+  let aliveCount = 0;
+  document.getElementById("grid").innerHTML = list.map(p => {
+    const rows = METHODS.map(m => renderRow(p, m, p.days[currentDay][m.key], now)).join("");
+    const alive = METHODS.some(m => ["open","soon","express","exsoon"].includes(cellState(p.days[currentDay][m.key], now).key));
+    if (alive) aliveCount++;
+    const tel = p.contact.tel ? `<div class="tel">問い合わせ：<a href="tel:${p.contact.tel}">${p.contact.telDisp}</a></div>` : "";
+    const extras = (p.extras && p.extras.length)
+      ? `<div class="extras"><div class="extras-h">その他の受け取り方・届け方</div><ul>${p.extras.map(x => `<li>${x}</li>`).join("")}</ul><div class="extras-note">公式に締切日付は公表されていないため、上の締切・ガントには含めていません。締切は要問合せです。</div></div>`
+      : "";
+    return `<section class="card" id="card-${p.id}"><h2>${p.name}<a href="${p.source}">公式ページ</a></h2>${tel}${rows}${extras}</section>`;
+  }).join("");
+
+  const dayLabel = DAYS.find(d => d.key === currentDay);
+  document.getElementById("summary").innerHTML =
+    `${dayLabel.label}（${dayLabel.date}）参加なら、いま間に合う印刷所は <b>${aliveCount} 社</b> です`;
+
+  document.getElementById("sources").innerHTML = PRINTERS.map(p =>
+    `<li>${p.name}：<a href="${p.source}">${p.sourceLabel}</a></li>`).join("");
+
+  renderGantt(now);
+}
+document.getElementById("sortBtn").addEventListener("click", () => { sortByFinal = !sortByFinal; render(); });
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>
