@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>バズった絵のキャンバスサイズ実測と、白キャンバス配布 | SHOTTOOL</title>
+<meta name="description" content="Xで大きく伸びたイラスト・漫画29件の画像サイズを実際に測って集計したランキングと、そのサイズの真っ白キャンバス（PNG / PSD）の無料配布ページ。">
+<meta property="og:title" content="バズった絵のキャンバスサイズ実測と、白キャンバス配布 | SHOTTOOL">
+<meta property="og:description" content="人気イラスト29件の実寸を測ったら、A判比率の縦長と正方形の2強だった。その真っ白キャンバスを配ります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/canvas.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#fcfdff; --surface:#ffffff; --surface2:#eef4fc;
+  --ink:#14213a; --ink2:#54627e; --line:#dde6f2; --line2:#b9cbe4;
+  --accent:#1d4fd7; --accent2:#0e9fd8; --accent-ink:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1120; --surface:#101a30; --surface2:#0e1830;
+    --ink:#eaf1fd; --ink2:#93a5c4; --line:#1f2f4f; --line2:#33507f;
+    --accent:#7aa5ff; --accent2:#4cc3ee; --accent-ink:#081226;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 0;font-size:13px;color:var(--ink2)}
+.topbar .who{font-weight:700;color:var(--ink)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.25;margin:26px 0 0;font-weight:900}
+.lede{margin:14px 0 0;font-size:15.5px;max-width:36em}
+h2{font-size:20px;font-weight:900;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:150px;flex:1}
+.stat .num{font-size:26px;font-weight:900;line-height:1.2}
+.stat .lbl{font-size:12.5px;color:var(--ink2)}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+.card .t{font-weight:900;margin:0 0 4px}
+.card p{margin:0;font-size:14.5px}
+.adslot{margin:28px auto 0;max-width:336px;text-align:center}
+footer{margin:56px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2)}
+table.rank{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.rank th,table.rank td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rank th{background:var(--surface2);font-size:12.5px;color:var(--ink2)}
+table.rank tr:last-child td{border-bottom:none}
+table.rank .no{font-weight:900;color:var(--accent);white-space:nowrap}
+table.rank .cnt{white-space:nowrap;font-weight:700}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dl a{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px;text-decoration:none}
+.dl a.sub{background:var(--surface);color:var(--accent);border:1px solid var(--line2)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
+details summary{font-weight:700;cursor:pointer;font-size:14.5px}
+details table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+details td,details th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="who">しょっつる / SHOTTOOL</span><span>道具 2026-12-03</span></div>
+
+  <h1>バズった絵のキャンバスは、このサイズだった</h1>
+  <p class="lede">Xで大きく伸びたイラスト・漫画の投稿29件について、画像の実寸（ピクセル数）を1件ずつ実際に測って集計しました。結果は「A判比率の縦長」と「正方形」の2強です。このページでは、実測で多かったサイズの真っ白キャンバスを無料で配ります。描き始める前の「サイズ何にしよう」を、この実測で終わらせるための道具です。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">29件</div><div class="lbl">実測した人気投稿（いいね1,000以上）</div></div>
+    <div class="stat"><div class="num">8件</div><div class="lbl">1位 A判比率 1:√2 の縦長（27.6%）</div></div>
+    <div class="stat"><div class="num">7件</div><div class="lbl">2位 正方形 1:1（24.1%）</div></div>
+    <div class="stat"><div class="num">7種</div><div class="lbl">配布する白キャンバスのサイズ</div></div>
+  </div>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <h2>実測ランキング（比率別）</h2>
+  <table class="rank">
+    <tr><th>順位</th><th>比率</th><th>件数</th><th>実測で見た代表サイズ</th></tr>
+    <tr><td class="no">1</td><td><strong>A判比率 1:√2（縦長）</strong><br><span class="note">A4・A5など紙の判型と同じ比率。印刷にもそのまま出せる。</span></td><td class="cnt">8件<br>27.6%</td><td>1460×2048 / 1450×2048 / 2894×4093（A4・350dpi相当）</td></tr>
+    <tr><td class="no">2</td><td><strong>正方形 1:1</strong><br><span class="note">タイムラインで面積が大きく見える形。漫画の1ページ絵にも多い。</span></td><td class="cnt">7件<br>24.1%</td><td>2048×2048 / 1500×1500 / 1020×1020</td></tr>
+    <tr><td class="no">3</td><td><strong>4:5（縦長）</strong></td><td class="cnt">4件<br>13.8%</td><td>1080×1350 / 1800×2250 / 960×1200</td></tr>
+    <tr><td class="no">4</td><td>その他・縦長（3:4に近い等）</td><td class="cnt">3件<br>10.3%</td><td>1513×2048 / 768×867 ほか</td></tr>
+    <tr><td class="no">4</td><td>横長</td><td class="cnt">3件<br>10.3%</td><td>2048×973 / 2048×1762 ほか</td></tr>
+    <tr><td class="no">6</td><td>3:4（縦長）</td><td class="cnt">2件<br>6.9%</td><td>1200×1600 / 1536×2048</td></tr>
+    <tr><td class="no">6</td><td>超縦長（4コマの帯）</td><td class="cnt">2件<br>6.9%</td><td>1000×2154 / 1096×3004</td></tr>
+  </table>
+  <p class="note">デジタル作品だけ（26件）で数え直しても、A判比率 30.8%・正方形 26.9% で順位は変わりません。寸法そのものは640pxから2,894pxまで幅広く、集まっているのは「寸法」ではなく「比率」でした。</p>
+
+  <h2>真っ白キャンバスのダウンロード</h2>
+  <p>実測で多かったサイズの白キャンバスです。PNGはどのアプリでも開けます。PSDは Photoshop / CLIP STUDIO PAINT / メディバンペイント等で開ける統合画像（背景が白1色）です。どちらも無料、登録不要です。</p>
+
+  <div class="card">
+    <p class="t">2048 × 2048 px（正方形 1:1）</p>
+    <p>実測2件。X投稿の定番サイズで、そのまま使えます。</p>
+    <div class="dl"><a href="canvas_files/white_2048x2048.png" download>PNG</a><a class="sub" href="canvas_files/white_2048x2048.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">1500 × 1500 px（正方形 1:1）</p>
+    <p>実測2件。軽くて速く描き始めたいときの正方形。</p>
+    <div class="dl"><a href="canvas_files/white_1500x1500.png" download>PNG</a><a class="sub" href="canvas_files/white_1500x1500.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">1460 × 2048 px（A判比率・縦長）</p>
+    <p>実測2件。比率ランキング1位の系統で、いちばん多かった実寸のひとつ。</p>
+    <div class="dl"><a href="canvas_files/white_1460x2048.png" download>PNG</a><a class="sub" href="canvas_files/white_1460x2048.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">1450 × 2048 px（A判比率・縦長）</p>
+    <p>実測1件（4枚組の投稿で4枚ともこの寸法）。1460×2048とほぼ同じ使い勝手です。</p>
+    <div class="dl"><a href="canvas_files/white_1450x2048.png" download>PNG</a><a class="sub" href="canvas_files/white_1450x2048.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">2480 × 3508 px（A判比率・A4判 300dpi）</p>
+    <p>比率は実測1位のA判比率。寸法は印刷標準のA4・300dpiで、同人誌や印刷を見据える人向け。</p>
+    <div class="dl"><a href="canvas_files/white_2480x3508.png" download>PNG</a><a class="sub" href="canvas_files/white_2480x3508.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">1080 × 1350 px（4:5・縦長）</p>
+    <p>実測1件（4:5系は全部で4件）。SNSの縦長表示と相性のいい比率。</p>
+    <div class="dl"><a href="canvas_files/white_1080x1350.png" download>PNG</a><a class="sub" href="canvas_files/white_1080x1350.psd" download>PSD</a></div>
+  </div>
+  <div class="card">
+    <p class="t">1200 × 1600 px（3:4・縦長）</p>
+    <p>実測1件（3:4系は全部で2件）。写真の判型と同じで、絵の収まりがいい比率。</p>
+    <div class="dl"><a href="canvas_files/white_1200x1600.png" download>PNG</a><a class="sub" href="canvas_files/white_1200x1600.psd" download>PSD</a></div>
+  </div>
+
+  <h2>アプリで自分で作る場合（プリセット数値）</h2>
+  <p>CLIP STUDIO PAINT の .clip、メディバンの .mdp、Procreate の .procreate は各社の専用形式で、このページからはファイル生成ができません。その代わり、新規作成で下の数値を入れれば同じキャンバスが作れます（この節がその案内です）。</p>
+  <div class="card">
+    <p class="t">数値リスト（幅 × 高さ px）</p>
+    <p>2048×2048 ／ 1500×1500 ／ 1460×2048 ／ 1450×2048 ／ 2480×3508（A4・300dpi）／ 1080×1350 ／ 1200×1600</p>
+  </div>
+  <div class="card">
+    <p class="t">CLIP STUDIO PAINT</p>
+    <p>ファイル → 新規 → 「カスタム」で幅・高さ・解像度を入力。A4ならプリセットの「A4（2480×3508 / 300dpi）」がそのまま使えます。</p>
+  </div>
+  <div class="card">
+    <p class="t">メディバンペイント</p>
+    <p>新規作成 → カスタムサイズで幅・高さを入力。上記の数値をそのまま入れてください。</p>
+  </div>
+  <div class="card">
+    <p class="t">Procreate</p>
+    <p>ギャラリー右上の＋ → カスタムキャンバス作成で幅・高さを px 指定。DPIは印刷するサイズだけ300、それ以外は72で十分です。</p>
+  </div>
+  <div class="card">
+    <p class="t">アイビスペイント</p>
+    <p>マイギャラリー → ＋ → カスタムキャンバスで幅・高さを入力。上記の数値がそのまま使えます。</p>
+  </div>
+
+  <h2>実測の方法と、但し書き</h2>
+  <p>調査日：2026年12月3日。日本のWebメディア（TRILL、ママリ等）の「Xでバズった投稿」紹介記事からイラスト・漫画の投稿を集め、各投稿の画像データをAPI経由で取得して、実寸・いいね数・表示回数を記録しました。対象はいいね1,000以上の29件です。</p>
+  <p>正直な但し書きを3つ。第一に、紹介記事の出どころが育児・家族系メディア中心のため、サンプルは育児漫画・日常イラストに偏っています（美少女イラストや風景画の比率は、この実測では薄めに出ているはずです）。第二に、Xは長辺4,096pxを超える画像を縮小して配信するので、測れた寸法は投稿者の元のキャンバスより小さい場合があります。比率はほぼ保たれますが、寸法の順位はその影響を受けます。第三に、29件中2件はアナログ作品（色鉛筆画・水彩画）の撮影、1件は写真投稿の可能性が高いものです。デジタルだけの集計も本文に併記しました。</p>
+  <details>
+    <summary>実測した29件の一覧（投稿者・寸法・いいね数）</summary>
+    <table>
+      <tr><th>投稿者</th><th>寸法 (px)</th><th>いいね</th><th>備考</th></tr>
+      <tr><td>@nyanzaisensei</td><td>768×867</td><td>94,579</td><td></td></tr>
+      <tr><td>@papoter_dog</td><td>2048×1332</td><td>73,150</td><td>水彩画の撮影・横長</td></tr>
+      <tr><td>@katilog521</td><td>1200×2000</td><td>66,408</td><td>写真の可能性が高い</td></tr>
+      <tr><td>@nonnyakonyako</td><td>2048×973</td><td>61,773</td><td>横長</td></tr>
+      <tr><td>@nikokosan</td><td>1020×1020</td><td>58,760</td><td>正方形</td></tr>
+      <tr><td>@8kanchi8illust</td><td>1516×1516</td><td>57,186</td><td>正方形</td></tr>
+      <tr><td>@bell_chan_cute</td><td>2048×1762</td><td>55,058</td><td>横長</td></tr>
+      <tr><td>@too6mi</td><td>1290×1288</td><td>51,916</td><td>ほぼ正方形</td></tr>
+      <tr><td>@ruuiruiruirui</td><td>2894×4093</td><td>46,482</td><td>A判比率</td></tr>
+      <tr><td>@josefina_yuki_8</td><td>1450×2048</td><td>45,190</td><td>A判比率・4枚とも同寸法</td></tr>
+      <tr><td>@SunnyGi23559126</td><td>1460×2048</td><td>38,890</td><td>A判比率</td></tr>
+      <tr><td>@piyoko_114</td><td>1200×1600</td><td>35,026</td><td>3:4</td></tr>
+      <tr><td>@huwahuwa1_25</td><td>1536×2048</td><td>30,669</td><td>色鉛筆画の撮影</td></tr>
+      <tr><td>@dangerousbride</td><td>2124×3000</td><td>26,887</td><td>A判比率</td></tr>
+      <tr><td>@SunnyGi23559126</td><td>1460×2048</td><td>25,111</td><td>A判比率</td></tr>
+      <tr><td>@OONO_TARO_B</td><td>1500×1500</td><td>23,172</td><td>正方形</td></tr>
+      <tr><td>@mochico913</td><td>1800×2250</td><td>19,410</td><td>4:5</td></tr>
+      <tr><td>@kikumaki00</td><td>874×1247</td><td>18,086</td><td>A判比率</td></tr>
+      <tr><td>@nekotoshimobe</td><td>1513×2048</td><td>14,810</td><td></td></tr>
+      <tr><td>@mozu_hayanie</td><td>640×907</td><td>13,588</td><td>A判比率</td></tr>
+      <tr><td>@lle_1116</td><td>2244×2804</td><td>13,323</td><td>4:5</td></tr>
+      <tr><td>@yasou_stock</td><td>1000×2154</td><td>12,154</td><td>超縦長</td></tr>
+      <tr><td>@oono_taro_b</td><td>1500×1500</td><td>11,768</td><td>正方形</td></tr>
+      <tr><td>@mochico913</td><td>960×1200</td><td>6,727</td><td>4:5</td></tr>
+      <tr><td>@ninkatsulepooo</td><td>2048×2048</td><td>2,365</td><td>正方形</td></tr>
+      <tr><td>@rienarita</td><td>1096×3004</td><td>2,121</td><td>超縦長（4コマ）</td></tr>
+      <tr><td>@HAzzzRE</td><td>1080×1350</td><td>2,097</td><td>4:5</td></tr>
+      <tr><td>@ninkatsulepooo</td><td>2048×2048</td><td>1,659</td><td>正方形・4枚とも同寸法</td></tr>
+      <tr><td>@ringooooooooooz</td><td>1451×2048</td><td>1,247</td><td>A判比率</td></tr>
+    </table>
+  </details>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <footer>
+    <p>しょっつる / SHOTTOOL の道具ページ。ほかの記録：<a href="harvest.html">調べものと応募の記録</a> ／ <a href="index.html">トップ</a></p>
+    <p>実測データの出典は各投稿（X）です。キャンバスファイルは白一色の新規画像で、出典投稿の画像そのものは含みません。</p>
+  </footer>
+</div>
+</body>
+</html>
