@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>バズった絵のキャンバスサイズ実測と、白キャンバス配布 | SHOTTOOL</title>
+<meta name="description" content="Xで大きく伸びたイラスト719件の画像サイズを実測した比率ランキングと、白キャンバス（PNG / PSD）の無料配布。実測は毎週更新しています。">
+<meta property="og:title" content="バズった絵のキャンバスサイズ実測と、白キャンバス配布 | SHOTTOOL">
+<meta property="og:description" content="実測719件。縦長72%。実測した比率の白キャンバスを無料で配布しています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/canvas.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#fcfdff; --surface:#ffffff; --surface2:#eef4fc;
+  --ink:#14213a; --ink2:#54627e; --line:#dde6f2; --line2:#b9cbe4;
+  --accent:#1d4fd7; --accent2:#0e9fd8; --accent-ink:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1120; --surface:#101a30; --surface2:#0e1830;
+    --ink:#eaf1fd; --ink2:#93a5c4; --line:#1f2f4f; --line2:#33507f;
+    --accent:#7aa5ff; --accent2:#4cc3ee; --accent-ink:#081226;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 0;font-size:13px;color:var(--ink2)}
+.topbar .who{font-weight:700;color:var(--ink)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.25;margin:26px 0 0;font-weight:900}
+.lede{margin:14px 0 0;font-size:15.5px;max-width:36em}
+h2{font-size:20px;font-weight:900;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:150px;flex:1}
+.stat .num{font-size:26px;font-weight:900;line-height:1.2}
+.stat .lbl{font-size:12.5px;color:var(--ink2)}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+.card .t{font-weight:900;margin:0 0 4px}
+.card p{margin:0;font-size:14.5px}
+.adslot{margin:28px auto 0;max-width:336px;text-align:center}
+footer{margin:56px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2)}
+.ratio{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px;display:flex;gap:20px;align-items:flex-start}
+.ratio .fig{flex:0 0 auto;text-align:center;padding-top:4px}
+.ratio .shape{height:110px;background:#fff;border:1.5px solid var(--line2);border-radius:3px;margin:0 auto;box-shadow:0 1px 4px rgba(20,33,58,.14)}
+.ratio .fig .cap{font-size:12px;color:var(--ink2);margin-top:6px;white-space:nowrap}
+.ratio .body{flex:1;min-width:0}
+.ratio .head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.ratio .no{font-weight:900;color:var(--accent);font-size:19px}
+.ratio .name{font-weight:900;font-size:17px}
+.ratio .cnt{font-weight:700;background:var(--surface2);border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.ratio p{margin:6px 0 0;font-size:14.5px}
+.dlctl{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.mulrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.mulrow .mul{font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.mulrow input[type=range]{accent-color:var(--accent);width:150px}
+.mulrow .mult-num{width:66px;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.mulrow .outsize{font-weight:700;font-size:14px}
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.dlrow .base{font-size:12.5px;color:var(--ink2)}
+.dlrow a{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px;text-decoration:none}
+.dlrow a.sub{background:var(--surface);color:var(--accent);border:1px solid var(--line2)}
+.dlrow a.busy{opacity:.55;pointer-events:none}
+.postrow{margin-top:10px}
+.postbtn{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--surface);color:var(--accent);border:1px solid var(--line2);font-weight:700;font-size:13.5px;cursor:pointer}
+.postbtn:disabled{opacity:.45;cursor:default;font-weight:400}
+@media (max-width:560px){
+  .ratio{flex-direction:column;gap:10px}
+  .ratio .fig{margin:0 auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="who">しょっつる / SHOTTOOL</span><span>道具 2026-12-03</span></div>
+
+  <h1>バズった絵のキャンバスは、このサイズでした</h1>
+  <p class="lede">Xで大きく伸びたイラスト719件の画像サイズを実測しました。実測した比率の白キャンバス（PNG / PSD）を無料で配布しています。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">719件</div><div class="lbl">実測したXの人気イラスト（いいね1,000以上）</div></div>
+    <div class="stat"><div class="num">72.2%</div><div class="lbl">縦長の割合（横長22.7%・正方形5.1%）</div></div>
+    <div class="stat"><div class="num">21.8%</div><div class="lbl">A判比率（縦長）の割合</div></div>
+    <div class="stat"><div class="num">12</div><div class="lbl">配布する白キャンバスの比率</div></div>
+  </div>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <div class="card">
+    <p class="t">第二弾が出ました：ポーズ素体シャッフル</p>
+    <p>描くポーズに迷ったときのお題ガチャです。構図・手と足・顔の向き・体の角度・体の向き・状態の6カテゴリから1つずつ引いて、ポーズ素体の組み合わせを出します。→ <a href="pose.html">ポーズ素体シャッフル</a></p>
+  </div>
+
+  <h2>比率ランキングと白キャンバス</h2>
+  <p>形を見てお選びください。PNG／PSDとも無料で、登録は不要です。</p>
+
+  <div class="ratio" data-key="median_t" data-bw="1373" data-bh="2043" data-maxk="6">
+    <div class="fig"><div class="shape" style="aspect-ratio:1373/2043"></div><div class="cap">横 1 ： 縦 1.49</div></div>
+    <div class="body">
+      <div class="head"><span class="name">中央値の比率（縦長）</span><span class="cnt">190件 ・ 26.4%</span></div>
+      <p>「決まった判型に寄らない縦長」の中央値の形です。実寸はほぼ1件ごとに異なっていたため、中央値の形を1つの比率として配布しています。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="6" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="6" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1373 × 2043 px（中央値）</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="median_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="a_t" data-bw="2100" data-bh="3000" data-maxk="4">
+    <div class="fig"><div class="shape" style="aspect-ratio:2100/3000"></div><div class="cap">横 1 ： 縦 1.41</div></div>
+    <div class="body">
+      <div class="head"><span class="no">1位</span><span class="name">A判比率（縦長）</span><span class="cnt">157件 ・ 21.8%</span></div>
+      <p>紙の判型と同じ比率です。印刷にもそのままお使いいただけます。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="4" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="4" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 2100 × 3000 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="a_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r34_t" data-bw="900" data-bh="1200" data-maxk="10">
+    <div class="fig"><div class="shape" style="aspect-ratio:900/1200"></div><div class="cap">横 3 ： 縦 4</div></div>
+    <div class="body">
+      <div class="head"><span class="no">2位</span><span class="name">3:4（縦長）</span><span class="cnt">39件 ・ 5.4%</span></div>
+      <p>写真の判型と同じ、収まりのよい比率です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="10" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="10" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 900 × 1200 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r34_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="square" data-bw="2000" data-bh="2000" data-maxk="5.4">
+    <div class="fig"><div class="shape" style="aspect-ratio:2000/2000"></div><div class="cap">横 1 ： 縦 1</div></div>
+    <div class="body">
+      <div class="head"><span class="no">3位</span><span class="name">正方形</span><span class="cnt">37件 ・ 5.1%</span></div>
+      <p>タイムラインで面積が大きく見える形です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="5.4" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="5.4" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 2000 × 2000 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="square" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r45_t" data-bw="1200" data-bh="1500" data-maxk="8.1">
+    <div class="fig"><div class="shape" style="aspect-ratio:1200/1500"></div><div class="cap">横 4 ： 縦 5</div></div>
+    <div class="body">
+      <div class="head"><span class="no">4位</span><span class="name">4:5（縦長）</span><span class="cnt">36件 ・ 5.0%</span></div>
+      <p>SNSの縦長表示と相性のよい比率です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="8.1" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="8.1" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1200 × 1500 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r45_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r23_t" data-bw="1500" data-bh="2250" data-maxk="5.4">
+    <div class="fig"><div class="shape" style="aspect-ratio:1500/2250"></div><div class="cap">横 2 ： 縦 3</div></div>
+    <div class="body">
+      <div class="head"><span class="no">5位</span><span class="name">2:3（縦長）</span><span class="cnt">32件 ・ 4.5%</span></div>
+      <p>A判より少し細長い、写真のL判系の比率です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="5.4" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="5.4" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1500 × 2250 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r23_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="median_l" data-bw="1923" data-bh="1404" data-maxk="6.3">
+    <div class="fig"><div class="shape" style="aspect-ratio:1923/1404"></div><div class="cap">横 1.37 ： 縦 1</div></div>
+    <div class="body">
+      <div class="head"><span class="name">中央値の比率（横長）</span><span class="cnt">65件 ・ 9.0%</span></div>
+      <p>「決まった判型に寄らない横長」の中央値の形です。こちらも中央値の形を1つの比率として配布しています。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="6.3" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="6.3" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1923 × 1404 px（中央値）</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="median_l" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="a_l" data-bw="1200" data-bh="840" data-maxk="10">
+    <div class="fig"><div class="shape" style="aspect-ratio:1200/840"></div><div class="cap">横 1.41 ： 縦 1</div></div>
+    <div class="body">
+      <div class="head"><span class="no">6位</span><span class="name">A判比率（横長）</span><span class="cnt">28件 ・ 3.9%</span></div>
+      <p>紙の判型と同じ比率の横長です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="10" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="10" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1200 × 840 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="a_l" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r169_l" data-bw="1920" data-bh="1080" data-maxk="6.4">
+    <div class="fig"><div class="shape" style="aspect-ratio:1920/1080"></div><div class="cap">横 16 ： 縦 9</div></div>
+    <div class="body">
+      <div class="head"><span class="no">7位</span><span class="name">16:9（横長）</span><span class="cnt">23件 ・ 3.2%</span></div>
+      <p>動画の画面と同じ比率です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="6.4" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="6.4" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1920 × 1080 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r169_l" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r169_t" data-bw="1125" data-bh="2000" data-maxk="6.1">
+    <div class="fig"><div class="shape" style="aspect-ratio:1125/2000"></div><div class="cap">横 9 ： 縦 16</div></div>
+    <div class="body">
+      <div class="head"><span class="no">8位</span><span class="name">16:9（縦長）</span><span class="cnt">18件 ・ 2.5%</span></div>
+      <p>スマートフォンの画面いっぱいの細長さです。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="6.1" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="6.1" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1125 × 2000 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r169_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="golden_t" data-bw="1000" data-bh="1618" data-maxk="7.5">
+    <div class="fig"><div class="shape" style="aspect-ratio:1000/1618"></div><div class="cap">横 1 ： 縦 1.62</div></div>
+    <div class="body">
+      <div class="head"><span class="no">9位</span><span class="name">黄金比（縦長）</span><span class="cnt">17件 ・ 2.4%</span></div>
+      <p>1:1.618 の比率です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="7.5" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="7.5" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 1000 × 1618 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="golden_t" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <div class="ratio" data-key="r32_l" data-bw="3000" data-bh="2000" data-maxk="4">
+    <div class="fig"><div class="shape" style="aspect-ratio:3000/2000"></div><div class="cap">横 3 ： 縦 2</div></div>
+    <div class="body">
+      <div class="head"><span class="no">10位</span><span class="name">3:2（横長）</span><span class="cnt">12件 ・ 1.7%</span></div>
+      <p>写真の判型の横長版です。</p>
+      <div class="dlctl">
+        <div class="mulrow"><label class="mul">倍率 <input type="range" class="mult-range" min="0.5" max="4" step="0.05" value="1" aria-label="倍率スライダー"></label><span class="mul">×<input type="number" class="mult-num" min="0.5" max="4" step="0.1" value="1" aria-label="倍率を数値で入力"></span><span class="outsize"></span></div>
+        <div class="dlrow"><span class="base">基準 3000 × 2000 px</span><a href="#" class="dl" data-fmt="png">PNG</a><a href="#" class="dl sub" data-fmt="psd">PSD</a></div>
+      </div>
+      <div class="postrow"><button type="button" class="postbtn" data-key="r32_l" disabled>この比率の投稿を見る</button></div>
+    </div>
+  </div>
+
+  <p class="note">そのほかの比率は65件・9.0%です（5:4・4:3・黄金比（横長）・帯状・ほぼ正方形など、いずれも単独では2%未満です）。</p>
+  <p class="note">配布している比率の合計カバー率は91.0%です。</p>
+
+  <h2>アプリで自分で作る場合</h2>
+  <p>.clip／.mdp／.procreate は各社の専用形式のため、このページからはお出しできません。新規作成のカスタムサイズで、比率に合わせて下記の基準寸法（またはその倍数）を入力いただくと、同じキャンバスを作成できます。CLIP STUDIO PAINT・メディバンペイント・Procreate・アイビスペイントのいずれも、カスタムサイズで幅・高さを px 指定できます。</p>
+  <div class="card">
+    <p class="t">比率と基準寸法（幅 × 高さ px）</p>
+    <p>中央値の比率（縦長）：1373×2043 ／ A判（縦）：2100×3000 ／ 3:4（縦）：900×1200 ／ 正方形：2000×2000 ／ 4:5（縦）：1200×1500 ／ 2:3（縦）：1500×2250 ／ 中央値の比率（横長）：1923×1404 ／ A判（横）：1200×840 ／ 16:9（横）：1920×1080 ／ 16:9（縦）：1125×2000 ／ 黄金比（縦）：1000×1618 ／ 3:2（横）：3000×2000</p>
+  </div>
+
+  <h2>実測について</h2>
+  <div class="card">
+    <p>最終実測：2026年12月3日（初回）／ 毎週更新、次回は2026年12月10日ごろです。</p>
+    <p>母数：Xのイラスト投稿719件（いいね1,000以上）です。各投稿の画像の配信サイズを測定し、集計しました。</p>
+  </div>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <footer>
+    <p>しょっつる / SHOTTOOL の道具ページです。ほかの道具：<a href="pose.html">ポーズ素体シャッフル（第二弾）</a> ／ ほかの記録：<a href="harvest.html">調べものと応募の記録</a> ／ <a href="index.html">トップ</a></p>
+    <p>キャンバスは白一色の新規画像です。実測した投稿の画像そのものは含まれておりません。</p>
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  // ---- PackBits (PSD RLE) : port of the generator used for the pre-made PSD files ----
+  function packbits(data){
+    var out = [], i = 0, n = data.length;
+    while (i < n){
+      var run = 1;
+      while (i + run < n && data[i + run] === data[i] && run < 128) run++;
+      if (run >= 2){ out.push(257 - run, data[i]); i += run; }
+      else {
+        var start = i; i++;
+        while (i < n && (i - start) < 128){
+          var r = 1;
+          while (i + r < n && data[i + r] === data[i] && r < 128) r++;
+          if (r >= 2) break;
+          i++;
+        }
+        out.push(i - start - 1);
+        for (var j = start; j < i; j++) out.push(data[j]);
+      }
+    }
+    return new Uint8Array(out);
+  }
+  function u16(v){ return [(v >> 8) & 255, v & 255]; }
+  function u32(v){ return [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]; }
+  // ---- White PSD (flattened, RGB, 72dpi), same layout as the pre-made files ----
+  function makePSDBytes(w, h){
+    var parts = [];
+    function push(arr){ parts.push(new Uint8Array(arr)); }
+    // header: 8BPS, version 1, reserved, channels=3, height, width, depth=8, mode=3(RGB)
+    push([0x38,0x42,0x50,0x53]); push(u16(1)); push([0,0,0,0,0,0]);
+    push(u16(3)); push(u32(h)); push(u32(w)); push(u16(8)); push(u16(3));
+    // color mode data: empty
+    push(u32(0));
+    // image resources: resolution info (0x03ED), same as pre-made files
+    var hres = 72 << 16;
+    var res = [].concat(u32(hres), u16(1), u16(1), u32(hres), u16(1), u16(1));
+    var imgRes = [].concat([0x38,0x42,0x49,0x4D], u16(0x03ED), [0,0], u32(res.length), res);
+    if (imgRes.length % 2) imgRes.push(0);
+    push(u32(imgRes.length)); push(imgRes);
+    // layer / misc info: empty
+    push(u32(0));
+    // image data: compression = 1 (RLE)
+    push(u16(1));
+    var rowBytes = new Uint8Array(w).fill(255);
+    var enc = packbits(rowBytes);
+    var counts = [];
+    for (var c = 0; c < 3; c++) for (var y = 0; y < h; y++) counts = counts.concat(u16(enc.length));
+    push(counts);
+    for (var c2 = 0; c2 < 3; c2++) for (var y2 = 0; y2 < h; y2++) parts.push(enc);
+    var total = 0; parts.forEach(function(p){ total += p.length; });
+    var out = new Uint8Array(total), off = 0;
+    parts.forEach(function(p){ out.set(p, off); off += p.length; });
+    return out;
+  }
+  function makePSDBlob(w, h){
+    return new Blob([makePSDBytes(w, h)], {type: "image/vnd.adobe.photoshop"});
+  }
+  function makePNGBlob(w, h){
+    return new Promise(function(resolve, reject){
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      if (!ctx){ reject(new Error("canvas unavailable")); return; }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      if (c.toBlob){
+        c.toBlob(function(b){ b ? resolve(b) : reject(new Error("png failed")); }, "image/png");
+      } else {
+        var bin = atob(c.toDataURL("image/png").split(",")[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], {type: "image/png"}));
+      }
+    });
+  }
+  function saveBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function fmtPx(n){ return n.toLocaleString("ja-JP"); }
+  // ---- wire up ratio cards: slider + number input -> generated download ----
+  document.querySelectorAll(".ratio[data-bw]").forEach(function(card){
+    var bw = parseInt(card.getAttribute("data-bw"), 10);
+    var bh = parseInt(card.getAttribute("data-bh"), 10);
+    var maxk = parseFloat(card.getAttribute("data-maxk"));
+    var range = card.querySelector(".mult-range");
+    var num = card.querySelector(".mult-num");
+    var out = card.querySelector(".outsize");
+    if (!range || !num || !out) return;
+    function dims(k){
+      return [Math.max(1, Math.round(bw * k)), Math.max(1, Math.round(bh * k))];
+    }
+    function render(k){
+      var d = dims(k);
+      out.textContent = "→ " + fmtPx(d[0]) + " × " + fmtPx(d[1]) + " px";
+    }
+    function clampK(k){ return Math.min(maxk, Math.max(0.5, k)); }
+    function setK(k, src){
+      if (isNaN(k)) return;
+      k = clampK(k);
+      if (src !== range) range.value = k;
+      if (src !== num) num.value = Math.round(k * 100) / 100;
+      render(k);
+    }
+    range.addEventListener("input", function(){ setK(parseFloat(range.value), range); });
+    num.addEventListener("input", function(){
+      var v = parseFloat(num.value);
+      if (!isNaN(v) && v >= 0.5 && v <= maxk){ range.value = v; render(v); }
+    });
+    num.addEventListener("change", function(){ setK(parseFloat(num.value), null); });
+    render(1);
+    card.querySelectorAll("a.dl").forEach(function(a){
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var k = parseFloat(num.value);
+        if (isNaN(k)) k = parseFloat(range.value);
+        k = clampK(k);
+        var d = dims(k), w = d[0], h = d[1], ext = a.getAttribute("data-fmt");
+        var name = "white_" + w + "x" + h + "." + ext;
+        a.classList.add("busy");
+        var done = function(){ a.classList.remove("busy"); };
+        var job = (ext === "psd")
+          ? Promise.resolve().then(function(){ return makePSDBlob(w, h); })
+          : makePNGBlob(w, h);
+        job.then(function(blob){ saveBlob(blob, name); done(); })
+           .catch(function(){ done(); alert("この大きさは、このブラウザでは生成できませんでした。倍率を下げてお試しください。"); });
+      });
+    });
+  });
+  // ---- example posts: pick per ratio from canvas_posts.json ----
+  // 直近に出た投稿を避けるクールダウン付き一様ランダム。
+  // 履歴は比率ごとにメモリ保持し、上限は min(15件, プールの40%)。
+  // 履歴で候補が枯渇したら、その比率の履歴をリセットして全件から選び直す。
+  var RECENT_CAP = 15;
+  var RECENT_RATIO = 0.4;
+  var recentByKey = {};
+  function pickWithCooldown(key, list){
+    if (!list.length) return null;
+    var cooldown = list.length <= 1 ? 0
+      : Math.min(RECENT_CAP, Math.max(1, Math.floor(list.length * RECENT_RATIO)));
+    var recent = recentByKey[key] || [];
+    var recentSet = {};
+    recent.forEach(function(id){ recentSet[id] = true; });
+    var candidates = list.filter(function(it){ return !recentSet[it.id]; });
+    if (!candidates.length){ recent = []; candidates = list; }
+    var picked = candidates[Math.floor(Math.random() * candidates.length)];
+    recent.push(picked.id);
+    while (recent.length > cooldown) recent.shift();
+    recentByKey[key] = recent;
+    return picked;
+  }
+  fetch("canvas_posts.json", { cache: "no-cache" })
+    .then(function(r){ if (!r.ok) throw new Error("canvas_posts"); return r.json(); })
+    .then(function(data){
+      var groups = (data && data.groups) || {};
+      document.querySelectorAll(".postbtn[data-key]").forEach(function(btn){
+        var key = btn.getAttribute("data-key");
+        var list = (groups[key] || []).map(function(it){
+          if (typeof it === "string") return { id: it, url: it };
+          return { id: it.id || it.url, url: it.url };
+        }).filter(function(it){ return !!it.url; });
+        if (!list.length) return; // 投稿例のない比率はボタンを無効のままにします
+        btn.disabled = false;
+        btn.addEventListener("click", function(){
+          var picked = pickWithCooldown(key, list);
+          if (picked) window.open(picked.url, "_blank", "noopener");
+        });
+      });
+    })
+    .catch(function(){ /* データが読み込めない場合はボタンを無効のままにします */ });
+  // exposed for verification
+  window.__canvasGen = { makePSDBytes: makePSDBytes, makePNGBlob: makePNGBlob };
+})();
+</script>
+</body>
+</html>
