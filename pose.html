@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>バズった絵のポーズ実測と、ポーズ素体シャッフル | SHOTTOOL</title>
+<meta name="description" content="描くポーズに迷ったときのお題ガチャ。構図・手と足・顔の向き・体の角度・体の向き・状態の6カテゴリから1つずつ引いて、ポーズ素体の組み合わせを出します。組み合わせは約339万通り。">
+<meta property="og:title" content="ポーズ素体シャッフル | SHOTTOOL">
+<meta property="og:description" content="構図・手と足・顔の向き・体の角度・体の向き・状態。6カテゴリから引くポーズのお題ガチャ。約339万通り。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/pose.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#fcfdff; --surface:#ffffff; --surface2:#eef4fc;
+  --ink:#14213a; --ink2:#54627e; --line:#dde6f2; --line2:#b9cbe4;
+  --accent:#1d4fd7; --accent2:#0e9fd8; --accent-ink:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1120; --surface:#101a30; --surface2:#0e1830;
+    --ink:#eaf1fd; --ink2:#93a5c4; --line:#1f2f4f; --line2:#33507f;
+    --accent:#7aa5ff; --accent2:#4cc3ee; --accent-ink:#081226;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 0;font-size:13px;color:var(--ink2)}
+.topbar .who{font-weight:700;color:var(--ink)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.25;margin:26px 0 0;font-weight:900}
+.lede{margin:14px 0 0;font-size:15.5px;max-width:36em}
+h2{font-size:20px;font-weight:900;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:150px;flex:1}
+.stat .num{font-size:26px;font-weight:900;line-height:1.2}
+.stat .lbl{font-size:12.5px;color:var(--ink2)}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+.card .t{font-weight:900;margin:0 0 4px}
+.card p{margin:0;font-size:14.5px}
+.adslot{margin:28px auto 0;max-width:336px;text-align:center}
+footer{margin:56px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2)}
+.drawbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 18px;margin:22px 0 0;text-align:center}
+.drawbtn{display:inline-block;padding:14px 42px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:19px;border:none;cursor:pointer;box-shadow:0 2px 10px rgba(20,33,58,.18)}
+.drawbtn:active{transform:translateY(1px)}
+.drawbox .hint{margin:12px 0 0;font-size:13px;color:var(--ink2)}
+.lastone{margin:14px 0 0;font-size:14px;display:none}
+.lastone .lbl{font-size:12px;color:var(--ink2);display:block}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.cat .head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.cat .name{font-weight:900;font-size:17px}
+.cat .cnt{font-weight:700;background:var(--surface2);border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.cat ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cat li{font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,17,32,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;padding:20px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 4px;font-size:19px;font-weight:900}
+.modal .sub{margin:0 0 12px;font-size:12.5px;color:var(--ink2)}
+.modal img.cardimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+.modal canvas.frame{width:100%;max-width:400px;height:auto;display:block;margin:12px auto 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.modal .picks{margin:14px 0 0;padding:0;list-style:none}
+.modal .picks li{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.modal .picks li:last-child{border-bottom:none}
+.modal .picks .k{flex:0 0 5.2em;font-weight:900;color:var(--accent);font-size:13px;padding-top:3px}
+.modal .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.modal .btns button,.modal .btns a{display:inline-block;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;border:1px solid var(--line2);background:var(--surface);color:var(--accent)}
+.modal .btns .primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="who">しょっつる / SHOTTOOL</span><span>道具 2026-12-05</span></div>
+
+  <h1>バズった絵のポーズは、これでした</h1>
+  <p class="lede">ポーズ素体のお題ガチャです。構図・手と足・顔の向き・体の角度・体の向き・状態の6カテゴリから1つずつ引いて、組み合わせを出します。出た組み合わせは画像にして保存・共有できます。第一弾の<a href="canvas.html">バズった絵のキャンバス比率</a>と同じシリーズの第二弾です。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">6</div><div class="lbl">カテゴリ（構図／手と足／顔／角度／体の向き／状態）</div></div>
+    <div class="stat"><div class="num">74件</div><div class="lbl">候補の総数</div></div>
+    <div class="stat"><div class="num">約339万</div><div class="lbl">組み合わせの総数（通り）</div></div>
+  </div>
+
+  <div class="drawbox">
+    <button type="button" class="drawbtn" id="drawBtn">ポーズを引く</button>
+    <p class="hint">押すたびに6カテゴリから1つずつ引きます。結果はその場でポップアップ表示されます。</p>
+    <p class="lastone" id="lastOne"><span class="lbl">前回のお題</span><span id="lastText"></span></p>
+  </div>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <h2>カテゴリと候補</h2>
+  <p>各カテゴリから1つずつ引かれます。矛盾する組み合わせが出たら、それもお題です。</p>
+  <div id="catList"></div>
+
+  <h2>使い方</h2>
+  <div class="card">
+    <p class="t">引いて、描く</p>
+    <p>「ポーズを引く」を押すとお題が出ます。気に入らなければ何度でも引き直せます。出たお題は画像（PNG）にして保存でき、そのまま X に共有することもできます。練習のたたき台や、毎日の一枚のお題決めにお使いください。</p>
+  </div>
+  <div class="card">
+    <p class="t">第一弾はこちら</p>
+    <p><a href="canvas.html">バズった絵のキャンバスサイズ実測と、白キャンバス配布</a>：Xで大きく伸びたイラストのキャンバス比率ランキングと、白キャンバスの無料配布です。</p>
+  </div>
+
+  <div class="adslot">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/507c6d46317cf7405439685dc2203f87"></script>
+    <!-- admax -->
+  </div>
+
+  <footer>
+    <p>しょっつる / SHOTTOOL の道具ページです。ほかの記録：<a href="canvas.html">バズった絵のキャンバス比率（第一弾）</a> ／ <a href="harvest.html">調べものと応募の記録</a> ／ <a href="index.html">トップ</a></p>
+    <p>お題はランダムな組み合わせです。特定の作品やポーズ集の内容を再現したものではありません。</p>
+    <p>3D素体モデル：<a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a> by Quaternius（CC0 1.0 Universal）。ポーズの表示にのみ使用しています。</p>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">バズった絵のポーズは、これでした</h3>
+    <p class="sub">この組み合わせで描いてみてください。</p>
+    <img class="cardimg" id="cardImg" alt="引いたポーズ素体の組み合わせカード">
+    <canvas class="frame" id="frameCanvas" width="480" height="560" aria-label="トレス用ポーズフレーム"></canvas>
+    <p class="sub" style="text-align:center;margin:6px 0 0">トレス用フレーム：この素体をなぞって下描きに使えます。</p>
+    <p class="sub" style="text-align:center;margin:2px 0 0">素体モデル：Quaternius「Universal Animation Library」（CC0 1.0）</p>
+    <p class="sub" id="frameFallback" style="display:none;text-align:center;margin:6px 0 0;color:#b3261e">この環境では3D素体を表示できませんでした（WebGL未対応、またはモデルの読み込みに失敗しました）。お題は下のテキストで確認できます。</p>
+    <ul class="picks" id="pickList"></ul>
+    <div class="btns">
+      <button type="button" class="primary" id="againBtn">もう一度引く</button>
+      <button type="button" id="dlBtn">画像を保存</button>
+      <button type="button" id="frameDlBtn">フレームを保存</button>
+      <button type="button" id="shareBtn">Xで共有</button>
+      <button type="button" id="closeBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+(function(){
+  "use strict";
+  var CATEGORIES = [
+    { key:"frame", label:"構図", items:[
+      "全身",
+      "全身（足元に余白あり）",
+      "膝上まで",
+      "太ももから上",
+      "上半身",
+      "バストアップ",
+      "顔のアップ",
+      "手だけのアップ",
+      "足だけのアップ",
+      "手と顔",
+      "背中からの全身",
+      "頭頂からつま先まで斜めに収める"
+    ]},
+    { key:"limbs", label:"手と足", items:[
+      "片手を頬に添える",
+      "両手で頬杖",
+      "指を絡めて組む",
+      "片手でハートを作る",
+      "髪を触る手",
+      "片手を腰に",
+      "両手を後ろで組む",
+      "手は脱力して垂らす",
+      "つま先立ち",
+      "片足を軽く上げる",
+      "足をクロスさせる",
+      "内股気味に揃える",
+      "片足重心で足を投げ出す",
+      "素足の裏を見せる"
+    ]},
+    { key:"face", label:"顔の向き", items:[
+      "正面",
+      "左の横顔",
+      "右の横顔",
+      "見上げる",
+      "見下ろす",
+      "振り返りざま",
+      "うつむき",
+      "顎を引いて上目遣い",
+      "顔を背ける",
+      "目線だけ逸らす",
+      "肩越しに見る",
+      "天井を見る"
+    ]},
+    { key:"angle", label:"体の角度", items:[
+      "まっすぐ",
+      "軽く傾ける（約15°）",
+      "大きく傾ける（約30°）",
+      "上半身をひねる",
+      "腰を反らす",
+      "前かがみ",
+      "猫背気味",
+      "S字にくねらせる",
+      "くの字に折れる",
+      "肩をすくめる",
+      "片肩を下げる",
+      "伸びの途中"
+    ]},
+    { key:"dir", label:"体の向き", items:[
+      "カメラに正対",
+      "右斜め45°",
+      "左斜め45°",
+      "右真横",
+      "左真横",
+      "背中側",
+      "背中側から斜めに振り返る",
+      "カメラへ近づく向き",
+      "カメラから遠ざかる向き",
+      "画面の端へ逃げる向き"
+    ]},
+    { key:"state", label:"状態", items:[
+      "立っている",
+      "歩いている途中",
+      "走っている",
+      "ジャンプの頂点",
+      "椅子に座っている",
+      "床に座っている",
+      "しゃがんでいる",
+      "壁にもたれている",
+      "寝ている（仰向け）",
+      "寝ている（うつ伏せ）",
+      "寝ている（横向き）",
+      "起き上がりかけ",
+      "伸びをしている",
+      "転びかけ"
+    ]}
+  ];
+
+  // ---- category list rendering ----
+  var catList = document.getElementById("catList");
+  CATEGORIES.forEach(function(cat){
+    var div = document.createElement("div");
+    div.className = "cat";
+    var head = document.createElement("div");
+    head.className = "head";
+    var name = document.createElement("span");
+    name.className = "name"; name.textContent = cat.label;
+    var cnt = document.createElement("span");
+    cnt.className = "cnt"; cnt.textContent = cat.items.length + "件";
+    head.appendChild(name); head.appendChild(cnt);
+    div.appendChild(head);
+    var ul = document.createElement("ul");
+    cat.items.forEach(function(it){
+      var li = document.createElement("li");
+      li.textContent = it;
+      ul.appendChild(li);
+    });
+    div.appendChild(ul);
+    catList.appendChild(div);
+  });
+
+  // ---- drawing ----
+  function pickOne(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  var lastKey = null;
+  function drawCombo(){
+    var combo, key, guard = 0;
+    do {
+      combo = CATEGORIES.map(function(cat){ return { label: cat.label, value: pickOne(cat.items) }; });
+      key = combo.map(function(c){ return c.value; }).join("|");
+      guard++;
+    } while (key === lastKey && guard < 10);
+    lastKey = key;
+    return combo;
+  }
+  function comboText(combo){
+    return combo.map(function(c){ return c.label + "：" + c.value; }).join(" ／ ");
+  }
+
+  // ================= pose model engine (3D mannequin, Three.js) =================
+  // White 3D mannequin in the style of pose-reference software (CLIP STUDIO 3D
+  // drawing figure / Design Doll / Magic Poser): matte white body parts with a
+  // dark outline (inverted hull). Lens is fixed at the pose-software median
+  // (50mm full-frame equivalent -> vertical FOV 27deg, CLIP STUDIO's default
+  // perspective 4.72 = 50mm). The camera POSITION is derived from the combo:
+  // body direction -> azimuth, face/state -> elevation (pitch), framing ->
+  // distance and look-at anchor. No user camera controls.
+  var D2R = Math.PI / 180;
+  var MODEL_OK = false;
+
+  // ---- pose specs (degrees). arm {f:swing fwd, a:abduction out, e:elbow flex}
+  // ---- leg {f:hip swing fwd, a:abduction out, k:knee flex, n:ankle plantar}
+  // ---- spine/chest [bend fwd, twist, side], head {yaw,pitch,roll}
+  var P3_STATE = {
+    "立っている":          { arms:{ f:2, a:6, e:6 }, legs:{ f:0, a:3, k:2, n:0 } },
+    "歩いている途中":      { armL:{ f:28, a:6, e:18 }, armR:{ f:-24, a:6, e:26 }, legL:{ f:26, a:3, k:8, n:8 }, legR:{ f:-20, a:3, k:38, n:30 }, spine:[4,0,0] },
+    "走っている":          { armL:{ f:-38, a:8, e:95 }, armR:{ f:42, a:8, e:80 }, legL:{ f:-48, a:4, k:95, n:35 }, legR:{ f:52, a:4, k:18, n:38 }, spine:[14,0,0], dy:0.03 },
+    "ジャンプの頂点":      { armL:{ f:150, a:25, e:15 }, armR:{ f:142, a:32, e:25 }, legL:{ f:18, a:8, k:42, n:40 }, legR:{ f:-14, a:8, k:58, n:40 }, spine:[-5,0,0], dy:0.38, camPitch:-10 },
+    "椅子に座っている":    { arms:{ f:8, a:8, e:18 }, legs:{ f:88, a:4, k:88, n:2 }, spine:[3,0,0], dy:-0.50, prop:"chair", camPitch:8 },
+    "床に座っている":      { arms:{ f:18, a:10, e:22 }, legL:{ f:72, a:38, k:105, n:10 }, legR:{ f:72, a:38, k:105, n:10 }, spine:[6,0,0], dy:-0.80, camPitch:8 },
+    "しゃがんでいる":      { arms:{ f:30, a:8, e:35 }, legs:{ f:118, a:6, k:132, n:-24 }, spine:[28,0,0], head:{ pitch:-8 }, dy:-0.52, camPitch:10 },
+    "壁にもたれている":    { armL:{ f:-12, a:10, e:55 }, armR:{ f:0, a:8, e:10 }, legL:{ f:4, a:4, k:4, n:0 }, legR:{ f:16, a:6, k:12, n:4 }, spine:[-8,0,0], chest:[-4,0,0] },
+    "寝ている（仰向け）":  { arms:{ f:6, a:14, e:12 }, legs:{ f:2, a:5, k:4, n:18 }, rx:-88, dy:-0.69, prop:"bed", camPitch:30 },
+    "寝ている（うつ伏せ）":{ armL:{ f:158, a:10, e:58 }, armR:{ f:150, a:14, e:66 }, legL:{ f:2, a:5, k:6, n:22 }, legR:{ f:0, a:6, k:20, n:26 }, rx:88, ry:180, dy:-0.69, prop:"bed", camPitch:30 },
+    "寝ている（横向き）":  { armL:{ f:40, a:4, e:70 }, armR:{ f:25, a:5, e:45 }, legL:{ f:35, a:3, k:55, n:10 }, legR:{ f:20, a:3, k:35, n:10 }, spine:[4,0,3], head:{ pitch:4 }, rz:82, dy:-0.75, prop:"bedSide", camPitch:30 },
+    "起き上がりかけ":      { armL:{ f:15, a:8, e:30 }, armR:{ f:-35, a:10, e:15 }, legL:{ f:30, a:5, k:50, n:8 }, legR:{ f:10, a:5, k:20, n:8 }, spine:[18,0,0], rx:-42, dy:-0.57, prop:"bed", camPitch:16 },
+    "伸びをしている":      { arms:{ f:168, a:10, e:8 }, legs:{ f:0, a:3, k:2, n:42 }, spine:[-7,0,0], head:{ pitch:-10 }, dy:0.055 },
+    "転びかけ":            { armL:{ f:120, a:45, e:20 }, armR:{ f:-60, a:50, e:30 }, legL:{ f:30, a:5, k:15, n:10 }, legR:{ f:-28, a:5, k:45, n:35 }, spine:[10,0,0], rz:-14, dy:0.02, camPitch:2 }
+  };
+  var P3_FACE = {
+    "正面":               { yaw:0, pitch:0, roll:0, cam:0 },
+    "左の横顔":           { yaw:-82, pitch:2, roll:-3, cam:2 },
+    "右の横顔":           { yaw:82, pitch:2, roll:3, cam:2 },
+    "見上げる":           { yaw:0, pitch:-24, roll:0, cam:-8 },
+    "見下ろす":           { yaw:0, pitch:24, roll:0, cam:14 },
+    "振り返りざま":       { yaw:68, pitch:4, roll:0, cam:2 },
+    "うつむき":           { yaw:0, pitch:36, roll:0, cam:18 },
+    "顎を引いて上目遣い": { yaw:0, pitch:13, roll:0, cam:12 },
+    "顔を背ける":         { yaw:-58, pitch:10, roll:0, cam:2 },
+    "目線だけ逸らす":     { yaw:14, pitch:2, roll:0, cam:0 },
+    "肩越しに見る":       { yaw:74, pitch:6, roll:0, cam:2 },
+    "天井を見る":         { yaw:0, pitch:-40, roll:0, cam:-16 }
+  };
+  var P3_ANGLE = {
+    "まっすぐ":             {},
+    "軽く傾ける（約15°）":  { rootRz:-15 },
+    "大きく傾ける（約30°）":{ rootRz:-30 },
+    "上半身をひねる":       { spine:[0,-12,0], chest:[0,-32,0], head:{ yaw:12 } },
+    "腰を反らす":           { spine:[-13,0,0], chest:[-7,0,0], head:{ pitch:-9 } },
+    "前かがみ":             { spine:[20,0,0], chest:[9,0,0], head:{ pitch:7 } },
+    "猫背気味":             { spine:[15,0,0], chest:[13,0,0], head:{ pitch:17 }, arms:{ f:8, a:-3, e:10 } },
+    "S字にくねらせる":     { spine:[0,0,11], chest:[0,0,-13], head:{ roll:-8 }, pelvisDx:0.035 },
+    "くの字に折れる":       { rootRz:-16, spine:[17,0,0], head:{ pitch:4 } },
+    "肩をすくめる":         { shUp:0.035, head:{ pitch:6 }, arms:{ f:4, a:12, e:14 } },
+    "片肩を下げる":         { shUpR:-0.05, head:{ roll:-8 } },
+    "伸びの途中":           { spine:[-7,0,0], shUp:0.015, arms:{ f:150, a:14, e:12 } }
+  };
+  var P3_DIR = {
+    "カメラに正対":               { az:0 },
+    "右斜め45°":                  { az:-42 },
+    "左斜め45°":                  { az:42 },
+    "右真横":                     { az:-84 },
+    "左真横":                     { az:84 },
+    "背中側":                     { az:180 },
+    "背中側から斜めに振り返る":   { az:138, headYaw:95, chestTwist:25 },
+    "カメラへ近づく向き":         { az:-8, distF:0.86 },
+    "カメラから遠ざかる向き":     { az:10, distF:1.16 },
+    "画面の端へ逃げる向き":       { az:-24, targetDx:-0.38, rootRz:-6 }
+  };
+  var P3_LIMBS = {
+    "片手を頬に添える":       { armR:{ f:30, a:-24, e:134 }, head:{ pitch:4 } },
+    "両手で頬杖":             { armL:{ f:36, a:-14, e:126 }, armR:{ f:36, a:-14, e:126 }, spine:[6,0,0], head:{ pitch:12 } },
+    "指を絡めて組む":         { armL:{ f:26, a:-20, e:92 }, armR:{ f:26, a:-20, e:92 } },
+    "片手でハートを作る":     { armR:{ f:44, a:-30, e:132 }, head:{ roll:5 } },
+    "髪を触る手":             { armR:{ f:64, a:26, e:138 } },
+    "片手を腰に":             { armR:{ f:-4, a:30, e:88 } },
+    "両手を後ろで組む":       { armL:{ f:-26, a:-6, e:38 }, armR:{ f:-26, a:-6, e:38 } },
+    "手は脱力して垂らす":     { armL:{ f:2, a:3, e:4 }, armR:{ f:2, a:3, e:4 } },
+    "つま先立ち":             { legL:{ n:44 }, legR:{ n:44 }, rootDy:0.06 },
+    "片足を軽く上げる":       { legR:{ f:38, k:28, n:20 } },
+    "足をクロスさせる":       { legL:{ f:10, a:-7, k:4 }, legR:{ f:-4, a:-8, k:6, n:8 } },
+    "内股気味に揃える":       { legL:{ a:-5, yin:14 }, legR:{ a:-5, yin:14 } },
+    "片足重心で足を投げ出す": { legR:{ f:14, a:20, k:3, n:12 }, rootRz:4, pelvisDx:-0.02 },
+    "素足の裏を見せる":       { legR:{ f:58, k:62, n:-48 } }
+  };
+  var P3_FRAME = {
+    "全身":                         { mode:"full", pad:0.92 },
+    "全身（足元に余白あり）":       { mode:"full", pad:1.06 },
+    "膝上まで":                     { mode:"toKnee", dist:2.7 },
+    "太ももから上":                 { mode:"toThigh", dist:2.3 },
+    "上半身":                       { mode:"toPelvis", dist:1.9 },
+    "バストアップ":                 { mode:"toChest", dist:1.35 },
+    "顔のアップ":                   { mode:"face", dist:0.92 },
+    "手だけのアップ":               { mode:"hand", dist:0.95 },
+    "足だけのアップ":               { mode:"feet", dist:1.45 },
+    "手と顔":                       { mode:"handFace", dist:1.3 },
+    "背中からの全身":               { mode:"full", pad:0.92, back:true },
+    "頭頂からつま先まで斜めに収める":{ mode:"full", pad:0.95, roll:-13 }
+  };
+
+  function p3Merge(dst, src){
+    if (!src) return dst;
+    ["armL","armR","legL","legR"].forEach(function(k){
+      if (src[k]){ dst[k] = dst[k] || {}; for (var f in src[k]) dst[k][f] = src[k][f]; }
+    });
+    if (src.arms){ p3Merge(dst, { armL: src.arms, armR: src.arms }); }
+    if (src.legs){ p3Merge(dst, { legL: src.legs, legR: src.legs }); }
+    if (src.spine) dst.spine = src.spine.slice();
+    if (src.chest) dst.chest = src.chest.slice();
+    if (src.head){ dst.head = dst.head || {}; for (var h in src.head) dst.head[h] = (dst.head[h] || 0) + src.head[h]; }
+    return dst;
+  }
+  function resolvePose3(combo){
+    var v = {};
+    CATEGORIES.forEach(function(cat, i){ v[cat.key] = (combo[i] && combo[i].value) || cat.items[0]; });
+    var S = P3_STATE[v.state] || P3_STATE["立っている"];
+    var pose = { armL:{ f:0, a:5, e:5 }, armR:{ f:0, a:5, e:5 }, legL:{ f:0, a:3, k:0, n:0 }, legR:{ f:0, a:3, k:0, n:0 }, spine:[0,0,0], chest:[0,0,0], head:{ yaw:0, pitch:0, roll:0 } };
+    p3Merge(pose, S);
+    var A = P3_ANGLE[v.angle] || {};
+    p3Merge(pose, A);
+    var L = P3_LIMBS[v.limbs] || {};
+    p3Merge(pose, L);
+    var F = P3_FACE[v.face] || P3_FACE["正面"];
+    pose.head.yaw += F.yaw; pose.head.pitch += F.pitch; pose.head.roll += F.roll;
+    var D = P3_DIR[v.dir] || P3_DIR["カメラに正対"];
+    if (D.headYaw){ pose.head.yaw += D.headYaw; if (D.chestTwist) pose.chest[1] += D.chestTwist; }
+    pose.head.yaw = Math.max(-100, Math.min(100, pose.head.yaw));
+    pose.head.pitch = Math.max(-48, Math.min(48, pose.head.pitch));
+    return {
+      pose: pose, state: S, angle: A, limbs: L, limbsValue: v.limbs, dir: D, face: F,
+      frameDef: P3_FRAME[v.frame] || P3_FRAME["全身"],
+      rootRx: S.rx || 0, rootRy: S.ry || 0,
+      rootRz: (S.rz || 0) + (A.rootRz || 0) + (D.rootRz || 0) + (L.rootRz || 0),
+      rootDy: (S.dy || 0) + (L.rootDy || 0),
+      pelvisDx: (A.pelvisDx || 0) + (L.pelvisDx || 0),
+      prop: S.prop || null,
+      soleView: v.limbs === "素足の裏を見せる",
+      camPitch: 6 + (F.cam || 0) + (S.camPitch || 0)
+    };
+  }
+
+  // ---- Three.js scene + rigged mannequin asset (built lazily, once) ----
+  // Body model: Quaternius "Universal Animation Library" mannequin (CC0 1.0),
+  // pose_mannequin.glb (animations/textures stripped from the official Godot
+  // build; mesh + 53-joint Rigify skeleton kept). Materials are replaced with
+  // the page's matte white + an inverted-hull outline, like pose-reference
+  // software. The model's bind pose is a T-pose, so at load the arms are
+  // rotated down once and that arms-down pose becomes the rest pose; every
+  // pose delta is then a rotation in the character frame (same convention as
+  // the pose tables above), conjugated into each bone's local frame via its
+  // rest world quaternion: local' = restLocal * (restWorld^-1 * R * restWorld).
+  var MODEL_URL = "pose_mannequin.glb";
+  var T = null; // {renderer, scene, camera, outer, B, restLocal, restWorld, props, ready, failed}
+  var BONE_ROLES = {
+    hips: "DEF-hips", spine1: "DEF-spine001", spine2: "DEF-spine002", chest: "DEF-spine003",
+    neck: "DEF-neck", head: "DEF-head",
+    clavL: "DEF-shoulderL", clavR: "DEF-shoulderR",
+    armL: "DEF-upper_armL", armR: "DEF-upper_armR",
+    foreL: "DEF-forearmL", foreR: "DEF-forearmR",
+    handL: "DEF-handL", handR: "DEF-handR",
+    thighL: "DEF-thighL", thighR: "DEF-thighR",
+    shinL: "DEF-shinL", shinR: "DEF-shinR",
+    footL: "DEF-footL", footR: "DEF-footR",
+    toeL: "DEF-toeL", toeR: "DEF-toeR"
+  };
+  var FINGER_CURL = {
+    "指を絡めて組む": { both: 55 },
+    "片手でハートを作る": { R: 50 },
+    "髪を触る手": { R: 28 }
+  };
+  function qFromEulerDeg(x, y, z, order) {
+    return new THREE.Quaternion().setFromEuler(new THREE.Euler(x * D2R, y * D2R, z * D2R, order || "XYZ"));
+  }
+  function applyWorldDelta(bone, R) {
+    var restLocal = bone.quaternion.clone();
+    var restWorld = bone.getWorldQuaternion(new THREE.Quaternion());
+    var d = restWorld.clone().invert().multiply(R).multiply(restWorld);
+    bone.quaternion.copy(restLocal).multiply(d);
+  }
+  function buildScene() {
+    if (T) return true; // idempotent: pre-warm + lazy first render must not double-load
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    } catch (e) { return false; }
+    if (!renderer || !renderer.getContext()) return false;
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setClearColor(0xfdfdfd, 1);
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xfdfdfd);
+    var camera = new THREE.PerspectiveCamera(27, 480 / 560, 0.05, 40);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dbe4, 1.35));
+    var key = new THREE.DirectionalLight(0xffffff, 0.75);
+    key.position.set(1.7, 2.7, 2.3);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -1.9; key.shadow.camera.right = 1.9;
+    key.shadow.camera.top = 2.2; key.shadow.camera.bottom = -1.2;
+    key.shadow.camera.near = 0.5; key.shadow.camera.far = 10;
+    key.shadow.bias = -0.0004;
+    scene.add(key);
+    var fill = new THREE.DirectionalLight(0xdfe8ff, 0.35);
+    fill.position.set(-2.2, 1.2, -1.6);
+    scene.add(fill);
+
+    var floor = new THREE.Mesh(
+      new THREE.CircleGeometry(3.4, 48),
+      new THREE.MeshStandardMaterial({ color: 0xfbfbfc, roughness: 1 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    var grid = new THREE.GridHelper(6.8, 34, 0xd3dbe8, 0xe7ecf4);
+    grid.position.y = 0.002;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.55;
+    scene.add(grid);
+
+    // pose wrapper: outer carries root rotation/offset, pivoting at the hips;
+    // inner recentres the loaded model so its hips sit at the outer origin.
+    var outer = new THREE.Group();
+    outer.rotation.order = "YXZ";
+    scene.add(outer);
+    var inner = new THREE.Group();
+    outer.add(inner);
+
+    var bodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0 });
+    var jointMat = new THREE.MeshStandardMaterial({ color: 0xd9dee8, roughness: 0.9, metalness: 0 });
+    var outlineMat = new THREE.MeshBasicMaterial({ color: 0x46536a, side: THREE.BackSide });
+    outlineMat.onBeforeCompile = function (sh) {
+      sh.vertexShader = sh.vertexShader.replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\n\ttransformed += objectNormal * 0.0038;"
+      );
+    };
+    outlineMat.customProgramCacheKey = function () { return "pose-outline"; };
+
+    T = { renderer: renderer, scene: scene, camera: camera, outer: outer, inner: inner, B: {}, restLocal: {}, restWorld: {}, ready: false, failed: false };
+
+    // ---- props (heights matched to the mannequin's hip height, 0.917m) ----
+    var propMat = new THREE.MeshStandardMaterial({ color: 0xe8eaef, roughness: 0.95 });
+    function box(w, h, d, x, y, z, parent) {
+      var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), propMat);
+      b.position.set(x, y, z);
+      b.castShadow = true; b.receiveShadow = true;
+      parent.add(b);
+      return b;
+    }
+    var chair = new THREE.Group();
+    box(0.46, 0.035, 0.44, 0, 0.45, -0.03, chair);
+    box(0.46, 0.56, 0.035, 0, 0.76, -0.245, chair);
+    [[-0.19, -0.21], [0.19, -0.21], [-0.19, 0.15], [0.19, 0.15]].forEach(function (p) {
+      box(0.035, 0.45, 0.035, p[0], 0.225, p[1], chair);
+    });
+    chair.position.y = -0.073;
+    chair.visible = false;
+    scene.add(chair);
+    var bed = new THREE.Group();
+    box(1.0, 0.16, 2.3, 0, 0.08, -0.25, bed);
+    box(0.52, 0.09, 0.34, 0, 0.205, -1.12, bed);
+    bed.position.y = -0.073;
+    bed.visible = false;
+    scene.add(bed);
+    T.props = { chair: chair, bed: bed };
+
+    // ---- load the mannequin asset ----
+    new GLTFLoader().load(MODEL_URL, function (gltf) {
+      try {
+        var modelRoot = gltf.scene;
+        inner.add(modelRoot);
+        var bonesByName = {};
+        modelRoot.traverse(function (o) { if (o.isBone) bonesByName[o.name] = o; });
+        Object.keys(BONE_ROLES).forEach(function (role) {
+          var b = bonesByName[BONE_ROLES[role]];
+          if (b) T.B[role] = b;
+        });
+        T.fingers = { L: [], R: [] };
+        ["L", "R"].forEach(function (s) {
+          ["f_index", "f_middle", "f_ring", "f_pinky"].forEach(function (f) {
+            ["01", "02", "03"].forEach(function (seg) {
+              var fb = bonesByName["DEF-" + f + seg + s];
+              if (fb) T.fingers[s].push(fb);
+            });
+          });
+        });
+        // materials: matte white body + light-gray joints, plus outline hulls
+        var skinned = [];
+        modelRoot.traverse(function (o) { if (o.isSkinnedMesh) skinned.push(o); });
+        skinned.forEach(function (o) {
+          o.castShadow = true;
+          o.frustumCulled = false;
+          o.material = Array.isArray(o.material) ? o.material.map(function (m, i) { return i === 1 ? jointMat : bodyMat; }) : bodyMat;
+          var hull = new THREE.SkinnedMesh(o.geometry, outlineMat);
+          hull.frustumCulled = false;
+          o.parent.add(hull);
+          hull.position.copy(o.position);
+          hull.quaternion.copy(o.quaternion);
+          hull.scale.copy(o.scale);
+          hull.bind(o.skeleton, o.bindMatrix);
+        });
+        scene.updateMatrixWorld(true);
+        // T-pose -> arms-down base correction; that becomes the rest pose
+        if (T.B.armL) applyWorldDelta(T.B.armL, qFromEulerDeg(0, 0, -90));
+        if (T.B.armR) applyWorldDelta(T.B.armR, qFromEulerDeg(0, 0, 90));
+        scene.updateMatrixWorld(true);
+        // recentre: hips at the outer origin (measure with the wrapper neutral)
+        if (T.B.hips) {
+          var savedPos = outer.position.clone(), savedRot = outer.rotation.clone();
+          outer.position.set(0, 0, 0); outer.rotation.set(0, 0, 0);
+          scene.updateMatrixWorld(true);
+          var hp = new THREE.Vector3();
+          T.B.hips.getWorldPosition(hp);
+          inner.position.set(-hp.x, -hp.y, -hp.z);
+          outer.position.copy(savedPos); outer.rotation.copy(savedRot);
+        }
+        scene.updateMatrixWorld(true);
+        Object.keys(T.B).forEach(function (role) {
+          T.restLocal[role] = T.B[role].quaternion.clone();
+          T.restWorld[role] = T.B[role].getWorldQuaternion(new THREE.Quaternion());
+        });
+        ["L", "R"].forEach(function (s) {
+          (T.fingers[s] || []).forEach(function (fb) {
+            fb.userData.restLocal = fb.quaternion.clone();
+            fb.userData.restWorld = fb.getWorldQuaternion(new THREE.Quaternion());
+          });
+        });
+        T.allBones = [];
+        modelRoot.traverse(function (o) { if (o.isBone) T.allBones.push(o); });
+        T.ready = true;
+        MODEL_OK = true;
+        if (typeof currentCombo !== "undefined" && currentCombo) {
+          cardImg.src = renderCard(currentCombo).toDataURL("image/png");
+          renderFrame(currentCombo, document.getElementById("frameCanvas"));
+        }
+      } catch (e) {
+        T.failed = true;
+      }
+    }, undefined, function () {
+      T.failed = true;
+    });
+    return true;
+  }
+
+  function setBone(role, x, y, z, order) {
+    var b = T.B[role];
+    if (!b) return;
+    var R = qFromEulerDeg(x, y, z, order);
+    var rw = T.restWorld[role];
+    var d = rw.clone().invert().multiply(R).multiply(rw);
+    b.quaternion.copy(T.restLocal[role]).multiply(d);
+  }
+  function resetBones() {
+    Object.keys(T.B).forEach(function (role) {
+      T.B[role].quaternion.copy(T.restLocal[role]);
+    });
+    ["L", "R"].forEach(function (s) {
+      (T.fingers[s] || []).forEach(function (fb) {
+        if (fb.userData.restLocal) fb.quaternion.copy(fb.userData.restLocal);
+      });
+    });
+  }
+  function applyFingerCurl(limbsValue) {
+    var spec = FINGER_CURL[limbsValue];
+    if (!spec) return;
+    ["L", "R"].forEach(function (s) {
+      var curl = spec.both != null ? spec.both : (s === "R" ? spec.R : null);
+      if (curl == null) return;
+      var side = s === "L" ? 1 : -1;
+      (T.fingers[s] || []).forEach(function (fb, i) {
+        if (!fb.userData.restLocal) return;
+        var segK = [1, 0.9, 0.7][i % 3];
+        var R = qFromEulerDeg(0, 0, -side * curl * segK);
+        var rw = fb.userData.restWorld;
+        var d = rw.clone().invert().multiply(R).multiply(rw);
+        fb.quaternion.copy(fb.userData.restLocal).multiply(d);
+      });
+    });
+  }
+
+  function applyPose3(R) {
+    resetBones();
+    var p = R.pose;
+    // root wrapper (pivot at the hips; baseline hip height 0.917 = model's own)
+    T.outer.position.set(R.pelvisDx, 0.917 + R.rootDy, 0);
+    T.outer.rotation.set(R.rootRx * D2R, R.rootRy * D2R, R.rootRz * D2R);
+    // spine split across two bones, chest on the third
+    setBone("spine1", p.spine[0] * 0.45, p.spine[1] * 0.45, p.spine[2] * 0.45);
+    setBone("spine2", p.spine[0] * 0.55, p.spine[1] * 0.55, p.spine[2] * 0.55);
+    setBone("chest", p.chest[0], p.chest[1], p.chest[2]);
+    setBone("neck", p.head.pitch * 0.3, p.head.yaw * 0.25, 0);
+    setBone("head", p.head.pitch * 0.72, p.head.yaw, p.head.roll, "YXZ");
+    [["armL", "foreL", "clavL", 1, p.armL, R.angle.shUp], ["armR", "foreR", "clavR", -1, p.armR, (R.angle.shUpR != null ? R.angle.shUpR : R.angle.shUp)]].forEach(function (cfg) {
+      var armRole = cfg[0], foreRole = cfg[1], clavRole = cfg[2], s = cfg[3], a = cfg[4], shUp = cfg[5] || 0;
+      setBone(clavRole, 0, 0, s * a.a * 0.3 + s * shUp * 340);
+      setBone(armRole, -a.f, 0, s * a.a);
+      setBone(foreRole, -a.e, 0, 0);
+    });
+    [["thighL", "shinL", "footL", "toeL", 1, p.legL], ["thighR", "shinR", "footR", "toeR", -1, p.legR]].forEach(function (cfg) {
+      var s = cfg[4], l = cfg[5];
+      setBone(cfg[0], -l.f, -s * (l.yin || 0), s * l.a);
+      setBone(cfg[1], l.k, 0, 0);
+      setBone(cfg[2], l.n, 0, 0);
+      setBone(cfg[3], -l.n * 0.5, 0, 0);
+    });
+    applyFingerCurl(R.limbsValue);
+    T.props.chair.visible = R.prop === "chair";
+    T.props.bed.visible = R.prop === "bed" || R.prop === "bedSide";
+    T.props.bed.rotation.y = R.prop === "bedSide" ? Math.PI / 2 : 0;
+    T.scene.updateMatrixWorld(true);
+  }
+
+  function worldOf(bone) { var v = new THREE.Vector3(); bone.getWorldPosition(v); return v; }
+  function midV(a, b) { return a.clone().add(b).multiplyScalar(0.5); }
+  function headAnchor() {
+    var hp = worldOf(T.B.head);
+    var up = new THREE.Vector3(0, 1, 0).applyQuaternion(T.B.head.getWorldQuaternion(new THREE.Quaternion()));
+    return hp.add(up.multiplyScalar(0.13));
+  }
+
+  function frameCamera(R, aspect) {
+    var cam = T.camera, fd = R.frameDef;
+    cam.fov = 27;
+    cam.aspect = aspect;
+    var az = (R.dir.az || 0) + (fd.back ? 180 : 0);
+    if (R.soleView) az *= 0.55;
+    var el = Math.max(-24, Math.min(48, R.camPitch));
+    if (fd.mode === "face") el = Math.max(-8, Math.min(40, el));
+    var anchor, dist;
+    var headW = headAnchor();
+    var pelvisW = worldOf(T.B.hips);
+    if (fd.mode === "full") {
+      var bb = new THREE.Box3();
+      T.allBones.forEach(function (b) { bb.expandByPoint(worldOf(b)); });
+      bb.expandByPoint(headW.clone().add(new THREE.Vector3(0, 0.14, 0)));
+      var sphere = bb.getBoundingSphere(new THREE.Sphere());
+      anchor = sphere.center.clone();
+      var halfMin = Math.min(13.5, Math.atan(Math.tan(13.5 * D2R) * aspect) / D2R);
+      dist = (sphere.radius + 0.16) / Math.sin(halfMin * D2R) * (fd.pad || 0.92);
+    } else if (fd.mode === "face") {
+      anchor = headW.clone(); dist = fd.dist;
+    } else if (fd.mode === "hand") {
+      anchor = midV(worldOf(T.B.handR), worldOf(T.B.handR).clone().lerp(headW, 0.22)); dist = fd.dist;
+    } else if (fd.mode === "feet") {
+      anchor = midV(worldOf(T.B.footL), worldOf(T.B.footR)); anchor.y += 0.04; dist = fd.dist;
+    } else if (fd.mode === "handFace") {
+      anchor = midV(headW, worldOf(T.B.handR)); dist = fd.dist;
+    } else if (fd.mode === "toKnee") {
+      anchor = midV(headW, midV(worldOf(T.B.shinL), worldOf(T.B.shinR))); anchor.y += 0.04; dist = fd.dist;
+    } else if (fd.mode === "toThigh") {
+      anchor = midV(headW, pelvisW); anchor.y += 0.06; dist = fd.dist;
+    } else if (fd.mode === "toPelvis") {
+      anchor = midV(headW, pelvisW); dist = fd.dist;
+    } else { // toChest
+      anchor = midV(headW, worldOf(T.B.chest)); anchor.y += 0.02; dist = fd.dist;
+    }
+    dist *= (R.dir.distF || 1);
+    if (R.dir.targetDx) anchor.x += R.dir.targetDx;
+    var azR = az * D2R, elR = el * D2R;
+    cam.position.set(
+      anchor.x + dist * Math.sin(azR) * Math.cos(elR),
+      anchor.y + dist * Math.sin(elR),
+      anchor.z + dist * Math.cos(azR) * Math.cos(elR)
+    );
+    if (fd.roll) {
+      var rr = fd.roll * D2R;
+      cam.up.set(Math.sin(rr), Math.cos(rr), 0);
+    } else {
+      cam.up.set(0, 1, 0);
+    }
+    cam.lookAt(anchor.x, anchor.y, anchor.z);
+    cam.updateProjectionMatrix();
+  }
+
+  function renderModel(combo, w, h) {
+    if (typeof THREE === "undefined") return null;
+    if (!T) {
+      if (!buildScene()) { MODEL_OK = false; return null; }
+    }
+    if (!T || !T.ready) return null; // still loading (or failed): caller shows the placeholder; re-rendered on load
+    try {
+      var R = resolvePose3(combo);
+      applyPose3(R);
+      T.renderer.setSize(w, h, false);
+      frameCamera(R, w / h);
+      T.renderer.render(T.scene, T.camera);
+      return T.renderer.domElement;
+    } catch (e) {
+      return null;
+    }
+  }
+  function drawFallback(ctx, x, y, w, h) {
+    ctx.save();
+    ctx.fillStyle = "#eef2f8"; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#b9cbe4"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+    ctx.fillStyle = "#54627e";
+    ctx.font = "700 " + Math.max(13, Math.round(w * 0.045)) + "px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("3D素体を表示できませんでした", x + w / 2, y + h / 2 - 6);
+    ctx.font = "400 " + Math.max(11, Math.round(w * 0.034)) + "px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+    ctx.fillText("（WebGL未対応、または読み込み中／失敗）", x + w / 2, y + h / 2 + 22);
+    ctx.restore();
+  }
+  function drawFrame(ctx, combo, x, y, w, h) {
+    var c = renderModel(combo, Math.round(w * 2), Math.round(h * 2));
+    if (c) { ctx.drawImage(c, x, y, w, h); return true; }
+    drawFallback(ctx, x, y, w, h);
+    return false;
+  }
+  function renderFrame(combo, canvas) {
+    var ctx = canvas.getContext("2d");
+    var ok = drawFrame(ctx, combo, 0, 0, canvas.width, canvas.height);
+    var note = document.getElementById("frameFallback");
+    if (note) note.style.display = ok ? "none" : "block";
+    return canvas;
+  }
+  // ================= /pose model engine =================
+  function comboFromValues(values){
+    return CATEGORIES.map(function(cat, i){ return { label: cat.label, value: values[i] }; });
+  }
+
+  // ---- result card image (1200x630, text + traceable frame) ----
+  function renderCard(combo){
+    var W = 1200, H = 630;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#1d4fd7"; ctx.lineWidth = 10;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
+    ctx.fillStyle = "#14213a";
+    ctx.font = "900 48px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+    ctx.fillText("バズった絵のポーズは、これでした", 56, 100);
+    ctx.fillStyle = "#54627e";
+    ctx.font = "400 22px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+    ctx.fillText("ポーズ素体シャッフル（第二弾）", 56, 144);
+    var y = 214;
+    combo.forEach(function(row){
+      ctx.fillStyle = "#1d4fd7";
+      ctx.font = "900 26px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+      ctx.fillText(row.label, 56, y);
+      ctx.fillStyle = "#14213a";
+      ctx.font = "700 31px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+      ctx.fillText(row.value, 218, y);
+      y += 54;
+    });
+    drawFrame(ctx, combo, 838, 170, 330, 412);
+    ctx.fillStyle = "#54627e";
+    ctx.font = "400 22px system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+    ctx.fillText("しょっつる / SHOTTOOL　syotturu.github.io/pose.html", 56, H - 38);
+    return c;
+  }
+
+  // ---- modal wiring ----
+  var overlay = document.getElementById("modalOverlay");
+  var cardImg = document.getElementById("cardImg");
+  var pickList = document.getElementById("pickList");
+  var lastOne = document.getElementById("lastOne");
+  var lastText = document.getElementById("lastText");
+  var currentCombo = null;
+  var currentBlob = null;
+
+  function showResult(comboArg){
+    currentCombo = (comboArg && comboArg.length) ? comboArg : drawCombo();
+    var card = renderCard(currentCombo);
+    cardImg.src = card.toDataURL("image/png");
+    renderFrame(currentCombo, document.getElementById("frameCanvas"));
+    if (card.toBlob){
+      card.toBlob(function(b){ currentBlob = b; }, "image/png");
+    } else { currentBlob = null; }
+    pickList.innerHTML = "";
+    currentCombo.forEach(function(row){
+      var li = document.createElement("li");
+      var k = document.createElement("span");
+      k.className = "k"; k.textContent = row.label;
+      var v = document.createElement("span");
+      v.textContent = row.value;
+      li.appendChild(k); li.appendChild(v);
+      pickList.appendChild(li);
+    });
+    lastText.textContent = comboText(currentCombo);
+    lastOne.style.display = "block";
+    overlay.classList.add("open");
+  }
+  function closeModal(){ overlay.classList.remove("open"); }
+
+  function saveBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function fileName(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return "pose_" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + ".png";
+  }
+
+  document.getElementById("drawBtn").addEventListener("click", function(){ showResult(); });
+  document.getElementById("againBtn").addEventListener("click", function(){ showResult(); });
+  document.getElementById("closeBtn").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
+  document.getElementById("dlBtn").addEventListener("click", function(){
+    if (!currentCombo) return;
+    if (currentBlob){ saveBlob(currentBlob, fileName()); return; }
+    var card = renderCard(currentCombo);
+    if (card.toBlob){
+      card.toBlob(function(b){ if (b) saveBlob(b, fileName()); }, "image/png");
+    }
+  });
+  document.getElementById("frameDlBtn").addEventListener("click", function(){
+    if (!currentCombo) return;
+    var fc = document.createElement("canvas");
+    fc.width = 720; fc.height = 840;
+    renderFrame(currentCombo, fc);
+    if (fc.toBlob){
+      fc.toBlob(function(b){ if (b) saveBlob(b, fileName().replace("pose_", "pose_frame_")); }, "image/png");
+    }
+  });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    if (!currentCombo) return;
+    var text = "バズった絵のポーズは、これでした\n" + currentCombo.map(function(c){ return c.label + "：" + c.value; }).join("\n");
+    var pageUrl = "https://syotturu.github.io/pose.html";
+    function openIntent(){
+      var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(pageUrl);
+      window.open(u, "_blank", "noopener");
+    }
+    if (navigator.share){
+      var shareData = { title: "ポーズ素体シャッフル", text: text, url: pageUrl };
+      if (currentBlob && navigator.canShare){
+        try {
+          var file = new File([currentBlob], fileName(), { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) shareData.files = [file];
+        } catch (e) { /* fall through without file */ }
+      }
+      navigator.share(shareData).catch(function(err){
+        if (err && err.name !== "AbortError") openIntent();
+      });
+    } else {
+      openIntent();
+    }
+  });
+
+  // shareable / verifiable combo via URL hash: #combo=i0,i1,i2,i3,i4,i5 (category item indices)
+  (function(){
+    var m = /#combo=([0-9,]+)/.exec(location.hash || "");
+    if (m){
+      var idx = m[1].split(",").map(function(n){ return parseInt(n, 10) || 0; });
+      var values = CATEGORIES.map(function(cat, i){ return cat.items[Math.min(idx[i] || 0, cat.items.length - 1)]; });
+      showResult(comboFromValues(values));
+    }
+  })();
+
+  try { buildScene(); } catch (e) { /* renderModel retries lazily */ }
+
+  // exposed for verification
+  window.__pose = { categories: CATEGORIES, drawCombo: drawCombo, renderCard: renderCard, renderFrame: renderFrame, comboFromValues: comboFromValues, showCombo: function(values){ showResult(comboFromValues(values)); }, modelOK: function(){ return MODEL_OK; } };
+})();
+</script>
+</body>
+</html>
