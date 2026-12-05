@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>移動中… | SHOTTOOL</title>
+<style>
+  :root{ color-scheme: light dark; }
+  body{ margin:0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        display:flex; min-height:100vh; align-items:center; justify-content:center; }
+  main{ text-align:center; padding:24px; max-width:420px; }
+  p.msg{ font-size:15px; line-height:1.7; margin:0 0 20px; }
+  p.dest{ font-size:11px; line-height:1.5; margin:16px 0 0; color:#888;
+          font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+          word-break:break-all; }
+  a.open{ display:none; padding:14px 28px; border-radius:999px; font-weight:700; font-size:16px;
+          text-decoration:none; border:1px solid currentColor; }
+  p.back{ margin-top:28px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="msg" id="msg">投稿へ移動しています…</p>
+  <p class="dest" id="dest"></p>
+  <a class="open" id="openBtn" href="#">投稿を開く</a>
+  <p class="back"><a href="canvas.html">キャンバス比率へ戻る</a></p>
+</main>
+<script>
+(function(){
+  // bfcache guard (team audit, 2026-12-06): if this document was restored
+  // from the back/forward cache instead of freshly loaded, its script
+  // state may belong to a PREVIOUS relay trip. Force a real reload so the
+  // parameters are re-read from the URL the browser actually navigated to.
+  // Exception: once this tab already completed a redirect, do NOT reload
+  // on restore — that would re-fire the previous destination and trap the
+  // user on "back". The button stays as the manual way out.
+  window.addEventListener("pageshow", function(ev){
+    var done = false;
+    try { done = !!sessionStorage.getItem("go_redirected"); } catch (e) {}
+    if (ev.persisted && !done) location.reload();
+  });
+  // Relay page (semb's design, 2026-12-06): every trip to an X post starts
+  // from THIS fresh page on our own origin, never directly from the
+  // ranking / ratio pages. Repeated navigations issued by one long-lived
+  // document could keep resurfacing the first-opened post on the user's
+  // iPhone; a brand-new document per trip cuts that path off.
+  //   ?u=<encoded post URL>  pose.html: the row's post, resolved by the caller
+  //   ?g=<ratio group key>   canvas.html: the pick (shuffle with cooldown)
+  //                          happens HERE, on this page, per the design.
+  var msg = document.getElementById("msg");
+  var dest = document.getElementById("dest");
+  var btn = document.getElementById("openBtn");
+  var params = new URLSearchParams(location.search);
+
+  function go(url){
+    btn.href = url;
+    btn.style.display = "inline-block";
+    // Show the destination in small monospace (team audit, 2026-12-06):
+    // if a trip ever looks wrong again, one screenshot of this page
+    // proves which URL the relay was actually given.
+    dest.textContent = url;
+    try { sessionStorage.setItem("go_redirected", "1"); } catch (e) {}
+    // Auto-advance from this fresh document, immediately: a delayed timer
+    // can be interrupted (app switch, tab suspension) and a stale timer
+    // from a restored document could then fire the PREVIOUS destination
+    // (team audit, 2026-12-06). The button stays as a plain anchor
+    // fallback: if the automatic move is suppressed, a manual tap is a
+    // pure browser navigation from this page.
+    location.replace(url);
+  }
+  function fail(text){
+    msg.textContent = text;
+  }
+
+  var u = params.get("u");
+  var g = params.get("g");
+  if (u) {
+    if (/^https:\/\/(x\.com|twitter\.com)\/[^\/]+\/status\/\d+/.test(u)) {
+      go(u);
+    } else {
+      fail("移動先の指定が正しくありません。");
+    }
+    return;
+  }
+  if (g) {
+    // Same cooldown design as canvas.html used: avoid the recent picks,
+    // history kept per group in localStorage (this page is the only
+    // picker now, so the history lives here).
+    var RECENT_CAP = 15, RECENT_RATIO = 0.4;
+    function pickWithCooldown(key, list){
+      if (!list.length) return null;
+      var cooldown = list.length <= 1 ? 0
+        : Math.min(RECENT_CAP, Math.max(1, Math.floor(list.length * RECENT_RATIO)));
+      var store = {};
+      try { store = JSON.parse(localStorage.getItem("go_recent_by_key") || "{}"); } catch (e) { store = {}; }
+      var recent = store[key] || [];
+      var recentSet = {};
+      recent.forEach(function(id){ recentSet[id] = true; });
+      var candidates = list.filter(function(it){ return !recentSet[it.id]; });
+      if (!candidates.length){ recent = []; candidates = list; }
+      var picked = candidates[Math.floor(Math.random() * candidates.length)];
+      recent.push(picked.id);
+      while (recent.length > cooldown) recent.shift();
+      store[key] = recent;
+      try { localStorage.setItem("go_recent_by_key", JSON.stringify(store)); } catch (e) {}
+      return picked;
+    }
+    fetch("canvas_posts.json", { cache: "no-cache" })
+      .then(function(r){ if (!r.ok) throw new Error("canvas_posts"); return r.json(); })
+      .then(function(data){
+        var groups = (data && data.groups) || {};
+        var list = (groups[g] || []).map(function(it){
+          if (typeof it === "string") return { id: it, url: it };
+          return { id: it.id || it.url, url: it.url };
+        }).filter(function(it){ return !!it.url; });
+        var picked = pickWithCooldown(g, list);
+        if (picked) go(picked.url);
+        else fail("この比率の投稿例が見つかりませんでした。");
+      })
+      .catch(function(){ fail("投稿データの読み込みに失敗しました。戻ってやり直してください。"); });
+    return;
+  }
+  fail("移動先が指定されていません。");
+})();
+</script>
+</body>
+</html>
