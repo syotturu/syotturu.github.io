@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふえる・へるは、うごき | 算数ショート 第2話</title>
+<meta name="description" content="たし算とひき算を、丸が集まったり離れたりする動きで見るページ。式は最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #FFF8EE;
+    color: #444;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot {
+    margin: 26px auto;
+    min-height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px dashed #E3D9C8;
+    border-radius: 12px;
+    color: #C9BBA3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+#caption-area {
+    position: relative;
+    height: 44px;
+    width: min(92vw, 400px);
+    margin-bottom: 10px;
+  }
+  .caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    letter-spacing: 0.06em;
+    color: #555;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18);
+    overflow: hidden;
+  }
+  .gbox {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 28px;
+    border: 2px solid rgba(0,0,0,0.05);
+    opacity: 0;
+    z-index: 1;
+  }
+  .dot {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    box-shadow: inset -3px -4px 0 rgba(0,0,0,0.08);
+    opacity: 0;
+  }
+  .sym {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #formula .op { color: #555; font-weight: bold; }
+  #curri { margin-top: 14px; font-size: 17px; letter-spacing: 0.02em; color: #555; text-align: center; opacity: 0; }
+  #formula {
+    margin-top: 20px;
+    height: 62px;
+    font-size: 21px;
+    line-height: 1.5;
+    text-align: center;
+    letter-spacing: 0.14em;
+    color: #999;
+    opacity: 0;
+  }
+  #play {
+    margin-top: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #FF7A59;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
+  }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="series">算数ショート 第2話</div>
+  <h1>ふえる・へるは、うごき</h1>
+  <p class="lede">別々にいた丸のまとまりが寄ると増えて、一部が離れると減ります。式は最後に一度だけ出てきます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <div id="anim-area">
+<div id="caption-area">
+    <div class="caption" id="cap-a">2つの まとまり</div>
+    <div class="caption" id="cap-b">あつまると ふえる</div>
+    <div class="caption" id="cap-c">はなれると へる</div>
+    <div class="caption" id="cap-d">のこりは 5つ</div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage-scale">
+      <div id="stage"></div>
+    </div>
+  </div>
+
+  <div id="formula">5 <span class="op">+</span> 3 = 8<br>8 <span class="op">−</span> 3 = 5</div>
+  <div id="curri">小学校1年・加法及び減法（たし算・ひき算）</div>
+
+  <button id="play" type="button">▶ もういちど</button>
+  </div>
+
+  <h2>この話について</h2>
+  <p class="body">たし算は、別々のまとまりが集まって1つになることです。オレンジの5個と緑の3個が寄ると、1つのまとまりになります。色が残っているので、5個と3個が一緒になったことが見えます。</p>
+  <p class="body">ひき算は、まとまりから一部が離れることです。緑の3個が離れると、残りは5個になります。増える動きと減る動きは、集まると離れるの2つだけです。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+
+  var stage = document.getElementById("stage");
+  var formula = document.getElementById("formula");
+  var curri = document.getElementById("curri");
+  var caps = {
+    a: document.getElementById("cap-a"),
+    b: document.getElementById("cap-b"),
+    c: document.getElementById("cap-c"),
+    d: document.getElementById("cap-d")
+  };
+
+  var ORANGE = "#FF7A59", GREEN = "#3FA46A";
+
+  // ---- 点の位置（3つの状態） ----
+  //  S: 別々のまとまり（オレンジ5個は左の塊、緑3個は右の塊）
+  //  M: 寄って1つのまとまり（3-2-3 の並び。緑は上の段）
+  //  L: 緑だけが離れた先（右上、薄くなる）
+  var posS = [
+    { x: -102, y: -46 }, { x: -142, y: -6 }, { x: -62, y: -6 }, { x: -122, y: 42 }, { x: -82, y: 42 },
+    { x: 108, y: -40 }, { x: 72, y: 30 }, { x: 144, y: 30 }
+  ];
+  var posM = [
+    { x: -54, y: 58 }, { x: 0, y: 58 }, { x: 54, y: 58 }, { x: -32, y: 0 }, { x: 32, y: 0 },
+    { x: -54, y: -58 }, { x: 0, y: -58 }, { x: 54, y: -58 }
+  ];
+  var posL = [
+    null, null, null, null, null,
+    { x: 30, y: -158 }, { x: 105, y: -140 }, { x: 152, y: -92 }
+  ];
+
+  var dots = [];
+  for (var i = 0; i < 8; i++) {
+    var el = document.createElement("div");
+    el.className = "dot";
+    el.style.background = i < 5 ? ORANGE : GREEN;
+    stage.appendChild(el);
+    var endPos = posL[i] || posM[i];
+    dots.push({
+      el: el,
+      green: i >= 5,
+      keys: [
+        { t: 0,     x: posS[i].x, y: posS[i].y },
+        { t: 370,   x: posS[i].x, y: posS[i].y },
+        { t: 1250,  x: posM[i].x, y: posM[i].y },
+        { t: 1880,  x: posM[i].x, y: posM[i].y },
+        { t: 3230,  x: endPos.x,  y: endPos.y },
+        { t: 12000, x: endPos.x,  y: endPos.y }
+      ]
+    });
+  }
+
+  // ---- 補助の囲み ----
+  function makeBox(w, h, x, y, bg) {
+    var b = document.createElement("div");
+    b.className = "gbox";
+    b.style.width = w + "px";
+    b.style.height = h + "px";
+    b.style.margin = (-h / 2) + "px 0 0 " + (-w / 2) + "px";
+    b.style.background = bg;
+    b.style.transform = "translate(" + x + "px," + y + "px)";
+    stage.appendChild(b);
+    return b;
+  }
+  var boxA = makeBox(150, 140, -102, 0, "#FFE3D3");
+  var boxB = makeBox(130, 120, 108, 0, "#DFF3E4");
+  var boxM = makeBox(180, 190, 0, 0, "#F3EFE8");
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function lerpPt(a, b, p) { return { x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p) }; }
+  function bump(t, a, b) { // 0→1→0 の山（格納完了の軽い反応）
+    if (t <= a || t >= b) return 0;
+    return Math.sin(Math.PI * (t - a) / (b - a));
+  }
+  var PALE = [233, 223, 206], DARK = [85, 85, 85];
+  function lerpColor(p) {
+    return "rgb(" + Math.round(lerp(PALE[0], DARK[0], p)) + "," +
+                     Math.round(lerp(PALE[1], DARK[1], p)) + "," +
+                     Math.round(lerp(PALE[2], DARK[2], p)) + ")";
+  }
+  var CENTER = { x: 0, y: 0 };
+  function ringPos(i) {
+    var ang = -Math.PI / 2 + i * (Math.PI * 2 / 8);
+    return { x: 58 * Math.cos(ang), y: 58 * Math.sin(ang) };
+  }
+
+  // 記号（動きの入れ物）。ステージ内に出て、最後は式へ引き継がれて消える
+  function makeSym(ch) {
+    var s = document.createElement("div");
+    s.className = "sym";
+    s.textContent = ch;
+    stage.appendChild(s);
+    return s;
+  }
+  var symPlus = makeSym("+");
+  var symMinus = makeSym("−");
+
+  // 点の状態（位置・大きさ・不透明度）: 動画版と同じ構成
+  //  前半（圧縮）: 現れる→合体→離脱（〜3400） / 3400-6080: 「+」へゆっくり格納 /
+  //  7700-8150: 合体が一瞬戻る / 8350-10450: 緑が離れて「−」へゆっくり格納
+  function dotState(i, t, fadeIn) {
+    var green = i >= 5;
+    var p, o, s = 1, local, dt;
+
+    if (t < 3400) {
+      p = keyPos(dots[i].keys, t);
+      o = fadeIn;
+      if (green) o *= 1 - 0.7 * seg(t, 2300, 3230);
+      return { x: p.x, y: p.y, s: 1, o: o };
+    }
+    if (t < 6150) { // 「+」格納（ゆっくり）
+      var start = green ? posL[i] : posM[i];
+      local = t - 3400 - i * 90;
+      var rp = ringPos(i);
+      p = lerpPt(start, rp, easeIO(seg(local, 0, 1000)));
+      o = green ? lerp(0.3, 1, seg(local, 0, 620)) : 1;
+      dt = seg(local, 1000, 2050);
+      if (dt > 0) {
+        p = lerpPt(rp, CENTER, easeIO(dt));
+        s = 1 - 0.88 * dt;
+        o *= 1 - seg(local, 1650, 2050);
+      }
+      if (local > 2050) o = 0;
+      return { x: p.x, y: p.y, s: s, o: o };
+    }
+    if (t < 7700) return { x: posM[i].x, y: posM[i].y, s: 1, o: 0 };
+    if (t < 8350) { // リプレイ: 合体状態が戻る
+      return { x: posM[i].x, y: posM[i].y, s: 1, o: seg(t, 7700, 8150) };
+    }
+    // 「−」格納（ゆっくり）
+    if (!green) {
+      o = 1 - seg(t, 10000, 10750);
+      return { x: posM[i].x, y: posM[i].y, s: 1, o: o };
+    }
+    var j = i - 5;
+    p = lerpPt(posM[i], posL[i], easeIO(seg(t, 8350, 9150)));
+    o = 1; s = 1;
+    local = t - 9250 - j * 150;
+    dt = seg(local, 0, 900);
+    if (dt > 0) {
+      p = lerpPt(posL[i], CENTER, easeIO(dt));
+      s = 1 - 0.88 * dt;
+      o *= 1 - seg(local, 580, 900);
+    }
+    if (local > 900) o = 0;
+    return { x: p.x, y: p.y, s: s, o: o };
+  }
+
+  function keyPos(keys, t) {
+    if (t <= keys[0].t) return keys[0];
+    for (var k = 0; k < keys.length - 1; k++) {
+      var a = keys[k], b = keys[k + 1];
+      if (t <= b.t) {
+        var p = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
+        var e = easeIO(p);
+        return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
+      }
+    }
+    return keys[keys.length - 1];
+  }
+
+  // タイムライン(ms): v4（2026-12-08）格納の入れ替わりをゆっくりにし前半を圧縮
+  //     0- 320  2つのまとまりが現れる
+  //   370-1250  寄って1つになる
+  //  1250-1880  合体したまとまりを見せる
+  //  1880-3230  緑の3個が離れていく（オレンジは残る）
+  //  3230-3490  残った5個を見せる（「のこりは 5つ」）
+  //  3400-6080  合体の動きが大きな「+」にゆっくり吸い込まれて格納される
+  //  7700-8150  合体したまとまりが一瞬戻る
+  //  8350-10450 緑が離れていき、その動きが「−」にゆっくり格納される
+  // 10900-11480 格納済みの記号を引き継いだ式が出る（最後に一度だけ）
+  // 11500-12000 フェードアウト → ループ
+  function render(t) {
+    var gFade = 1 - seg(t, 11500, 12000);
+    var fadeIn = seg(t, 50, 320);
+    var k, st;
+
+    for (k = 0; k < dots.length; k++) {
+      st = dotState(k, t, fadeIn);
+      dots[k].el.style.transform = "translate(" + st.x + "px," + st.y + "px) scale(" + st.s + ")";
+      dots[k].el.style.opacity = st.o * gFade;
+    }
+
+    var sepBox = seg(t, 160, 420) * (1 - seg(t, 780, 1200)) * 0.55 * gFade;
+    boxA.style.opacity = sepBox;
+    boxB.style.opacity = sepBox;
+    boxM.style.opacity = seg(t, 940, 1250) * (1 - seg(t, 1980, 2400)) * 0.55 * gFade;
+
+    caps.a.style.opacity = seg(t, 210, 470) * (1 - seg(t, 1460, 1670)) * gFade;
+    caps.b.style.opacity = seg(t, 1560, 1820) * (1 - seg(t, 2600, 2810)) * gFade;
+    caps.c.style.opacity = seg(t, 2910, 3170) * (1 - seg(t, 4950, 5350)) * gFade;
+    caps.d.style.opacity = seg(t, 3230, 3490) * (1 - seg(t, 4000, 4300)) * gFade;
+
+    // 記号グリフ（ステージ内）: 出現→充填（ゆっくり）→脈動→式へ引き継がれて縮小・消去
+    var out = seg(t, 10850, 11450);
+    symPlus.style.fontSize = (160 * (1 + 0.16 * bump(t, 6000, 6520)) * (1 - 0.7 * out)) + "px";
+    symPlus.style.color = lerpColor(seg(t, 3550, 6100));
+    symPlus.style.opacity = seg(t, 3250, 3700) * (1 - out) * gFade;
+    symMinus.style.fontSize = (160 * (1 + 0.16 * bump(t, 10400, 10870)) * (1 - 0.7 * out)) + "px";
+    symMinus.style.color = lerpColor(seg(t, 8500, 10450));
+    symMinus.style.opacity = seg(t, 8000, 8500) * (1 - out) * gFade;
+
+    formula.style.opacity = seg(t, 10900, 11480) * gFade;
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), formula.style.opacity);
+  }
+
+  var start = performance.now();
+  var running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loop(now) {
+    render((now - start) % CYCLE);
+    if (running) requestAnimationFrame(loop);
+  }
+  function play() {
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(loop);
+    }
+  }
+
+  if (freeze !== null) {
+    render(parseFloat(freeze) || 0);
+  } else if (reduced) {
+    render(9700);
+  } else {
+    play();
+  }
+
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
