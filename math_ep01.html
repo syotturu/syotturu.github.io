@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かけ算は まとまり | 算数ショート 第1話</title>
+<meta name="description" content="かけ算の交換法則を、丸が寄ったり離れたりする動きで見るページ。式は最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #FFF8EE;
+    color: #444;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  /* 広告枠（他の公開ページと同じ adslot 流儀） */
+  .adslot {
+    margin: 26px auto;
+    min-height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px dashed #E3D9C8;
+    border-radius: 12px;
+    color: #C9BBA3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  /* アニメーション（v3 そのまま） */
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 27px; letter-spacing: 0.06em; color: #555;
+    opacity: 0; white-space: nowrap;
+  }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage {
+    position: relative; width: 400px; height: 400px;
+    background: #FFFFFF; border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18);
+    overflow: hidden;
+  }
+  .gbox { position: absolute; left: 50%; top: 50%; border-radius: 28px; border: 2px solid rgba(0,0,0,0.05); opacity: 0; z-index: 1; }
+  .dot {
+    position: absolute; z-index: 2; left: 50%; top: 50%;
+    width: 36px; height: 36px; margin: -18px 0 0 -18px;
+    border-radius: 50%; box-shadow: inset -3px -4px 0 rgba(0,0,0,0.08);
+    opacity: 0;
+  }
+  #formula { margin-top: 20px; height: 30px; font-size: 21px; letter-spacing: 0.14em; color: #999; }
+  #formula .f-num, #formula .f-cross { opacity: 0; }
+  /* 記号格納シーン：まとまりの動きを吸い込む大きな「×」 */
+  #anim-area { position: relative; }
+  #big-cross {
+    position: absolute; z-index: 30;
+    font-size: 84px; line-height: 1; color: #999;
+    transform: translate(-50%, -50%);
+    opacity: 0; pointer-events: none;
+  }
+  #curri { margin-top: 14px; font-size: 17px; letter-spacing: 0.02em; color: #555; text-align: center; opacity: 0; }
+  #play {
+    margin-top: 14px;
+    font-family: inherit; font-size: 17px; letter-spacing: 0.08em;
+    color: #fff; background: #FF7A59; border: none; border-radius: 999px;
+    padding: 10px 26px; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
+  }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="series">算数ショート 第1話</div>
+  <h1>かけ算は、まとまり</h1>
+  <p class="lede">丸が寄ったり離れたりするだけのアニメーションです。答えが同じでも、まとまりが違うと式が変わる——それを先に目で見てから、式は最後に一度だけ出てきます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <div id="anim-area">
+    <div id="caption-area">
+      <div class="caption" id="cap-a">3この まとまりが 4つ</div>
+      <div class="caption" id="cap-mid">はなれて</div>
+      <div class="caption" id="cap-b">4この まとまりが 3つ</div>
+      <div class="caption" id="cap-c">おなじ かず</div>
+    </div>
+
+    <div id="stage-wrap">
+      <div id="stage-scale">
+        <div id="stage"></div>
+      </div>
+    </div>
+
+    <div id="formula"><span class="f-num">3 </span><span class="f-cross">×</span><span class="f-num"> 4 = 4 </span><span class="f-cross">×</span><span class="f-num"> 3 = 12</span></div>
+    <div id="big-cross">×</div>
+    <div id="curri">小学校2年・乗法（かけ算）</div>
+
+    <button id="play" type="button">▶ もういちど</button>
+  </div>
+
+  <h2>この話について</h2>
+  <p class="body">かけ算は「まとまり × その数」でできています。3個のまとまりが4つあるのと、4個のまとまりが3つあるのとでは、まとまりの作り方が違います。でも丸の数はどちらも同じ——だから答えが同じになります。</p>
+  <p class="body">式は、まとまりの作り方を書いたメモです。まとまりが変われば式が変わるし、それでも答えが同じだということが、かけ算の交換法則です。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+
+  var stage = document.getElementById("stage");
+  var formula = document.getElementById("formula");
+  var fNums = formula.querySelectorAll(".f-num");
+  var fCrosses = formula.querySelectorAll(".f-cross");
+  var bigCross = document.getElementById("big-cross");
+  var animArea = document.getElementById("anim-area");
+  var curri = document.getElementById("curri");
+  var caps = {
+    a: document.getElementById("cap-a"),
+    mid: document.getElementById("cap-mid"),
+    b: document.getElementById("cap-b"),
+    c: document.getElementById("cap-c")
+  };
+
+  var COLORS = ["#FF7A59", "#3FA46A", "#4A7DD4", "#E8A020"];
+  var TINTS  = ["#FFE3D3", "#DFF3E4", "#DDEBFF", "#FFF3C4"];
+
+  function posS(r, c) { return { x: (c - 1) * 88, y: (r - 1.5) * 88 }; }
+  function posA(r, c) { return { x: (c - 1) * 44, y: (r - 1.5) * 76 }; }
+  function posN(r, c) { return { x: (c - 1) * 64, y: (r - 1.5) * 64 }; }
+  function posB(r, c) { return { x: (c - 1) * 76, y: (r - 1.5) * 44 }; }
+
+  var dots = [];
+  var r, c, i;
+  for (r = 0; r < 4; r++) {
+    for (c = 0; c < 3; c++) {
+      var el = document.createElement("div");
+      el.className = "dot";
+      el.style.background = COLORS[r];
+      stage.appendChild(el);
+      var S = posS(r, c), A = posA(r, c), N = posN(r, c), B = posB(r, c);
+      dots.push({
+        el: el,
+        absorbDelay: (r * 3 + c) * 60,
+        keys: [
+          { t: 0,     x: S.x, y: S.y },
+          { t: 1800,  x: A.x, y: A.y },
+          { t: 2400,  x: A.x, y: A.y },
+          { t: 3700,  x: N.x, y: N.y },
+          { t: 4300,  x: N.x, y: N.y },
+          { t: 5600,  x: B.x, y: B.y },
+          { t: 12000, x: B.x, y: B.y }
+        ]
+      });
+    }
+  }
+
+  var boxesA = [];
+  for (i = 0; i < 4; i++) {
+    var ba = document.createElement("div");
+    ba.className = "gbox";
+    ba.style.width = "148px";
+    ba.style.height = "52px";
+    ba.style.margin = "-26px 0 0 -74px";
+    ba.style.background = TINTS[i];
+    ba.style.transform = "translate(0px," + ((i - 1.5) * 76) + "px)";
+    stage.appendChild(ba);
+    boxesA.push(ba);
+  }
+  var boxesB = [];
+  for (i = 0; i < 3; i++) {
+    var bb = document.createElement("div");
+    bb.className = "gbox";
+    bb.style.width = "52px";
+    bb.style.height = "184px";
+    bb.style.margin = "-92px 0 0 -26px";
+    bb.style.background = "#F3EFE8";
+    bb.style.transform = "translate(" + ((i - 1) * 76) + "px,0px)";
+    stage.appendChild(bb);
+    boxesB.push(bb);
+  }
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  function keyPos(keys, t) {
+    if (t <= keys[0].t) return keys[0];
+    for (var k = 0; k < keys.length - 1; k++) {
+      var a = keys[k], b = keys[k + 1];
+      if (t <= b.t) {
+        var p = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
+        var e = easeIO(p);
+        return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
+      }
+    }
+    return keys[keys.length - 1];
+  }
+
+  /* ステージ中心と、式の1つ目の「×」の中心を #anim-area 基準で実測する（着地位置の受け渡し用） */
+  var geo = null;
+  function measure() {
+    var a = animArea.getBoundingClientRect();
+    var s = stage.getBoundingClientRect();
+    var cr = fCrosses[0].getBoundingClientRect();
+    geo = {
+      sx: s.left + s.width / 2 - a.left,
+      sy: s.top + s.height / 2 - a.top,
+      cx: cr.left + cr.width / 2 - a.left,
+      cy: cr.top + cr.height / 2 - a.top
+    };
+  }
+
+  function render(t) {
+    if (!geo) measure();
+    var gFade = 1 - seg(t, 11500, 12000);
+    var fadeIn = seg(t, 100, 600);
+    var k, p;
+
+    for (k = 0; k < dots.length; k++) {
+      var d = dots[k];
+      p = keyPos(d.keys, t);
+      var ap = seg(t, 6800 + d.absorbDelay, 6800 + d.absorbDelay + 1500);
+      var ae = easeIO(ap);
+      var dx = p.x * (1 - ae), dy = p.y * (1 - ae);
+      var ds = 1 - 0.9 * ae;
+      var dof = 1 - clamp01((ap - 0.55) / 0.45);
+      d.el.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + ds + ")";
+      d.el.style.opacity = fadeIn * gFade * dof;
+    }
+
+    var boxA = seg(t, 1100, 1800) * (1 - seg(t, 2400, 3000)) * 0.55 * gFade;
+    for (k = 0; k < boxesA.length; k++) boxesA[k].style.opacity = boxA;
+    var boxB = seg(t, 4900, 5600) * (1 - seg(t, 6750, 7350)) * 0.55 * gFade;
+    for (k = 0; k < boxesB.length; k++) boxesB[k].style.opacity = boxB;
+
+    caps.a.style.opacity   = seg(t, 500, 1000) * (1 - seg(t, 2300, 2700)) * gFade;
+    caps.mid.style.opacity = seg(t, 2600, 3000) * (1 - seg(t, 4100, 4500)) * gFade;
+    caps.b.style.opacity   = seg(t, 5000, 5500) * (1 - seg(t, 5900, 6300)) * gFade;
+    caps.c.style.opacity   = seg(t, 10350, 10950) * gFade;
+
+    /* 大きな「×」：出現 → ドットを格納 → パルス → 式の「×」の位置へ移動して受け渡す（格納版v2：入れ替わり部分をゆっくりに） */
+    var bIn = seg(t, 6200, 6750);
+    var bScale = 0.7 + 0.3 * easeIO(bIn);
+    var pulse = Math.sin(Math.PI * seg(t, 8900, 9500));
+    bScale *= 1 + 0.16 * pulse;
+    var mp = easeIO(seg(t, 9250, 10450));
+    bScale *= 1 - 0.75 * mp;
+    bigCross.style.left = (geo.sx + (geo.cx - geo.sx) * mp) + "px";
+    bigCross.style.top = (geo.sy + (geo.cy - geo.sy) * mp) + "px";
+    bigCross.style.transform = "translate(-50%, -50%) scale(" + bScale + ")";
+    bigCross.style.opacity = bIn * (1 - seg(t, 10250, 10650)) * gFade;
+
+    /* 式：格納済みの「×」が先に現れ、続いて数字が現れる */
+    var crossOp = seg(t, 10250, 10850) * gFade;
+    var numOp = seg(t, 10350, 10950) * gFade;
+    for (k = 0; k < fCrosses.length; k++) fCrosses[k].style.opacity = crossOp;
+    for (k = 0; k < fNums.length; k++) fNums[k].style.opacity = numOp;
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), numOp);
+  }
+
+  var start = performance.now();
+  var running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loop(now) {
+    render((now - start) % CYCLE);
+    if (running) requestAnimationFrame(loop);
+  }
+  function play() {
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(loop);
+    }
+  }
+
+  if (freeze !== null) {
+    /* fit() でスケールが確定した後に描く（geo の実測がずれないように） */
+    requestAnimationFrame(function () { render(parseFloat(freeze) || 0); });
+  } else if (reduced) {
+    requestAnimationFrame(function () { render(11200); });
+  } else {
+    play();
+  }
+
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+    geo = null; /* スケール確定後に実測し直す */
+  }
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
