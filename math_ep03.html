@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10は、ひとつの たば | 算数ショート 第3話</title>
+<meta name="description" content="10個の丸が集まって1つの束になる動きを見るページ。13は10の束と3個。式は最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #FFF8EE;
+    color: #444;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot {
+    margin: 26px auto;
+    min-height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px dashed #E3D9C8;
+    border-radius: 12px;
+    color: #C9BBA3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+#caption-area {
+    position: relative;
+    height: 44px;
+    width: min(92vw, 400px);
+    margin-bottom: 10px;
+  }
+  .caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    letter-spacing: 0.06em;
+    color: #555;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18);
+    overflow: hidden;
+  }
+  #bundle-frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 244px;
+    height: 116px;
+    margin: -58px 0 0 -122px;
+    border: 3px solid #E8A020;
+    border-radius: 18px;
+    background: rgba(232, 160, 32, 0.07);
+    opacity: 0;
+    z-index: 1;
+  }
+  .dot {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    box-shadow: inset -3px -4px 0 rgba(0,0,0,0.08);
+    opacity: 0;
+  }
+  #curri { margin-top: 14px; text-align: center; opacity: 0;}
+#curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555;}
+#curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px;}
+  #formula {
+    margin-top: 20px;
+    height: 30px;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: #999;
+    opacity: 0;
+  }
+  #play {
+    margin-top: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #FF7A59;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
+  }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="series">算数ショート 第3話</div>
+  <h1>10は、ひとつの たば</h1>
+  <p class="lede">10個の丸が集まると、枠の中で1つの束になります。束は、そのまま1つのものとして動かせます。式は最後に一度だけ出てきます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <div id="anim-area">
+<div id="caption-area">
+    <div class="caption" id="cap-a">10こ あつまると</div>
+    <div class="caption" id="cap-b">ひとつの たばに なる</div>
+    <div class="caption" id="cap-c">たばと 3こ</div>
+    <div class="caption" id="cap-d">あわせて 13こ</div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage-scale">
+      <div id="stage">
+        <div id="bundle-frame"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="formula">10 + 3 = 13</div>
+  <div id="curri"><span class="curri-main">かずのしくみ</span><span class="curri-sub">小学校1年・数の構成と表し方</span></div>
+
+  <button id="play" type="button">▶ もういちど</button>
+  </div>
+
+  <h2>この話について</h2>
+  <p class="body">10個集まると、ばらばらの10個ではなく、1つの束として数えられるようになります。アニメーションでは、束が枠ごと一体で動くことで、10が1つのものとして扱えることを見せています。</p>
+  <p class="body">13は、10の束が1つと、余りの3個でできています。大きな数を、束と余りで見るのが、位取りの土台になります。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+
+  var stage = document.getElementById("stage");
+  var formula = document.getElementById("formula");
+  var curri = document.getElementById("curri");
+  var frame = document.getElementById("bundle-frame");
+  var caps = {
+    a: document.getElementById("cap-a"),
+    b: document.getElementById("cap-b"),
+    c: document.getElementById("cap-c"),
+    d: document.getElementById("cap-d")
+  };
+
+  var ORANGE = "#FF7A59", BLUE = "#4A7DD4";
+  var BUNDLE_C = { x: -52, y: 0 };   // たばの中心
+  var SHIFT = -16;                   // たばが一体で動く量（枠がステージ端に触れない範囲）
+
+  // 散らばった状態（4x4格子のうち13点）
+  var gridS = [];
+  for (var r = 0; r < 4; r++)
+    for (var c = 0; c < 4; c++)
+      gridS.push({ x: (c - 1.5) * 88, y: (r - 1.5) * 88 });
+
+  // たばの中の位置（5列×2行、ピッチ44）
+  function bundlePos(i) {
+    var col = i % 5, row = Math.floor(i / 5);
+    return { x: BUNDLE_C.x + (col - 2) * 44, y: BUNDLE_C.y + (row - 0.5) * 44 };
+  }
+  // 余りの3個（たばの右に縦に並ぶ）
+  function extraPos(i) {
+    return { x: 128, y: (i - 1) * 48 };
+  }
+
+  var dots = [];
+  for (var i = 0; i < 13; i++) {
+    var el = document.createElement("div");
+    el.className = "dot";
+    el.style.background = i < 10 ? ORANGE : BLUE;
+    stage.appendChild(el);
+    var S = gridS[i];
+    var B = i < 10 ? bundlePos(i) : extraPos(i - 10);
+    var dx = i < 10 ? SHIFT : 0; // たばの10個だけが一体で動く
+    dots.push({
+      el: el,
+      keys: [
+        { t: 0,     x: S.x,      y: S.y },
+        { t: 700,   x: S.x,      y: S.y },
+        { t: 2600,  x: B.x,      y: B.y },
+        { t: 3600,  x: B.x,      y: B.y },
+        { t: 5000,  x: B.x + dx, y: B.y },
+        { t: 12000, x: B.x + dx, y: B.y }
+      ]
+    });
+  }
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  function keyPos(keys, t) {
+    if (t <= keys[0].t) return keys[0];
+    for (var k = 0; k < keys.length - 1; k++) {
+      var a = keys[k], b = keys[k + 1];
+      if (t <= b.t) {
+        var p = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
+        var e = easeIO(p);
+        return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
+      }
+    }
+    return keys[keys.length - 1];
+  }
+
+  // たば中心のキー（枠も同じ動きをする）
+  var bundleKeys = [
+    { t: 0,     x: BUNDLE_C.x, y: BUNDLE_C.y },
+    { t: 3600,  x: BUNDLE_C.x, y: BUNDLE_C.y },
+    { t: 5000,  x: BUNDLE_C.x + SHIFT, y: BUNDLE_C.y },
+    { t: 12000, x: BUNDLE_C.x + SHIFT, y: BUNDLE_C.y }
+  ];
+
+  // タイムライン(ms):
+  //     0- 700  散らばった13個を見せる
+  //   700-2600  10個が集まって枠の中に入る
+  //  2000-2600  枠が現れる（たばの誕生）
+  //  3600-5000  たばが枠ごと一体で左へ動く（10はひとつとして動く）
+  //  5000-8100  たば＋3個の形を見せる
+  //  8100-       「あわせて 13こ」
+  //  8500-9200  式を小さく出す（最後に一度だけ）
+  // 10600-11400 フェードアウト → ループ
+  function render(t) {
+    var gFade = 1 - seg(t, 10600, 11400);
+    var fadeIn = seg(t, 100, 600);
+    var k, p;
+
+    for (k = 0; k < dots.length; k++) {
+      p = keyPos(dots[k].keys, t);
+      dots[k].el.style.transform = "translate(" + p.x + "px," + p.y + "px)";
+      dots[k].el.style.opacity = fadeIn * gFade;
+    }
+
+    var bp = keyPos(bundleKeys, t);
+    frame.style.transform = "translate(" + bp.x + "px," + bp.y + "px)";
+    frame.style.opacity = seg(t, 2000, 2600) * gFade;
+
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 2800, 3200)) * gFade;
+    caps.b.style.opacity = seg(t, 3400, 3900) * (1 - seg(t, 5400, 5800)) * gFade;
+    caps.c.style.opacity = seg(t, 5800, 6300) * (1 - seg(t, 7800, 8200)) * gFade;
+    caps.d.style.opacity = seg(t, 8100, 8600) * gFade;
+
+    formula.style.opacity = seg(t, 8500, 9200) * gFade;
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), formula.style.opacity);
+  }
+
+  var start = performance.now();
+  var running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loop(now) {
+    render((now - start) % CYCLE);
+    if (running) requestAnimationFrame(loop);
+  }
+  function play() {
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(loop);
+    }
+  }
+
+  if (freeze !== null) {
+    render(parseFloat(freeze) || 0);
+  } else if (reduced) {
+    render(9800);
+  } else {
+    play();
+  }
+
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>

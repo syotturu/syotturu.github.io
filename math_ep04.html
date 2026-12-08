@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>とけいは、まわる | 算数ショート 第4話</title>
+<meta name="description" content="アナログ時計の短い針が進むと、空の色と太陽が連動して変わるページ。時刻の名前は最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #FFF8EE;
+    color: #444;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot {
+    margin: 26px auto;
+    min-height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px dashed #E3D9C8;
+    border-radius: 12px;
+    color: #C9BBA3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+#caption-area {
+    position: relative;
+    height: 44px;
+    width: min(92vw, 400px);
+    margin-bottom: 10px;
+  }
+  .caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    letter-spacing: 0.06em;
+    color: #555;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: #CDEFFA;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18);
+    overflow: hidden;
+  }
+  #sun, #moon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  #sun {
+    width: 46px; height: 46px;
+    margin: -23px 0 0 -23px;
+    background: #FFDF5E;
+    box-shadow: 0 0 26px rgba(255, 210, 80, 0.85);
+  }
+  #moon {
+    width: 36px; height: 36px;
+    margin: -18px 0 0 -18px;
+    background: #F4EFDC;
+    box-shadow: 0 0 18px rgba(244, 239, 220, 0.7);
+    opacity: 0;
+  }
+  .star {
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    z-index: 1;
+    opacity: 0;
+  }
+  #clock-face {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260px;
+    height: 260px;
+    margin: -130px 0 0 -130px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid rgba(0,0,0,0.06);
+    box-shadow: 0 4px 18px rgba(90, 110, 140, 0.18);
+    z-index: 2;
+  }
+  .marker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  .hand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 999px;
+    z-index: 3;
+    transform-origin: 50% 100%;
+  }
+  #hour-hand {
+    width: 15px; height: 72px;
+    margin: -72px 0 0 -7.5px;
+    background: #444;
+  }
+  #min-hand {
+    width: 9px; height: 102px;
+    margin: -102px 0 0 -4.5px;
+    background: #9AA3AD;
+  }
+  #pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px; height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background: #444;
+    z-index: 4;
+  }
+  #curri { margin-top: 14px; text-align: center; opacity: 0;}
+#curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555;}
+#curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px;}
+  #formula {
+    margin-top: 20px;
+    height: 30px;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: #999;
+    opacity: 0;
+  }
+  #play {
+    margin-top: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #FF7A59;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
+  }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="series">算数ショート 第4話</div>
+  <h1>とけいは、まわる</h1>
+  <p class="lede">短い針が進むと、空の色が変わって、太陽が動いて、月が出ます。針の位置の名前は、最後に一度だけ出てきます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <div id="anim-area">
+<div id="caption-area">
+    <div class="caption" id="cap-asa">あさ</div>
+    <div class="caption" id="cap-hiru">ひる</div>
+    <div class="caption" id="cap-yu">ゆうがた</div>
+    <div class="caption" id="cap-yoru">よる</div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage-scale">
+      <div id="stage">
+        <div id="sun"></div>
+        <div id="moon"></div>
+        <div id="clock-face"></div>
+        <div class="hand" id="hour-hand"></div>
+        <div class="hand" id="min-hand"></div>
+        <div id="pin"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="formula">7じ ・ 12じ ・ 6じ ・ 9じ</div>
+  <div id="curri"><span class="curri-main">とけい</span><span class="curri-sub">小学校1年・時刻</span></div>
+
+  <button id="play" type="button">▶ もういちど</button>
+  </div>
+
+  <h2>この話について</h2>
+  <p class="body">時計の短い針は、1日の時間と一緒に動いています。朝は左下、昼は真上、夕方は下、夜は左を指します。針が進む動きと、空の色の変化は連動しています。</p>
+  <p class="body">文字盤には数字の代わりに印だけを置きました。針が印に重なる位置に、7じ、12じ、6じ、9じという名前がついています。名前は、動きを見たあとに最後にだけ出てきます。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+
+  var stage = document.getElementById("stage");
+  var formula = document.getElementById("formula");
+  var curri = document.getElementById("curri");
+  var sun = document.getElementById("sun");
+  var moon = document.getElementById("moon");
+  var hourHand = document.getElementById("hour-hand");
+  var minHand = document.getElementById("min-hand");
+  var caps = {
+    asa: document.getElementById("cap-asa"),
+    hiru: document.getElementById("cap-hiru"),
+    yu: document.getElementById("cap-yu"),
+    yoru: document.getElementById("cap-yoru")
+  };
+
+  // 文字盤の印（数字の代わりに点。12・3・6・9の位置だけ大きく濃く）
+  var MR = 106;
+  for (var h = 0; h < 12; h++) {
+    var m = document.createElement("div");
+    m.className = "marker";
+    var big = h % 3 === 0;
+    var sz = big ? 17 : 11;
+    m.style.width = sz + "px";
+    m.style.height = sz + "px";
+    m.style.margin = (-sz / 2) + "px 0 0 " + (-sz / 2) + "px";
+    m.style.background = big ? "#FF7A59" : "#D9CFBF";
+    var ang = h * Math.PI / 6;
+    m.style.transform = "translate(" + (Math.sin(ang) * MR) + "px," + (-Math.cos(ang) * MR) + "px)";
+    stage.appendChild(m);
+  }
+  // 星（よるだけ見える）
+  var starPos = [[-168, -150], [-96, -168], [36, -172], [168, -96], [-172, -60], [150, 130], [-158, 120], [84, 168]];
+  var stars = [];
+  for (var s = 0; s < starPos.length; s++) {
+    var st = document.createElement("div");
+    st.className = "star";
+    st.style.transform = "translate(" + (starPos[s][0] - 3) + "px," + (starPos[s][1] - 3) + "px)";
+    st.style.left = "50%";
+    st.style.top = "50%";
+    stage.appendChild(st);
+    stars.push(st);
+  }
+  moon.style.transform = "translate(122px,-138px)";
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  function keyVal(keys, t) {
+    if (t <= keys[0].t) return keys[0].v;
+    for (var k = 0; k < keys.length - 1; k++) {
+      var a = keys[k], b = keys[k + 1];
+      if (t <= b.t) {
+        var p = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
+        return a.v + (b.v - a.v) * easeIO(p);
+      }
+    }
+    return keys[keys.length - 1].v;
+  }
+  function hexRgb(hex) {
+    return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  }
+  function keyColor(keys, t) {
+    if (t <= keys[0].t) return keys[0].v;
+    for (var k = 0; k < keys.length - 1; k++) {
+      var a = keys[k], b = keys[k + 1];
+      if (t <= b.t) {
+        var p = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
+        var e = easeIO(p);
+        var ca = hexRgb(a.v), cb = hexRgb(b.v);
+        return "rgb(" + Math.round(ca[0] + (cb[0] - ca[0]) * e) + "," +
+                        Math.round(ca[1] + (cb[1] - ca[1]) * e) + "," +
+                        Math.round(ca[2] + (cb[2] - ca[2]) * e) + ")";
+      }
+    }
+    return keys[keys.length - 1].v;
+  }
+
+  // 短い針の角度（7時=210° → 12時=360° → 6時=540° → 9時=630°）
+  var hourKeys = [
+    { t: 0, v: 210 }, { t: 1200, v: 210 }, { t: 3400, v: 360 },
+    { t: 4600, v: 360 }, { t: 6800, v: 540 }, { t: 7800, v: 540 },
+    { t: 9800, v: 630 }, { t: 12000, v: 630 }
+  ];
+  // 空の色
+  var skyKeys = [
+    { t: 0, v: "#CDEFFA" }, { t: 1200, v: "#CDEFFA" }, { t: 3400, v: "#8FD8F8" },
+    { t: 4600, v: "#8FD8F8" }, { t: 6800, v: "#F79A5E" }, { t: 7800, v: "#F79A5E" },
+    { t: 9800, v: "#2E3A5C" }, { t: 12000, v: "#2E3A5C" }
+  ];
+  // 太陽の位置と色
+  var sunXKeys = [
+    { t: 0, v: -148 }, { t: 1200, v: -148 }, { t: 3400, v: 0 },
+    { t: 4600, v: 0 }, { t: 6800, v: 148 }, { t: 7800, v: 148 },
+    { t: 9800, v: 148 }, { t: 12000, v: 148 }
+  ];
+  var sunYKeys = [
+    { t: 0, v: -34 }, { t: 1200, v: -34 }, { t: 3400, v: -166 },
+    { t: 4600, v: -166 }, { t: 6800, v: -34 }, { t: 7800, v: -34 },
+    { t: 9800, v: 60 }, { t: 12000, v: 60 }
+  ];
+  var sunColorKeys = [
+    { t: 0, v: "#FFDF5E" }, { t: 3400, v: "#FFD94D" },
+    { t: 6800, v: "#FF8A3D" }, { t: 12000, v: "#FF8A3D" }
+  ];
+  var SWEEPS = [[1200, 3400], [4600, 6800], [7800, 9800]];
+
+  function minuteAngle(t) {
+    for (var i = 0; i < SWEEPS.length; i++) {
+      var a = SWEEPS[i][0], b = SWEEPS[i][1];
+      if (t >= a && t <= b) return 360 * easeIO((t - a) / (b - a));
+    }
+    return 0;
+  }
+
+  // タイムライン(ms):
+  //     0-1200  あさ7時を見せる
+  //  1200-3400  針が進んで ひる12時へ（空は明るく、太陽は真上へ）
+  //  4600-6800  ゆうがた6時へ（空は橙、太陽は沈む側へ）
+  //  7800-9800  よる9時へ（空は暗く、月と星が出る）
+  // 10200-       時刻の名前を小さく出す（最後に一度だけ）
+  // 10600-11400 フェードアウト → ループ
+  function render(t) {
+    var gFade = 1 - seg(t, 10600, 11400);
+    var fadeIn = seg(t, 0, 400);
+
+    stage.style.background = keyColor(skyKeys, t);
+    stage.style.opacity = fadeIn * gFade; // 子要素（時計・太陽・月・星）はまとめてフェードする
+
+    var sx = keyVal(sunXKeys, t), sy = keyVal(sunYKeys, t);
+    sun.style.transform = "translate(" + sx + "px," + sy + "px)";
+    sun.style.background = keyColor(sunColorKeys, t);
+    sun.style.opacity = 1 - seg(t, 8600, 9600);
+
+    var night = seg(t, 8600, 9600);
+    moon.style.opacity = night;
+    for (var i = 0; i < stars.length; i++) stars[i].style.opacity = night * 0.9;
+
+    hourHand.style.transform = "rotate(" + keyVal(hourKeys, t) + "deg)";
+    minHand.style.transform = "rotate(" + minuteAngle(t) + "deg)";
+
+    caps.asa.style.opacity = seg(t, 200, 700) * (1 - seg(t, 1100, 1500)) * gFade;
+    caps.hiru.style.opacity = seg(t, 3500, 4000) * (1 - seg(t, 4300, 4700)) * gFade;
+    caps.yu.style.opacity = seg(t, 6900, 7400) * (1 - seg(t, 7600, 8000)) * gFade;
+    caps.yoru.style.opacity = seg(t, 9900, 10300) * gFade;
+
+    formula.style.opacity = seg(t, 10200, 10900) * gFade;
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), formula.style.opacity);
+  }
+
+  var start = performance.now();
+  var running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loop(now) {
+    render((now - start) % CYCLE);
+    if (running) requestAnimationFrame(loop);
+  }
+  function play() {
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(loop);
+    }
+  }
+
+  if (freeze !== null) {
+    render(parseFloat(freeze) || 0);
+  } else if (reduced) {
+    render(1000);
+  } else {
+    play();
+  }
+
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
