@@ -94,7 +94,9 @@ pointer-events: none;
 }
 #formula.op { color: #555; font-weight: bold;}
 #formula .n1, #formula .n2 { opacity: 0; }
-#curri { margin-top: 14px; font-size: 17px; letter-spacing: 0.02em; color: #555; text-align: center; opacity: 0;}
+#curri { margin-top: 14px; text-align: center; opacity: 0;}
+#curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555;}
+#curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px;}
 #formula {
 margin-top: 20px;
 height: 96px;
@@ -150,9 +152,9 @@ box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
 </div>
 
 <div id="formula"><span class="n1">5 <span class="op">+</span> 3 = 8</span><br><span class="n2">8 <span class="op">−</span> 3 = 5</span></div>
-<div id="curri">小学校1年・加法及び減法（たし算・ひき算）</div>
+<div id="curri"><span class="curri-main">たす・ひく</span><span class="curri-sub">小学校1年・加法及び減法</span></div>
 
-<button id="play" type="button">▶ みる</button>
+<button id="play" type="button">▶ もういちど</button>
   </div>
 
   <h2>この話について</h2>
@@ -208,7 +210,6 @@ null, null, null, null, null,
 { x: 30, y: -158}, { x: 105, y: -140}, { x: 152, y: -92}
 ];
 var CENTER = { x: 0, y: 0};
-var MINUS_POS = { x: 96, y: -118}; // 「−」が組まれる場所＝緑が離れた先
 
 var dots = [];
 for (var i = 0; i < 8; i++) {
@@ -274,8 +275,6 @@ return s;
 }
 var symPlus = makeSym("+");
 var symMinus = makeSym("−");
-symMinus.style.left = "296px";
-symMinus.style.top = "82px";
 
 // 点の状態（位置・大きさ・不透明度）: 動画版 v6 と同じ構成
 // 0-2150 現れる→ゆっくり合体 / 4750-8000 「+」へゆっくり格納 /
@@ -323,7 +322,7 @@ return { x: posM[i].x, y: posM[i].y, s: 1, o: o};
 var j = i - 5;
 local = t - 14200 - j * 170;
 dt = seg(local, 0, 1150);
-p = lerpPt(posL[i], MINUS_POS, easeIO(dt));
+p = lerpPt(posL[i], CENTER, easeIO(dt));
 s = 1 - 0.88 * dt;
 o = 1 - seg(local, 800, 1150);
 if (local > 1150) o = 0;
@@ -402,10 +401,8 @@ function loop(now) {
 render((now - start) % CYCLE);
 if (running) requestAnimationFrame(loop);
 }
-var playBtn = document.getElementById("play");
 function play() {
 start = performance.now();
-playBtn.textContent = "▶ もういちど";
 if (!running) {
 running = true;
 requestAnimationFrame(loop);
@@ -417,7 +414,7 @@ render(parseFloat(freeze) || 0);
 } else if (reduced) {
 render(10000);
 } else {
-render(300); // 開いた瞬間は止まった最初の場面を見せる。再生はボタンから
+play();
 }
 
 document.getElementById("play").addEventListener("click", play);

@@ -65,7 +65,9 @@
     transform: translate(-50%, -50%);
     opacity: 0; pointer-events: none;
   }
-  #curri { margin-top: 14px; font-size: 17px; letter-spacing: 0.02em; color: #555; text-align: center; opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
   #play {
     margin-top: 14px;
     font-family: inherit; font-size: 17px; letter-spacing: 0.08em;
@@ -107,7 +109,7 @@
 
     <div id="formula"><span class="f-num">3 </span><span class="f-cross">×</span><span class="f-num"> 4 = 4 </span><span class="f-cross">×</span><span class="f-num"> 3 = 12</span></div>
     <div id="big-cross">×</div>
-    <div id="curri">小学校2年・乗法（かけ算）</div>
+    <div id="curri"><span class="curri-main">かけ算</span><span class="curri-sub">小学校2年・乗法</span></div>
 
     <button id="play" type="button">▶ もういちど</button>
   </div>

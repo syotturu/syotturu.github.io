@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>くらべるには、そろえる | 算数ショート 第5話</title>
+<meta name="description" content="2つの長さを比べるには、端を揃えて並べる。丸の列とリボンで見るページ。答えは最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #FFF8EE;
+    color: #444;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot {
+    margin: 26px auto;
+    min-height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px dashed #E3D9C8;
+    border-radius: 12px;
+    color: #C9BBA3;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+#caption-area {
+    position: relative;
+    height: 44px;
+    width: min(92vw, 400px);
+    margin-bottom: 10px;
+  }
+  .caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    letter-spacing: 0.06em;
+    color: #555;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18);
+    overflow: hidden;
+  }
+  #start-line {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 190px;
+    margin: -95px 0 0 0;
+    border-left: 3px dashed rgba(0,0,0,0.22);
+    opacity: 0;
+    z-index: 1;
+  }
+  #overhang {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    height: 64px;
+    margin: -32px 0 0 -75px;
+    border-radius: 16px;
+    background: rgba(232, 160, 32, 0.13);
+    border: 2px solid rgba(232, 160, 32, 0.35);
+    opacity: 0;
+    z-index: 1;
+  }
+  .ribbon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 34px;
+    border-radius: 999px;
+    z-index: 1;
+  }
+  .dot {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    box-shadow: inset -3px -4px 0 rgba(0,0,0,0.08);
+    opacity: 0;
+  }
+  #curri { margin-top: 14px; text-align: center; opacity: 0;}
+#curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555;}
+#curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px;}
+  #formula {
+    margin-top: 20px;
+    height: 30px;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: #999;
+    opacity: 0;
+  }
+  #play {
+    margin-top: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #FF7A59;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4);
+  }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="series">算数ショート 第5話</div>
+  <h1>くらべるには、そろえる</h1>
+  <p class="lede">ずれて並んだ2つの長さは、そのままでは比べられません。左のはしを揃えると、長い方が先まで届いているのが見えます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <div id="anim-area">
+<div id="caption-area">
+    <div class="caption" id="cap-a">2つの ながさ</div>
+    <div class="caption" id="cap-b">はしを そろえると</div>
+    <div class="caption" id="cap-c">とどく ほうが ながい</div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage-scale">
+      <div id="stage">
+        <div id="start-line"></div>
+        <div id="overhang"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="formula">8 は 5 より ながい</div>
+  <div id="curri"><span class="curri-main">くらべる</span><span class="curri-sub">小学校1年・量の比べ方</span></div>
+
+  <button id="play" type="button">▶ もういちど</button>
+  </div>
+
+  <h2>この話について</h2>
+  <p class="body">長さを比べるときに大事なのは、はしを揃えることです。ずれていたら、どちらが長いかは見た目では分かりません。</p>
+  <p class="body">はしを揃えて並べると、オレンジの列が青の列より先まで届いています。飛び出した3個分が、長さの差です。比べる、というのは、揃えて並べる動きのことです。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+
+  var stage = document.getElementById("stage");
+  var formula = document.getElementById("formula");
+  var curri = document.getElementById("curri");
+  var startLine = document.getElementById("start-line");
+  var overhang = document.getElementById("overhang");
+  var caps = {
+    a: document.getElementById("cap-a"),
+    b: document.getElementById("cap-b"),
+    c: document.getElementById("cap-c")
+  };
+
+  var PITCH = 42;
+  var ALIGN_X = -147;              // 揃えたときの先頭の点の位置
+  var ROW_Y = { orange: -58, blue: 58 };
+  var OFF_S = { orange: 30, blue: -30 };  // ずれた状態の先頭位置との差（ステージ内に収まる範囲）
+
+  // リボン（点の列の下に敷く帯）
+  function makeRibbon(n, y, bg) {
+    var rb = document.createElement("div");
+    rb.className = "ribbon";
+    var w = (n - 1) * PITCH + 44;
+    rb.style.width = w + "px";
+    rb.style.margin = "-17px 0 0 " + (-w / 2) + "px";
+    rb.style.background = bg;
+    stage.appendChild(rb);
+    return { el: rb, w: w, y: y };
+  }
+  var ribbons = [
+    makeRibbon(8, ROW_Y.orange, "#FFE3D3"),
+    makeRibbon(5, ROW_Y.blue, "#DDEBFF")
+  ];
+
+  // 点の列
+  function makeRow(n, color, y) {
+    var arr = [];
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement("div");
+      el.className = "dot";
+      el.style.background = color;
+      stage.appendChild(el);
+      arr.push({ el: el, i: i, y: y });
+    }
+    return arr;
+  }
+  var rows = [
+    { dots: makeRow(8, "#FF7A59", ROW_Y.orange), off: OFF_S.orange },
+    { dots: makeRow(5, "#4A7DD4", ROW_Y.blue), off: OFF_S.blue }
+  ];
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  // 列全体のずれ量（0-1800 はずれたまま、1800-3800 で 0 へ）
+  function groupOff(off, t) {
+    if (t <= 1800) return off;
+    if (t >= 3800) return 0;
+    return off * (1 - easeIO((t - 1800) / 2000));
+  }
+
+  // タイムライン(ms):
+  //     0-1800  ずれて並んだ2つの長さを見せる（このままでは比べられない）
+  //  1800-3800  両方とも左へ滑って、はしが揃う（スタートラインが現れる）
+  //  3800-5600  揃った形を見せる
+  //  5600-8200  飛び出した3個が膨らんで、届いた差が見える
+  //  8500-9200  名前を小さく出す（最後に一度だけ）
+  // 10600-11400 フェードアウト → ループ
+  function render(t) {
+    var gFade = 1 - seg(t, 10600, 11400);
+    var fadeIn = seg(t, 100, 600);
+
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var go = groupOff(row.off, t);
+      var rb = ribbons[r];
+      // リボンの中心 = 先頭の点 + (n-1)/2 * PITCH
+      var firstX = ALIGN_X + go;
+      var centerX = firstX + ((row.dots.length - 1) / 2) * PITCH;
+      rb.el.style.transform = "translate(" + centerX + "px," + rb.y + "px)";
+      rb.el.style.opacity = fadeIn * gFade;
+      for (var k = 0; k < row.dots.length; k++) {
+        var d = row.dots[k];
+        var x = firstX + d.i * PITCH;
+        var scale = 1;
+        // 飛び出した3個（オレンジの idx 5,6,7）だけ膨らむ
+        if (r === 0 && d.i >= 5) {
+          var env = seg(t, 5600, 6100) * (1 - seg(t, 7900, 8400));
+          scale = 1 + 0.16 * env * (0.6 + 0.4 * Math.sin(t / 180));
+        }
+        d.el.style.transform = "translate(" + x + "px," + d.y + "px) scale(" + scale + ")";
+        d.el.style.opacity = fadeIn * gFade;
+      }
+    }
+
+    startLine.style.transform = "translate(" + (ALIGN_X - 27) + "px,0px)";
+    startLine.style.opacity = seg(t, 2400, 3200) * gFade;
+    // 飛び出し部分（青の終わり〜オレンジの終わり）の下地
+    overhang.style.transform = "translate(105px," + ROW_Y.orange + "px)";
+    overhang.style.opacity = seg(t, 5600, 6300) * (1 - seg(t, 7900, 8400)) * gFade;
+
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 2600, 3000)) * gFade;
+    caps.b.style.opacity = seg(t, 3400, 3900) * (1 - seg(t, 5400, 5800)) * gFade;
+    caps.c.style.opacity = seg(t, 6000, 6500) * (1 - seg(t, 8000, 8400)) * gFade;
+
+    formula.style.opacity = seg(t, 8500, 9200) * gFade;
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), formula.style.opacity);
+  }
+
+  var start = performance.now();
+  var running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loop(now) {
+    render((now - start) % CYCLE);
+    if (running) requestAnimationFrame(loop);
+  }
+  function play() {
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(loop);
+    }
+  }
+
+  if (freeze !== null) {
+    render(parseFloat(freeze) || 0);
+  } else if (reduced) {
+    render(9800);
+  } else {
+    play();
+  }
+
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
