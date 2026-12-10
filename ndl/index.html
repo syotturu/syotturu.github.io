@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52万点、つまんで引く</title>
+<meta name="description" content="国立国会図書館デジタルコレクションで新しく送信対象になった524,161点を検索できる非公式ページ">
+<!--
+棚ゲート：
+「グリッド破りと極端なタイポ対比」
+「ジュース――過剰なフィードバックで数式を快感に変える」
+「モノとして扱う（オブジェクトUIと段階的開示）」
+「ピンスクロール＋スクラブ（スクロールがカメラになる）」
+-->
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3ead9;color:#1d1a16;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:auto;padding:18px 16px 56px}
+.kicker{font-weight:900;letter-spacing:.16em;font-size:12px}.kicker i{color:#d94f2b;font-style:normal}
+h1{font-size:clamp(48px,11vw,112px);line-height:.9;letter-spacing:-.07em;margin:10px 0 4px;font-weight:950}
+h1 .n{display:block;color:#d94f2b;font-variant-numeric:tabular-nums;letter-spacing:-.08em}
+.sub{font-size:18px;font-weight:900;margin:8px 0 20px}.sub span{color:#665d4e;font-size:14px}
+.search{display:flex;gap:10px;position:relative}
+.search input{min-width:0;flex:1;border:3px solid #1d1a16;border-radius:999px;background:#fffdf7;padding:17px 22px;font-size:20px;font-weight:750;outline:0;box-shadow:0 5px 0 #1d1a16}
+.search input:focus{transform:translateY(2px);box-shadow:0 3px 0 #1d1a16}
+#go{flex:0 0 62px;border:3px solid #1d1a16;border-radius:24px;background:#fffdf7;font-size:25px;box-shadow:0 5px 0 #1d1a16}#go:active{transform:translateY(5px);box-shadow:none}#dice{flex:0 0 76px;border:3px solid #1d1a16;border-radius:24px;background:#f4c542;font-size:34px;box-shadow:0 5px 0 #1d1a16;transition:.12s}
+#dice:active{transform:translateY(5px) rotate(-5deg);box-shadow:none}
+#load{height:8px;background:#ded1ba;border-radius:9px;overflow:hidden;margin:14px 2px 4px}#load i{display:block;height:100%;width:0;background:#d94f2b;transition:width .25s}
+#status{min-height:22px;font-size:13px;font-weight:800;color:#665d4e}
+.panel{background:#fffdf7;border:3px solid #1d1a16;border-radius:28px;padding:18px 18px 12px;margin:12px 0;box-shadow:7px 7px 0 #1d1a16}
+.yearhead{display:flex;align-items:end;justify-content:space-between;gap:10px}
+#yearLabel{font-size:clamp(30px,8vw,42px);white-space:nowrap;line-height:1;font-weight:950;letter-spacing:-.05em}#yearCount{font-weight:900;color:#d94f2b}
+#allYears{border:2px solid #1d1a16;background:#1d1a16;color:white;border-radius:999px;padding:7px 13px;font-weight:900}
+#allYears.off{background:white;color:#1d1a16}
+.histwrap{position:relative;height:118px;margin-top:8px}
+#hist{position:absolute;inset:0 0 28px;display:flex;align-items:end;gap:0}
+#hist i{flex:1;background:#cdbda0;border-radius:3px 3px 0 0;min-height:2px}#hist i.hot{background:#d94f2b}
+#year{position:absolute;left:0;right:0;bottom:2px;width:100%;height:38px;appearance:none;background:transparent}
+#year::-webkit-slider-runnable-track{height:8px;background:#1d1a16;border-radius:9px}
+#year::-webkit-slider-thumb{appearance:none;width:38px;height:38px;margin-top:-15px;border-radius:50%;background:#f4c542;border:4px solid #1d1a16;box-shadow:0 3px 0 #1d1a16}
+#year::-moz-range-track{height:8px;background:#1d1a16;border-radius:9px}#year::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#f4c542;border:4px solid #1d1a16}
+.axis{position:absolute;left:2px;right:2px;bottom:-3px;display:flex;justify-content:space-between;font-size:10px;font-weight:900;color:#665d4e}.chips{display:flex;flex-wrap:wrap;gap:8px;overflow:auto;padding:8px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:2.5px solid #1d1a16;border-radius:999px;background:#fffdf7;padding:10px 15px;font-weight:950;box-shadow:0 3px 0 #1d1a16}
+.chip b{color:#d94f2b}.chip.on{background:#1d1a16;color:white}.chip:active{transform:translateY(3px);box-shadow:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.chunk{text-align:left;min-height:132px;border:3px solid #1d1a16;border-radius:24px;padding:15px;box-shadow:5px 5px 0 #1d1a16;transition:.12s;position:relative;overflow:hidden}
+.chunk:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #1d1a16}.chunk.on{outline:4px solid #1d1a16;outline-offset:-9px}
+.chunk span{font-size:30px}.chunk strong{display:block;font-size:22px;line-height:1.08;margin:7px 0 2px;letter-spacing:-.04em}.chunk b{font-size:15px}
+.c1{background:#f4c542}.c2{background:#9fc7e8}.c3{background:#e9a49a}.c4{background:#a9cfa5}.c5{background:#cdbbe8}.c6{background:#f0b26b}.c7{background:#b8d8d2}.c8{background:#e8cf8a}
+.ad-slot{min-height:0;margin:20px 0}
+#resultHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+#hits{font-size:clamp(34px,7vw,62px);font-weight:950;letter-spacing:-.06em;line-height:1}#ms{font-weight:850;color:#665d4e;white-space:nowrap}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book{position:relative;overflow:hidden;padding-left:88px!important;background:#fffdf7;border:2.5px solid #1d1a16;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.book .meta{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:950}.tag{background:#f3ead9;border:1.5px solid #1d1a16;border-radius:999px;padding:2px 8px}.yr{color:#d94f2b;font-size:17px}
+.book h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}.book p{margin:0;color:#5d5548;font-size:13px;line-height:1.5}
+.book a{margin-top:auto;white-space:nowrap;font-size:14px;color:#1d1a16;font-weight:950;text-decoration:none}.book a:after{content:" ↗";color:#d94f2b}
+#more{display:none;margin:18px auto;border:3px solid #1d1a16;background:#f4c542;border-radius:999px;padding:14px 28px;font-weight:950;box-shadow:0 4px 0 #1d1a16}
+.spine{position:absolute;left:0;top:0;bottom:0;width:72px;border-right:2.5px solid #1d1a16;display:flex;align-items:center;justify-content:center}.spine b{writing-mode:vertical-rl;font-size:17px;letter-spacing:.08em;max-height:88%;overflow:hidden}.book a.coverlink{position:absolute;inset:0;z-index:2}.book a.coverlink:after{content:''}footer{border-top:2px solid #1d1a16;margin-top:48px;padding-top:16px;color:#5d5548;font-size:12px;line-height:1.8}footer a{color:inherit}
+.key{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1d1a16;background:#1d1a16;color:#fffdf7;border:3px solid #1d1a16;border-radius:999px;padding:10px 12px 10px 18px;margin:-8px 0 18px;box-shadow:0 5px 0 #d94f2b;font-weight:950}.key .lock{font-size:25px}.key small{display:block;color:#f4c542;font-size:12px;letter-spacing:.04em}.key .go{margin-left:auto;background:#f4c542;color:#1d1a16;border-radius:999px;padding:9px 14px;white-space:nowrap}.key:active{transform:translateY(4px);box-shadow:0 1px 0 #d94f2b}
+.guide{margin:34px 0 8px;background:#1d1a16;color:#fffdf7;border:3px solid #1d1a16;border-radius:30px;padding:22px;box-shadow:7px 7px 0 #d94f2b}.guide h2{font-size:clamp(32px,7vw,56px);line-height:.95;letter-spacing:-.06em;margin:2px 0 6px}.guide h2 span{color:#f4c542}.guide .lead{font-weight:900;color:#d8cdb8;margin:0 0 18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{position:relative;display:flex;flex-direction:column;min-height:190px;color:#1d1a16;text-decoration:none;border:3px solid #fffdf7;border-radius:22px;padding:15px;transition:.12s}.step:active{transform:translateY(4px)}.step:nth-child(1){background:#f4c542}.step:nth-child(2){background:#9fc7e8}.step:nth-child(3){background:#e9a49a}.step:nth-child(4){background:#a9cfa5}.step .no{position:absolute;right:12px;top:8px;font-size:38px;font-weight:950;opacity:.22}.step .ico{font-size:38px;line-height:1}.step strong{font-size:21px;line-height:1.15;letter-spacing:-.04em;margin:12px 0 6px}.step p{font-size:13px;line-height:1.5;font-weight:800;margin:0}.step b{margin-top:auto;padding-top:12px;font-size:13px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.facts span{border:2px solid #665d4e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900}.facts .free{background:#f4c542;color:#1d1a16;border-color:#f4c542}.guide .note{font-size:12px;line-height:1.7;color:#bfb39f;margin:14px 2px 0}.guide .note a{color:#fffdf7}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.step{min-height:178px}.guide{padding:18px 14px}.key{font-size:15px}.key .go{padding:8px 11px}}
+.guide .unofficial{display:inline-block;background:#f4c542;color:#1d1a16;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:950;margin:0 0 14px}
+.bring{margin-top:18px;background:#fffdf7;color:#1d1a16;border-radius:24px;padding:18px}.bring h3,.shots h3{font-size:28px;letter-spacing:-.05em;margin:0 0 8px}.bring .noinput{font-size:16px;font-weight:950;line-height:1.6;margin:0 0 14px}.bring .noinput b{background:#f4c542;padding:1px 7px;border-radius:8px}.bring ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}.bring li{background:#f3ead9;border:2px solid #1d1a16;border-radius:16px;padding:12px 13px;font-size:14px;font-weight:850;line-height:1.55}.bring li b{display:block;font-size:17px}
+.shots{margin-top:18px;background:#fffdf7;color:#1d1a16;border-radius:24px;padding:18px}.shots .intro{font-weight:900;line-height:1.6;margin:0 0 16px}.shot{margin:0 0 22px}.shot:last-of-type{margin-bottom:8px}.shot .point{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:950;line-height:1.35;margin:0 0 8px}.shot .point i{flex:0 0 38px;height:38px;display:grid;place-items:center;background:#d94f2b;color:white;border:3px solid #1d1a16;border-radius:50%;font-style:normal}.shot .frame{display:block;border:3px solid #1d1a16;border-radius:18px;background:white;-webkit-overflow-scrolling:touch}.shot .imgwrap{display:block;position:relative;width:100%}.shot img{display:block;width:100%;height:auto}.shot .mark{position:absolute;border:5px solid #f4c542;border-radius:16px;box-shadow:0 0 0 3px #1d1a16,inset 0 0 0 2px rgba(29,26,22,.35);pointer-events:none}.shot .mark b{position:absolute;left:-6px;top:-33px;background:#f4c542;color:#1d1a16;border:3px solid #1d1a16;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:950;white-space:nowrap;line-height:1.3}.shot figcaption{font-size:13px;font-weight:850;color:#5d5548;line-height:1.6;padding:8px 2px 0}.shot figcaption a{color:#1d1a16}.shots .credit{border-top:2px solid #ded1ba;margin-top:14px;padding-top:12px;font-size:12px;line-height:1.7;color:#665d4e}.shots .credit a{color:inherit}
+@media(max-width:700px){.shot .mark{border-width:3px;border-radius:10px}.shot .mark b{font-size:12px;top:-24px;padding:1px 9px;border-width:2px}.bring,.shots{padding:15px}.bring ul{grid-template-columns:1fr}.shot .point{font-size:17px}}
+@media(max-width:700px){main{padding-top:12px}.cards{grid-template-columns:1fr 1fr}.chunk{min-height:118px}.chunk strong{font-size:20px}#results{grid-template-columns:1fr}.sub{font-size:16px}#dice{flex-basis:68px}}
+</style>
+</head>
+<body><main>
+<div class="kicker">2026.12.04 <i>●</i> NEW</div>
+<h1><span class="n">524,161点</span>つまんで引く。</h1>
+<p class="sub">国立国会図書館　<span>本登録で、家から読める。</span></p>
+<a class="key" href="#guide"><span class="lock">🔐</span><span>本文は、鍵つき。<small>無料の本登録　確認は10開館日程度</small></span><span class="go">開け方 ↓</span></a>
+<div class="search"><input id="q" type="search" placeholder="題名・著者" autocomplete="off" aria-label="題名・著者で検索"><button id="go" aria-label="検索">🔍</button><button id="dice" aria-label="無作為に1点" title="無作為に1点">🎲</button></div>
+<div id="load"><i></i></div><div id="status">棚を運んでいます…</div>
+
+<section class="panel" aria-label="出版年">
+ <div class="yearhead"><div><div id="yearLabel">すべての年</div><div id="yearCount">524,161点</div></div><button id="allYears">すべての年</button></div>
+ <div class="histwrap"><div id="hist"></div><input id="year" type="range" min="1868" max="2022" value="1998" aria-label="出版年"><div class="axis"><span>1868</span><span>2022</span></div></div>
+</section>
+<nav class="chips" id="types"></nav>
+<section class="cards" id="chunks"></section>
+<section class="guide" id="guide" aria-label="本登録の道案内">
+ <div class="kicker">壁に当たった人へ</div>
+ <h2>鍵は、<span>4歩。</span></h2>
+ <p class="lead">登録前は題名や著者などの情報と、一部の目次まで。本文はここから。</p>
+ <p class="unofficial">⚠️ ここは非公式の案内。登録と本人確認は公式画面だけで</p>
+ <div class="steps">
+  <a class="step" href="https://ndlsearch.ndl.go.jp/register/mail" target="_blank" rel="noopener"><span class="no">1</span><span class="ico">✉️</span><strong>メールを<br>入れる</strong><p>届いたリンクを<br>24時間以内に開く</p><b>公式の登録画面 ↗</b></a>
+  <a class="step" href="https://www.ndl.go.jp/registration/individuals_official#identification" target="_blank" rel="noopener"><span class="no">2</span><span class="ico">🪪</span><strong>「本登録」＋<br>身分証の写真</strong><p>氏名・生年月日・今の住所が分かるもの。免許証は両面、マイナカードは表面。住所が今と違うときは別の書類も</p><b>使える身分証 ↗</b></a>
+  <a class="step" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="no">3</span><span class="ico">⏳</span><strong>10開館日<br>くらい待つ</strong><p>休館日を除くので、カレンダーでは2週間くらい。その日には開かない</p><b>公式の手順 ↗</b></a>
+  <a class="step" href="https://ndlsearch.ndl.go.jp/login?redirect=Lw" target="_blank" rel="noopener"><span class="no">4</span><span class="ico">🔓</span><strong>ログイン＋<br>規約に同意</strong><p>本文を画像で読む<br>印刷は1回100コマ（画面の枚数）まで</p><b>公式ログイン ↗</b></a>
+ </div>
+ <div class="facts"><span class="free">登録は無料</span><span>満18歳以上</span><span>日本国内に住む人</span><span>オンラインで申請できる</span><span>来館・郵送も可</span></div>
+ <p class="note">本人確認は国立国会図書館の公式画面だけで行います。この非公式ページが身分証やパスワードを預かることはありません。すでに簡易登録のIDがある人は、新しく作らず公式画面から本登録へ移行してください。詳しくは<a href="https://www.ndl.go.jp/use/digital_transmission_individuals" target="_blank" rel="noopener">個人向けデジタル化資料送信サービスの公式案内</a>へ。</p>
+ <div class="bring">
+  <h3>🧺 先に、手元へ。</h3>
+  <p class="noinput">ここでは<b>何も入力しません</b>。氏名も、身分証も、パスワードも、国立国会図書館の公式画面だけで。</p>
+  <ul>
+   <li><b>🪪 身分証の現物</b>氏名・生年月日・今の住所が分かる、有効期限内のもの</li>
+   <li><b>📷 現物の写真</b>マイナンバーカードは表面だけ。運転免許証は表・裏。JPEGかPNG、電子版のスクショは不可</li>
+   <li><b>🔑 パスワードの候補</b>12〜20文字。公式画面でだけ入れる</li>
+   <li><b>✉️ 24時間の時計</b>メールを送ったら、届いたリンクを24時間以内に開く</li>
+   <li><b>🏠 住所が今と違うとき</b>3か月以内の公共料金の請求書・領収書、または本人宛て郵便物も</li>
+   <li><b>⏳ 開くのは少し先</b>確認は10開館日程度。カレンダーでは2週間くらい</li>
+  </ul>
+ </div>
+ <div class="shots">
+  <h3>👉 公式画面は、こう。</h3>
+  <p class="intro">国立国会図書館の公式ヘルプに載っている画面です。黄色い輪が、押す場所と入れる場所。①〜⑤が申請までで、そのあと上の3歩目（10開館日くらい待つ）を挟んで、⑥がログインです。画像を押すと公式ヘルプが開きます。</p>
+  <figure class="shot">
+   <p class="point"><i>1</i><span>入口は公式の「新規利用者登録」 ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/register/mail" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/login_PC_reg.webp" alt="国立国会図書館サーチのログイン入口を示す公式ヘルプ画像"><span class="mark" style="left:18.8%;top:86.9%;width:63.4%;height:8.4%"><b>👇 押すのはここ</b></span></span></a>
+   <figcaption>このページの1歩目から直接行けます。公式画面でメールアドレスを入れ、「注意事項に同意する」にチェックして「注意事項に同意して送信」。</figcaption>
+  </figure>
+  <figure class="shot">
+   <p class="point"><i>2</i><span>メールの先では「本登録」を選ぶ ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/select_type_official.webp" alt="登録種別の選択画面で本登録を選ぶ公式ヘルプ画像"><span class="mark" style="left:2.8%;top:46.6%;width:13.8%;height:5.8%"><b>選ぶ</b></span><span class="mark" style="left:35.4%;top:93.7%;width:28.9%;height:5.9%"><b>つぎへ</b></span></span></a>
+   <figcaption>簡易登録では、家から本文は読めません。リンクは24時間以内に。</figcaption>
+  </figure>
+  <figure class="shot">
+   <p class="point"><i>3</i><span>身分証は「ファイル選択」から ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/input_name_address_official_mid.webp" alt="本登録の利用者情報と本人確認書類の入力画面を示す公式ヘルプ画像"><span class="mark" style="left:47.7%;top:81.8%;width:12.8%;height:14.5%"><b>写真はここ</b></span></span></a>
+   <figcaption>氏名・住所なども、入れるのはこの公式画面だけ。画像はJPEGかPNGで2点まで。</figcaption>
+  </figure>
+  <figure class="shot">
+   <p class="point"><i>4</i><span>最後に確認して、申請する ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/input_name_address_official_end.webp" alt="本登録のパスワードなどを入力する画面の後半を示す公式ヘルプ画像"><span class="mark" style="left:19.0%;top:25.3%;width:20.0%;height:14.2%"><b>パスワード</b></span><span class="mark" style="left:33.7%;top:84.8%;width:28.3%;height:7.7%"><b>確認へ</b></span></span></a>
+   <figcaption>パスワードは12〜20文字。注意事項を読んで「申請内容の確認へ」、間違いがなければ「この内容で申請する」。</figcaption>
+  </figure>
+  <figure class="shot">
+   <p class="point"><i>5</i><span>完了画面の利用者IDを控える ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/reg_complete_official.webp" alt="本登録申請の完了画面を示す公式ヘルプ画像"><span class="mark" style="left:2.6%;top:35.8%;width:20.2%;height:7.2%"><b>控える</b></span></span></a>
+   <figcaption>ここまでが申請です。受付メールにも利用者IDが届きます。確認が終わるまでは簡易登録の状態で、上の3歩目の「待つ」がこのあとに来ます。</figcaption>
+  </figure>
+  <figure class="shot">
+   <p class="point"><i>6</i><span>開いたら、公式画面でログイン ↓</span></p>
+   <a class="frame" href="https://ndlsearch.ndl.go.jp/login?redirect=Lw" target="_blank" rel="noopener"><span class="imgwrap"><img loading="lazy" src="https://ndlsearch.ndl.go.jp/file/help/register/login_enter.webp" alt="国立国会図書館サーチのログイン入力画面を示す公式ヘルプ画像"><span class="mark" style="left:9.0%;top:16.0%;width:83.2%;height:19.6%"><b>IDとパスワード</b></span><span class="mark" style="left:19.5%;top:49.4%;width:62.1%;height:8.5%"><b>押す</b></span></span></a>
+   <figcaption>利用者IDとパスワード、届いた認証コードを公式画面へ。そのあと個人送信の規約に同意します。</figcaption>
+  </figure>
+  <p class="credit">画面画像の出典：<a href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener">国立国会図書館「12. ログイン・利用者登録」</a>。画像そのものは公式サイトから表示し、番号・見出し・説明はこの非公式ページで付けました。利用条件は<a href="https://www.ndl.go.jp/sitepolicy/terms" target="_blank" rel="noopener">国立国会図書館ウェブサイトのコンテンツ利用規約</a>（公共データ利用規約 第1.0版）によります。画面は変わることがあるので、最後は公式画面の表示に従ってください。</p>
+ </div>
+</section>
+<div id="resultHead"><div id="hits"></div><div id="ms"></div></div>
+<section id="results"></section>
+<button id="more">もっと</button>
+<div class="ad-slot" data-ad-slot="pending-approval" aria-hidden="true"></div>
+
+<footer>
+非公式ページです。本文の閲覧には、国立国会図書館の利用者登録（本登録）と個人送信の利用手続きが必要です。2026年12月4日時点の一覧のため、現在は送信停止になっている資料も含まれます。リンク先は国立国会図書館デジタルコレクションです。<br>
+出典：<a href="https://www.ndl.go.jp/news/fy2026/261204_01">国立国会図書館「国立国会図書館デジタルコレクション」収録の図書、雑誌等約52万点を新たに図書館向け／個人向けの送信対象資料としました</a>（2026年12月4日）の送信対象資料一覧を、検索用に編集・加工して作成しました。<a href="https://www.ndl.go.jp/sitepolicy/terms">国立国会図書館ウェブサイトの利用規約</a>／<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約（第1.0版）</a>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ja-JP');
+const TYPES=[['ぜんぶ',524161,-1],['図書',484009,0],['雑誌',36274,1],['古典籍',1906,2],['博士論文',1972,3]];
+const CHUNKS=[
+ ['🚂','鉄道公報',11065,'c1',d=>d.t.includes('鉄道公報')],
+ ['📚','文庫',31284,'c2',d=>d.h.includes('文庫')],
+ ['🗂️','報告書',27835,'c3',d=>d.t.includes('報告書')],
+ ['🏺','遺跡',9328,'c4',d=>d.t.includes('遺跡')],
+ ['🌎','日系移民',5043,'c5',d=>d.c.includes('日系移民')],
+ ['🎌','記念',5906,'c6',d=>d.t.includes('記念')],
+ ['🗞️','プランゲ文庫',4410,'c7',d=>d.c.includes('プランゲ文庫')],
+ ['✒️','修辞',12,'c8',d=>d.h.includes('修辞')]];
+let docs=[],meta,filtered=[],shown=0,type=-1,yearMode='all',chunk=-1,ready=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+TYPES.forEach((x,i)=>{let b=document.createElement('button');b.className='chip'+(i?'':' on');b.innerHTML=`${x[0]} <b>${fmt(x[1])}</b>`;b.onclick=()=>{type=x[2];document.querySelectorAll('.chip').forEach(e=>e.classList.remove('on'));b.classList.add('on');run()};$('#types').append(b)});
+CHUNKS.forEach((x,i)=>{let b=document.createElement('button');b.className='chunk '+x[3];b.innerHTML=`<span>${x[0]}</span><strong>${x[1]}</strong><b>${fmt(x[2])}点</b>`;b.onclick=()=>{chunk=chunk===i?-1:i;document.querySelectorAll('.chunk').forEach((e,j)=>e.classList.toggle('on',j===chunk));if(chunk>=0){yearMode='all';paintYear()}run(true)};$('#chunks').append(b)});
+function paintYear(){
+ const y=+$('#year').value;
+ $('#allYears').classList.toggle('off',yearMode!=='all');
+ if(yearMode==='all'){$('#yearLabel').textContent='すべての年';$('#yearCount').textContent='524,161点'}
+ else if(yearMode==='plateau'){$('#yearLabel').textContent='1995—2000';$('#yearCount').textContent='264,079点'}
+ else{$('#yearLabel').textContent=y;$('#yearCount').textContent=fmt(meta?.years[y]||0)+'点'}
+ document.querySelectorAll('#hist i').forEach((e,i)=>{let yy=1868+i;e.classList.toggle('hot',yearMode==='one'?yy===y:yearMode==='plateau'&&yy>=1995&&yy<=2000)});
+}
+$('#year').addEventListener('input',()=>{yearMode='one';paintYear();clearTimeout(window.yt);window.yt=setTimeout(()=>run(),90)});
+$('#allYears').onclick=()=>{yearMode=yearMode==='all'?'plateau':'all';paintYear();run()};
+let qt;$('#go').onclick=()=>run(true);$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>run(),120)});
+function pass(d,terms){
+ if(type>=0&&d.k!==type)return false;
+ if(yearMode==='one'&&d.y!==+$('#year').value)return false;
+ if(yearMode==='plateau'&&(d.y<1995||d.y>2000))return false;
+ if(chunk>=0&&!CHUNKS[chunk][4](d))return false;
+ return terms.every(t=>d.h.includes(t));
+}
+function card(d){
+ const el=document.createElement('article');el.className='book';
+ const cols=['#f4c542','#9fc7e8','#e9a49a','#a9cfa5','#cdbbe8','#f0b26b','#b8d8d2'];let hash=0;for(const ch of d.t)hash=(hash*31+ch.codePointAt(0))>>>0;
+ el.innerHTML=`<div class="spine" style="background:${cols[hash%cols.length]}"><b>${esc(d.t.slice(0,12))}</b></div><a class="coverlink" href="https://dl.ndl.go.jp/pid/${d.p}" target="_blank" rel="noopener" aria-label="${esc(d.t)}"></a><div class="meta"><span class="yr">${d.y||'—'}</span><span class="tag">${TYPES[d.k+1][0]}</span></div><h2>${esc(d.t)}${d.v?' <small>'+esc(d.v)+'</small>':''}</h2><p>${esc([d.a,d.s].filter(Boolean).join('　'))}</p><a href="https://dl.ndl.go.jp/pid/${d.p}" target="_blank" rel="noopener">国立国会図書館で見る</a>`;
+ return el;
+}
+function renderMore(){let f=document.createDocumentFragment();filtered.slice(shown,shown+60).forEach(d=>f.append(card(d)));$('#results').append(f);shown=Math.min(filtered.length,shown+60);$('#more').style.display=shown<filtered.length?'block':'none'}
+$('#more').onclick=renderMore;
+function run(scroll){
+ if(!ready)return;const t0=performance.now(),terms=$('#q').value.trim().toLowerCase().split(/[\s　]+/).filter(Boolean);
+ filtered=[];for(const d of docs)if(pass(d,terms))filtered.push(d);const total=filtered.length;
+ if(!terms.length&&chunk<0&&filtered.length>600){let pref=filtered.filter(d=>d.k===0&&d.a&&/[ぁ-んァ-ヶ一-龠]/.test(d.t));let pool=pref.length>600?pref:filtered;const st=pool.length/600;filtered=Array.from({length:600},(_,i)=>pool[Math.floor(i*st)])}
+ if(terms.length)filtered.sort((a,b)=>(b.t.toLowerCase().includes(terms[0])-a.t.toLowerCase().includes(terms[0]))||(b.y-a.y));
+ shown=0;$('#results').innerHTML='';$('#hits').textContent=fmt(total)+'点';renderMore();
+ console.debug('search ms',Math.round(performance.now()-t0));
+ if(scroll)$('#resultHead').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#dice').onclick=()=>{if(!ready)return;const pool=filtered.length?filtered:docs,d=pool[Math.floor(Math.random()*pool.length)];filtered=[d];shown=0;$('#results').innerHTML='';$('#hits').textContent='🎲 1点';$('#ms').textContent='';renderMore();$('#resultHead').scrollIntoView({behavior:'smooth'})};
+(async()=>{
+ meta=await fetch('data/meta.json').then(r=>r.json());
+ const max=Math.max(...Object.values(meta.years));
+ for(let y=1868;y<=2022;y++){let i=document.createElement('i');i.style.height=(meta.years[y]?8+92*Math.sqrt(meta.years[y]/max):2)+'%';i.title=y;$('#hist').append(i)}
+ paintYear();let done=0;
+ const parts=await Promise.all(Array.from({length:meta.shards},async(_,i)=>{
+   const text=await fetch(`data/${String(i).padStart(2,'0')}.tsv`).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});
+   done++;$('#load i').style.width=(done/meta.shards*100)+'%';$('#status').textContent=`棚 ${done} / ${meta.shards}`;return text;
+ }));
+ for(const text of parts)for(const line of text.split('\n')){if(!line)continue;const a=line.split('\t');const d={p:a[0],y:+a[1]||0,k:+a[2],c:meta.collections[+a[3]],t:a[4],v:a[5],a:a[6],s:a[7]};d.h=(d.t+' '+d.v+' '+d.a+' '+d.s).toLowerCase();docs.push(d)}
+ ready=true;$('#status').textContent='';$('#load').style.display='none';run();
+})().catch(e=>{$('#status').textContent='棚が開きませんでした。通信を確認して再読み込みしてください。';console.error(e)});
+
+</script></body></html>
