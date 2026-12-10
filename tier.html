@@ -91,6 +91,11 @@
   .linelist .del{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);
     border-radius:7px;min-height:32px;padding:2px 10px;cursor:pointer;font-size:13px;}
   .note{color:var(--faint);font-size:13.5px;}
+  .reset-row{margin-top:34px;text-align:right;}
+  .sample-tag{display:inline-block;background:var(--amber);color:#1a1200;font-weight:900;
+    font-size:13px;border-radius:999px;padding:2px 14px;margin:0 0 10px;}
+  .sample-line-lab{position:absolute;z-index:4;background:var(--amber);color:#1a1200;
+    font-weight:900;font-size:12.5px;border-radius:999px;padding:1px 10px;transform:translate(-50%,-50%);}
   /* modal */
   .modal{display:none;position:fixed;inset:0;background:rgba(4,6,12,.82);z-index:50;
     align-items:center;justify-content:center;padding:16px;}
@@ -120,6 +125,24 @@
     <p class="who">好きなもの同士を対戦させて、S〜Dのティア表を作る「勝手な格付け場」。ふつうのティアメーカーと違うのは、項目同士の<b>関係線</b>（好敵手・相棒・因縁・師弟）が引けること。結果は画像で保存・共有できます。記録はこの端末の中だけ。</p>
   </header>
 
+  <section aria-labelledby="sample-h">
+    <h2 id="sample-h">できあがりは、こんなティア表</h2>
+    <p class="lead">対戦を重ねるとティア表が育ち、項目同士に <b>関係線</b>（好敵手・相棒・因縁・師弟）が引けます。まず見本を置きます。</p>
+    <div class="panel">
+      <p class="sample-tag">見本</p>
+      <div class="board">
+        <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="24" y1="10" x2="58" y2="50" stroke="#D97706" stroke-width="2.5" stroke-dasharray="7 5" opacity="0.9" vector-effect="non-scaling-stroke"/></svg>
+        <span class="sample-line-lab" style="left:41%;top:29%;">因縁</span>
+        <div class="tierow"><div class="lab" style="background:var(--tS)">S</div><div class="cells"><span class="tchip" style="cursor:default">ラーメン</span><span class="tchip" style="cursor:default">つけ麺</span></div></div>
+        <div class="tierow"><div class="lab" style="background:var(--tA)">A</div><div class="cells"><span class="tchip" style="cursor:default">うどん</span><span class="tchip" style="cursor:default">パスタ</span></div></div>
+        <div class="tierow"><div class="lab" style="background:var(--tB)">B</div><div class="cells"><span class="tchip" style="cursor:default">そば</span><span class="tchip" style="cursor:default">焼きそば</span></div></div>
+        <div class="tierow"><div class="lab" style="background:var(--tC)">C</div><div class="cells"><span class="tchip" style="cursor:default">そうめん</span></div></div>
+        <div class="tierow"><div class="lab" style="background:var(--tD)">D</div><div class="cells"><span class="tchip" style="cursor:default">冷やし中華</span></div></div>
+      </div>
+      <p class="note" style="margin-top:12px;">これは見本です（テーマ：最強の麺類）。線は結果画像にも入ります。</p>
+    </div>
+  </section>
+
   <section aria-labelledby="setup-h">
     <h2 id="setup-h">1. テーマと項目</h2>
     <p class="lead">テーマを選ぶか、自分のテーマで項目を足してください。項目は <b>6個以上</b> あると格付けらしくなります。</p>
@@ -134,7 +157,9 @@
       <p class="count" id="count"></p>
       <div class="actions">
         <button class="btn amber" id="to-battle" type="button">対戦をはじめる</button>
-        <button class="btn ghost" id="reset" type="button">戦績リセット</button>
+      </div>
+      <div class="reset-row">
+        <button class="btn ghost" id="reset" type="button">戦績リセット（戦績と関係線が全部消えます）</button>
       </div>
     </div>
   </section>

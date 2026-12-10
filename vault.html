@@ -13,7 +13,7 @@
 <style>
   :root{
     --bg:#10141d; --panel:#1E2430; --panel2:#232b3b; --line:#333f58;
-    --ink:#e9eefb; --muted:#97a5c6; --faint:#6b7a9e;
+    --ink:#e9eefb; --muted:#b6c3e0; --faint:#96a7cf;
     --blue:#2563EB; --blue-ink:#b9ccff; --blue-soft:rgba(37,99,235,.16);
     --amber:#D97706; --amber-soft:rgba(217,119,6,.15); --red:#ff5d5d; --red-soft:rgba(255,93,93,.13);
     --radius:14px;
@@ -119,9 +119,9 @@
     border-radius:10px;background:var(--blue-soft);padding:18px 20px;}
   .insight p{margin:0;}
   .insight p+p{margin-top:8px;color:var(--muted);font-size:15px;}
-  .door-fig{margin:26px 0 0;}
-  .door-fig img{width:100%;border-radius:var(--radius);border:1px solid var(--line);}
-  .door-fig figcaption{color:var(--faint);font-size:12.5px;margin-top:8px;}
+  .sample-tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;
+    font-size:13px;border-radius:999px;padding:2px 14px;margin:0 0 10px;}
+  .sample-note{color:var(--muted);font-size:14.5px;margin:14px 0 0;}
   .plan p{margin:0 0 10px;color:var(--muted);}
   .plan p b{color:var(--ink);}
   .plan .big{font-size:18px;color:var(--ink);font-weight:700;}
@@ -141,12 +141,29 @@
     <h1>リンク金庫</h1>
     <p class="phrase">開く前に、<span class="hl">預けて。</span></p>
     <p class="fixed">悪役ですが、助けます。</p>
-    <p class="who">フィッシングが怖い高齢ユーザーと、その家族のための「家族のリンク金庫」。怪しいリンクは開かずに預ける。金庫が形を見て「保管／要確認／隔離」を返し、本物だけを目録に残します。判定は入り口。主製品は、預けたリンクの目録と恒久保管です。</p>
+    <p class="who">だましのメールやSMS（フィッシング）が怖い高齢の方と、その家族のための「家族のリンク金庫」。怪しいリンクは開かずに預ける。金庫が形を見て「保管／要確認／隔離」を返し、本物だけを目録に残します。判定は入り口。大事なのは、預けたリンクの目録と、ずっと消えない保管のほうです。</p>
     <figure>
       <img src="vault.jpg" alt="開かれた巨大な銀行の金庫扉" width="1080" height="600" />
       <figcaption>写真：rdner.de — 開かれた金庫扉。リンクも同じように、開かずに預けて、中身だけ確かめる。</figcaption>
     </figure>
   </header>
+
+  <section aria-labelledby="sample-h">
+    <h2 id="sample-h">判定は、こんなふうに返ります</h2>
+    <p class="lead"><b>保管</b>＝本物として残す。／<b>要確認</b>＝家族と一緒に確かめる。／<b>隔離</b>＝危ないので、開かずに分けておく。まず見本を1つ置きます。</p>
+    <div class="verdict show quar" aria-label="判定の見本">
+      <p class="sample-tag">見本</p>
+      <p class="v-word">隔離</p>
+      <p class="v-one">開かないでください。本物そっくりの偽サイトです。</p>
+      <p class="v-host">amaz0n-secure-login.top（ためしの怪しい例）</p>
+      <ul class="v-reasons">
+        <li>有名サイト「amazon」と1文字だけ違う名前。本物に似せた偽物の手口です。</li>
+        <li>詐欺サイトで使われやすい末尾（.top）。</li>
+      </ul>
+      <p class="v-future"><b>この先どうなるか</b>開くと、本物そっくりの偽サイトで、入力したものが盗まれる可能性があります。開かなければ、何も起きません。</p>
+    </div>
+    <p class="sample-note">これは見本です。下の「預けてみる」で、実際のリンクを試せます。</p>
+  </section>
 
   <section id="deposit" aria-labelledby="deposit-h">
     <h2 id="deposit-h">預けてみる</h2>
@@ -172,7 +189,7 @@
         <button class="chip" type="button" data-url="https://www.amaz0n-secure-login.top/verify">https://www.amaz0n-secure-login.top/verify（怪しい例）</button>
       </div>
       <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
-      <p class="demo-note" id="demo-note">このチェックはURLの形だけを見る簡易版です。判定は「目安」で、安全を保証するものではありません。迷ったら開かずに、家族や公式窓口に相談してください。本物の金庫（家族プラン）では、開かずに中身を調べる検査（実在確認・裏リンク照合・名前の正規化と比較）が入ります。</p>
+      <p class="demo-note" id="demo-note">このチェックはURLの形だけを見る簡易版です。判定は「目安」で、安全を保証するものではありません。迷ったら開かずに、家族や公式窓口に相談してください。本物の金庫（家族プラン）では、開かずに中身を調べる検査（本物かどうかを実際に確かめる検査）が入ります。</p>
     </div>
   </section>
 
@@ -191,30 +208,26 @@
     <p class="lead">判定で終わらせない。判定は入り口で、主製品はその先にあります。</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>預ける</h3><p>怪しいと思ったリンクは、<b>開かずに</b>金庫へ。メールやLINEで届いたURLを、そのまま預ける。</p></div>
-      <div class="step"><div class="n">2</div><h3>見抜く</h3><p>金庫が形を調べる。<b>名前の正規化と比較</b>で、タイポスクワット（似せた名前の偽物）を見抜く。</p></div>
-      <div class="step"><div class="n">3</div><h3>保管する</h3><p>本物だけを<b>目録に残して保管</b>する。偽物は隔離。使い捨てのリンクを、恒久の資産に反転させる。</p></div>
+      <div class="step"><div class="n">2</div><h3>見抜く</h3><p>金庫が形を調べる。<b>本物の名前と見比べて</b>、1文字だけ変えたような「似せた名前の偽物」を見抜く。</p></div>
+      <div class="step"><div class="n">3</div><h3>保管する</h3><p>本物だけを<b>目録に残して保管</b>する。偽物は、開かずに分けておく（隔離）。使い捨てだと思っていたリンクを、ずっと使える財産に変える。</p></div>
     </div>
     <div class="insight">
       <p>判定の画面は、暗い場に1色と一文だけ。「保管」「要確認」「隔離」——大きな一色と、次にどうすればいいかの一文で完結させます。</p>
       <p>そして金庫が主製品にするのは、偽物かどうかの特定だけでなく、「この先どうなるか」。預けたリンクがこの先どうなるか、家族が何をすればいいかまでを目録に載せます。</p>
     </div>
-    <figure class="door-fig">
-      <img src="vault-door.webp" alt="少し開いた金庫の扉。真鍮のダイヤルと、隙間から差し込む青い光" width="928" height="1152" loading="lazy" />
-      <figcaption>写真：OPES Financial Solutions — 扉は少しだけ開く。中身は見せず、目録だけを渡す。</figcaption>
-    </figure>
   </section>
 
   <section id="plan" aria-labelledby="plan-h">
     <h2 id="plan-h">家族プラン（準備中）</h2>
     <div class="panel plan">
       <p class="big">個人の利用は無料枠。家族で目録を共有する「家族プラン」を月額で準備しています。</p>
-      <p>家族プランでは、預けたリンクの目録を家族と共有し、本物だけを恒久保管します。容量と共有できる人数で枠が分かれます。料金と開始時期は、準備が整い次第このページと X（@SHOTTOOL）で案内します。</p>
+      <p>家族プランでは、預けたリンクの目録を家族と共有し、本物だけをずっと保管します。容量と共有できる人数で枠が分かれます。料金と開始時期は、準備が整い次第このページと X（@SHOTTOOL）で案内します。</p>
       <p>このページの簡易版は、預けた記録が <b>この端末のブラウザ内にだけ</b> 保存されます（外部送信なし）。</p>
     </div>
   </section>
 
   <footer>
-    <p>お助けヴィラン 手下No.7「リンク金庫」／提供：SHOTTOOL。判定は目安であり、安全を保証するものではありません。不審なリンクは開かず、公式の窓口や家族に相談してください。写真：金庫扉（rdner.de）／金庫の扉と青い光（OPES Financial Solutions）。</p>
+    <p>お助けヴィラン 手下No.7「リンク金庫」／提供：SHOTTOOL。判定は目安であり、安全を保証するものではありません。不審なリンクは開かず、公式の窓口や家族に相談してください。写真：金庫扉（rdner.de）。</p>
     <p>仲間の手下：<a href="elo.html">手下No.24 自分史Elo</a>／<a href="tier.html">手下No.6 対戦ティアリスト玩具</a>／<a href="negodrill.html">手下No.9 値下げ交渉ドリル</a>／<a href="kenpin.html">手下No.5 月イチ検品便</a></p>
   </footer>
 </main>
@@ -283,7 +296,7 @@
     if(u.username||u.password) strong.push("「@」を含むURL。見えているドメインと実際の行き先が違う手口。");
     var reg=registrable(host);
     var tld=host.split(".").pop();
-    if(RISKY_TLDS.indexOf(tld)!==-1) weak.push("詐欺サイトで使われやすいTLD（."+tld+"）。");
+    if(RISKY_TLDS.indexOf(tld)!==-1) weak.push("詐欺サイトで使われやすい末尾（."+tld+"）。");
     if(SHORTENERS.indexOf(reg)!==-1||SHORTENERS.indexOf(host)!==-1) weak.push("短縮URL。行き先が見えない。");
     var labels=host.split(".").filter(Boolean);
     if(labels.length>=5) weak.push("サブドメインが多すぎる。本物の住所を隠す手口に多い。");
@@ -301,7 +314,7 @@
             if(fname.length<4)return;
             if(levenshtein(seg,fname)===1&&!seenTypo[f.brand]){
               seenTypo[f.brand]=true;
-              strong.push("有名サイト「"+f.host+"」に1文字違いの名前（タイポスクワット）。");
+              strong.push("有名サイト「"+f.host+"」と1文字だけ違う名前。本物に似せた偽物の手口です。");
             }
           });
         });
