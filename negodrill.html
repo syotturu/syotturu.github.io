@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="断らずに、型で返す。「値下げできますか」への返しを3段の型で練習する、お助けヴィラン手下No.9「値下げ交渉ドリル」。" />
+<meta property="og:title" content="値下げ交渉ドリル｜お助けヴィラン 手下No.9" />
+<meta property="og:description" content="断らずに、型で返す。フリマの値下げ交渉を、延長→増額→最終宣言の3段で練習するドリル。" />
+<meta property="og:image" content="https://syotturu.github.io/og_drill.png" />
+<link rel="icon" href="data:," />
+<title>値下げ交渉ドリル｜お助けヴィラン 手下No.9</title>
+<style>
+  :root{
+    --bg:#141922; --panel:#1E2430; --panel2:#232b3b; --line:#333f58;
+    --ink:#e9eefb; --muted:#97a5c6; --faint:#6b7a9e;
+    --blue:#2563EB; --blue-ink:#b9ccff; --amber:#D97706; --amber-soft:rgba(217,119,6,.16);
+    --green:#7ed491; --red:#ff5d5d; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{overscroll-behavior:none;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:16px;line-height:1.8;padding-bottom:env(safe-area-inset-bottom,0px);}
+  button{font:inherit;}
+  button,[role="button"]{min-height:44px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;
+    font-weight:700;font-size:14px;margin:26px 0 14px;}
+  .badge svg{width:30px;height:30px;display:block;}
+  .badge .no{color:var(--amber);}
+  h1{font-size:clamp(36px,8.4vw,58px);line-height:1.2;margin:0 0 6px;font-weight:900;}
+  .phrase{font-size:clamp(18px,4.4vw,24px);font-weight:700;margin:0 0 4px;}
+  .phrase .hl{color:#5b8cff;}
+  .fixed{color:var(--amber);font-weight:700;margin:0 0 10px;}
+  .who{color:var(--muted);max-width:640px;margin:0 0 8px;}
+  section{padding:38px 0 4px;}
+  h2{font-size:clamp(21px,5vw,27px);margin:0 0 8px;font-weight:900;}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:640px;}
+  .lead b{color:var(--ink);}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .btn{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;
+    padding:10px 18px;cursor:pointer;white-space:nowrap;}
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{background:transparent;color:var(--blue-ink);border:1px solid var(--line);}
+  .btn.amber{background:var(--amber);color:#1a1200;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;}
+  .stage .tag{display:inline-block;background:var(--amber-soft);color:var(--amber);
+    font-weight:900;font-size:13px;border-radius:999px;padding:2px 12px;margin-bottom:6px;}
+  .stage h3{margin:0 0 4px;font-size:17px;}
+  .stage p{margin:0;color:var(--muted);font-size:14px;}
+  .bar{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:0 0 16px;}
+  .bar i{display:block;height:100%;background:var(--blue);width:0%;transition:width .3s;}
+  .qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
+  .qmeta .cat{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+    padding:2px 12px;font-size:13px;color:var(--muted);}
+  .qmeta .stg{color:var(--amber);font-weight:900;font-size:13.5px;}
+  .qmeta .num{margin-left:auto;color:var(--faint);font-size:13.5px;}
+  .buyer{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;margin-bottom:16px;}
+  .buyer .from{color:var(--faint);font-size:12.5px;font-weight:700;margin:0 0 2px;}
+  .buyer .msg{margin:0;font-size:17px;font-weight:700;}
+  .choices{display:grid;gap:10px;}
+  .choice{background:var(--bg);border:2px solid var(--line);border-radius:12px;color:var(--ink);
+    padding:14px 16px;text-align:left;cursor:pointer;font-size:15.5px;line-height:1.7;width:100%;}
+  .choice:hover{border-color:var(--blue);}
+  .choice.good{border-color:var(--green);}
+  .choice.bad{border-color:var(--red);opacity:.75;}
+  .choice:disabled{cursor:default;}
+  .fb{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;}
+  .fb.show{display:block;}
+  .fb .verdict{font-weight:900;font-size:18px;margin:0 0 4px;}
+  .fb .verdict.ok{color:var(--green);}
+  .fb .verdict.ng{color:var(--red);}
+  .fb p{margin:0 0 10px;color:var(--muted);}
+  .fb p b{color:var(--ink);}
+  .tmpl{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;
+    font-size:15px;margin:0 0 12px;white-space:pre-wrap;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;}
+  .row .btn{flex:1;min-width:150px;}
+  .result{text-align:center;padding:10px 0;}
+  .result .score{font-size:52px;font-weight:900;line-height:1.2;}
+  .result .rank{color:var(--amber);font-weight:900;font-size:20px;}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 48px;
+    color:var(--faint);font-size:13.5px;line-height:1.9;}
+  footer a{color:var(--blue-ink);}
+  @media (max-width:560px){ .stages{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      お助けヴィラン <span class="no">手下No.9</span>
+    </p>
+    <h1>値下げ交渉ドリル</h1>
+    <p class="phrase">断らずに、<span class="hl">型で返す。</span></p>
+    <p class="fixed">悪役ですが、助けます。</p>
+    <p class="who">フリマの「値下げできますか」に疲弊する出品者のための、交渉の型の練習場（肩書きは「フリマ防衛3手ドリル」）。型は3段だけ。相手を騙す練習ではありません。価格の交渉に限った、こちらの身を守る型です。</p>
+  </header>
+
+  <section aria-labelledby="type-h">
+    <h2 id="type-h">型は3段だけ</h2>
+    <div class="stages">
+      <div class="stage"><span class="tag">1段目</span><h3>延長</h3><p>即答で下げない。お礼＋期限を置いて、相手の本気度を見る。</p></div>
+      <div class="stage"><span class="tag">2段目</span><h3>増額</h3><p>下げる代わりに条件を足す。送料込み・即決・まとめ買いなど、こちらの歩み寄りを「値上げ材料」に変える。</p></div>
+      <div class="stage"><span class="tag">3段目</span><h3>最終宣言</h3><p>ここが最終価格、と静かに言い切る。謝りすぎず、期限とセットで置く。</p></div>
+    </div>
+    <p class="lead">全20問。場面ごとに「いま何段目か」を見て、いちばん型に合う返信を選んでください。各問にコピペで使える模範返信つき。</p>
+    <div class="panel" id="quiz">
+      <div class="bar"><i id="bar"></i></div>
+      <div id="q-area"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>お助けヴィラン 手下No.9「値下げ交渉ドリル」／提供：SHOTTOOL。これは交渉の練習用ドリルです。実際の取引では各プラットフォームの規約と、相手への誠実さを優先してください。課金機能は準備中：カテゴリー別のテンプレ集（家電・アパレル・トレカ等）の買い切り販売を予定しています。基本の20問は無料です。</p>
+    <p>仲間の手下：<a href="elo.html">手下No.24 自分史Elo</a>／<a href="tier.html">手下No.6 対戦ティアリスト玩具</a>／<a href="kenpin.html">手下No.5 月イチ検品便</a>／<a href="vault.html">手下No.7 リンク金庫</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var Q=[
+   {cat:"家電",stg:1,msg:"値下げできますか？ もう少し安ければ買いたいです。",
+    ch:["いいですよ、すぐに値下げしますね！","コメントありがとうございます。ご希望の金額を教えていただけますか？ 今週末まででしたら検討いたします。","無理です。表示価格でお願いします。"],
+    best:1,why:"1段目＝延長。いきなり下げず、希望額と期限を引き出すのが型。",tmpl:"コメントありがとうございます。ご希望の金額を教えていただけますか？ 今週末まででしたら検討いたします。"},
+   {cat:"アパレル",stg:1,msg:"はじめまして。500円引きなら購入したいです。",
+    ch:["500円引きで出品し直します、少々お待ちを。","ありがとうございます。値引きの代わりに、送料込みの価格に変更するのはいかがでしょうか。","値下げは一切しません。"],
+    best:1,why:"1段目なのに2段目の増額も混ざった形。即決の値引きより、条件の提示で主導権を取る。",tmpl:"ありがとうございます。値引きの代わりに、送料込みの価格に変更するのはいかがでしょうか。ご検討ください。"},
+   {cat:"トレカ",stg:2,msg:"他の出品者さんはもっと安いですよ？ 合わせてもらえませんか。",
+    ch:["ではその価格に合わせます。","相場のご指摘ありがとうございます。こちらは状態の良さと梱包込みの価格です。即決いただける場合は送料をこちらで負担します。","安い方で買えばいいじゃないですか。"],
+    best:1,why:"2段目＝増額。他店比較には状態・梱包という材料を足して返し、即決なら送料負担という条件を付ける。",tmpl:"相場のご指摘ありがとうございます。こちらは状態の良さと梱包込みの価格です。即決いただける場合は、送料をこちらで負担いたします。"},
+   {cat:"ゲーム",stg:2,msg:"あと1,000円下げてくれたら即決します。",
+    ch:["分かりました、1,000円下げます。","即決のお申し出ありがとうございます。1,000円の値引きの代わりに、同シリーズのソフトとのまとめ買いで送料無料にできます。","即決でも下げません。"],
+    best:1,why:"2段目＝増額。「即決」という相手の材料を、まとめ買い・送料無料というこちらの条件に交換する。",tmpl:"即決のお申し出ありがとうございます。値引きの代わりに、同シリーズのソフトとまとめ買いで送料無料にできます。ご検討ください。"},
+   {cat:"バッグ",stg:3,msg:"何度もすみません。やっぱり予算が足りなくて…あと2,000円だけ。",
+    ch:["予算に合わせて2,000円下げますね。","何度もご検討ありがとうございます。こちらが最終価格です。この価格で今週いっぱいお取り置きはできませんが、出品は続けておきます。","もう交渉は終わりにしてください。"],
+    best:1,why:"3段目＝最終宣言。丁寧に、でも言い切る。謝りすぎず期限の代わりに「出品継続」を置くのが静かな強さ。",tmpl:"何度もご検討ありがとうございます。こちらが最終価格となります。出品は続けておきますので、ご縁がありましたらよろしくお願いいたします。"},
+   {cat:"時計",stg:1,msg:"コメント失礼します。お値下げ可能でしょうか？",
+    ch:["可能です。いくらなら買いますか？","コメントありがとうございます。現在、他の方からもお問い合わせをいただいているため、今週末に価格を見直す予定です。よろしければそのタイミングでご覧ください。","できません。"],
+    best:1,why:"1段目＝延長。「見直し予定」という期限を置くと、下げずに相手を引き止められる。",tmpl:"コメントありがとうございます。今週末に価格を見直す予定です。よろしければ、そのタイミングでご覧ください。"},
+   {cat:"本・漫画",stg:2,msg:"全巻セット、バラ売りより高い気がします。セット割引ありますか？",
+    ch:["では少し割引します。","ご指摘のとおりバラより少し高めですが、全巻そろえる手間と送料1回分が含まれています。購入いただければ、関連の小冊子をお付けします。","セット価格なので割引はありません。"],
+    best:1,why:"2段目＝増額。価格の内訳（手間・送料）を説明し、おまけという材料を足す。値引きそのものはしない。",tmpl:"全巻そろえる手間と送料1回分を含んだ価格です。ご購入いただければ、関連の小冊子をお付けします。"},
+   {cat:"楽器",stg:3,msg:"ずっと悩んでいます。端数だけでも切り捨ててもらえませんか？",
+    ch:["端数切り捨てで出品し直します。","悩んでいただきありがとうございます。端数の切り捨てはいたしかねますが、こちらが最終価格です。新品価格の半額以下にはなっております。","悩むなら買わないでください。"],
+    best:1,why:"3段目＝最終宣言。小さな要求でも言い切る。新品価格との比較という根拠を1つ添えると、静かに締まる。",tmpl:"悩んでいただきありがとうございます。端数の切り捨てはいたしかねますが、こちらが最終価格です。新品価格の半額以下になっております。"},
+   {cat:"家具",stg:1,msg:"送料が高いので、本体を安くしてもらえませんか？",
+    ch:["本体を値下げします。","お問い合わせありがとうございます。送料は実費のため、本体の値下げで調整する形は取っておりません。お近くの場合は直接お渡しも可能です。ご都合はいかがですか。","送料込みの価格なので無理です。"],
+    best:1,why:"1段目＝延長の変形。下げずに「直接お渡し」という別の扉を開け、相手の事情を引き出す。",tmpl:"送料は実費のため本体の値下げ調整はしておりません。お近くの場合は直接お渡しも可能です。ご都合はいかがですか。"},
+   {cat:"ベビー用品",stg:2,msg:"どうせすぐサイズアウトするものなので、安くしてください。",
+    ch:["確かにすぐ使えなくなりますもんね、下げます。","ご事情は分かります。こちらは使用期間が短く状態の良い品です。まとめ買い（他のベビー用品と一緒）でしたら送料分をお値引きできます。","理由になっていません。"],
+    best:1,why:"2段目＝増額。相手の事情には共感しつつ、下げる理由にはしない。まとめ買いという条件に載せ替える。",tmpl:"使用期間が短く状態の良い品です。他のベビー用品とのまとめ買いでしたら、送料分をお値引きできます。"},
+   {cat:"家電",stg:3,msg:"来週まで待ってもらえれば、表示価格で買います。取り置きできますか？",
+    ch:["分かりました、来週まで取り置きします。","お申し出ありがとうございます。取り置きはいたしかねますが、来週まで出品は続ける予定です。売れてしまった場合はご容赦ください。こちらが最終のご案内です。","取り置きはしません。以上です。"],
+    best:1,why:"3段目＝最終宣言の応用。取り置きという拘束は断りつつ、出品継続という余地を残す。冷たくしすぎない。",tmpl:"お申し出ありがとうございます。取り置きはいたしかねますが、来週まで出品は続ける予定です。売れてしまった場合はご容赦ください。"},
+   {cat:"スニーカー",stg:1,msg:"即決するので、500円引いてください。",
+    ch:["即決ありがとうございます！ 500円引きます。","即決のお申し出ありがとうございます。本日中のご購入でしたら、専用ページで送料込み価格に変更いたします。","即決でも定価です。"],
+    best:1,why:"1段目なのに即決の熱がある場面。値引きでなく「本日中＋送料込み」という条件付きの歩み寄りが型。",tmpl:"即決のお申し出ありがとうございます。本日中のご購入でしたら、専用ページで送料込み価格に変更いたします。"},
+   {cat:"カメラ",stg:2,msg:"動作未確認の部分があるなら、その分安くすべきでは？",
+    ch:["ごもっともです、値下げします。","ご指摘ありがとうございます。未確認の点は商品説明に明記し、その分を反映した価格設定にしております。追加で確認できる範囲は写真をお撮りします。","説明に書いてあります。読んでください。"],
+    best:1,why:"2段目＝増額の変形。不安には値引きでなく「追加写真」という材料で返す。価格の根拠も静かに示す。",tmpl:"未確認の点は説明に明記し、その分を反映した価格です。追加で確認できる範囲は、写真をお撮りします。"},
+   {cat:"アパレル",stg:3,msg:"他の人にも同じ値段で売っているんですか？ 私だけ損したくないです。",
+    ch:["あなただけ特別に下げますよ。","ご心配はもっともです。価格はどなたにも同じ条件で出品しております。こちらが最終価格ですので、ご納得のうえでご検討ください。","全員同じです。当たり前です。"],
+    best:1,why:"3段目＝最終宣言。「誰にも同じ」という公平さの提示が、特別扱いの要求へのいちばん強い返しになる。",tmpl:"価格はどなたにも同じ条件で出品しております。こちらが最終価格ですので、ご納得のうえでご検討ください。"},
+   {cat:"トレカ",stg:1,msg:"学生でお金がないので、半額になりませんか？",
+    ch:["学生さんなら半額でいいですよ。","コメントありがとうございます。半額は難しいのですが、ご予算を教えていただければ、予算内の別のカードをご案内できます。","学生でも定価です。"],
+    best:1,why:"1段目＝延長。事情に同情して下げると前例になる。予算を聞いて代替案を出すのが、優しくて強い型。",tmpl:"コメントありがとうございます。半額は難しいのですが、ご予算を教えていただければ、予算内の別のカードをご案内できます。"},
+   {cat:"ゲーム機本体",stg:2,msg:"箱なしなのに高くないですか？",
+    ch:["箱なしなので少し下げます。","ご指摘の点は価格に反映済みです。本体と付属品の状態は写真のとおりで、動作確認済みです。即決の場合はコントローラーをもう1つお付けできます。","箱なしでもこの値段です。"],
+    best:1,why:"2段目＝増額。欠点の指摘には「反映済み」と根拠で返し、即決には付属品という材料を足す。",tmpl:"ご指摘の点は価格に反映済みです。即決の場合は、コントローラーをもう1つお付けできます。"},
+   {cat:"バッグ",stg:1,msg:"ずっと探していたものです！ でも少しだけ予算オーバーで…。",
+    ch:["探していたなら値引きします！","見つけていただきありがとうございます。ご予算にあとどれくらい届かないか教えていただけますか。今週末まで検討いたします。","予算内で探してください。"],
+    best:1,why:"1段目＝延長。熱のある相手ほど、即決の値引きより「差額を聞く＋期限」が効く。熱を冷まさず主導権は取る。",tmpl:"見つけていただきありがとうございます。ご予算にあとどれくらい届かないか教えていただけますか。今週末まで検討いたします。"},
+   {cat:"時計",stg:2,msg:"電池切れの状態ですよね？ 交換代分は引いてもらえますか。",
+    ch:["電池代分を引きます。","電池切れの点は説明に明記し、価格に反映しております。電池交換はお近くの時計店で1,000円前後が目安です。ご購入後すぐ使えるよう、発送前に動作写真をお送りします。","自分で交換してください。"],
+    best:1,why:"2段目＝増額。費用の目安という情報と、発送前の動作写真という安心材料を足す。値引きの代わりに不安を消す。",tmpl:"電池切れの点は価格に反映しております。ご購入後すぐ使えるよう、発送前に動作写真をお送りします。"},
+   {cat:"楽器",stg:1,msg:"初心者なので、弾かなくなったら買い戻してもらえますか？",
+    ch:["買い戻し、考えておきますね。","お問い合わせありがとうございます。買い戻しの約束はいたしかねますが、長く使えるよう調整済みの状態でお渡しします。初心者向けの教本もお付けできます。","買い戻しはしません。"],
+    best:1,why:"1段目＝延長とも違う「約束の線引き」。できない約束はしない。代わりに調整済み＋教本という材料を足す。",tmpl:"買い戻しの約束はいたしかねますが、調整済みの状態でお渡しします。初心者向けの教本もお付けできます。"},
+   {cat:"家具",stg:3,msg:"何度も値下げ交渉してすみません。最後に、あと3,000円だけ下げてもらえたら決めます。",
+    ch:["何度も来てくれたので、3,000円下げます。","何度もご検討ありがとうございます。お気持ちは嬉しいのですが、こちらが最終価格です。長く使っていただける品ですので、ご納得いただけたら幸いです。","しつこいです。ブロックします。"],
+    best:1,why:"3段目＝最終宣言の締め。「何度も来てくれた情」に流されると型が崩れる。感謝を言って、言い切る。",tmpl:"何度もご検討ありがとうございます。お気持ちは嬉しいのですが、こちらが最終価格です。ご納得いただけたら幸いです。"}
+  ];
+  var idx=0, score=0, answered=false;
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var order=shuffle(Q.map(function(_,i){return i;}));
+
+  function render(){
+    answered=false;
+    var q=Q[order[idx]];
+    $("bar").style.width=(idx/Q.length*100)+"%";
+    var ch=q.ch.map(function(c,i){return {c:c,i:i};});
+    // keep original order (choices are written pedagogically), no shuffle for copy consistency
+    $("q-area").innerHTML=
+      '<div class="qmeta"><span class="cat">'+esc(q.cat)+'</span><span class="stg">いまは '+q.stg+'段目</span><span class="num">'+(idx+1)+' / '+Q.length+' 問</span></div>'+
+      '<div class="buyer"><p class="from">買い手からのコメント</p><p class="msg">「'+esc(q.msg)+'」</p></div>'+
+      '<div class="choices">'+ch.map(function(o){
+        return '<button class="choice" type="button" data-i="'+o.i+'">'+esc(o.c)+'</button>';
+      }).join("")+'</div>';
+    $("fb").className="fb"; $("fb").innerHTML="";
+    document.querySelectorAll(".choice").forEach(function(b){
+      b.addEventListener("click",function(){ answer(Number(b.getAttribute("data-i")), b); });
+    });
+  }
+  function answer(i, btn){
+    if(answered) return; answered=true;
+    var q=Q[order[idx]];
+    var ok = i===q.best;
+    if(ok) score++;
+    document.querySelectorAll(".choice").forEach(function(b){
+      b.disabled=true;
+      var bi=Number(b.getAttribute("data-i"));
+      if(bi===q.best) b.classList.add("good");
+      else if(b===btn) b.classList.add("bad");
+    });
+    var last = idx===Q.length-1;
+    $("fb").className="fb show";
+    $("fb").innerHTML=
+      '<p class="verdict '+(ok?"ok":"ng")+'">'+(ok?"型どおり。":"そこは型と違う。")+'</p>'+
+      '<p>'+esc(q.why)+'</p>'+
+      '<p style="margin-bottom:6px"><b>模範返信（そのままコピーできます）</b></p>'+
+      '<p class="tmpl">'+esc(q.tmpl)+'</p>'+
+      '<div class="row"><button class="btn ghost" type="button" id="copy">模範返信をコピー</button>'+
+      '<button class="btn" type="button" id="next">'+(last?"結果を見る":"次の問へ")+'</button></div>';
+    $("copy").addEventListener("click",function(){
+      var done=function(){ $("copy").textContent="コピーしました"; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(q.tmpl).then(done,done); }
+      else{
+        var ta=document.createElement("textarea"); ta.value=q.tmpl; document.body.appendChild(ta);
+        ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done();
+      }
+    });
+    $("next").addEventListener("click",function(){
+      if(last){ showResult(); } else { idx++; render(); }
+    });
+  }
+  function showResult(){
+    $("bar").style.width="100%";
+    var rank = score>=18?"防衛の達人":score>=14?"型が身についてきた":score>=9?"型は半分まで来た":"まずは3段を覚えるところから";
+    $("q-area").innerHTML='<div class="result"><p class="score">'+score+' <span style="font-size:22px;color:var(--muted)">/ '+Q.length+'</span></p>'+
+      '<p class="rank">'+rank+'</p>'+
+      '<p style="color:var(--muted)">延長で引き出し、増額で材料を足し、最終宣言で静かに締める。<br />この3段が返ってくれば、交渉は疲れる場でなくなります。</p></div>';
+    $("fb").className="fb show";
+    $("fb").innerHTML='<div class="row"><button class="btn amber" type="button" id="retry">もう一周する</button></div>';
+    $("retry").addEventListener("click",function(){ idx=0; score=0; order=shuffle(order); render(); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
