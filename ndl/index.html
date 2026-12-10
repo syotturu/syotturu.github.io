@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52万点、つまんで引く</title>
+<meta name="description" content="国立国会図書館デジタルコレクションで新しく送信対象になった524,161点を検索できる非公式ページ">
+<!--
+棚ゲート：
+「グリッド破りと極端なタイポ対比」
+「ジュース――過剰なフィードバックで数式を快感に変える」
+「モノとして扱う（オブジェクトUIと段階的開示）」
+「ピンスクロール＋スクラブ（スクロールがカメラになる）」
+-->
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3ead9;color:#1d1a16;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:auto;padding:18px 16px 56px}
+.kicker{font-weight:900;letter-spacing:.16em;font-size:12px}.kicker i{color:#d94f2b;font-style:normal}
+h1{font-size:clamp(48px,11vw,112px);line-height:.9;letter-spacing:-.07em;margin:10px 0 4px;font-weight:950}
+h1 .n{display:block;color:#d94f2b;font-variant-numeric:tabular-nums;letter-spacing:-.08em}
+.sub{font-size:18px;font-weight:900;margin:8px 0 20px}.sub span{color:#665d4e;font-size:14px}
+.search{display:flex;gap:10px;position:relative}
+.search input{min-width:0;flex:1;border:3px solid #1d1a16;border-radius:999px;background:#fffdf7;padding:17px 22px;font-size:20px;font-weight:750;outline:0;box-shadow:0 5px 0 #1d1a16}
+.search input:focus{transform:translateY(2px);box-shadow:0 3px 0 #1d1a16}
+#go{flex:0 0 62px;border:3px solid #1d1a16;border-radius:24px;background:#fffdf7;font-size:25px;box-shadow:0 5px 0 #1d1a16}#go:active{transform:translateY(5px);box-shadow:none}#dice{flex:0 0 76px;border:3px solid #1d1a16;border-radius:24px;background:#f4c542;font-size:34px;box-shadow:0 5px 0 #1d1a16;transition:.12s}
+#dice:active{transform:translateY(5px) rotate(-5deg);box-shadow:none}
+#load{height:8px;background:#ded1ba;border-radius:9px;overflow:hidden;margin:14px 2px 4px}#load i{display:block;height:100%;width:0;background:#d94f2b;transition:width .25s}
+#status{min-height:22px;font-size:13px;font-weight:800;color:#665d4e}
+.panel{background:#fffdf7;border:3px solid #1d1a16;border-radius:28px;padding:18px 18px 12px;margin:12px 0;box-shadow:7px 7px 0 #1d1a16}
+.yearhead{display:flex;align-items:end;justify-content:space-between;gap:10px}
+#yearLabel{font-size:clamp(30px,8vw,42px);white-space:nowrap;line-height:1;font-weight:950;letter-spacing:-.05em}#yearCount{font-weight:900;color:#d94f2b}
+#allYears{border:2px solid #1d1a16;background:#1d1a16;color:white;border-radius:999px;padding:7px 13px;font-weight:900}
+#allYears.off{background:white;color:#1d1a16}
+.histwrap{position:relative;height:118px;margin-top:8px}
+#hist{position:absolute;inset:0 0 28px;display:flex;align-items:end;gap:0}
+#hist i{flex:1;background:#cdbda0;border-radius:3px 3px 0 0;min-height:2px}#hist i.hot{background:#d94f2b}
+#year{position:absolute;left:0;right:0;bottom:2px;width:100%;height:38px;appearance:none;background:transparent}
+#year::-webkit-slider-runnable-track{height:8px;background:#1d1a16;border-radius:9px}
+#year::-webkit-slider-thumb{appearance:none;width:38px;height:38px;margin-top:-15px;border-radius:50%;background:#f4c542;border:4px solid #1d1a16;box-shadow:0 3px 0 #1d1a16}
+#year::-moz-range-track{height:8px;background:#1d1a16;border-radius:9px}#year::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#f4c542;border:4px solid #1d1a16}
+.axis{position:absolute;left:2px;right:2px;bottom:-3px;display:flex;justify-content:space-between;font-size:10px;font-weight:900;color:#665d4e}.chips{display:flex;flex-wrap:wrap;gap:8px;overflow:auto;padding:8px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:2.5px solid #1d1a16;border-radius:999px;background:#fffdf7;padding:10px 15px;font-weight:950;box-shadow:0 3px 0 #1d1a16}
+.chip b{color:#d94f2b}.chip.on{background:#1d1a16;color:white}.chip:active{transform:translateY(3px);box-shadow:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.chunk{text-align:left;min-height:132px;border:3px solid #1d1a16;border-radius:24px;padding:15px;box-shadow:5px 5px 0 #1d1a16;transition:.12s;position:relative;overflow:hidden}
+.chunk:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #1d1a16}.chunk.on{outline:4px solid #1d1a16;outline-offset:-9px}
+.chunk span{font-size:30px}.chunk strong{display:block;font-size:22px;line-height:1.08;margin:7px 0 2px;letter-spacing:-.04em}.chunk b{font-size:15px}
+.c1{background:#f4c542}.c2{background:#9fc7e8}.c3{background:#e9a49a}.c4{background:#a9cfa5}.c5{background:#cdbbe8}.c6{background:#f0b26b}.c7{background:#b8d8d2}.c8{background:#e8cf8a}
+.ad-slot{min-height:0;margin:20px 0}
+#resultHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+#hits{font-size:clamp(34px,7vw,62px);font-weight:950;letter-spacing:-.06em;line-height:1}#ms{font-weight:850;color:#665d4e;white-space:nowrap}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book{position:relative;overflow:hidden;padding-left:88px!important;background:#fffdf7;border:2.5px solid #1d1a16;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.book .meta{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:950}.tag{background:#f3ead9;border:1.5px solid #1d1a16;border-radius:999px;padding:2px 8px}.yr{color:#d94f2b;font-size:17px}
+.book h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}.book p{margin:0;color:#5d5548;font-size:13px;line-height:1.5}
+.book a{margin-top:auto;white-space:nowrap;font-size:14px;color:#1d1a16;font-weight:950;text-decoration:none}.book a:after{content:" ↗";color:#d94f2b}
+#more{display:none;margin:18px auto;border:3px solid #1d1a16;background:#f4c542;border-radius:999px;padding:14px 28px;font-weight:950;box-shadow:0 4px 0 #1d1a16}
+.spine{position:absolute;left:0;top:0;bottom:0;width:72px;border-right:2.5px solid #1d1a16;display:flex;align-items:center;justify-content:center}.spine b{writing-mode:vertical-rl;font-size:17px;letter-spacing:.08em;max-height:88%;overflow:hidden}.book a.coverlink{position:absolute;inset:0;z-index:2}.book a.coverlink:after{content:''}footer{border-top:2px solid #1d1a16;margin-top:48px;padding-top:16px;color:#5d5548;font-size:12px;line-height:1.8}footer a{color:inherit}
+@media(max-width:700px){main{padding-top:12px}.cards{grid-template-columns:1fr 1fr}.chunk{min-height:118px}.chunk strong{font-size:20px}#results{grid-template-columns:1fr}.sub{font-size:16px}#dice{flex-basis:68px}}
+</style>
+</head>
+<body><main>
+<div class="kicker">2026.12.04 <i>●</i> NEW</div>
+<h1><span class="n">524,161点</span>つまんで引く。</h1>
+<p class="sub">国立国会図書館　<span>本登録で、家から読める。</span></p>
+<div class="search"><input id="q" type="search" placeholder="題名・著者" autocomplete="off" aria-label="題名・著者で検索"><button id="go" aria-label="検索">🔍</button><button id="dice" aria-label="無作為に1点" title="無作為に1点">🎲</button></div>
+<div id="load"><i></i></div><div id="status">棚を運んでいます…</div>
+
+<section class="panel" aria-label="出版年">
+ <div class="yearhead"><div><div id="yearLabel">すべての年</div><div id="yearCount">524,161点</div></div><button id="allYears">すべての年</button></div>
+ <div class="histwrap"><div id="hist"></div><input id="year" type="range" min="1868" max="2022" value="1998" aria-label="出版年"><div class="axis"><span>1868</span><span>2022</span></div></div>
+</section>
+<nav class="chips" id="types"></nav>
+<section class="cards" id="chunks"></section>
+<div id="resultHead"><div id="hits"></div><div id="ms"></div></div>
+<section id="results"></section>
+<button id="more">もっと</button>
+<div class="ad-slot" data-ad-slot="pending-approval" aria-hidden="true"></div>
+
+<footer>
+非公式ページです。本文の閲覧には、国立国会図書館の利用者登録（本登録）と個人送信の利用手続きが必要です。2026年12月4日時点の一覧のため、現在は送信停止になっている資料も含まれます。リンク先は国立国会図書館デジタルコレクションです。<br>
+出典：<a href="https://www.ndl.go.jp/news/fy2026/261204_01">国立国会図書館「国立国会図書館デジタルコレクション」収録の図書、雑誌等約52万点を新たに図書館向け／個人向けの送信対象資料としました</a>（2026年12月4日）の送信対象資料一覧を、検索用に編集・加工して作成しました。<a href="https://www.ndl.go.jp/sitepolicy/terms">国立国会図書館ウェブサイトの利用規約</a>／<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約（第1.0版）</a>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ja-JP');
+const TYPES=[['ぜんぶ',524161,-1],['図書',484009,0],['雑誌',36274,1],['古典籍',1906,2],['博士論文',1972,3]];
+const CHUNKS=[
+ ['🚂','鉄道公報',11065,'c1',d=>d.t.includes('鉄道公報')],
+ ['📚','文庫',31284,'c2',d=>d.h.includes('文庫')],
+ ['🗂️','報告書',27835,'c3',d=>d.t.includes('報告書')],
+ ['🏺','遺跡',9328,'c4',d=>d.t.includes('遺跡')],
+ ['🌎','日系移民',5043,'c5',d=>d.c.includes('日系移民')],
+ ['🎌','記念',5906,'c6',d=>d.t.includes('記念')],
+ ['🗞️','プランゲ文庫',4410,'c7',d=>d.c.includes('プランゲ文庫')],
+ ['✒️','修辞',12,'c8',d=>d.h.includes('修辞')]];
+let docs=[],meta,filtered=[],shown=0,type=-1,yearMode='all',chunk=-1,ready=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+TYPES.forEach((x,i)=>{let b=document.createElement('button');b.className='chip'+(i?'':' on');b.innerHTML=`${x[0]} <b>${fmt(x[1])}</b>`;b.onclick=()=>{type=x[2];document.querySelectorAll('.chip').forEach(e=>e.classList.remove('on'));b.classList.add('on');run()};$('#types').append(b)});
+CHUNKS.forEach((x,i)=>{let b=document.createElement('button');b.className='chunk '+x[3];b.innerHTML=`<span>${x[0]}</span><strong>${x[1]}</strong><b>${fmt(x[2])}点</b>`;b.onclick=()=>{chunk=chunk===i?-1:i;document.querySelectorAll('.chunk').forEach((e,j)=>e.classList.toggle('on',j===chunk));if(chunk>=0){yearMode='all';paintYear()}run(true)};$('#chunks').append(b)});
+function paintYear(){
+ const y=+$('#year').value;
+ $('#allYears').classList.toggle('off',yearMode!=='all');
+ if(yearMode==='all'){$('#yearLabel').textContent='すべての年';$('#yearCount').textContent='524,161点'}
+ else if(yearMode==='plateau'){$('#yearLabel').textContent='1995—2000';$('#yearCount').textContent='264,079点'}
+ else{$('#yearLabel').textContent=y;$('#yearCount').textContent=fmt(meta?.years[y]||0)+'点'}
+ document.querySelectorAll('#hist i').forEach((e,i)=>{let yy=1868+i;e.classList.toggle('hot',yearMode==='one'?yy===y:yearMode==='plateau'&&yy>=1995&&yy<=2000)});
+}
+$('#year').addEventListener('input',()=>{yearMode='one';paintYear();clearTimeout(window.yt);window.yt=setTimeout(()=>run(),90)});
+$('#allYears').onclick=()=>{yearMode=yearMode==='all'?'plateau':'all';paintYear();run()};
+let qt;$('#go').onclick=()=>run(true);$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>run(),120)});
+function pass(d,terms){
+ if(type>=0&&d.k!==type)return false;
+ if(yearMode==='one'&&d.y!==+$('#year').value)return false;
+ if(yearMode==='plateau'&&(d.y<1995||d.y>2000))return false;
+ if(chunk>=0&&!CHUNKS[chunk][4](d))return false;
+ return terms.every(t=>d.h.includes(t));
+}
+function card(d){
+ const el=document.createElement('article');el.className='book';
+ const cols=['#f4c542','#9fc7e8','#e9a49a','#a9cfa5','#cdbbe8','#f0b26b','#b8d8d2'];let hash=0;for(const ch of d.t)hash=(hash*31+ch.codePointAt(0))>>>0;
+ el.innerHTML=`<div class="spine" style="background:${cols[hash%cols.length]}"><b>${esc(d.t.slice(0,12))}</b></div><a class="coverlink" href="https://dl.ndl.go.jp/pid/${d.p}" target="_blank" rel="noopener" aria-label="${esc(d.t)}"></a><div class="meta"><span class="yr">${d.y||'—'}</span><span class="tag">${TYPES[d.k+1][0]}</span></div><h2>${esc(d.t)}${d.v?' <small>'+esc(d.v)+'</small>':''}</h2><p>${esc([d.a,d.s].filter(Boolean).join('　'))}</p><a href="https://dl.ndl.go.jp/pid/${d.p}" target="_blank" rel="noopener">国立国会図書館で見る</a>`;
+ return el;
+}
+function renderMore(){let f=document.createDocumentFragment();filtered.slice(shown,shown+60).forEach(d=>f.append(card(d)));$('#results').append(f);shown=Math.min(filtered.length,shown+60);$('#more').style.display=shown<filtered.length?'block':'none'}
+$('#more').onclick=renderMore;
+function run(scroll){
+ if(!ready)return;const t0=performance.now(),terms=$('#q').value.trim().toLowerCase().split(/[\s　]+/).filter(Boolean);
+ filtered=[];for(const d of docs)if(pass(d,terms))filtered.push(d);const total=filtered.length;
+ if(!terms.length&&chunk<0&&filtered.length>600){let pref=filtered.filter(d=>d.k===0&&d.a&&/[ぁ-んァ-ヶ一-龠]/.test(d.t));let pool=pref.length>600?pref:filtered;const st=pool.length/600;filtered=Array.from({length:600},(_,i)=>pool[Math.floor(i*st)])}
+ if(terms.length)filtered.sort((a,b)=>(b.t.toLowerCase().includes(terms[0])-a.t.toLowerCase().includes(terms[0]))||(b.y-a.y));
+ shown=0;$('#results').innerHTML='';$('#hits').textContent=fmt(total)+'点';renderMore();
+ console.debug('search ms',Math.round(performance.now()-t0));
+ if(scroll)$('#resultHead').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#dice').onclick=()=>{if(!ready)return;const pool=filtered.length?filtered:docs,d=pool[Math.floor(Math.random()*pool.length)];filtered=[d];shown=0;$('#results').innerHTML='';$('#hits').textContent='🎲 1点';$('#ms').textContent='';renderMore();$('#resultHead').scrollIntoView({behavior:'smooth'})};
+(async()=>{
+ meta=await fetch('data/meta.json').then(r=>r.json());
+ const max=Math.max(...Object.values(meta.years));
+ for(let y=1868;y<=2022;y++){let i=document.createElement('i');i.style.height=(meta.years[y]?8+92*Math.sqrt(meta.years[y]/max):2)+'%';i.title=y;$('#hist').append(i)}
+ paintYear();let done=0;
+ const parts=await Promise.all(Array.from({length:meta.shards},async(_,i)=>{
+   const text=await fetch(`data/${String(i).padStart(2,'0')}.tsv`).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});
+   done++;$('#load i').style.width=(done/meta.shards*100)+'%';$('#status').textContent=`棚 ${done} / ${meta.shards}`;return text;
+ }));
+ for(const text of parts)for(const line of text.split('\n')){if(!line)continue;const a=line.split('\t');const d={p:a[0],y:+a[1]||0,k:+a[2],c:meta.collections[+a[3]],t:a[4],v:a[5],a:a[6],s:a[7]};d.h=(d.t+' '+d.v+' '+d.a+' '+d.s).toLowerCase();docs.push(d)}
+ ready=true;$('#status').textContent='';$('#load').style.display='none';run();
+})().catch(e=>{$('#status').textContent='棚が開きませんでした。通信を確認して再読み込みしてください。';console.error(e)});
+</script></body></html>
