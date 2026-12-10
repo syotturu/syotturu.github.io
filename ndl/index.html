@@ -57,6 +57,12 @@ h1 .n{display:block;color:#d94f2b;font-variant-numeric:tabular-nums;letter-spaci
 .book a{margin-top:auto;white-space:nowrap;font-size:14px;color:#1d1a16;font-weight:950;text-decoration:none}.book a:after{content:" ↗";color:#d94f2b}
 #more{display:none;margin:18px auto;border:3px solid #1d1a16;background:#f4c542;border-radius:999px;padding:14px 28px;font-weight:950;box-shadow:0 4px 0 #1d1a16}
 .spine{position:absolute;left:0;top:0;bottom:0;width:72px;border-right:2.5px solid #1d1a16;display:flex;align-items:center;justify-content:center}.spine b{writing-mode:vertical-rl;font-size:17px;letter-spacing:.08em;max-height:88%;overflow:hidden}.book a.coverlink{position:absolute;inset:0;z-index:2}.book a.coverlink:after{content:''}footer{border-top:2px solid #1d1a16;margin-top:48px;padding-top:16px;color:#5d5548;font-size:12px;line-height:1.8}footer a{color:inherit}
+.key{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1d1a16;background:#1d1a16;color:#fffdf7;border:3px solid #1d1a16;border-radius:999px;padding:10px 12px 10px 18px;margin:-8px 0 18px;box-shadow:0 5px 0 #d94f2b;font-weight:950}.key .lock{font-size:25px}.key small{display:block;color:#f4c542;font-size:12px;letter-spacing:.04em}.key .go{margin-left:auto;background:#f4c542;color:#1d1a16;border-radius:999px;padding:9px 14px;white-space:nowrap}.key:active{transform:translateY(4px);box-shadow:0 1px 0 #d94f2b}
+.guide{margin:34px 0 8px;background:#1d1a16;color:#fffdf7;border:3px solid #1d1a16;border-radius:30px;padding:22px;box-shadow:7px 7px 0 #d94f2b}.guide h2{font-size:clamp(32px,7vw,56px);line-height:.95;letter-spacing:-.06em;margin:2px 0 6px}.guide h2 span{color:#f4c542}.guide .lead{font-weight:900;color:#d8cdb8;margin:0 0 18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{position:relative;display:flex;flex-direction:column;min-height:190px;color:#1d1a16;text-decoration:none;border:3px solid #fffdf7;border-radius:22px;padding:15px;transition:.12s}.step:active{transform:translateY(4px)}.step:nth-child(1){background:#f4c542}.step:nth-child(2){background:#9fc7e8}.step:nth-child(3){background:#e9a49a}.step:nth-child(4){background:#a9cfa5}.step .no{position:absolute;right:12px;top:8px;font-size:38px;font-weight:950;opacity:.22}.step .ico{font-size:38px;line-height:1}.step strong{font-size:21px;line-height:1.15;letter-spacing:-.04em;margin:12px 0 6px}.step p{font-size:13px;line-height:1.5;font-weight:800;margin:0}.step b{margin-top:auto;padding-top:12px;font-size:13px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.facts span{border:2px solid #665d4e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900}.facts .free{background:#f4c542;color:#1d1a16;border-color:#f4c542}.guide .note{font-size:12px;line-height:1.7;color:#bfb39f;margin:14px 2px 0}.guide .note a{color:#fffdf7}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.step{min-height:178px}.guide{padding:18px 14px}.key{font-size:15px}.key .go{padding:8px 11px}}
+.prep{margin-top:18px;background:#fffdf7;color:#1d1a16;border-radius:24px;padding:18px}.prep h3{font-size:28px;letter-spacing:-.05em;margin:0}.prep .safe{display:flex;gap:10px;align-items:center;background:#f3ead9;border:2px solid #1d1a16;border-radius:16px;padding:11px 13px;font-size:13px;font-weight:900;line-height:1.55;margin:12px 0}.prep .safe span{font-size:25px}.prepstart,.prepnav button,.copyall{border:3px solid #1d1a16;border-radius:999px;background:#f4c542;padding:13px 20px;font-weight:950;box-shadow:0 4px 0 #1d1a16}.prepstart:active,.prepnav button:active{transform:translateY(4px);box-shadow:none}.prepbox{display:none}.prepbox.on{display:block}.dots{display:flex;gap:5px;margin:16px 0}.dots i{height:8px;flex:1;background:#ded1ba;border-radius:9px}.dots i.on{background:#d94f2b}.qicon{font-size:42px}.qlabel{font-size:26px;font-weight:950;letter-spacing:-.04em;margin:5px 0}.qhint{font-size:13px;font-weight:800;color:#665d4e;line-height:1.6;margin:0 0 12px}.prep input[type=text],.prep input[type=email],.prep input[type=tel],.prep input[type=date],.prep select{width:100%;border:3px solid #1d1a16;border-radius:18px;background:white;padding:16px;font-size:19px;font-weight:800;outline:0}.prep input.bad{border-color:#d94f2b;background:#fff1ec}.qerr{min-height:24px;color:#c83d1c;font-size:13px;font-weight:950;padding:7px 2px}.prepnav{display:flex;gap:8px;align-items:center}.prepnav .back{background:white}.prepnav .skip{background:transparent;border-color:transparent;box-shadow:none;color:#665d4e}.prepnav .next{margin-left:auto}.check{display:flex;gap:10px;align-items:center;border:2.5px solid #1d1a16;border-radius:16px;padding:14px;font-weight:950;margin-top:10px}.check input{width:24px;height:24px;accent-color:#d94f2b}.memo{display:none}.memo.on{display:block}.memorow{display:grid;grid-template-columns:112px 1fr auto;gap:8px;align-items:center;border-bottom:2px solid #ded1ba;padding:10px 0;font-size:14px}.memorow b{color:#665d4e}.memorow output{font-weight:900;overflow-wrap:anywhere}.memorow button{border:2px solid #1d1a16;background:white;border-radius:999px;padding:7px 10px;font-weight:950}.memoactions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.memoactions a{border:3px solid #1d1a16;border-radius:999px;background:#1d1a16;color:white;padding:13px 18px;font-weight:950;text-decoration:none}.clearall{border:0;background:none;color:#c83d1c;font-weight:950;text-decoration:underline}
+.prep .purpose{font-size:17px;font-weight:950;line-height:1.6;margin:10px 0 0}.prep .purpose b{background:#f4c542;padding:1px 7px;border-radius:8px}.guide .unofficial{display:inline-block;background:#f4c542;color:#1d1a16;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:950;margin:0 0 14px}
+@media(max-width:700px){.memorow{grid-template-columns:92px 1fr auto}.prep{padding:15px}.prepnav button{padding:12px 15px}}
 @media(max-width:700px){main{padding-top:12px}.cards{grid-template-columns:1fr 1fr}.chunk{min-height:118px}.chunk strong{font-size:20px}#results{grid-template-columns:1fr}.sub{font-size:16px}#dice{flex-basis:68px}}
 </style>
 </head>
@@ -64,6 +70,7 @@ h1 .n{display:block;color:#d94f2b;font-variant-numeric:tabular-nums;letter-spaci
 <div class="kicker">2026.12.04 <i>●</i> NEW</div>
 <h1><span class="n">524,161点</span>つまんで引く。</h1>
 <p class="sub">国立国会図書館　<span>本登録で、家から読める。</span></p>
+<a class="key" href="#guide"><span class="lock">🔐</span><span>本文は、鍵つき。<small>無料の本登録　確認は10開館日程度</small></span><span class="go">開け方 ↓</span></a>
 <div class="search"><input id="q" type="search" placeholder="題名・著者" autocomplete="off" aria-label="題名・著者で検索"><button id="go" aria-label="検索">🔍</button><button id="dice" aria-label="無作為に1点" title="無作為に1点">🎲</button></div>
 <div id="load"><i></i></div><div id="status">棚を運んでいます…</div>
 
@@ -73,6 +80,33 @@ h1 .n{display:block;color:#d94f2b;font-variant-numeric:tabular-nums;letter-spaci
 </section>
 <nav class="chips" id="types"></nav>
 <section class="cards" id="chunks"></section>
+<section class="guide" id="guide" aria-label="本登録の道案内">
+ <div class="kicker">壁に当たった人へ</div>
+ <h2>鍵は、<span>4歩。</span></h2>
+ <p class="lead">登録前は題名や著者などの情報と、一部の目次まで。本文はここから。</p>
+ <p class="unofficial">⚠️ ここは非公式の案内。登録と本人確認は公式画面だけで</p>
+ <div class="steps">
+  <a class="step" href="https://ndlsearch.ndl.go.jp/register/mail" target="_blank" rel="noopener"><span class="no">1</span><span class="ico">✉️</span><strong>メールを<br>入れる</strong><p>届いたリンクを<br>24時間以内に開く</p><b>公式の登録画面 ↗</b></a>
+  <a class="step" href="https://www.ndl.go.jp/registration/individuals_official#identification" target="_blank" rel="noopener"><span class="no">2</span><span class="ico">🪪</span><strong>「本登録」＋<br>身分証の写真</strong><p>氏名・生年月日・今の住所が分かるもの。免許証は両面、マイナカードは表面。住所が今と違うときは別の書類も</p><b>使える身分証 ↗</b></a>
+  <a class="step" href="https://ndlsearch.ndl.go.jp/help/register?lang=ja" target="_blank" rel="noopener"><span class="no">3</span><span class="ico">⏳</span><strong>10開館日<br>くらい待つ</strong><p>休館日を除くので、カレンダーでは2週間くらい。その日には開かない</p><b>公式の手順 ↗</b></a>
+  <a class="step" href="https://ndlsearch.ndl.go.jp/login?redirect=Lw" target="_blank" rel="noopener"><span class="no">4</span><span class="ico">🔓</span><strong>ログイン＋<br>規約に同意</strong><p>本文を画像で読む<br>印刷は1回100コマ（画面の枚数）まで</p><b>公式ログイン ↗</b></a>
+ </div>
+ <div class="facts"><span class="free">登録は無料</span><span>満18歳以上</span><span>日本国内に住む人</span><span>オンラインで申請できる</span><span>来館・郵送も可</span></div>
+ <p class="note">本人確認は国立国会図書館の公式画面だけで行います。この非公式ページが身分証やパスワードを預かることはありません。すでに簡易登録のIDがある人は、新しく作らず公式画面から本登録へ移行してください。詳しくは<a href="https://www.ndl.go.jp/use/digital_transmission_individuals" target="_blank" rel="noopener">個人向けデジタル化資料送信サービスの公式案内</a>へ。</p>
+ <div class="prep" id="prep">
+  <h3>🧺 登録の準備</h3>
+  <p class="purpose">これは<b>公式の登録ではありません</b>。<br>公式画面で迷わないための、自分の手元だけの下書きです。24時間のリンクの時計が動き出す前に、身分証と見比べながら落ち着いて揃えて、控えを公式画面へ自分で貼ります。入れなくても、上の4歩からそのまま登録できます。</p>
+  <div class="safe"><span>🔒</span><div>入力した情報はこの画面の外に出ません。送信も保存もせず、閉じたり再読み込みしたりすると消えます。<br>パスワード・身分証の画像や番号は、ここには入れません。</div></div>
+  <button class="prepstart" id="prepStart" type="button">1つずつ揃える →</button>
+  <div class="prepbox" id="prepBox">
+   <div class="dots" id="prepDots"></div>
+   <div id="prepQuestion"></div>
+   <div class="qerr" id="prepError" role="alert"></div>
+   <div class="prepnav"><button class="back" id="prepBack" type="button">← 戻る</button><button class="skip" id="prepSkip" type="button">あとで</button><button class="next" id="prepNext" type="button">次へ →</button></div>
+  </div>
+  <div class="memo" id="prepMemo"></div>
+ </div>
+</section>
 <div id="resultHead"><div id="hits"></div><div id="ms"></div></div>
 <section id="results"></section>
 <button id="more">もっと</button>
@@ -147,4 +181,50 @@ $('#dice').onclick=()=>{if(!ready)return;const pool=filtered.length?filtered:doc
  for(const text of parts)for(const line of text.split('\n')){if(!line)continue;const a=line.split('\t');const d={p:a[0],y:+a[1]||0,k:+a[2],c:meta.collections[+a[3]],t:a[4],v:a[5],a:a[6],s:a[7]};d.h=(d.t+' '+d.v+' '+d.a+' '+d.s).toLowerCase();docs.push(d)}
  ready=true;$('#status').textContent='';$('#load').style.display='none';run();
 })().catch(e=>{$('#status').textContent='棚が開きませんでした。通信を確認して再読み込みしてください。';console.error(e)});
+// 登録の準備：値の置き場所はこの実行中のメモリだけ。通信・Web Storage・Cookieは使わない。
+const PREP=[
+ {k:'メールアドレス',i:'✉️',t:'email',h:'公式から登録用リンクが届くアドレス。ここに入れてもリンクは届きません。公式画面で入れてから、24時間以内に開きます。',v:x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)||'メールアドレスの形を確認してください'},
+ {k:'氏名',i:'🙂',t:'text',h:'身分証に書かれているとおりに。'},
+ {k:'氏名（カナ）',i:'カ',t:'text',h:'カタカナで。',v:x=>/^[ァ-ヶー\s　]+$/.test(x)||'カタカナで入れてください'},
+ {k:'生年月日',i:'🎂',t:'date',h:'登録後に修正できません。身分証と見比べて。',v:x=>{let d=new Date(x+'T00:00:00'),n=new Date(),a=n.getFullYear()-d.getFullYear()-((n.getMonth()<d.getMonth()||n.getMonth()===d.getMonth()&&n.getDate()<d.getDate())?1:0);return a>=18||'本登録は満18歳以上です'}},
+ {k:'郵便番号',i:'〒',t:'text',h:'7桁。公式画面では住所検索も使えます。',m:'numeric',v:x=>/^\d{3}-?\d{4}$/.test(x)||'郵便番号は7桁です',f:x=>x.replace(/\D/g,'').replace(/(\d{3})(\d{4})/,'$1-$2')},
+ {k:'住所',i:'🏠',t:'text',h:'今住んでいる住所。勤務先・学校の住所は使えません。'},
+ {k:'建物名・部屋番号',i:'🚪',t:'text',h:'なければ「あとで」で進んで、公式画面で該当欄を選んでください。',o:1},
+ {k:'電話番号',i:'📞',t:'tel',h:'携帯電話または自宅の固定電話。',v:x=>/^0\d{9,10}$/.test(x.replace(/[-\s]/g,''))||'電話番号の桁を確認してください'},
+ {k:'身分証',i:'🪪',t:'id',h:'画像や番号はここへ入れません。手元にあるものだけ選んでください。'}
+];
+let prepAt=0;const prepVals={};
+const prepEsc=esc;
+function prepRender(){
+ $('#prepDots').innerHTML=PREP.map((_,i)=>`<i class="${i<=prepAt?'on':''}"></i>`).join('');
+ const q=PREP[prepAt];$('#prepError').textContent='';
+ let field=q.t==='id'?`<select id="prepInput" autocomplete="off"><option value="">選ぶ</option>${['マイナンバーカード（表面）','運転免許証（表・裏）','3か月以内の住民票の写し','公的機関の手帳など','住所のある学生証'].map(x=>`<option ${prepVals[q.k]===x?'selected':''}>${x}</option>`).join('')}</select><label class="check"><input type="checkbox" id="prepReady" ${prepVals.ready?'checked':''}> 現物を手元に置いた</label>`
+ :`<input id="prepInput" type="${q.t}" ${q.m?`inputmode="${q.m}"`:''} autocomplete="off" value="${prepEsc(prepVals[q.k]||'')}" aria-label="${q.k}">`;
+ $('#prepQuestion').innerHTML=`<div class="qicon">${q.i}</div><div class="qlabel">${q.k}</div><p class="qhint">${q.h}</p>${field}`;
+ $('#prepBack').style.visibility=prepAt?'visible':'hidden';$('#prepNext').textContent=prepAt===PREP.length-1?'控えを見る →':'次へ →';
+ setTimeout(()=>$('#prepInput')?.focus({preventScroll:true}),30);
+}
+function prepSave(validate=true){
+ const q=PREP[prepAt],el=$('#prepInput');let x=el.value.trim();
+ if(q.t==='id')prepVals.ready=$('#prepReady').checked;
+ if(validate&&x&&q.v){let r=q.v(x);if(r!==true){el.classList.add('bad');$('#prepError').textContent=r;return false}}
+ if(validate&&!x&&!q.o){el.classList.add('bad');$('#prepError').textContent='入れるか、「あとで」で進めます';return false}
+ prepVals[q.k]=x&&q.f?q.f(x):x;return true;
+}
+function prepShowMemo(){
+ $('#prepBox').classList.remove('on');const m=$('#prepMemo');m.classList.add('on');
+ const rows=PREP.map(q=>[q.k,prepVals[q.k]||'（あとで）']);
+ m.innerHTML=`<div class="qlabel">公式フォームへの控え</div><p class="qhint">公式画面と並べて、1項目ずつコピーできます。パスワード（12〜20文字）と身分証画像は、公式画面でだけ入れてください。</p>`+
+ rows.map(([k,v],i)=>`<div class="memorow"><b>${k}</b><output>${prepEsc(v)}</output><button type="button" data-copy="${i}" ${v==='（あとで）'?'disabled':''}>コピー</button></div>`).join('')+
+ `<div class="memoactions"><a href="https://ndlsearch.ndl.go.jp/register/mail" target="_blank" rel="noopener">公式の登録画面を開く ↗</a><button class="copyall" id="prepEdit" type="button">直す</button><button class="clearall" id="prepClear" type="button">全部消す</button></div><p class="qhint" id="copyMsg"></p>`;
+ m.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(rows[+b.dataset.copy][1]);$('#copyMsg').textContent=rows[+b.dataset.copy][0]+'をコピーしました。'});
+ $('#prepEdit').onclick=()=>{m.classList.remove('on');$('#prepBox').classList.add('on');prepAt=0;prepRender()};
+ $('#prepClear').onclick=()=>{Object.keys(prepVals).forEach(k=>delete prepVals[k]);m.classList.remove('on');m.innerHTML='';$('#prepStart').style.display='';prepAt=0};
+ m.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#prepStart').onclick=e=>{e.currentTarget.style.display='none';$('#prepBox').classList.add('on');prepRender()};
+$('#prepBack').onclick=()=>{prepSave(false);if(prepAt>0)prepAt--;prepRender()};
+$('#prepSkip').onclick=()=>{const q=PREP[prepAt];prepVals[q.k]='';if(q.t==='id')prepVals.ready=false;prepAt===PREP.length-1?prepShowMemo():(prepAt++,prepRender())};
+$('#prepNext').onclick=()=>{if(!prepSave())return;prepAt===PREP.length-1?prepShowMemo():(prepAt++,prepRender())};
+
 </script></body></html>
