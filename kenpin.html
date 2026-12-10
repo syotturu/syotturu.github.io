@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="AIの仕事、出す前に疑います。AI成果物を3層で検品し、月1回の報告会で「出していいか」だけを返す、お助けヴィラン手下No.5「AI成果物の月イチ検品便」の申し込みページ。" />
+<meta property="og:title" content="AI成果物の月イチ検品便｜お助けヴィラン 手下No.5" />
+<meta property="og:description" content="AIの仕事、出す前に疑います。3層検品と月1回の報告会で、「出していいか」だけを返す検品便。" />
+<meta property="og:image" content="https://syotturu.github.io/og_kenpin.png" />
+<link rel="icon" href="data:," />
+<title>AI成果物の月イチ検品便｜お助けヴィラン 手下No.5</title>
+<style>
+  :root{
+    --bg:#141922; --panel:#1E2430; --panel2:#232b3b; --line:#333f58;
+    --ink:#e9eefb; --muted:#97a5c6; --faint:#6b7a9e;
+    --blue:#2563EB; --blue-ink:#b9ccff; --amber:#D97706; --amber-soft:rgba(217,119,6,.16);
+    --green:#7ed491; --red:#ff5d5d; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{overscroll-behavior:none;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:16px;line-height:1.85;padding-bottom:env(safe-area-inset-bottom,0px);}
+  button,a.btn{font:inherit;}
+  button,[role="button"]{min-height:44px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;
+    font-weight:700;font-size:14px;margin:26px 0 14px;}
+  .badge svg{width:30px;height:30px;display:block;}
+  .badge .no{color:var(--amber);}
+  h1{font-size:clamp(30px,7.4vw,50px);line-height:1.3;margin:0 0 6px;font-weight:900;}
+  .phrase{font-size:clamp(19px,4.6vw,26px);font-weight:700;margin:0 0 4px;}
+  .phrase .hl{color:#5b8cff;}
+  .fixed{color:var(--amber);font-weight:700;margin:0 0 10px;}
+  .who{color:var(--muted);max-width:660px;margin:0 0 14px;}
+  section{padding:40px 0 4px;}
+  h2{font-size:clamp(21px,5vw,27px);margin:0 0 8px;font-weight:900;}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:660px;}
+  .lead b{color:var(--ink);}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .btn{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;
+    padding:12px 22px;cursor:pointer;white-space:nowrap;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;}
+  .btn.amber{background:var(--amber);color:#1a1200;}
+  .btn.ghost{background:transparent;color:var(--blue-ink);border:1px solid var(--line);}
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .layer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;}
+  .layer .ln{color:var(--blue-ink);font-weight:900;font-size:13px;}
+  .layer h3{margin:2px 0 6px;font-size:19px;}
+  .layer p{margin:0;color:var(--muted);font-size:14.5px;}
+  .layer p b{color:var(--ink);}
+  .stamps{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;}
+  .stamp{display:flex;align-items:center;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px 12px 12px;}
+  .stamp p{margin:0;font-size:14.5px;color:var(--muted);}
+  .stamp p b{color:var(--ink);display:block;font-size:15.5px;}
+  .flow{display:grid;gap:0;}
+  .step{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);}
+  .step:first-child{border-top:0;}
+  .step .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--amber-soft);
+    border:1px solid var(--amber);color:var(--amber);font-weight:900;
+    display:flex;align-items:center;justify-content:center;}
+  .step h3{margin:4px 0 2px;font-size:17px;}
+  .step p{margin:0;color:var(--muted);font-size:14.5px;}
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .scope .panel h3{margin:0 0 6px;font-size:17px;}
+  .scope ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px;}
+  .price p{margin:0 0 10px;color:var(--muted);}
+  .price p b{color:var(--ink);}
+  .price .big{font-size:19px;color:var(--ink);font-weight:700;}
+  .cta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 22px;text-align:center;}
+  .cta h2{margin-bottom:6px;}
+  .cta p{color:var(--muted);margin:0 0 18px;}
+  .faq dt{font-weight:700;margin-top:14px;}
+  .faq dd{margin:2px 0 0;color:var(--muted);}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 48px;
+    color:var(--faint);font-size:13.5px;line-height:1.9;}
+  footer a{color:var(--blue-ink);}
+  @media (max-width:640px){ .layers,.scope{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      お助けヴィラン <span class="no">手下No.5（検品ヴィラン）</span>
+    </p>
+    <h1>AI成果物の月イチ検品便</h1>
+    <p class="phrase">AIの仕事、<span class="hl">出す前に疑います。</span></p>
+    <p class="fixed">悪役ですが、助けます。</p>
+    <p class="who">AI外注の質を、ひとりで抱え込まないでください。AIが作った成果物を3層で検品し、月1回の報告会で「出していいか」だけを返します。細かい指摘の山ではなく、出す／出さないの結論を1枚に。</p>
+    <a class="btn amber" href="https://x.com/SHOTTOOL" target="_blank" rel="noopener">申し込み・相談は X の DM へ</a>
+  </header>
+
+  <section aria-labelledby="layer-h">
+    <h2 id="layer-h">検品は3層</h2>
+    <p class="lead">判定基準は <b>事前に固定</b> します。気分で結論が変わらないように、3層それぞれの物差しを申し込み時に一緒に決めます。</p>
+    <div class="layers">
+      <div class="layer"><p class="ln">第1層</p><h3>目的適合</h3><p>頼んだ目的に合っているか。依頼の意図と成果物のズレを最初に見ます。<b>「作ってはあるが、頼んだものと違う」</b>をここで止める。</p></div>
+      <div class="layer"><p class="ln">第2層</p><h3>事実</h3><p>数字・固有名詞・手順の出どころを照合します。もっともらしい顔をした<b>作り話（ハルシネーション）</b>をここで拾う。</p></div>
+      <div class="layer"><p class="ln">第3層</p><h3>体裁</h3><p>書式・見た目・言葉の整い。出す先の読者が違和感なく受け取れる形になっているか。</p></div>
+    </div>
+    <div class="stamps">
+      <div class="stamp">
+        <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#7ed491" stroke-width="3.5"/><text x="29" y="27" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7ed491">出して</text><text x="29" y="43" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7ed491">よし</text></svg>
+        <p><b>「出してよし」の印</b>3層を通ったものにだけ押します。</p>
+      </div>
+      <div class="stamp">
+        <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#D97706" stroke-width="3.5"/><text x="29" y="27" text-anchor="middle" font-size="12.5" font-weight="900" fill="#D97706">要</text><text x="29" y="43" text-anchor="middle" font-size="12.5" font-weight="900" fill="#D97706">確認</text></svg>
+        <p><b>「要確認」の印</b>止める理由と、直す場所を1枚に添えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h">流れは5つ</h2>
+    <div class="panel flow">
+      <div class="step"><div class="n">1</div><div><h3>受付</h3><p>検品したい成果物と、元の依頼内容を送ってもらいます。判定基準の物差しもここで固定。</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>3層検品</h3><p>目的適合・事実・体裁の順に検品します。事実の層では数字と固有名詞の出どころまで照合。</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>報告書1枚</h3><p>結論と、止めた理由・直す場所だけを1枚にまとめます。長い指摘リストは出しません。</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>月1回の報告会</h3><p>その月の検品分をまとめて報告します。繰り返し出るズレのパターンもここで共有。</p></div></div>
+      <div class="step"><div class="n">5</div><div><h3>結論は1つだけ</h3><p>返すのは「出していいか」だけ。出す判断は最後まで依頼した人のものです。</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scope-h">
+    <h2 id="scope-h">対象と、対象でないもの</h2>
+    <div class="scope">
+      <div class="panel"><h3>検品できるもの</h3>
+        <ul><li>文章（記事・告知文・商品説明）</li><li>動画の構成・字幕</li><li>SNS投稿の下書き</li><li>生成画像（用途との適合・体裁）</li></ul>
+      </div>
+      <div class="panel"><h3>範囲外のもの</h3>
+        <ul><li>法的な適否の判断</li><li>医療的な適否の判断</li><li>「安全であること」の保証</li></ul>
+        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">範囲外のものは、範囲外とはっきり返します。結論をごまかして出すことはしません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="price-h">
+    <h2 id="price-h">料金の物差し</h2>
+    <div class="panel price">
+      <p class="big">月額制（毎月の検品量に応じた枠）＋ 追加検品は件数ぶんの従量。</p>
+      <p>入口は <b>単発のお試し検品</b> から。1回試して、合えば定期枠へ移行できます。金額は検品量と対象の種類で変わるため、申し込み時に物差しを提示してお見積もりします（このページに定額の記載はありません）。</p>
+      <p>支払いは月単位。原資の管理は貢献利益ベースで行い、続けるかどうかは1か月ごとの実測で判断します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">よくある質問</h2>
+    <dl class="faq">
+      <dt>結論だけ、というのはどういうことですか？</dt>
+      <dd>報告書は「出していいか」の結論と、止めた場合の理由・直す場所だけです。細部の直し方まで踏み込む作業（書き直し・作り直し）は含みません。</dd>
+      <dt>判定基準は誰が決めますか？</dt>
+      <dd>申し込み時に一緒に固定します。基準が途中で変わると検品がぶれるので、変更は翌月分から反映します。</dd>
+      <dt>AIが作ったものでなくても頼めますか？</dt>
+      <dd>3層の物差しは人の成果物にも使えます。まずはお試し検品でご相談ください。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>まずは単発のお試し検品から</h2>
+      <p>申し込み・相談は X（@SHOTTOOL）の DM へ。「検品便の件」と書いて送ってください。</p>
+      <a class="btn amber" href="https://x.com/SHOTTOOL" target="_blank" rel="noopener">X の DM を開く</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>お助けヴィラン 手下No.5「AI成果物の月イチ検品便」／提供：SHOTTOOL。本サービスは成果物の検品であり、法的・医療的な適否の判断や、安全の保証は行いません。</p>
+    <p>仲間の手下：<a href="elo.html">手下No.24 自分史Elo</a>／<a href="tier.html">手下No.6 対戦ティアリスト玩具</a>／<a href="negodrill.html">手下No.9 値下げ交渉ドリル</a>／<a href="vault.html">手下No.7 リンク金庫</a></p>
+  </footer>
+</main>
+</body>
+</html>

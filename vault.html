@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="開く前に、預けて。怪しいリンクを開かずに預けると、形を見て「保管／要確認／隔離」を返し、本物だけを目録に残す家族のリンク金庫。お助けヴィラン手下No.7。" />
+<meta property="og:title" content="リンク金庫｜お助けヴィラン 手下No.7" />
+<meta property="og:description" content="開く前に、預けて。怪しいリンクを開かず預ける、家族で見られるリンク金庫。" />
+<meta property="og:image" content="https://syotturu.github.io/og_vault.png" />
+<link rel="icon" href="data:," />
+<title>リンク金庫｜お助けヴィラン 手下No.7</title>
+<style>
+  :root{
+    --bg:#10141d; --panel:#1E2430; --panel2:#232b3b; --line:#333f58;
+    --ink:#e9eefb; --muted:#97a5c6; --faint:#6b7a9e;
+    --blue:#2563EB; --blue-ink:#b9ccff; --blue-soft:rgba(37,99,235,.16);
+    --amber:#D97706; --amber-soft:rgba(217,119,6,.15); --red:#ff5d5d; --red-soft:rgba(255,93,93,.13);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{overscroll-behavior:none;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:16px;line-height:1.85;padding-bottom:env(safe-area-inset-bottom,0px);}
+  button,input,select{font:inherit;}
+  button,[role="button"]{min-height:44px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+  a{color:var(--blue-ink);}
+  img{display:block;max-width:100%;}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;
+    font-weight:700;font-size:14px;margin:26px 0 14px;}
+  .badge svg{width:30px;height:30px;display:block;}
+  .badge .no{color:var(--amber);}
+  h1{font-size:clamp(44px,10vw,72px);line-height:1.12;margin:0 0 6px;font-weight:900;}
+  .phrase{font-size:clamp(19px,4.6vw,26px);font-weight:700;margin:0 0 4px;}
+  .phrase .hl{color:#5b8cff;}
+  .fixed{color:var(--amber);font-weight:700;margin:0 0 10px;}
+  .who{color:var(--muted);max-width:660px;margin:0 0 16px;}
+  .hero figure{margin:0;}
+  .hero figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line);}
+  .hero figcaption{color:var(--faint);font-size:12.5px;margin-top:8px;}
+  section{padding:44px 0 4px;}
+  h2{font-size:clamp(21px,5vw,27px);margin:0 0 8px;font-weight:900;}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:660px;}
+  .lead b{color:var(--ink);}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .btn{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;
+    padding:10px 20px;cursor:pointer;white-space:nowrap;}
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{background:transparent;color:var(--blue-ink);border:1px solid var(--line);}
+  label.flabel{display:block;font-weight:700;margin:0 0 8px;}
+  .deposit-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .deposit-row input[type=text]{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;color:var(--ink);padding:10px 14px;font-size:16px;}
+  .deposit-row select{background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--ink);padding:10px;font-size:15px;min-height:44px;}
+  .deposit-row input:focus,.deposit-row select:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .examples span{color:var(--faint);font-size:13.5px;align-self:center;}
+  .chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:6px 13px;min-height:36px;font-size:13.5px;cursor:pointer;text-align:left;word-break:break-all;}
+  .chip:hover{border-color:var(--blue);color:var(--ink);}
+  .demo-note{color:var(--faint);font-size:13.5px;margin:16px 0 0;}
+  /* verdict */
+  .verdict{display:none;margin-top:20px;border-radius:var(--radius);border:1px solid var(--line);
+    background:#0a0d14;padding:26px 22px 22px;}
+  .verdict.show{display:block;}
+  .verdict .v-word{font-size:clamp(44px,10vw,68px);line-height:1.1;font-weight:900;margin:0 0 4px;}
+  .verdict .v-one{font-weight:700;font-size:18px;margin:0 0 14px;color:var(--ink);}
+  .verdict .v-host{color:var(--muted);font-size:14px;word-break:break-all;margin:0 0 14px;}
+  .verdict .v-reasons{margin:0 0 14px;padding:0;list-style:none;}
+  .verdict .v-reasons li{color:var(--muted);font-size:15px;padding:7px 0 7px 22px;
+    border-top:1px solid var(--line);position:relative;}
+  .verdict .v-reasons li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;
+    border-radius:50%;background:currentColor;opacity:.85;}
+  .verdict .v-future{border-top:1px solid var(--line);padding-top:14px;margin:0 0 18px;font-size:15px;color:var(--ink);}
+  .verdict .v-future b{display:block;font-size:13px;color:var(--faint);font-weight:500;margin-bottom:2px;}
+  .verdict.keep{color:#5b8cff;} .verdict.keep .v-word{color:#5b8cff;}
+  .verdict.check{color:var(--amber);} .verdict.check .v-word{color:var(--amber);}
+  .verdict.quar{color:var(--red);} .verdict.quar .v-word{color:var(--red);}
+  .verdict .v-actions{display:flex;flex-wrap:wrap;gap:10px;}
+  .verdict .v-actions .btn{flex:1;min-width:180px;}
+  .verdict.check .btn{background:var(--amber);color:#1a1200;}
+  .verdict.quar .btn{background:var(--red);}
+  .verdict .err{color:var(--ink);font-weight:700;}
+  /* catalog */
+  .catalog-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;}
+  .catalog-head .counts{color:var(--muted);font-size:14.5px;}
+  .catalog-head .counts b{color:var(--ink);}
+  .entry-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;}
+  .entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}
+  .entry .e-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+  .entry .e-host{font-weight:900;font-size:18px;word-break:break-all;}
+  .tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;min-height:28px;
+    display:inline-flex;align-items:center;}
+  .tag.keep{background:var(--blue-soft);color:var(--blue-ink);}
+  .tag.check{background:var(--amber-soft);color:var(--amber);}
+  .tag.quar{background:var(--red-soft);color:var(--red);}
+  .entry .e-url{color:var(--muted);font-size:13.5px;word-break:break-all;margin:8px 0 0;}
+  .entry .e-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;}
+  .entry .e-time,.entry .e-src{color:var(--faint);font-size:13px;}
+  .entry .e-out{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:6px 14px;min-height:36px;font-size:13.5px;cursor:pointer;}
+  .entry .e-out:hover{color:var(--ink);border-color:var(--blue);}
+  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 22px;
+    color:var(--muted);text-align:center;margin-top:14px;}
+  .empty b{color:var(--ink);display:block;margin-bottom:4px;}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;}
+  .step .n{font-size:40px;font-weight:900;color:#5b8cff;line-height:1;margin-bottom:10px;}
+  .step h3{font-size:19px;margin:0 0 6px;}
+  .step p{color:var(--muted);font-size:15px;margin:0;}
+  .step p b{color:var(--ink);}
+  .insight{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--blue);
+    border-radius:10px;background:var(--blue-soft);padding:18px 20px;}
+  .insight p{margin:0;}
+  .insight p+p{margin-top:8px;color:var(--muted);font-size:15px;}
+  .door-fig{margin:26px 0 0;}
+  .door-fig img{width:100%;border-radius:var(--radius);border:1px solid var(--line);}
+  .door-fig figcaption{color:var(--faint);font-size:12.5px;margin-top:8px;}
+  .plan p{margin:0 0 10px;color:var(--muted);}
+  .plan p b{color:var(--ink);}
+  .plan .big{font-size:18px;color:var(--ink);font-weight:700;}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 48px;
+    color:var(--faint);font-size:13.5px;line-height:1.9;}
+  footer a{color:var(--blue-ink);}
+  @media (max-width:640px){ .steps{grid-template-columns:1fr;} .deposit-row{flex-direction:column;} .deposit-row .btn{width:100%;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      お助けヴィラン <span class="no">手下No.7</span>
+    </p>
+    <h1>リンク金庫</h1>
+    <p class="phrase">開く前に、<span class="hl">預けて。</span></p>
+    <p class="fixed">悪役ですが、助けます。</p>
+    <p class="who">フィッシングが怖い高齢ユーザーと、その家族のための「家族のリンク金庫」。怪しいリンクは開かずに預ける。金庫が形を見て「保管／要確認／隔離」を返し、本物だけを目録に残します。判定は入り口。主製品は、預けたリンクの目録と恒久保管です。</p>
+    <figure>
+      <img src="vault.jpg" alt="開かれた巨大な銀行の金庫扉" width="1080" height="600" />
+      <figcaption>写真：rdner.de — 開かれた金庫扉。リンクも同じように、開かずに預けて、中身だけ確かめる。</figcaption>
+    </figure>
+  </header>
+
+  <section id="deposit" aria-labelledby="deposit-h">
+    <h2 id="deposit-h">預けてみる</h2>
+    <p class="lead">リンクを貼るだけ。開きません。金庫が <b>形</b> を見て、預かるか隔離するかを決めます。どこから来たリンクかも一緒に記録すると、あとで家族と見返すときに役立ちます。</p>
+    <div class="panel">
+      <label class="flabel" for="url-input">預けたいリンク</label>
+      <div class="deposit-row">
+        <input id="url-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/..." aria-describedby="demo-note" />
+        <select id="src-input" aria-label="リンクの出所">
+          <option value="出所未記入">出所：未記入</option>
+          <option value="メールで届いた">メールで届いた</option>
+          <option value="LINEで届いた">LINEで届いた</option>
+          <option value="広告・SNSで見た">広告・SNSで見た</option>
+          <option value="家族・知人から">家族・知人から</option>
+          <option value="その他">その他</option>
+        </select>
+        <button class="btn" id="check-btn" type="button">金庫に預ける</button>
+      </div>
+      <div class="examples">
+        <span>ためし：</span>
+        <button class="chip" type="button" data-url="https://www.google.com/">https://www.google.com/</button>
+        <button class="chip" type="button" data-url="https://bit.ly/3xYzAbC">https://bit.ly/3xYzAbC（短縮URL）</button>
+        <button class="chip" type="button" data-url="https://www.amaz0n-secure-login.top/verify">https://www.amaz0n-secure-login.top/verify（怪しい例）</button>
+      </div>
+      <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+      <p class="demo-note" id="demo-note">このチェックはURLの形だけを見る簡易版です。判定は「目安」で、安全を保証するものではありません。迷ったら開かずに、家族や公式窓口に相談してください。本物の金庫（家族プラン）では、開かずに中身を調べる検査（実在確認・裏リンク照合・名前の正規化と比較）が入ります。</p>
+    </div>
+  </section>
+
+  <section id="vault" aria-labelledby="vault-h">
+    <div class="catalog-head">
+      <h2 id="vault-h" style="margin:0">金庫の目録</h2>
+      <span class="counts" id="counts"></span>
+    </div>
+    <p class="lead">目録には、預けた日時と出所も一緒に残ります。目録の中のURLはリンクになっていません。「開かずに預ける」がこの金庫の約束です。要確認・隔離になったものも、消さずに目録へ残すか選べます。家族と目録を見ながら相談するのが、いちばん確実な再確認です。</p>
+    <div class="empty" id="empty"><b>まだ何も預けられていない</b>怪しいと思ったリンクを、開かずにここへ。</div>
+    <ul class="entry-list" id="entry-list"></ul>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">仕組みは三つだけ</h2>
+    <p class="lead">判定で終わらせない。判定は入り口で、主製品はその先にあります。</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>預ける</h3><p>怪しいと思ったリンクは、<b>開かずに</b>金庫へ。メールやLINEで届いたURLを、そのまま預ける。</p></div>
+      <div class="step"><div class="n">2</div><h3>見抜く</h3><p>金庫が形を調べる。<b>名前の正規化と比較</b>で、タイポスクワット（似せた名前の偽物）を見抜く。</p></div>
+      <div class="step"><div class="n">3</div><h3>保管する</h3><p>本物だけを<b>目録に残して保管</b>する。偽物は隔離。使い捨てのリンクを、恒久の資産に反転させる。</p></div>
+    </div>
+    <div class="insight">
+      <p>判定の画面は、暗い場に1色と一文だけ。「保管」「要確認」「隔離」——大きな一色と、次にどうすればいいかの一文で完結させます。</p>
+      <p>そして金庫が主製品にするのは、偽物かどうかの特定だけでなく、「この先どうなるか」。預けたリンクがこの先どうなるか、家族が何をすればいいかまでを目録に載せます。</p>
+    </div>
+    <figure class="door-fig">
+      <img src="vault-door.webp" alt="少し開いた金庫の扉。真鍮のダイヤルと、隙間から差し込む青い光" width="928" height="1152" loading="lazy" />
+      <figcaption>写真：OPES Financial Solutions — 扉は少しだけ開く。中身は見せず、目録だけを渡す。</figcaption>
+    </figure>
+  </section>
+
+  <section id="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h">家族プラン（準備中）</h2>
+    <div class="panel plan">
+      <p class="big">個人の利用は無料枠。家族で目録を共有する「家族プラン」を月額で準備しています。</p>
+      <p>家族プランでは、預けたリンクの目録を家族と共有し、本物だけを恒久保管します。容量と共有できる人数で枠が分かれます。料金と開始時期は、準備が整い次第このページと X（@SHOTTOOL）で案内します。</p>
+      <p>このページの簡易版は、預けた記録が <b>この端末のブラウザ内にだけ</b> 保存されます（外部送信なし）。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>お助けヴィラン 手下No.7「リンク金庫」／提供：SHOTTOOL。判定は目安であり、安全を保証するものではありません。不審なリンクは開かず、公式の窓口や家族に相談してください。写真：金庫扉（rdner.de）／金庫の扉と青い光（OPES Financial Solutions）。</p>
+    <p>仲間の手下：<a href="elo.html">手下No.24 自分史Elo</a>／<a href="tier.html">手下No.6 対戦ティアリスト玩具</a>／<a href="negodrill.html">手下No.9 値下げ交渉ドリル</a>／<a href="kenpin.html">手下No.5 月イチ検品便</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="villain_vault_v1";
+  var input=document.getElementById("url-input");
+  var srcInput=document.getElementById("src-input");
+  var checkBtn=document.getElementById("check-btn");
+  var verdictBox=document.getElementById("verdict");
+  var entryList=document.getElementById("entry-list");
+  var emptyBox=document.getElementById("empty");
+  var countsEl=document.getElementById("counts");
+  var entries=[];
+  var lastCheck=null;
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(entries));}catch(e){} }
+  function load(){ try{var s=localStorage.getItem(KEY); if(s) entries=JSON.parse(s)||[];}catch(e){} }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function levenshtein(a,b){
+    var m=a.length,n=b.length; if(m===0)return n; if(n===0)return m;
+    var prev=[],cur=[],i,j;
+    for(j=0;j<=n;j++)prev[j]=j;
+    for(i=1;i<=m;i++){ cur[0]=i;
+      for(j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); }
+      var tmp=prev;prev=cur;cur=tmp;
+    }
+    return prev[n];
+  }
+  var FAMOUS=[
+    {brand:"google",host:"google.com"},{brand:"youtube",host:"youtube.com"},
+    {brand:"amazon",host:"amazon.co.jp"},{brand:"amazon",host:"amazon.com"},
+    {brand:"rakuten",host:"rakuten.co.jp"},{brand:"apple",host:"apple.com"},
+    {brand:"microsoft",host:"microsoft.com"},{brand:"paypal",host:"paypal.com"},
+    {brand:"yahoo",host:"yahoo.co.jp"},{brand:"mercari",host:"mercari.com"},
+    {brand:"line",host:"line.me"},{brand:"facebook",host:"facebook.com"},
+    {brand:"instagram",host:"instagram.com"},{brand:"netflix",host:"netflix.com"},
+    {brand:"disneyplus",host:"disneyplus.com"},{brand:"x",host:"x.com"},
+    {brand:"twitter",host:"twitter.com"},{brand:"docomo",host:"docomo.ne.jp"},
+    {brand:"softbank",host:"softbank.jp"},{brand:"mizuho",host:"mizuhobank.co.jp"}
+  ];
+  var SHORTENERS=["bit.ly","t.co","tinyurl.com","goo.gl","is.gd","cutt.ly","rebrand.ly","shorturl.at","ow.ly","buff.ly","rb.gy","tiny.cc","s.id","lnkd.in","dlvr.it","qr.ae","bl.ink","soo.gd"];
+  var RISKY_TLDS=["zip","mov","top","xyz","click","link","lol","icu","buzz","fit","quest","sbs","cam","rest","bar","work","live","online","site","fun","monster","cyou","gq","ml","tk","cf","ga"];
+  function isIPv4(h){return /^\d{1,3}(\.\d{1,3}){3}$/.test(h);}
+  function isIPv6(h){return h.indexOf(":")!==-1;}
+  function registrable(host){
+    var parts=host.split(".").filter(Boolean);
+    if(parts.length<=2)return host;
+    var lastTwo=parts.slice(-2).join(".");
+    if(/^(co|ne|or|ac|go|com|net|org)\.[a-z]{2}$/.test(lastTwo)&&parts.length>=3) return parts.slice(-3).join(".");
+    return lastTwo;
+  }
+  function checkUrl(raw){
+    var text=raw.trim();
+    if(!text) return {error:"リンクを貼ってください。"};
+    var withScheme=/^[a-z][a-z0-9+.-]*:\/\//i.test(text)?text:"https://"+text;
+    var u;
+    try{ u=new URL(withScheme); }catch(e){ return {error:"URLの形をしていません。もう一度、リンクをそのまま貼ってください。"}; }
+    if(u.protocol!=="http:"&&u.protocol!=="https:") return {error:"http / https のリンクだけ預かれます。"};
+    var host=u.hostname.toLowerCase();
+    var strong=[], weak=[];
+    if(u.protocol==="http:") weak.push("暗号化されていない（http）。通信がのぞき見される。");
+    if(isIPv4(host)||isIPv6(host)) strong.push("IPアドレス直打ちのURL。本物のサイトはまず使わない形。");
+    if(host.indexOf("xn--")!==-1) strong.push("国際化ドメイン（xn--）が含まれている。本物そっくりの別文字の可能性がある。");
+    if(u.username||u.password) strong.push("「@」を含むURL。見えているドメインと実際の行き先が違う手口。");
+    var reg=registrable(host);
+    var tld=host.split(".").pop();
+    if(RISKY_TLDS.indexOf(tld)!==-1) weak.push("詐欺サイトで使われやすいTLD（."+tld+"）。");
+    if(SHORTENERS.indexOf(reg)!==-1||SHORTENERS.indexOf(host)!==-1) weak.push("短縮URL。行き先が見えない。");
+    var labels=host.split(".").filter(Boolean);
+    if(labels.length>=5) weak.push("サブドメインが多すぎる。本物の住所を隠す手口に多い。");
+    var hyphens=(host.match(/-/g)||[]).length;
+    if(hyphens>=4) weak.push("ハイフンが多すぎる。似せた名前を作る手口に多い。");
+    var isFamous=FAMOUS.some(function(f){return reg===f.host;});
+    if(!isFamous){
+      var seenTypo={};
+      labels.forEach(function(label){
+        if(label==="www"||label===tld)return;
+        label.split("-").forEach(function(seg){
+          if(seg.length<4)return;
+          FAMOUS.forEach(function(f){
+            var fname=f.host.split(".")[0];
+            if(fname.length<4)return;
+            if(levenshtein(seg,fname)===1&&!seenTypo[f.brand]){
+              seenTypo[f.brand]=true;
+              strong.push("有名サイト「"+f.host+"」に1文字違いの名前（タイポスクワット）。");
+            }
+          });
+        });
+      });
+      FAMOUS.forEach(function(f){
+        var ok=reg===f.host||host===f.host||host.slice(-(f.host.length+1))==="."+f.host;
+        if(ok)return;
+        var borrowed=labels.some(function(label){
+          return label.split("-").some(function(seg){
+            return f.brand.length>=5 ? seg.indexOf(f.brand)!==-1 : seg===f.brand;
+          });
+        });
+        if(borrowed) weak.push("「"+f.brand+"」の名を借りた別ドメイン。本物は "+f.host+"。");
+      });
+    }
+    var lower=withScheme.toLowerCase();
+    var loginish=/login|verify|secure|account|update|confirm|signin|password/.test(lower);
+    if(loginish&&!isFamous) weak.push("「ログイン」「確認」を促す言葉があるのに、有名サイトの本物ドメインではない。");
+    if(withScheme.length>140) weak.push("異常に長いURL。行き先を隠すために伸ばしてある可能性がある。");
+    var verdict,word,one,future;
+    if(strong.length>0){
+      verdict="quar"; word="隔離"; one="開かない。金庫の隔離棚へ。";
+      future="この先：本物そっくりの偽サイトが開き、入力したものが盗まれる可能性がある。開かなければ、何も起きない。家族にも目録で知らせておく。";
+    }else if(weak.length>0){
+      verdict="check"; word="要確認"; one="行き先が分からない。開く前に、家族と目録で確かめる。";
+      future="この先：行き先が見えないまま開くことになる。まず目録に残して、家族と相談してから決める。";
+    }else{
+      verdict="keep"; word="保管"; one="形に怪しいところはない。本物として金庫へ。";
+      future="この先：何度開いても同じ本物がそこにある。金庫が預かり続ける。";
+    }
+    return {verdict:verdict,word:word,one:one,future:future,strong:strong,weak:weak,host:host,url:withScheme};
+  }
+  function renderVerdict(res){
+    verdictBox.className="verdict show";
+    if(res.error){
+      verdictBox.classList.add("check");
+      verdictBox.innerHTML='<p class="v-word" style="font-size:32px">預かれない</p><p class="v-one err">'+esc(res.error)+'</p>';
+      lastCheck=null; return;
+    }
+    verdictBox.classList.add(res.verdict);
+    var reasons=res.strong.concat(res.weak);
+    var reasonsHtml=reasons.length
+      ? '<ul class="v-reasons">'+reasons.map(function(r){return "<li>"+esc(r)+"</li>";}).join("")+"</ul>"
+      : '<ul class="v-reasons"><li>怪しい形は見つからなかった。ドメインも、行き先の隠し方も、素直な形。</li></ul>';
+    var btnLabel=res.verdict==="keep"?"本物として目録に残す":res.verdict==="check"?"要確認として目録に残す":"隔離として目録に残す";
+    verdictBox.innerHTML=
+      '<p class="v-word">'+esc(res.word)+'</p>'+
+      '<p class="v-one">'+esc(res.one)+'</p>'+
+      '<p class="v-host">'+esc(res.host)+'</p>'+
+      reasonsHtml+
+      '<p class="v-future"><b>この先どうなるか</b>'+esc(res.future)+'</p>'+
+      '<div class="v-actions"><button class="btn" type="button" id="store-btn">'+esc(btnLabel)+'</button>'+
+      '<button class="btn ghost" type="button" id="dismiss-btn">やめておく</button></div>';
+    lastCheck=res;
+    document.getElementById("store-btn").addEventListener("click",storeLast);
+    document.getElementById("dismiss-btn").addEventListener("click",function(){
+      verdictBox.className="verdict"; verdictBox.innerHTML=""; lastCheck=null;
+    });
+  }
+  function storeLast(){
+    if(!lastCheck)return;
+    var now=new Date();
+    var time=now.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+    entries.unshift({host:lastCheck.host,url:lastCheck.url,verdict:lastCheck.verdict,word:lastCheck.word,
+      time:time+"（JST）",src:srcInput.value});
+    save(); renderCatalog();
+    verdictBox.className="verdict"; verdictBox.innerHTML=""; lastCheck=null; input.value="";
+    document.getElementById("vault").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function renderCatalog(){
+    var k=0,c=0,q=0;
+    entries.forEach(function(e){ if(e.verdict==="keep")k++; else if(e.verdict==="check")c++; else q++; });
+    countsEl.innerHTML=entries.length?("保管 <b>"+k+"</b> ・ 要確認 <b>"+c+"</b> ・ 隔離 <b>"+q+"</b>"):("");
+    emptyBox.style.display=entries.length?"none":"";
+    entryList.innerHTML=entries.map(function(e,i){
+      return '<li class="entry"><div class="e-top"><span class="e-host">'+esc(e.host)+'</span>'+
+      '<span class="tag '+e.verdict+'">'+esc(e.word)+'</span></div>'+
+      '<p class="e-url">'+esc(e.url)+'</p>'+
+      '<div class="e-meta"><span class="e-time">預けた：'+esc(e.time)+'</span><span class="e-src">出所：'+esc(e.src||"出所未記入")+'</span>'+
+      '<button class="e-out" type="button" data-i="'+i+'">取り出す</button></div></li>';
+    }).join("");
+  }
+  entryList.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-i]"); if(!btn)return;
+    entries.splice(Number(btn.getAttribute("data-i")),1); save(); renderCatalog();
+  });
+  checkBtn.addEventListener("click",function(){ renderVerdict(checkUrl(input.value)); });
+  input.addEventListener("keydown",function(ev){ if(ev.key==="Enter"){ ev.preventDefault(); renderVerdict(checkUrl(input.value)); } });
+  document.querySelectorAll(".chip[data-url]").forEach(function(chip){
+    chip.addEventListener("click",function(){ input.value=chip.getAttribute("data-url"); renderVerdict(checkUrl(input.value)); });
+  });
+  load(); renderCatalog();
+})();
+</script>
+</body>
+</html>
