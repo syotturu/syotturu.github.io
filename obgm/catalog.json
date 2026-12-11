@@ -6670,6 +6670,266 @@
       "credit": "BGM: 「帰り道の灯り」(OBGM-103) by SHOTTOOL",
       "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
       "public_file": "obgm/OBGM-103.mp3"
+    },
+    {
+      "file": "math_ep01.mp3",
+      "title": "九九の階段",
+      "temperature": "軽",
+      "key": "C",
+      "bpm": 120.0,
+      "duration_sec": 16.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 1,
+        "topic": "かけ算",
+        "script": "math_visual/ep01_kuku/work/make_music_loop.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 16.0,
+        "start_sample": 0,
+        "end_sample": 705600,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×8小節=16.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -16.3,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–V–vi–IV",
+        "chords": "C–G–Am–F–C–G–C",
+        "chords_degrees": [
+          1,
+          5,
+          6,
+          4,
+          1,
+          5,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-104",
+      "credit": "BGM: 「九九の階段」(OBGM-104) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-104.mp3"
+    },
+    {
+      "file": "math_ep02.mp3",
+      "title": "集まって、離れて",
+      "temperature": "軽",
+      "key": "G",
+      "bpm": 120.0,
+      "duration_sec": 16.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 2,
+        "topic": "たす・ひく",
+        "script": "math_visual/ep02/work/make_music.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 16.0,
+        "start_sample": 0,
+        "end_sample": 705600,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×8小節=16.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -16.5,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–IV–I–V",
+        "chords": "G–C–G–D–G–C–G",
+        "chords_degrees": [
+          1,
+          4,
+          1,
+          5,
+          1,
+          4,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-105",
+      "credit": "BGM: 「集まって、離れて」(OBGM-105) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-105.mp3"
+    },
+    {
+      "file": "math_ep03.mp3",
+      "title": "十の束",
+      "temperature": "温",
+      "key": "F",
+      "bpm": 120.0,
+      "duration_sec": 16.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 3,
+        "topic": "かずのしくみ",
+        "script": "math_visual/ep03/work/make_music.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 16.0,
+        "start_sample": 0,
+        "end_sample": 705600,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×8小節=16.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -17.0,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–IV–I–V",
+        "chords": "F–B♭–F–C–F–B♭–F",
+        "chords_degrees": [
+          1,
+          4,
+          1,
+          5,
+          1,
+          4,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-106",
+      "credit": "BGM: 「十の束」(OBGM-106) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-106.mp3"
+    },
+    {
+      "file": "math_ep04.mp3",
+      "title": "長針の散歩",
+      "temperature": "静",
+      "key": "C",
+      "bpm": 120.0,
+      "duration_sec": 16.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 4,
+        "topic": "とけい",
+        "script": "math_visual/ep04/work/make_music.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 16.0,
+        "start_sample": 0,
+        "end_sample": 705600,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×8小節=16.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -19.0,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–IV–I–V",
+        "chords": "C–F–C–G–C–Am–C",
+        "chords_degrees": [
+          1,
+          4,
+          1,
+          5,
+          1,
+          6,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-107",
+      "credit": "BGM: 「長針の散歩」(OBGM-107) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-107.mp3"
+    },
+    {
+      "file": "math_ep05.mp3",
+      "title": "どっちが長い",
+      "temperature": "軽",
+      "key": "D",
+      "bpm": 120.0,
+      "duration_sec": 16.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 5,
+        "topic": "くらべる",
+        "script": "math_visual/ep05/work/make_music.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 16.0,
+        "start_sample": 0,
+        "end_sample": 705600,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×8小節=16.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -16.5,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–IV–I–V",
+        "chords": "D–G–D–A–D–G–D",
+        "chords_degrees": [
+          1,
+          4,
+          1,
+          5,
+          1,
+          4,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-108",
+      "credit": "BGM: 「どっちが長い」(OBGM-108) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-108.mp3"
     }
   ],
   "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license"
