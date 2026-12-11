@@ -17,16 +17,32 @@ section{padding:28px 0 4px} h2{font-size:clamp(20px,5vw,26px);margin:0 0 10px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .panel p{margin:8px 0} code{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px;word-break:break-all}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:13px;line-height:1.7}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;font:inherit;font-weight:700;min-height:44px}
+.toolbar{position:sticky;top:0;z-index:9;background:rgba(20,25,34,.97);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.searchrow{display:flex;gap:8px;margin:0 0 8px}
+#q{flex:1;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-size:16px;min-height:48px}
+#q::placeholder{color:var(--faint)}
+#clear{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:0 16px;cursor:pointer;font:inherit;font-weight:700;min-height:48px;display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-weight:700;min-height:44px}
 .chip.on{background:var(--amber);color:#1a1200;border-color:var(--amber)}
-select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-height:44px}
-.count{color:var(--faint);font-size:14px}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-height:44px;max-width:100%;flex:1 1 220px;min-width:0}
+.count{color:var(--faint);font-size:14px;margin:0;white-space:nowrap}
+@media(max-width:600px){.filters{gap:6px} .chip{padding:6px 11px;font-size:14px} select{font-size:14px;padding:8px 10px} .toolbar{padding:10px 0 8px}}
+.liclink{display:inline-block;margin-top:6px;color:var(--amber);font-weight:700}
+#recent{display:none;margin:0 0 16px} #recent.on{display:block}
+#recent h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
+.rchips{display:flex;gap:8px;flex-wrap:wrap}
+.rchip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px;min-height:44px}
+.rchip b{color:var(--amber)} .note{color:var(--faint);font-size:12px;margin:6px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;scroll-margin-top:190px}
 .card.playing{border-color:var(--amber)} .card h3{margin:4px 0 6px;font-size:20px;line-height:1.4}
-.chead{display:flex;justify-content:space-between;align-items:center}
-.cid{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.04em}
+.card.flash{outline:3px solid var(--amber);outline-offset:2px}
+.chead{display:flex;justify-content:space-between;align-items:center;min-height:36px}
+.cid{color:var(--amber);font-weight:700;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.fav{border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:6px 8px;margin:-6px -8px -6px 0;min-width:44px;min-height:44px}
+.fav.on{color:var(--amber)}
+.credit{width:100%;margin-top:8px;min-height:44px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .temp{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:#b9ccff}
 .meta{color:var(--muted);font-size:14px;margin:2px 0;line-height:1.6}
 .acts{display:flex;gap:8px;margin-top:12px}
@@ -34,842 +50,949 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 .play{background:var(--amber);color:#1a1200;border:1px solid var(--amber)}
 .dl{background:transparent;color:var(--ink);border:1px solid var(--line)}
 #bar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,25,34,.97);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:10}
-#bar.on{display:block} #now{font-weight:700;font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar.on{display:block} #now{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;margin:0 0 4px;padding:6px 0;min-height:44px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .back{color:var(--amber);font-size:13px}
 #bar audio{width:100%;height:40px} footer{color:var(--faint);font-size:13px;padding:32px 0 8px}
 .hidden{display:none}
 </style></head><body><div class="wrap">
 <span class="badge">SHOTTOOL <b>Original BGM Library</b></span>
 <h1>自作BGMカタログ</h1>
-<p class="lead">ショート動画用に作ったループBGM、<b>全103曲</b>。その場で聴いて、そのままMP3を持ち帰れます。<b>商用含め自由、クレジット任意。</b></p>
+<p class="lead">ショート動画用に作ったループBGM、<b>全103曲</b>。その場で聴いて、そのままMP3を持ち帰れます。<b>商用含め自由、クレジット任意。</b><br><a class="liclink" href="#license">利用条件 v1.0 を読む ↓</a></p>
 <section><h2>曲の一覧</h2>
+<div id="recent"><h3>最近聴いた曲</h3><div class="rchips" id="rchips"></div><p class="note">お気に入りと最近聴いた曲は、この端末の中だけに覚えます。どこにも送りません。</p></div>
+<div class="toolbar">
+<div class="searchrow"><input id="q" type="search" placeholder="番号か題名で探す（例：098、風船）" aria-label="番号か題名で探す" autocomplete="off"><button id="clear">消す</button></div>
 <div class="filters" role="group" aria-label="温度で絞り込み">
-<button class="chip on" data-f="all">すべて</button><button class="chip" data-f="静">静</button><button class="chip" data-f="温">温</button><button class="chip" data-f="軽">軽</button>
-<select id="prog" aria-label="進行で絞り込み"><option value="all">進行：すべて</option><option value="ii–V–I 系">ii–V–I 系</option><option value="カノン進行">カノン進行</option><option value="丸サ進行">丸サ進行</option><option value="小室進行">小室進行</option><option value="王道進行">王道進行</option></select></div>
-<p class="count" id="count"></p>
+<button class="chip on" data-f="all">すべて</button><button class="chip" data-f="静">静</button><button class="chip" data-f="温">温</button><button class="chip" data-f="軽">軽</button><button class="chip" id="favchip" aria-pressed="false">★ お気に入り</button>
+<select id="prog" aria-label="進行で絞り込み"><option value="all">進行：すべて</option><option value="ii–V–I 系">ii–V–I 系（落ち着いて着地する）</option><option value="カノン進行">カノン進行（ゆったり降りてくる）</option><option value="丸サ進行">丸サ進行（切なく回り続ける）</option><option value="小室進行">小室進行（勢いよく駆ける）</option><option value="王道進行">王道進行（前へ進む明るさ）</option></select><p class="count" id="count"></p></div>
+</div>
 <div class="grid" id="grid">
-<article class="card" data-temp="温〜静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-001</span><span class="temp">温〜静</span></div>
-<h3>夜ふけの丸サ</h3>
-<p class="meta">キー C ／ BPM 72 ／ 53.33秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<article class="card" id="OBGM-001" data-id="OBGM-001" data-title="夜ふけの丸サ" data-temp="温〜静" data-prog="丸サ進行" data-search="OBGM-001 001 夜ふけの丸サ 温〜静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温〜静</span><button class="fav" data-id="OBGM-001" aria-pressed="false" aria-label="夜ふけの丸サをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-001">OBGM-001</a> <span>夜ふけの丸サ</span></h3>
+<p class="meta">キー C ／ BPM 72 ／ 約53秒・ループ</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-001.mp3" data-title="夜ふけの丸サ" data-id="OBGM-001" aria-label="夜ふけの丸サを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-001.mp3" download="OBGM-001.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-001.mp3" download="OBGM-001.mp3">MP3を取る（1.3MB）</a></div>
+<button class="credit" data-credit="BGM: 「夜ふけの丸サ」(OBGM-001) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽〜温" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-002</span><span class="temp">軽〜温</span></div>
-<h3>王道の午後</h3>
-<p class="meta">キー C ／ BPM 78 ／ 49.23秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<article class="card" id="OBGM-002" data-id="OBGM-002" data-title="王道の午後" data-temp="軽〜温" data-prog="王道進行" data-search="OBGM-002 002 王道の午後 軽〜温 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽〜温</span><button class="fav" data-id="OBGM-002" aria-pressed="false" aria-label="王道の午後をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-002">OBGM-002</a> <span>王道の午後</span></h3>
+<p class="meta">キー C ／ BPM 78 ／ 約49秒・ループ</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-002.mp3" data-title="王道の午後" data-id="OBGM-002" aria-label="王道の午後を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-002.mp3" download="OBGM-002.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-002.mp3" download="OBGM-002.mp3">MP3を取る（1.2MB）</a></div>
+<button class="credit" data-credit="BGM: 「王道の午後」(OBGM-002) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-003</span><span class="temp">静</span></div>
-<h3>静かな解決</h3>
+<article class="card" id="OBGM-003" data-id="OBGM-003" data-title="静かな解決" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-003 003 静かな解決 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-003" aria-pressed="false" aria-label="静かな解決をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-003">OBGM-003</a> <span>静かな解決</span></h3>
 <p class="meta">キー C ／ BPM 64 ／ 45秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-003.mp3" data-title="静かな解決" data-id="OBGM-003" aria-label="静かな解決を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-003.mp3" download="OBGM-003.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-003.mp3" download="OBGM-003.mp3">MP3を取る（1.1MB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな解決」(OBGM-003) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-004</span><span class="temp">静</span></div>
-<h3>月夜の水面</h3>
+<article class="card" id="OBGM-004" data-id="OBGM-004" data-title="月夜の水面" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-004 004 月夜の水面 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-004" aria-pressed="false" aria-label="月夜の水面をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-004">OBGM-004</a> <span>月夜の水面</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-004.mp3" data-title="月夜の水面" data-id="OBGM-004" aria-label="月夜の水面を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-004.mp3" download="OBGM-004.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-004.mp3" download="OBGM-004.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「月夜の水面」(OBGM-004) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-005</span><span class="temp">静</span></div>
-<h3>澄んだ図書室</h3>
+<article class="card" id="OBGM-005" data-id="OBGM-005" data-title="澄んだ図書室" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-005 005 澄んだ図書室 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-005" aria-pressed="false" aria-label="澄んだ図書室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-005">OBGM-005</a> <span>澄んだ図書室</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-005.mp3" data-title="澄んだ図書室" data-id="OBGM-005" aria-label="澄んだ図書室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-005.mp3" download="OBGM-005.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-005.mp3" download="OBGM-005.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ図書室」(OBGM-005) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-006</span><span class="temp">静</span></div>
-<h3>月夜の灯台</h3>
+<article class="card" id="OBGM-006" data-id="OBGM-006" data-title="月夜の灯台" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-006 006 月夜の灯台 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-006" aria-pressed="false" aria-label="月夜の灯台をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-006">OBGM-006</a> <span>月夜の灯台</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-006.mp3" data-title="月夜の灯台" data-id="OBGM-006" aria-label="月夜の灯台を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-006.mp3" download="OBGM-006.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-006.mp3" download="OBGM-006.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「月夜の灯台」(OBGM-006) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-007</span><span class="temp">静</span></div>
-<h3>遠い水面</h3>
+<article class="card" id="OBGM-007" data-id="OBGM-007" data-title="遠い水面" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-007 007 遠い水面 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-007" aria-pressed="false" aria-label="遠い水面をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-007">OBGM-007</a> <span>遠い水面</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-007.mp3" data-title="遠い水面" data-id="OBGM-007" aria-label="遠い水面を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-007.mp3" download="OBGM-007.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-007.mp3" download="OBGM-007.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「遠い水面」(OBGM-007) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-008</span><span class="temp">温</span></div>
-<h3>木漏れ日の灯り</h3>
+<article class="card" id="OBGM-008" data-id="OBGM-008" data-title="木漏れ日の灯り" data-temp="温" data-prog="王道進行" data-search="OBGM-008 008 木漏れ日の灯り 温 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-008" aria-pressed="false" aria-label="木漏れ日の灯りをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-008">OBGM-008</a> <span>木漏れ日の灯り</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・ハット</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-008.mp3" data-title="木漏れ日の灯り" data-id="OBGM-008" aria-label="木漏れ日の灯りを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-008.mp3" download="OBGM-008.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-008.mp3" download="OBGM-008.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「木漏れ日の灯り」(OBGM-008) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-009</span><span class="temp">軽</span></div>
-<h3>踊る切符</h3>
+<article class="card" id="OBGM-009" data-id="OBGM-009" data-title="踊る切符" data-temp="軽" data-prog="王道進行" data-search="OBGM-009 009 踊る切符 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-009" aria-pressed="false" aria-label="踊る切符をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-009">OBGM-009</a> <span>踊る切符</span></h3>
 <p class="meta">キー G ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-009.mp3" data-title="踊る切符" data-id="OBGM-009" aria-label="踊る切符を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-009.mp3" download="OBGM-009.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-009.mp3" download="OBGM-009.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「踊る切符」(OBGM-009) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-010</span><span class="temp">静</span></div>
-<h3>澄んだ窓辺</h3>
+<article class="card" id="OBGM-010" data-id="OBGM-010" data-title="澄んだ窓辺" data-temp="静" data-prog="丸サ進行" data-search="OBGM-010 010 澄んだ窓辺 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-010" aria-pressed="false" aria-label="澄んだ窓辺をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-010">OBGM-010</a> <span>澄んだ窓辺</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-010.mp3" data-title="澄んだ窓辺" data-id="OBGM-010" aria-label="澄んだ窓辺を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-010.mp3" download="OBGM-010.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-010.mp3" download="OBGM-010.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ窓辺」(OBGM-010) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-011</span><span class="temp">静</span></div>
-<h3>夜更けの図書室</h3>
+<article class="card" id="OBGM-011" data-id="OBGM-011" data-title="夜更けの図書室" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-011 011 夜更けの図書室 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-011" aria-pressed="false" aria-label="夜更けの図書室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-011">OBGM-011</a> <span>夜更けの図書室</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-011.mp3" data-title="夜更けの図書室" data-id="OBGM-011" aria-label="夜更けの図書室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-011.mp3" download="OBGM-011.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-011.mp3" download="OBGM-011.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの図書室」(OBGM-011) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-012</span><span class="temp">温</span></div>
-<h3>夕方の喫茶店</h3>
+<article class="card" id="OBGM-012" data-id="OBGM-012" data-title="夕方の喫茶店" data-temp="温" data-prog="王道進行" data-search="OBGM-012 012 夕方の喫茶店 温 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-012" aria-pressed="false" aria-label="夕方の喫茶店をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-012">OBGM-012</a> <span>夕方の喫茶店</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-012.mp3" data-title="夕方の喫茶店" data-id="OBGM-012" aria-label="夕方の喫茶店を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-012.mp3" download="OBGM-012.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-012.mp3" download="OBGM-012.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夕方の喫茶店」(OBGM-012) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-013</span><span class="temp">軽</span></div>
-<h3>軽い鞄</h3>
+<article class="card" id="OBGM-013" data-id="OBGM-013" data-title="軽い鞄" data-temp="軽" data-prog="王道進行" data-search="OBGM-013 013 軽い鞄 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-013" aria-pressed="false" aria-label="軽い鞄をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-013">OBGM-013</a> <span>軽い鞄</span></h3>
 <p class="meta">キー E ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-013.mp3" data-title="軽い鞄" data-id="OBGM-013" aria-label="軽い鞄を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-013.mp3" download="OBGM-013.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-013.mp3" download="OBGM-013.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「軽い鞄」(OBGM-013) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-014</span><span class="temp">静</span></div>
-<h3>眠る水底</h3>
+<article class="card" id="OBGM-014" data-id="OBGM-014" data-title="眠る水底" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-014 014 眠る水底 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-014" aria-pressed="false" aria-label="眠る水底をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-014">OBGM-014</a> <span>眠る水底</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-014.mp3" data-title="眠る水底" data-id="OBGM-014" aria-label="眠る水底を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-014.mp3" download="OBGM-014.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-014.mp3" download="OBGM-014.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「眠る水底」(OBGM-014) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-015</span><span class="temp">静</span></div>
-<h3>夜更けの星図</h3>
+<article class="card" id="OBGM-015" data-id="OBGM-015" data-title="夜更けの星図" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-015 015 夜更けの星図 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-015" aria-pressed="false" aria-label="夜更けの星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-015">OBGM-015</a> <span>夜更けの星図</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-015.mp3" data-title="夜更けの星図" data-id="OBGM-015" aria-label="夜更けの星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-015.mp3" download="OBGM-015.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-015.mp3" download="OBGM-015.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの星図」(OBGM-015) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-016</span><span class="temp">軽</span></div>
-<h3>跳ねるマーチ</h3>
+<article class="card" id="OBGM-016" data-id="OBGM-016" data-title="跳ねるマーチ" data-temp="軽" data-prog="カノン進行" data-search="OBGM-016 016 跳ねるマーチ 軽 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-016" aria-pressed="false" aria-label="跳ねるマーチをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-016">OBGM-016</a> <span>跳ねるマーチ</span></h3>
 <p class="meta">キー B ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-016.mp3" data-title="跳ねるマーチ" data-id="OBGM-016" aria-label="跳ねるマーチを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-016.mp3" download="OBGM-016.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-016.mp3" download="OBGM-016.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「跳ねるマーチ」(OBGM-016) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-017</span><span class="temp">温</span></div>
-<h3>帰り道の喫茶店</h3>
+<article class="card" id="OBGM-017" data-id="OBGM-017" data-title="帰り道の喫茶店" data-temp="温" data-prog="丸サ進行" data-search="OBGM-017 017 帰り道の喫茶店 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-017" aria-pressed="false" aria-label="帰り道の喫茶店をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-017">OBGM-017</a> <span>帰り道の喫茶店</span></h3>
 <p class="meta">キー C ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-017.mp3" data-title="帰り道の喫茶店" data-id="OBGM-017" aria-label="帰り道の喫茶店を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-017.mp3" download="OBGM-017.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-017.mp3" download="OBGM-017.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の喫茶店」(OBGM-017) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-018</span><span class="temp">静</span></div>
-<h3>深い灯台</h3>
+<article class="card" id="OBGM-018" data-id="OBGM-018" data-title="深い灯台" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-018 018 深い灯台 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-018" aria-pressed="false" aria-label="深い灯台をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-018">OBGM-018</a> <span>深い灯台</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-018.mp3" data-title="深い灯台" data-id="OBGM-018" aria-label="深い灯台を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-018.mp3" download="OBGM-018.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-018.mp3" download="OBGM-018.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「深い灯台」(OBGM-018) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-019</span><span class="temp">静</span></div>
-<h3>深い水底</h3>
+<article class="card" id="OBGM-019" data-id="OBGM-019" data-title="深い水底" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-019 019 深い水底 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-019" aria-pressed="false" aria-label="深い水底をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-019">OBGM-019</a> <span>深い水底</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-019.mp3" data-title="深い水底" data-id="OBGM-019" aria-label="深い水底を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-019.mp3" download="OBGM-019.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-019.mp3" download="OBGM-019.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「深い水底」(OBGM-019) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-020</span><span class="temp">静</span></div>
-<h3>深い水面</h3>
+<article class="card" id="OBGM-020" data-id="OBGM-020" data-title="深い水面" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-020 020 深い水面 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-020" aria-pressed="false" aria-label="深い水面をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-020">OBGM-020</a> <span>深い水面</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-020.mp3" data-title="深い水面" data-id="OBGM-020" aria-label="深い水面を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-020.mp3" download="OBGM-020.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-020.mp3" download="OBGM-020.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「深い水面」(OBGM-020) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-021</span><span class="temp">温</span></div>
-<h3>昼下がりの手紙</h3>
+<article class="card" id="OBGM-021" data-id="OBGM-021" data-title="昼下がりの手紙" data-temp="温" data-prog="丸サ進行" data-search="OBGM-021 021 昼下がりの手紙 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-021" aria-pressed="false" aria-label="昼下がりの手紙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-021">OBGM-021</a> <span>昼下がりの手紙</span></h3>
 <p class="meta">キー A ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・ハット</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-021.mp3" data-title="昼下がりの手紙" data-id="OBGM-021" aria-label="昼下がりの手紙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-021.mp3" download="OBGM-021.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-021.mp3" download="OBGM-021.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「昼下がりの手紙」(OBGM-021) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-022</span><span class="temp">静</span></div>
-<h3>深い回廊</h3>
+<article class="card" id="OBGM-022" data-id="OBGM-022" data-title="深い回廊" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-022 022 深い回廊 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-022" aria-pressed="false" aria-label="深い回廊をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-022">OBGM-022</a> <span>深い回廊</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-022.mp3" data-title="深い回廊" data-id="OBGM-022" aria-label="深い回廊を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-022.mp3" download="OBGM-022.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-022.mp3" download="OBGM-022.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「深い回廊」(OBGM-022) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-023</span><span class="temp">静</span></div>
-<h3>夜更けの水底</h3>
+<article class="card" id="OBGM-023" data-id="OBGM-023" data-title="夜更けの水底" data-temp="静" data-prog="カノン進行" data-search="OBGM-023 023 夜更けの水底 静 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-023" aria-pressed="false" aria-label="夜更けの水底をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-023">OBGM-023</a> <span>夜更けの水底</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-023.mp3" data-title="夜更けの水底" data-id="OBGM-023" aria-label="夜更けの水底を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-023.mp3" download="OBGM-023.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-023.mp3" download="OBGM-023.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの水底」(OBGM-023) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-024</span><span class="temp">静</span></div>
-<h3>深い星図</h3>
+<article class="card" id="OBGM-024" data-id="OBGM-024" data-title="深い星図" data-temp="静" data-prog="丸サ進行" data-search="OBGM-024 024 深い星図 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-024" aria-pressed="false" aria-label="深い星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-024">OBGM-024</a> <span>深い星図</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-024.mp3" data-title="深い星図" data-id="OBGM-024" aria-label="深い星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-024.mp3" download="OBGM-024.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-024.mp3" download="OBGM-024.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「深い星図」(OBGM-024) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-025</span><span class="temp">温</span></div>
-<h3>帰り道の市場</h3>
+<article class="card" id="OBGM-025" data-id="OBGM-025" data-title="帰り道の市場" data-temp="温" data-prog="小室進行" data-search="OBGM-025 025 帰り道の市場 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-025" aria-pressed="false" aria-label="帰り道の市場をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-025">OBGM-025</a> <span>帰り道の市場</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-025.mp3" data-title="帰り道の市場" data-id="OBGM-025" aria-label="帰り道の市場を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-025.mp3" download="OBGM-025.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-025.mp3" download="OBGM-025.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の市場」(OBGM-025) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-026</span><span class="temp">静</span></div>
-<h3>雨上がりの沈黙</h3>
+<article class="card" id="OBGM-026" data-id="OBGM-026" data-title="雨上がりの沈黙" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-026 026 雨上がりの沈黙 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-026" aria-pressed="false" aria-label="雨上がりの沈黙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-026">OBGM-026</a> <span>雨上がりの沈黙</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-026.mp3" data-title="雨上がりの沈黙" data-id="OBGM-026" aria-label="雨上がりの沈黙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-026.mp3" download="OBGM-026.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-026.mp3" download="OBGM-026.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの沈黙」(OBGM-026) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-027</span><span class="temp">静</span></div>
-<h3>静かな窓辺</h3>
+<article class="card" id="OBGM-027" data-id="OBGM-027" data-title="静かな窓辺" data-temp="静" data-prog="小室進行" data-search="OBGM-027 027 静かな窓辺 静 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-027" aria-pressed="false" aria-label="静かな窓辺をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-027">OBGM-027</a> <span>静かな窓辺</span></h3>
 <p class="meta">キー C ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-027.mp3" data-title="静かな窓辺" data-id="OBGM-027" aria-label="静かな窓辺を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-027.mp3" download="OBGM-027.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-027.mp3" download="OBGM-027.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな窓辺」(OBGM-027) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-028</span><span class="temp">軽</span></div>
-<h3>踊る鞄</h3>
+<article class="card" id="OBGM-028" data-id="OBGM-028" data-title="踊る鞄" data-temp="軽" data-prog="王道進行" data-search="OBGM-028 028 踊る鞄 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-028" aria-pressed="false" aria-label="踊る鞄をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-028">OBGM-028</a> <span>踊る鞄</span></h3>
 <p class="meta">キー D ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-028.mp3" data-title="踊る鞄" data-id="OBGM-028" aria-label="踊る鞄を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-028.mp3" download="OBGM-028.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-028.mp3" download="OBGM-028.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「踊る鞄」(OBGM-028) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-029</span><span class="temp">軽</span></div>
-<h3>駆けるマーチ</h3>
+<article class="card" id="OBGM-029" data-id="OBGM-029" data-title="駆けるマーチ" data-temp="軽" data-prog="王道進行" data-search="OBGM-029 029 駆けるマーチ 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-029" aria-pressed="false" aria-label="駆けるマーチをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-029">OBGM-029</a> <span>駆けるマーチ</span></h3>
 <p class="meta">キー D ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-029.mp3" data-title="駆けるマーチ" data-id="OBGM-029" aria-label="駆けるマーチを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-029.mp3" download="OBGM-029.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-029.mp3" download="OBGM-029.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「駆けるマーチ」(OBGM-029) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-030</span><span class="temp">静</span></div>
-<h3>澄んだ標本</h3>
+<article class="card" id="OBGM-030" data-id="OBGM-030" data-title="澄んだ標本" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-030 030 澄んだ標本 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-030" aria-pressed="false" aria-label="澄んだ標本をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-030">OBGM-030</a> <span>澄んだ標本</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-030.mp3" data-title="澄んだ標本" data-id="OBGM-030" aria-label="澄んだ標本を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-030.mp3" download="OBGM-030.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-030.mp3" download="OBGM-030.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ標本」(OBGM-030) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-031</span><span class="temp">静</span></div>
-<h3>雨上がりの図書室</h3>
+<article class="card" id="OBGM-031" data-id="OBGM-031" data-title="雨上がりの図書室" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-031 031 雨上がりの図書室 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-031" aria-pressed="false" aria-label="雨上がりの図書室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-031">OBGM-031</a> <span>雨上がりの図書室</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-031.mp3" data-title="雨上がりの図書室" data-id="OBGM-031" aria-label="雨上がりの図書室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-031.mp3" download="OBGM-031.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-031.mp3" download="OBGM-031.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの図書室」(OBGM-031) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-032</span><span class="temp">温</span></div>
-<h3>木漏れ日の手紙</h3>
+<article class="card" id="OBGM-032" data-id="OBGM-032" data-title="木漏れ日の手紙" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-032 032 木漏れ日の手紙 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-032" aria-pressed="false" aria-label="木漏れ日の手紙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-032">OBGM-032</a> <span>木漏れ日の手紙</span></h3>
 <p class="meta">キー D ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-032.mp3" data-title="木漏れ日の手紙" data-id="OBGM-032" aria-label="木漏れ日の手紙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-032.mp3" download="OBGM-032.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-032.mp3" download="OBGM-032.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「木漏れ日の手紙」(OBGM-032) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-033</span><span class="temp">静</span></div>
-<h3>遠い余白</h3>
+<article class="card" id="OBGM-033" data-id="OBGM-033" data-title="遠い余白" data-temp="静" data-prog="丸サ進行" data-search="OBGM-033 033 遠い余白 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-033" aria-pressed="false" aria-label="遠い余白をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-033">OBGM-033</a> <span>遠い余白</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-033.mp3" data-title="遠い余白" data-id="OBGM-033" aria-label="遠い余白を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-033.mp3" download="OBGM-033.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-033.mp3" download="OBGM-033.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「遠い余白」(OBGM-033) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-034</span><span class="temp">静</span></div>
-<h3>雨上がりの標本</h3>
+<article class="card" id="OBGM-034" data-id="OBGM-034" data-title="雨上がりの標本" data-temp="静" data-prog="丸サ進行" data-search="OBGM-034 034 雨上がりの標本 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-034" aria-pressed="false" aria-label="雨上がりの標本をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-034">OBGM-034</a> <span>雨上がりの標本</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-034.mp3" data-title="雨上がりの標本" data-id="OBGM-034" aria-label="雨上がりの標本を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-034.mp3" download="OBGM-034.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-034.mp3" download="OBGM-034.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの標本」(OBGM-034) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-035</span><span class="temp">軽</span></div>
-<h3>浮かぶマーチ</h3>
+<article class="card" id="OBGM-035" data-id="OBGM-035" data-title="浮かぶマーチ" data-temp="軽" data-prog="小室進行" data-search="OBGM-035 035 浮かぶマーチ 軽 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-035" aria-pressed="false" aria-label="浮かぶマーチをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-035">OBGM-035</a> <span>浮かぶマーチ</span></h3>
 <p class="meta">キー B ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-035.mp3" data-title="浮かぶマーチ" data-id="OBGM-035" aria-label="浮かぶマーチを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-035.mp3" download="OBGM-035.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-035.mp3" download="OBGM-035.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「浮かぶマーチ」(OBGM-035) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-036</span><span class="temp">温</span></div>
-<h3>夕方の市場</h3>
+<article class="card" id="OBGM-036" data-id="OBGM-036" data-title="夕方の市場" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-036 036 夕方の市場 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-036" aria-pressed="false" aria-label="夕方の市場をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-036">OBGM-036</a> <span>夕方の市場</span></h3>
 <p class="meta">キー E ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-036.mp3" data-title="夕方の市場" data-id="OBGM-036" aria-label="夕方の市場を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-036.mp3" download="OBGM-036.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-036.mp3" download="OBGM-036.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夕方の市場」(OBGM-036) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-037</span><span class="temp">静</span></div>
-<h3>夜更けの窓辺</h3>
+<article class="card" id="OBGM-037" data-id="OBGM-037" data-title="夜更けの窓辺" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-037 037 夜更けの窓辺 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-037" aria-pressed="false" aria-label="夜更けの窓辺をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-037">OBGM-037</a> <span>夜更けの窓辺</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-037.mp3" data-title="夜更けの窓辺" data-id="OBGM-037" aria-label="夜更けの窓辺を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-037.mp3" download="OBGM-037.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-037.mp3" download="OBGM-037.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの窓辺」(OBGM-037) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-038</span><span class="temp">温</span></div>
-<h3>昼下がりの灯り</h3>
+<article class="card" id="OBGM-038" data-id="OBGM-038" data-title="昼下がりの灯り" data-temp="温" data-prog="丸サ進行" data-search="OBGM-038 038 昼下がりの灯り 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-038" aria-pressed="false" aria-label="昼下がりの灯りをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-038">OBGM-038</a> <span>昼下がりの灯り</span></h3>
 <p class="meta">キー G ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-038.mp3" data-title="昼下がりの灯り" data-id="OBGM-038" aria-label="昼下がりの灯りを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-038.mp3" download="OBGM-038.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-038.mp3" download="OBGM-038.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「昼下がりの灯り」(OBGM-038) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-039</span><span class="temp">温</span></div>
-<h3>湯気の喫茶店</h3>
+<article class="card" id="OBGM-039" data-id="OBGM-039" data-title="湯気の喫茶店" data-temp="温" data-prog="丸サ進行" data-search="OBGM-039 039 湯気の喫茶店 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-039" aria-pressed="false" aria-label="湯気の喫茶店をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-039">OBGM-039</a> <span>湯気の喫茶店</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-039.mp3" data-title="湯気の喫茶店" data-id="OBGM-039" aria-label="湯気の喫茶店を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-039.mp3" download="OBGM-039.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-039.mp3" download="OBGM-039.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「湯気の喫茶店」(OBGM-039) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-040</span><span class="temp">静</span></div>
-<h3>静かな水底</h3>
+<article class="card" id="OBGM-040" data-id="OBGM-040" data-title="静かな水底" data-temp="静" data-prog="丸サ進行" data-search="OBGM-040 040 静かな水底 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-040" aria-pressed="false" aria-label="静かな水底をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-040">OBGM-040</a> <span>静かな水底</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-040.mp3" data-title="静かな水底" data-id="OBGM-040" aria-label="静かな水底を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-040.mp3" download="OBGM-040.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-040.mp3" download="OBGM-040.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな水底」(OBGM-040) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-041</span><span class="temp">軽</span></div>
-<h3>笑うマーチ</h3>
+<article class="card" id="OBGM-041" data-id="OBGM-041" data-title="笑うマーチ" data-temp="軽" data-prog="小室進行" data-search="OBGM-041 041 笑うマーチ 軽 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-041" aria-pressed="false" aria-label="笑うマーチをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-041">OBGM-041</a> <span>笑うマーチ</span></h3>
 <p class="meta">キー C ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット・キック</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット・キック</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-041.mp3" data-title="笑うマーチ" data-id="OBGM-041" aria-label="笑うマーチを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-041.mp3" download="OBGM-041.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-041.mp3" download="OBGM-041.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「笑うマーチ」(OBGM-041) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-042</span><span class="temp">静</span></div>
-<h3>沈む沈黙</h3>
+<article class="card" id="OBGM-042" data-id="OBGM-042" data-title="沈む沈黙" data-temp="静" data-prog="丸サ進行" data-search="OBGM-042 042 沈む沈黙 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-042" aria-pressed="false" aria-label="沈む沈黙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-042">OBGM-042</a> <span>沈む沈黙</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-042.mp3" data-title="沈む沈黙" data-id="OBGM-042" aria-label="沈む沈黙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-042.mp3" download="OBGM-042.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-042.mp3" download="OBGM-042.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「沈む沈黙」(OBGM-042) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-043</span><span class="temp">軽</span></div>
-<h3>軽い坂道</h3>
+<article class="card" id="OBGM-043" data-id="OBGM-043" data-title="軽い坂道" data-temp="軽" data-prog="王道進行" data-search="OBGM-043 043 軽い坂道 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-043" aria-pressed="false" aria-label="軽い坂道をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-043">OBGM-043</a> <span>軽い坂道</span></h3>
 <p class="meta">キー A ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-043.mp3" data-title="軽い坂道" data-id="OBGM-043" aria-label="軽い坂道を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-043.mp3" download="OBGM-043.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-043.mp3" download="OBGM-043.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「軽い坂道」(OBGM-043) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-044</span><span class="temp">静</span></div>
-<h3>静かな余白</h3>
+<article class="card" id="OBGM-044" data-id="OBGM-044" data-title="静かな余白" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-044 044 静かな余白 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-044" aria-pressed="false" aria-label="静かな余白をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-044">OBGM-044</a> <span>静かな余白</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-044.mp3" data-title="静かな余白" data-id="OBGM-044" aria-label="静かな余白を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-044.mp3" download="OBGM-044.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-044.mp3" download="OBGM-044.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな余白」(OBGM-044) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-045</span><span class="temp">温</span></div>
-<h3>帰り道の港町</h3>
+<article class="card" id="OBGM-045" data-id="OBGM-045" data-title="帰り道の港町" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-045 045 帰り道の港町 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-045" aria-pressed="false" aria-label="帰り道の港町をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-045">OBGM-045</a> <span>帰り道の港町</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-045.mp3" data-title="帰り道の港町" data-id="OBGM-045" aria-label="帰り道の港町を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-045.mp3" download="OBGM-045.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-045.mp3" download="OBGM-045.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の港町」(OBGM-045) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-046</span><span class="temp">静</span></div>
-<h3>眠る灯台</h3>
+<article class="card" id="OBGM-046" data-id="OBGM-046" data-title="眠る灯台" data-temp="静" data-prog="小室進行" data-search="OBGM-046 046 眠る灯台 静 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-046" aria-pressed="false" aria-label="眠る灯台をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-046">OBGM-046</a> <span>眠る灯台</span></h3>
 <p class="meta">キー C ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・ハット</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-046.mp3" data-title="眠る灯台" data-id="OBGM-046" aria-label="眠る灯台を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-046.mp3" download="OBGM-046.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-046.mp3" download="OBGM-046.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「眠る灯台」(OBGM-046) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-047</span><span class="temp">温</span></div>
-<h3>木漏れ日の坂道</h3>
+<article class="card" id="OBGM-047" data-id="OBGM-047" data-title="木漏れ日の坂道" data-temp="温" data-prog="カノン進行" data-search="OBGM-047 047 木漏れ日の坂道 温 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-047" aria-pressed="false" aria-label="木漏れ日の坂道をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-047">OBGM-047</a> <span>木漏れ日の坂道</span></h3>
 <p class="meta">キー G ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-047.mp3" data-title="木漏れ日の坂道" data-id="OBGM-047" aria-label="木漏れ日の坂道を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-047.mp3" download="OBGM-047.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-047.mp3" download="OBGM-047.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「木漏れ日の坂道」(OBGM-047) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-048</span><span class="temp">静</span></div>
-<h3>眠る真珠</h3>
+<article class="card" id="OBGM-048" data-id="OBGM-048" data-title="眠る真珠" data-temp="静" data-prog="丸サ進行" data-search="OBGM-048 048 眠る真珠 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-048" aria-pressed="false" aria-label="眠る真珠をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-048">OBGM-048</a> <span>眠る真珠</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-048.mp3" data-title="眠る真珠" data-id="OBGM-048" aria-label="眠る真珠を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-048.mp3" download="OBGM-048.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-048.mp3" download="OBGM-048.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「眠る真珠」(OBGM-048) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-049</span><span class="temp">静</span></div>
-<h3>夜更けの標本</h3>
+<article class="card" id="OBGM-049" data-id="OBGM-049" data-title="夜更けの標本" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-049 049 夜更けの標本 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-049" aria-pressed="false" aria-label="夜更けの標本をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-049">OBGM-049</a> <span>夜更けの標本</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-049.mp3" data-title="夜更けの標本" data-id="OBGM-049" aria-label="夜更けの標本を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-049.mp3" download="OBGM-049.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-049.mp3" download="OBGM-049.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの標本」(OBGM-049) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-050</span><span class="temp">静</span></div>
-<h3>静かな水面</h3>
+<article class="card" id="OBGM-050" data-id="OBGM-050" data-title="静かな水面" data-temp="静" data-prog="小室進行" data-search="OBGM-050 050 静かな水面 静 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-050" aria-pressed="false" aria-label="静かな水面をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-050">OBGM-050</a> <span>静かな水面</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-050.mp3" data-title="静かな水面" data-id="OBGM-050" aria-label="静かな水面を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-050.mp3" download="OBGM-050.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-050.mp3" download="OBGM-050.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな水面」(OBGM-050) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-051</span><span class="temp">静</span></div>
-<h3>雨上がりの灯台</h3>
+<article class="card" id="OBGM-051" data-id="OBGM-051" data-title="雨上がりの灯台" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-051 051 雨上がりの灯台 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-051" aria-pressed="false" aria-label="雨上がりの灯台をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-051">OBGM-051</a> <span>雨上がりの灯台</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-051.mp3" data-title="雨上がりの灯台" data-id="OBGM-051" aria-label="雨上がりの灯台を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-051.mp3" download="OBGM-051.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-051.mp3" download="OBGM-051.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの灯台」(OBGM-051) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-052</span><span class="temp">軽</span></div>
-<h3>回るマーチ</h3>
+<article class="card" id="OBGM-052" data-id="OBGM-052" data-title="回るマーチ" data-temp="軽" data-prog="小室進行" data-search="OBGM-052 052 回るマーチ 軽 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-052" aria-pressed="false" aria-label="回るマーチをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-052">OBGM-052</a> <span>回るマーチ</span></h3>
 <p class="meta">キー B ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-052.mp3" data-title="回るマーチ" data-id="OBGM-052" aria-label="回るマーチを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-052.mp3" download="OBGM-052.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-052.mp3" download="OBGM-052.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「回るマーチ」(OBGM-052) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-053</span><span class="temp">温</span></div>
-<h3>木漏れ日の庭先</h3>
+<article class="card" id="OBGM-053" data-id="OBGM-053" data-title="木漏れ日の庭先" data-temp="温" data-prog="カノン進行" data-search="OBGM-053 053 木漏れ日の庭先 温 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-053" aria-pressed="false" aria-label="木漏れ日の庭先をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-053">OBGM-053</a> <span>木漏れ日の庭先</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-053.mp3" data-title="木漏れ日の庭先" data-id="OBGM-053" aria-label="木漏れ日の庭先を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-053.mp3" download="OBGM-053.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-053.mp3" download="OBGM-053.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「木漏れ日の庭先」(OBGM-053) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-054</span><span class="temp">温</span></div>
-<h3>帰り道の台所</h3>
+<article class="card" id="OBGM-054" data-id="OBGM-054" data-title="帰り道の台所" data-temp="温" data-prog="王道進行" data-search="OBGM-054 054 帰り道の台所 温 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-054" aria-pressed="false" aria-label="帰り道の台所をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-054">OBGM-054</a> <span>帰り道の台所</span></h3>
 <p class="meta">キー A ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-054.mp3" data-title="帰り道の台所" data-id="OBGM-054" aria-label="帰り道の台所を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-054.mp3" download="OBGM-054.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-054.mp3" download="OBGM-054.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の台所」(OBGM-054) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-055</span><span class="temp">温</span></div>
-<h3>穏やかな坂道</h3>
+<article class="card" id="OBGM-055" data-id="OBGM-055" data-title="穏やかな坂道" data-temp="温" data-prog="小室進行" data-search="OBGM-055 055 穏やかな坂道 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-055" aria-pressed="false" aria-label="穏やかな坂道をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-055">OBGM-055</a> <span>穏やかな坂道</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-055.mp3" data-title="穏やかな坂道" data-id="OBGM-055" aria-label="穏やかな坂道を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-055.mp3" download="OBGM-055.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-055.mp3" download="OBGM-055.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「穏やかな坂道」(OBGM-055) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-056</span><span class="temp">静</span></div>
-<h3>静かな雪原</h3>
+<article class="card" id="OBGM-056" data-id="OBGM-056" data-title="静かな雪原" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-056 056 静かな雪原 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-056" aria-pressed="false" aria-label="静かな雪原をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-056">OBGM-056</a> <span>静かな雪原</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-056.mp3" data-title="静かな雪原" data-id="OBGM-056" aria-label="静かな雪原を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-056.mp3" download="OBGM-056.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-056.mp3" download="OBGM-056.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「静かな雪原」(OBGM-056) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-057</span><span class="temp">静</span></div>
-<h3>雨上がりの窓辺</h3>
+<article class="card" id="OBGM-057" data-id="OBGM-057" data-title="雨上がりの窓辺" data-temp="静" data-prog="丸サ進行" data-search="OBGM-057 057 雨上がりの窓辺 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-057" aria-pressed="false" aria-label="雨上がりの窓辺をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-057">OBGM-057</a> <span>雨上がりの窓辺</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-057.mp3" data-title="雨上がりの窓辺" data-id="OBGM-057" aria-label="雨上がりの窓辺を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-057.mp3" download="OBGM-057.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-057.mp3" download="OBGM-057.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの窓辺」(OBGM-057) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-058</span><span class="temp">静</span></div>
-<h3>遠い標本</h3>
+<article class="card" id="OBGM-058" data-id="OBGM-058" data-title="遠い標本" data-temp="静" data-prog="丸サ進行" data-search="OBGM-058 058 遠い標本 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-058" aria-pressed="false" aria-label="遠い標本をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-058">OBGM-058</a> <span>遠い標本</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-058.mp3" data-title="遠い標本" data-id="OBGM-058" aria-label="遠い標本を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-058.mp3" download="OBGM-058.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-058.mp3" download="OBGM-058.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「遠い標本」(OBGM-058) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-059</span><span class="temp">温</span></div>
-<h3>懐かしい市場</h3>
+<article class="card" id="OBGM-059" data-id="OBGM-059" data-title="懐かしい市場" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-059 059 懐かしい市場 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-059" aria-pressed="false" aria-label="懐かしい市場をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-059">OBGM-059</a> <span>懐かしい市場</span></h3>
 <p class="meta">キー F ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-059.mp3" data-title="懐かしい市場" data-id="OBGM-059" aria-label="懐かしい市場を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-059.mp3" download="OBGM-059.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-059.mp3" download="OBGM-059.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「懐かしい市場」(OBGM-059) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-060</span><span class="temp">静</span></div>
-<h3>微睡む星図</h3>
+<article class="card" id="OBGM-060" data-id="OBGM-060" data-title="微睡む星図" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-060 060 微睡む星図 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-060" aria-pressed="false" aria-label="微睡む星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-060">OBGM-060</a> <span>微睡む星図</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-060.mp3" data-title="微睡む星図" data-id="OBGM-060" aria-label="微睡む星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-060.mp3" download="OBGM-060.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-060.mp3" download="OBGM-060.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「微睡む星図」(OBGM-060) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-061</span><span class="temp">軽</span></div>
-<h3>軽い切符</h3>
+<article class="card" id="OBGM-061" data-id="OBGM-061" data-title="軽い切符" data-temp="軽" data-prog="王道進行" data-search="OBGM-061 061 軽い切符 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-061" aria-pressed="false" aria-label="軽い切符をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-061">OBGM-061</a> <span>軽い切符</span></h3>
 <p class="meta">キー B ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-061.mp3" data-title="軽い切符" data-id="OBGM-061" aria-label="軽い切符を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-061.mp3" download="OBGM-061.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-061.mp3" download="OBGM-061.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「軽い切符」(OBGM-061) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-062</span><span class="temp">静</span></div>
-<h3>深い余白</h3>
+<article class="card" id="OBGM-062" data-id="OBGM-062" data-title="深い余白" data-temp="静" data-prog="丸サ進行" data-search="OBGM-062 062 深い余白 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-062" aria-pressed="false" aria-label="深い余白をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-062">OBGM-062</a> <span>深い余白</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-062.mp3" data-title="深い余白" data-id="OBGM-062" aria-label="深い余白を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-062.mp3" download="OBGM-062.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-062.mp3" download="OBGM-062.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「深い余白」(OBGM-062) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-063</span><span class="temp">軽</span></div>
-<h3>駆ける坂道</h3>
+<article class="card" id="OBGM-063" data-id="OBGM-063" data-title="駆ける坂道" data-temp="軽" data-prog="カノン進行" data-search="OBGM-063 063 駆ける坂道 軽 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-063" aria-pressed="false" aria-label="駆ける坂道をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-063">OBGM-063</a> <span>駆ける坂道</span></h3>
 <p class="meta">キー D ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-063.mp3" data-title="駆ける坂道" data-id="OBGM-063" aria-label="駆ける坂道を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-063.mp3" download="OBGM-063.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-063.mp3" download="OBGM-063.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「駆ける坂道」(OBGM-063) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-064</span><span class="temp">温</span></div>
-<h3>温かい郵便箱</h3>
+<article class="card" id="OBGM-064" data-id="OBGM-064" data-title="温かい郵便箱" data-temp="温" data-prog="丸サ進行" data-search="OBGM-064 064 温かい郵便箱 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-064" aria-pressed="false" aria-label="温かい郵便箱をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-064">OBGM-064</a> <span>温かい郵便箱</span></h3>
 <p class="meta">キー E ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-064.mp3" data-title="温かい郵便箱" data-id="OBGM-064" aria-label="温かい郵便箱を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-064.mp3" download="OBGM-064.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-064.mp3" download="OBGM-064.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「温かい郵便箱」(OBGM-064) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-065</span><span class="temp">静</span></div>
-<h3>深い真珠</h3>
+<article class="card" id="OBGM-065" data-id="OBGM-065" data-title="深い真珠" data-temp="静" data-prog="丸サ進行" data-search="OBGM-065 065 深い真珠 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-065" aria-pressed="false" aria-label="深い真珠をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-065">OBGM-065</a> <span>深い真珠</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-065.mp3" data-title="深い真珠" data-id="OBGM-065" aria-label="深い真珠を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-065.mp3" download="OBGM-065.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-065.mp3" download="OBGM-065.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「深い真珠」(OBGM-065) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-066</span><span class="temp">軽</span></div>
-<h3>回る鞄</h3>
+<article class="card" id="OBGM-066" data-id="OBGM-066" data-title="回る鞄" data-temp="軽" data-prog="王道進行" data-search="OBGM-066 066 回る鞄 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-066" aria-pressed="false" aria-label="回る鞄をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-066">OBGM-066</a> <span>回る鞄</span></h3>
 <p class="meta">キー B ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-066.mp3" data-title="回る鞄" data-id="OBGM-066" aria-label="回る鞄を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-066.mp3" download="OBGM-066.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-066.mp3" download="OBGM-066.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「回る鞄」(OBGM-066) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-067</span><span class="temp">温</span></div>
-<h3>夕方の港町</h3>
+<article class="card" id="OBGM-067" data-id="OBGM-067" data-title="夕方の港町" data-temp="温" data-prog="小室進行" data-search="OBGM-067 067 夕方の港町 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-067" aria-pressed="false" aria-label="夕方の港町をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-067">OBGM-067</a> <span>夕方の港町</span></h3>
 <p class="meta">キー D ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-067.mp3" data-title="夕方の港町" data-id="OBGM-067" aria-label="夕方の港町を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-067.mp3" download="OBGM-067.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-067.mp3" download="OBGM-067.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夕方の港町」(OBGM-067) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-068</span><span class="temp">静</span></div>
-<h3>澄んだ回廊</h3>
+<article class="card" id="OBGM-068" data-id="OBGM-068" data-title="澄んだ回廊" data-temp="静" data-prog="小室進行" data-search="OBGM-068 068 澄んだ回廊 静 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-068" aria-pressed="false" aria-label="澄んだ回廊をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-068">OBGM-068</a> <span>澄んだ回廊</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-068.mp3" data-title="澄んだ回廊" data-id="OBGM-068" aria-label="澄んだ回廊を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-068.mp3" download="OBGM-068.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-068.mp3" download="OBGM-068.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ回廊」(OBGM-068) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-069</span><span class="temp">軽</span></div>
-<h3>駆けるステップ</h3>
+<article class="card" id="OBGM-069" data-id="OBGM-069" data-title="駆けるステップ" data-temp="軽" data-prog="小室進行" data-search="OBGM-069 069 駆けるステップ 軽 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-069" aria-pressed="false" aria-label="駆けるステップをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-069">OBGM-069</a> <span>駆けるステップ</span></h3>
 <p class="meta">キー G ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-069.mp3" data-title="駆けるステップ" data-id="OBGM-069" aria-label="駆けるステップを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-069.mp3" download="OBGM-069.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-069.mp3" download="OBGM-069.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「駆けるステップ」(OBGM-069) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-070</span><span class="temp">軽</span></div>
-<h3>笑うポケット</h3>
+<article class="card" id="OBGM-070" data-id="OBGM-070" data-title="笑うポケット" data-temp="軽" data-prog="カノン進行" data-search="OBGM-070 070 笑うポケット 軽 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-070" aria-pressed="false" aria-label="笑うポケットをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-070">OBGM-070</a> <span>笑うポケット</span></h3>
 <p class="meta">キー A ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-070.mp3" data-title="笑うポケット" data-id="OBGM-070" aria-label="笑うポケットを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-070.mp3" download="OBGM-070.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-070.mp3" download="OBGM-070.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「笑うポケット」(OBGM-070) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-071</span><span class="temp">軽</span></div>
-<h3>回るポケット</h3>
+<article class="card" id="OBGM-071" data-id="OBGM-071" data-title="回るポケット" data-temp="軽" data-prog="王道進行" data-search="OBGM-071 071 回るポケット 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-071" aria-pressed="false" aria-label="回るポケットをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-071">OBGM-071</a> <span>回るポケット</span></h3>
 <p class="meta">キー D ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-071.mp3" data-title="回るポケット" data-id="OBGM-071" aria-label="回るポケットを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-071.mp3" download="OBGM-071.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-071.mp3" download="OBGM-071.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「回るポケット」(OBGM-071) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-072</span><span class="temp">静</span></div>
-<h3>沈む星図</h3>
+<article class="card" id="OBGM-072" data-id="OBGM-072" data-title="沈む星図" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-072 072 沈む星図 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-072" aria-pressed="false" aria-label="沈む星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-072">OBGM-072</a> <span>沈む星図</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-072.mp3" data-title="沈む星図" data-id="OBGM-072" aria-label="沈む星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-072.mp3" download="OBGM-072.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-072.mp3" download="OBGM-072.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「沈む星図」(OBGM-072) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-073</span><span class="temp">静</span></div>
-<h3>夜更けの余白</h3>
+<article class="card" id="OBGM-073" data-id="OBGM-073" data-title="夜更けの余白" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-073 073 夜更けの余白 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-073" aria-pressed="false" aria-label="夜更けの余白をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-073">OBGM-073</a> <span>夜更けの余白</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-073.mp3" data-title="夜更けの余白" data-id="OBGM-073" aria-label="夜更けの余白を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-073.mp3" download="OBGM-073.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-073.mp3" download="OBGM-073.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「夜更けの余白」(OBGM-073) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-074</span><span class="temp">静</span></div>
-<h3>澄んだ水底</h3>
+<article class="card" id="OBGM-074" data-id="OBGM-074" data-title="澄んだ水底" data-temp="静" data-prog="カノン進行" data-search="OBGM-074 074 澄んだ水底 静 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-074" aria-pressed="false" aria-label="澄んだ水底をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-074">OBGM-074</a> <span>澄んだ水底</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-074.mp3" data-title="澄んだ水底" data-id="OBGM-074" aria-label="澄んだ水底を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-074.mp3" download="OBGM-074.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-074.mp3" download="OBGM-074.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ水底」(OBGM-074) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-075</span><span class="temp">温</span></div>
-<h3>夕方の灯り</h3>
+<article class="card" id="OBGM-075" data-id="OBGM-075" data-title="夕方の灯り" data-temp="温" data-prog="小室進行" data-search="OBGM-075 075 夕方の灯り 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-075" aria-pressed="false" aria-label="夕方の灯りをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-075">OBGM-075</a> <span>夕方の灯り</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-075.mp3" data-title="夕方の灯り" data-id="OBGM-075" aria-label="夕方の灯りを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-075.mp3" download="OBGM-075.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-075.mp3" download="OBGM-075.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夕方の灯り」(OBGM-075) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-076</span><span class="temp">静</span></div>
-<h3>沈む水面</h3>
+<article class="card" id="OBGM-076" data-id="OBGM-076" data-title="沈む水面" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-076 076 沈む水面 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-076" aria-pressed="false" aria-label="沈む水面をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-076">OBGM-076</a> <span>沈む水面</span></h3>
 <p class="meta">キー G ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-076.mp3" data-title="沈む水面" data-id="OBGM-076" aria-label="沈む水面を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-076.mp3" download="OBGM-076.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-076.mp3" download="OBGM-076.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「沈む水面」(OBGM-076) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-077</span><span class="temp">軽</span></div>
-<h3>軽いポケット</h3>
+<article class="card" id="OBGM-077" data-id="OBGM-077" data-title="軽いポケット" data-temp="軽" data-prog="王道進行" data-search="OBGM-077 077 軽いポケット 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-077" aria-pressed="false" aria-label="軽いポケットをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-077">OBGM-077</a> <span>軽いポケット</span></h3>
 <p class="meta">キー D ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-077.mp3" data-title="軽いポケット" data-id="OBGM-077" aria-label="軽いポケットを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-077.mp3" download="OBGM-077.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-077.mp3" download="OBGM-077.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「軽いポケット」(OBGM-077) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-078</span><span class="temp">静</span></div>
-<h3>澄んだ星図</h3>
+<article class="card" id="OBGM-078" data-id="OBGM-078" data-title="澄んだ星図" data-temp="静" data-prog="小室進行" data-search="OBGM-078 078 澄んだ星図 静 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-078" aria-pressed="false" aria-label="澄んだ星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-078">OBGM-078</a> <span>澄んだ星図</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-078.mp3" data-title="澄んだ星図" data-id="OBGM-078" aria-label="澄んだ星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-078.mp3" download="OBGM-078.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-078.mp3" download="OBGM-078.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「澄んだ星図」(OBGM-078) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-079</span><span class="temp">静</span></div>
-<h3>雨上がりの余白</h3>
+<article class="card" id="OBGM-079" data-id="OBGM-079" data-title="雨上がりの余白" data-temp="静" data-prog="丸サ進行" data-search="OBGM-079 079 雨上がりの余白 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-079" aria-pressed="false" aria-label="雨上がりの余白をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-079">OBGM-079</a> <span>雨上がりの余白</span></h3>
 <p class="meta">キー C ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-079.mp3" data-title="雨上がりの余白" data-id="OBGM-079" aria-label="雨上がりの余白を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-079.mp3" download="OBGM-079.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-079.mp3" download="OBGM-079.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの余白」(OBGM-079) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-080</span><span class="temp">静</span></div>
-<h3>微睡む標本</h3>
+<article class="card" id="OBGM-080" data-id="OBGM-080" data-title="微睡む標本" data-temp="静" data-prog="丸サ進行" data-search="OBGM-080 080 微睡む標本 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-080" aria-pressed="false" aria-label="微睡む標本をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-080">OBGM-080</a> <span>微睡む標本</span></h3>
 <p class="meta">キー C ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-080.mp3" data-title="微睡む標本" data-id="OBGM-080" aria-label="微睡む標本を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-080.mp3" download="OBGM-080.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-080.mp3" download="OBGM-080.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「微睡む標本」(OBGM-080) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-081</span><span class="temp">温</span></div>
-<h3>帰り道の庭先</h3>
+<article class="card" id="OBGM-081" data-id="OBGM-081" data-title="帰り道の庭先" data-temp="温" data-prog="丸サ進行" data-search="OBGM-081 081 帰り道の庭先 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-081" aria-pressed="false" aria-label="帰り道の庭先をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-081">OBGM-081</a> <span>帰り道の庭先</span></h3>
 <p class="meta">キー F ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-081.mp3" data-title="帰り道の庭先" data-id="OBGM-081" aria-label="帰り道の庭先を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-081.mp3" download="OBGM-081.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-081.mp3" download="OBGM-081.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の庭先」(OBGM-081) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-082</span><span class="temp">温</span></div>
-<h3>夕方の待合室</h3>
+<article class="card" id="OBGM-082" data-id="OBGM-082" data-title="夕方の待合室" data-temp="温" data-prog="王道進行" data-search="OBGM-082 082 夕方の待合室 温 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-082" aria-pressed="false" aria-label="夕方の待合室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-082">OBGM-082</a> <span>夕方の待合室</span></h3>
 <p class="meta">キー C ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-082.mp3" data-title="夕方の待合室" data-id="OBGM-082" aria-label="夕方の待合室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-082.mp3" download="OBGM-082.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-082.mp3" download="OBGM-082.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「夕方の待合室」(OBGM-082) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-083</span><span class="temp">温</span></div>
-<h3>昼下がりの郵便箱</h3>
+<article class="card" id="OBGM-083" data-id="OBGM-083" data-title="昼下がりの郵便箱" data-temp="温" data-prog="小室進行" data-search="OBGM-083 083 昼下がりの郵便箱 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-083" aria-pressed="false" aria-label="昼下がりの郵便箱をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-083">OBGM-083</a> <span>昼下がりの郵便箱</span></h3>
 <p class="meta">キー A ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-083.mp3" data-title="昼下がりの郵便箱" data-id="OBGM-083" aria-label="昼下がりの郵便箱を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-083.mp3" download="OBGM-083.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-083.mp3" download="OBGM-083.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「昼下がりの郵便箱」(OBGM-083) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-084</span><span class="temp">温</span></div>
-<h3>穏やかな市場</h3>
+<article class="card" id="OBGM-084" data-id="OBGM-084" data-title="穏やかな市場" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-084 084 穏やかな市場 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-084" aria-pressed="false" aria-label="穏やかな市場をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-084">OBGM-084</a> <span>穏やかな市場</span></h3>
 <p class="meta">キー G ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-084.mp3" data-title="穏やかな市場" data-id="OBGM-084" aria-label="穏やかな市場を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-084.mp3" download="OBGM-084.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-084.mp3" download="OBGM-084.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「穏やかな市場」(OBGM-084) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-085</span><span class="temp">静</span></div>
-<h3>月夜の窓辺</h3>
+<article class="card" id="OBGM-085" data-id="OBGM-085" data-title="月夜の窓辺" data-temp="静" data-prog="丸サ進行" data-search="OBGM-085 085 月夜の窓辺 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-085" aria-pressed="false" aria-label="月夜の窓辺をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-085">OBGM-085</a> <span>月夜の窓辺</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-085.mp3" data-title="月夜の窓辺" data-id="OBGM-085" aria-label="月夜の窓辺を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-085.mp3" download="OBGM-085.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-085.mp3" download="OBGM-085.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「月夜の窓辺」(OBGM-085) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-086</span><span class="temp">温</span></div>
-<h3>温かい喫茶店</h3>
+<article class="card" id="OBGM-086" data-id="OBGM-086" data-title="温かい喫茶店" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-086 086 温かい喫茶店 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-086" aria-pressed="false" aria-label="温かい喫茶店をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-086">OBGM-086</a> <span>温かい喫茶店</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-086.mp3" data-title="温かい喫茶店" data-id="OBGM-086" aria-label="温かい喫茶店を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-086.mp3" download="OBGM-086.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-086.mp3" download="OBGM-086.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「温かい喫茶店」(OBGM-086) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-087</span><span class="temp">軽</span></div>
-<h3>弾むシャボン玉</h3>
+<article class="card" id="OBGM-087" data-id="OBGM-087" data-title="弾むシャボン玉" data-temp="軽" data-prog="王道進行" data-search="OBGM-087 087 弾むシャボン玉 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-087" aria-pressed="false" aria-label="弾むシャボン玉をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-087">OBGM-087</a> <span>弾むシャボン玉</span></h3>
 <p class="meta">キー A ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-087.mp3" data-title="弾むシャボン玉" data-id="OBGM-087" aria-label="弾むシャボン玉を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-087.mp3" download="OBGM-087.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-087.mp3" download="OBGM-087.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「弾むシャボン玉」(OBGM-087) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-088</span><span class="temp">軽</span></div>
-<h3>回るステップ</h3>
+<article class="card" id="OBGM-088" data-id="OBGM-088" data-title="回るステップ" data-temp="軽" data-prog="王道進行" data-search="OBGM-088 088 回るステップ 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-088" aria-pressed="false" aria-label="回るステップをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-088">OBGM-088</a> <span>回るステップ</span></h3>
 <p class="meta">キー A ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・ハット・キック・スネア</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-088.mp3" data-title="回るステップ" data-id="OBGM-088" aria-label="回るステップを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-088.mp3" download="OBGM-088.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-088.mp3" download="OBGM-088.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「回るステップ」(OBGM-088) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-089</span><span class="temp">温</span></div>
-<h3>木漏れ日の港町</h3>
+<article class="card" id="OBGM-089" data-id="OBGM-089" data-title="木漏れ日の港町" data-temp="温" data-prog="小室進行" data-search="OBGM-089 089 木漏れ日の港町 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-089" aria-pressed="false" aria-label="木漏れ日の港町をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-089">OBGM-089</a> <span>木漏れ日の港町</span></h3>
 <p class="meta">キー F ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-089.mp3" data-title="木漏れ日の港町" data-id="OBGM-089" aria-label="木漏れ日の港町を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-089.mp3" download="OBGM-089.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-089.mp3" download="OBGM-089.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「木漏れ日の港町」(OBGM-089) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-090</span><span class="temp">温</span></div>
-<h3>懐かしい手紙</h3>
+<article class="card" id="OBGM-090" data-id="OBGM-090" data-title="懐かしい手紙" data-temp="温" data-prog="小室進行" data-search="OBGM-090 090 懐かしい手紙 温 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-090" aria-pressed="false" aria-label="懐かしい手紙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-090">OBGM-090</a> <span>懐かしい手紙</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-090.mp3" data-title="懐かしい手紙" data-id="OBGM-090" aria-label="懐かしい手紙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-090.mp3" download="OBGM-090.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-090.mp3" download="OBGM-090.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「懐かしい手紙」(OBGM-090) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-091</span><span class="temp">温</span></div>
-<h3>穏やかな待合室</h3>
+<article class="card" id="OBGM-091" data-id="OBGM-091" data-title="穏やかな待合室" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-091 091 穏やかな待合室 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-091" aria-pressed="false" aria-label="穏やかな待合室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-091">OBGM-091</a> <span>穏やかな待合室</span></h3>
 <p class="meta">キー A ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-091.mp3" data-title="穏やかな待合室" data-id="OBGM-091" aria-label="穏やかな待合室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-091.mp3" download="OBGM-091.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-091.mp3" download="OBGM-091.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「穏やかな待合室」(OBGM-091) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-092</span><span class="temp">静</span></div>
-<h3>眠る沈黙</h3>
+<article class="card" id="OBGM-092" data-id="OBGM-092" data-title="眠る沈黙" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-092 092 眠る沈黙 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-092" aria-pressed="false" aria-label="眠る沈黙をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-092">OBGM-092</a> <span>眠る沈黙</span></h3>
 <p class="meta">キー E ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-092.mp3" data-title="眠る沈黙" data-id="OBGM-092" aria-label="眠る沈黙を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-092.mp3" download="OBGM-092.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-092.mp3" download="OBGM-092.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「眠る沈黙」(OBGM-092) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-093</span><span class="temp">温</span></div>
-<h3>穏やかな庭先</h3>
+<article class="card" id="OBGM-093" data-id="OBGM-093" data-title="穏やかな庭先" data-temp="温" data-prog="丸サ進行" data-search="OBGM-093 093 穏やかな庭先 温 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-093" aria-pressed="false" aria-label="穏やかな庭先をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-093">OBGM-093</a> <span>穏やかな庭先</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-093.mp3" data-title="穏やかな庭先" data-id="OBGM-093" aria-label="穏やかな庭先を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-093.mp3" download="OBGM-093.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-093.mp3" download="OBGM-093.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「穏やかな庭先」(OBGM-093) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-094</span><span class="temp">温</span></div>
-<h3>帰り道の待合室</h3>
+<article class="card" id="OBGM-094" data-id="OBGM-094" data-title="帰り道の待合室" data-temp="温" data-prog="カノン進行" data-search="OBGM-094 094 帰り道の待合室 温 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-094" aria-pressed="false" aria-label="帰り道の待合室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-094">OBGM-094</a> <span>帰り道の待合室</span></h3>
 <p class="meta">キー B ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・ハット</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-094.mp3" data-title="帰り道の待合室" data-id="OBGM-094" aria-label="帰り道の待合室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-094.mp3" download="OBGM-094.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-094.mp3" download="OBGM-094.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の待合室」(OBGM-094) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-095</span><span class="temp">静</span></div>
-<h3>雨上がりの星図</h3>
+<article class="card" id="OBGM-095" data-id="OBGM-095" data-title="雨上がりの星図" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-095 095 雨上がりの星図 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-095" aria-pressed="false" aria-label="雨上がりの星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-095">OBGM-095</a> <span>雨上がりの星図</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-095.mp3" data-title="雨上がりの星図" data-id="OBGM-095" aria-label="雨上がりの星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-095.mp3" download="OBGM-095.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-095.mp3" download="OBGM-095.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの星図」(OBGM-095) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-096</span><span class="temp">静</span></div>
-<h3>月夜の星図</h3>
+<article class="card" id="OBGM-096" data-id="OBGM-096" data-title="月夜の星図" data-temp="静" data-prog="丸サ進行" data-search="OBGM-096 096 月夜の星図 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-096" aria-pressed="false" aria-label="月夜の星図をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-096">OBGM-096</a> <span>月夜の星図</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-096.mp3" data-title="月夜の星図" data-id="OBGM-096" aria-label="月夜の星図を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-096.mp3" download="OBGM-096.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-096.mp3" download="OBGM-096.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「月夜の星図」(OBGM-096) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-097</span><span class="temp">静</span></div>
-<h3>沈む雪原</h3>
+<article class="card" id="OBGM-097" data-id="OBGM-097" data-title="沈む雪原" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-097 097 沈む雪原 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-097" aria-pressed="false" aria-label="沈む雪原をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-097">OBGM-097</a> <span>沈む雪原</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-097.mp3" data-title="沈む雪原" data-id="OBGM-097" aria-label="沈む雪原を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-097.mp3" download="OBGM-097.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-097.mp3" download="OBGM-097.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「沈む雪原」(OBGM-097) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="小室進行">
-<div class="chead"><span class="cid">OBGM-098</span><span class="temp">軽</span></div>
-<h3>笑う風船</h3>
+<article class="card" id="OBGM-098" data-id="OBGM-098" data-title="笑う風船" data-temp="軽" data-prog="小室進行" data-search="OBGM-098 098 笑う風船 軽 小室進行 勢いよく駆ける">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-098" aria-pressed="false" aria-label="笑う風船をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-098">OBGM-098</a> <span>笑う風船</span></h3>
 <p class="meta">キー F ／ BPM 96 ／ 60秒・ループ</p>
-<p class="meta">小室進行 ／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
+<p class="meta">小室進行（勢いよく駆ける）／ ピアノ・ベース・パッド・ハット・キック・スネア</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-098.mp3" data-title="笑う風船" data-id="OBGM-098" aria-label="笑う風船を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-098.mp3" download="OBGM-098.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-098.mp3" download="OBGM-098.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「笑う風船」(OBGM-098) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-099</span><span class="temp">温</span></div>
-<h3>湯気の庭先</h3>
+<article class="card" id="OBGM-099" data-id="OBGM-099" data-title="湯気の庭先" data-temp="温" data-prog="ii–V–I 系" data-search="OBGM-099 099 湯気の庭先 温 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-099" aria-pressed="false" aria-label="湯気の庭先をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-099">OBGM-099</a> <span>湯気の庭先</span></h3>
 <p class="meta">キー E ／ BPM 80 ／ 60秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-099.mp3" data-title="湯気の庭先" data-id="OBGM-099" aria-label="湯気の庭先を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-099.mp3" download="OBGM-099.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-099.mp3" download="OBGM-099.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「湯気の庭先」(OBGM-099) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="ii–V–I 系">
-<div class="chead"><span class="cid">OBGM-100</span><span class="temp">静</span></div>
-<h3>雨上がりの回廊</h3>
+<article class="card" id="OBGM-100" data-id="OBGM-100" data-title="雨上がりの回廊" data-temp="静" data-prog="ii–V–I 系" data-search="OBGM-100 100 雨上がりの回廊 静 ii–V–I 系 落ち着いて着地する">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-100" aria-pressed="false" aria-label="雨上がりの回廊をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-100">OBGM-100</a> <span>雨上がりの回廊</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 15秒・ループ</p>
-<p class="meta">ii–V–I 系 ／ ピアノ・ベース</p>
+<p class="meta">ii–V–I 系（落ち着いて着地する）／ ピアノ・ベース</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-100.mp3" data-title="雨上がりの回廊" data-id="OBGM-100" aria-label="雨上がりの回廊を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-100.mp3" download="OBGM-100.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-100.mp3" download="OBGM-100.mp3">MP3を取る（362KB）</a></div>
+<button class="credit" data-credit="BGM: 「雨上がりの回廊」(OBGM-100) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="軽" data-prog="王道進行">
-<div class="chead"><span class="cid">OBGM-101</span><span class="temp">軽</span></div>
-<h3>弾む風船</h3>
+<article class="card" id="OBGM-101" data-id="OBGM-101" data-title="弾む風船" data-temp="軽" data-prog="王道進行" data-search="OBGM-101 101 弾む風船 軽 王道進行 前へ進む明るさ">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-101" aria-pressed="false" aria-label="弾む風船をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-101">OBGM-101</a> <span>弾む風船</span></h3>
 <p class="meta">キー F ／ BPM 96 ／ 30秒・ループ</p>
-<p class="meta">王道進行 ／ ピアノ・ベース・パッド・ハット・キック</p>
+<p class="meta">王道進行（前へ進む明るさ）／ ピアノ・ベース・パッド・ハット・キック</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-101.mp3" data-title="弾む風船" data-id="OBGM-101" aria-label="弾む風船を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-101.mp3" download="OBGM-101.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-101.mp3" download="OBGM-101.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「弾む風船」(OBGM-101) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="静" data-prog="丸サ進行">
-<div class="chead"><span class="cid">OBGM-102</span><span class="temp">静</span></div>
-<h3>遠い図書室</h3>
+<article class="card" id="OBGM-102" data-id="OBGM-102" data-title="遠い図書室" data-temp="静" data-prog="丸サ進行" data-search="OBGM-102 102 遠い図書室 静 丸サ進行 切なく回り続ける">
+<div class="chead"><span class="temp">静</span><button class="fav" data-id="OBGM-102" aria-pressed="false" aria-label="遠い図書室をお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-102">OBGM-102</a> <span>遠い図書室</span></h3>
 <p class="meta">キー D ／ BPM 64 ／ 60秒・ループ</p>
-<p class="meta">丸サ進行 ／ ピアノ・ベース・パッド</p>
+<p class="meta">丸サ進行（切なく回り続ける）／ ピアノ・ベース・パッド</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-102.mp3" data-title="遠い図書室" data-id="OBGM-102" aria-label="遠い図書室を再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-102.mp3" download="OBGM-102.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-102.mp3" download="OBGM-102.mp3">MP3を取る（1.4MB）</a></div>
+<button class="credit" data-credit="BGM: 「遠い図書室」(OBGM-102) by SHOTTOOL">クレジットをコピー</button>
 </article>
-<article class="card" data-temp="温" data-prog="カノン進行">
-<div class="chead"><span class="cid">OBGM-103</span><span class="temp">温</span></div>
-<h3>帰り道の灯り</h3>
+<article class="card" id="OBGM-103" data-id="OBGM-103" data-title="帰り道の灯り" data-temp="温" data-prog="カノン進行" data-search="OBGM-103 103 帰り道の灯り 温 カノン進行 ゆったり降りてくる">
+<div class="chead"><span class="temp">温</span><button class="fav" data-id="OBGM-103" aria-pressed="false" aria-label="帰り道の灯りをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-103">OBGM-103</a> <span>帰り道の灯り</span></h3>
 <p class="meta">キー A ／ BPM 64 ／ 30秒・ループ</p>
-<p class="meta">カノン進行 ／ ピアノ・ベース・パッド・ハット</p>
+<p class="meta">カノン進行（ゆったり降りてくる）／ ピアノ・ベース・パッド・ハット</p>
 <div class="acts"><button class="play" data-src="obgm/OBGM-103.mp3" data-title="帰り道の灯り" data-id="OBGM-103" aria-label="帰り道の灯りを再生">▶ 聴く</button>
-<a class="dl" href="obgm/OBGM-103.mp3" download="OBGM-103.mp3">MP3を取る</a></div>
+<a class="dl" href="obgm/OBGM-103.mp3" download="OBGM-103.mp3">MP3を取る（722KB）</a></div>
+<button class="credit" data-credit="BGM: 「帰り道の灯り」(OBGM-103) by SHOTTOOL">クレジットをコピー</button>
 </article>
 </div></section>
 <section id="license"><h2>利用条件 v1.0（2026-12-11）</h2><div class="panel">
@@ -888,19 +1011,69 @@ This appears to be a third-party registration or a false match. Please release t
 </div></section>
 <footer>© 2026 SHOTTOOL ／ 自作BGM利用条件 v1.0（2026-12-11）</footer>
 </div>
-<div id="bar"><p id="now"></p><audio id="player" controls preload="none" loop></audio></div>
+<div id="bar"><button id="now" aria-label="再生中の曲のカードへ戻る"></button><audio id="player" controls preload="none" loop></audio></div>
 <script>
-const cards=[...document.querySelectorAll('.card')],count=document.getElementById('count'),prog=document.getElementById('prog');
-let temp='all';
-function apply(){let n=0;cards.forEach(c=>{const ok=(temp==='all'||c.dataset.temp.includes(temp))&&(prog.value==='all'||c.dataset.prog===prog.value);c.classList.toggle('hidden',!ok);if(ok)n++});count.textContent=n+'曲'}
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');temp=b.dataset.f;apply()});
-prog.onchange=apply;apply();
+const cards=[...document.querySelectorAll('.card')],count=document.getElementById('count'),prog=document.getElementById('prog'),
+q=document.getElementById('q'),clearBtn=document.getElementById('clear'),favchip=document.getElementById('favchip');
+let temp='all',favOnly=false;
+const norm=x=>x.toLowerCase().replace(/[-_\s]/g,'');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('obgm_favs'),recent=store.get('obgm_recent');
+const byId=id=>document.getElementById(id);
+function apply(){const needle=norm(q.value.trim());let n=0;
+ cards.forEach(c=>{const ok=(temp==='all'||c.dataset.temp.includes(temp))&&(prog.value==='all'||c.dataset.prog===prog.value)
+  &&(!favOnly||favs.includes(c.dataset.id))&&(!needle||norm(c.dataset.search).includes(needle));
+  c.classList.toggle('hidden',!ok);if(ok)n++});
+ count.textContent=n+'曲'+(favOnly&&!n?'（☆で集まります）':'');
+ clearBtn.style.display=needle?'block':'none'}
+function resetFilters(){temp='all';favOnly=false;prog.value='all';
+ document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
+ favchip.classList.remove('on');favchip.setAttribute('aria-pressed','false')}
+// 検索は近道なので、打ち始めたら温度・進行・お気に入りの絞り込みは外す（絞ったままだと「無い」になるため）
+q.addEventListener('input',()=>{if(q.value.trim())resetFilters();apply()});
+clearBtn.onclick=()=>{q.value='';apply();q.focus()};
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');temp=b.dataset.f;apply()});
+favchip.onclick=()=>{favOnly=!favOnly;favchip.classList.toggle('on',favOnly);favchip.setAttribute('aria-pressed',favOnly);apply()};
+prog.onchange=apply;
+function paintFavs(){document.querySelectorAll('.fav').forEach(b=>{const on=favs.includes(b.dataset.id);
+ b.textContent=on?'★':'☆';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('.fav').forEach(b=>b.onclick=()=>{const id=b.dataset.id;
+ favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('obgm_favs',favs);paintFavs();apply()});
+function paintRecent(){const box=document.getElementById('recent'),wrap=document.getElementById('rchips');
+ const items=recent.filter(id=>byId(id)).slice(0,8);box.classList.toggle('on',items.length>0);wrap.innerHTML='';
+ items.forEach(id=>{const c=byId(id),b=document.createElement('button');b.className='rchip';
+  b.innerHTML='<b></b> <span></span>';b.querySelector('b').textContent=id;b.querySelector('span').textContent=c.dataset.title;
+  b.onclick=()=>goTo(id);wrap.appendChild(b)})}
+function goTo(id){const c=byId(id);if(!c)return false;
+ if(c.classList.contains('hidden')){q.value='';resetFilters();apply()}
+ c.scrollIntoView({behavior:'smooth',block:'center'});
+ c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+ setTimeout(()=>c.classList.remove('flash'),2600);
+ history.replaceState(null,'','#'+id);return true}
+document.querySelectorAll('.credit').forEach(b=>b.onclick=async()=>{const text=b.dataset.credit;let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+ b.textContent=ok?'コピーした：'+text:'コピーできなかった：'+text;
+ setTimeout(()=>b.textContent='クレジットをコピー',3000)});
 const player=document.getElementById('player'),bar=document.getElementById('bar'),now=document.getElementById('now');let cur=null;
+now.onclick=()=>{if(cur)goTo(cur.dataset.id)};
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
  if(cur===b&&!player.paused){player.pause();b.textContent='▶ 聴く';return}
  if(cur!==b){if(cur){cur.textContent='▶ 聴く';cur.closest('.card').classList.remove('playing')}
-  player.src=b.dataset.src;now.textContent=b.dataset.id+'　'+b.dataset.title;bar.classList.add('on');cur=b;b.closest('.card').classList.add('playing')}
+  player.src=b.dataset.src;
+  now.innerHTML='<span class="back">↑ カードへ戻る　</span><span class="t"></span>';
+  now.querySelector('.t').textContent=b.dataset.id+'　'+b.dataset.title;
+  bar.classList.add('on');cur=b;b.closest('.card').classList.add('playing');
+  history.replaceState(null,'','#'+b.dataset.id);
+  recent=[b.dataset.id,...recent.filter(x=>x!==b.dataset.id)].slice(0,8);store.set('obgm_recent',recent);paintRecent()}
  player.play();b.textContent='⏸ 止める'});
 player.addEventListener('pause',()=>{if(cur)cur.textContent='▶ 聴く'});
 player.addEventListener('play',()=>{if(cur)cur.textContent='⏸ 止める'});
+paintFavs();paintRecent();apply();
+// #OBGM-098 で直接開いたら、そのカードを見せて目立たせる（#license はブラウザの通常の動きに任せる）
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(/^OBGM-\d+$/.test(id))goTo(id)}
+if(location.hash){requestAnimationFrame(()=>setTimeout(fromHash,60))}
+addEventListener('hashchange',fromHash);
 </script></body></html>
