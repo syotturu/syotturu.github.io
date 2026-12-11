@@ -1,0 +1,439 @@
+{
+  "updated_at": "2026-12-11T11:47:10+00:00",
+  "mode": "editorial",
+  "formula": "dl*3+play; ties: more dl, then lower id",
+  "switch": "total play+dl > 50 and 3rd track has counts",
+  "top3": [
+    {
+      "rank": 1,
+      "id": "OBGM-033"
+    },
+    {
+      "rank": 2,
+      "id": "OBGM-036"
+    },
+    {
+      "rank": 3,
+      "id": "OBGM-098"
+    }
+  ],
+  "totals": {
+    "play": 0,
+    "dl": 0
+  },
+  "anomalies": [],
+  "counts": {
+    "OBGM-001": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-002": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-003": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-004": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-005": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-006": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-007": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-008": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-009": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-010": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-011": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-012": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-013": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-014": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-015": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-016": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-017": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-018": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-019": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-020": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-021": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-022": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-023": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-024": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-025": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-026": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-027": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-028": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-029": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-030": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-031": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-032": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-033": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-034": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-035": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-036": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-037": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-038": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-039": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-040": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-041": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-042": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-043": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-044": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-045": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-046": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-047": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-048": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-049": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-050": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-051": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-052": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-053": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-054": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-055": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-056": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-057": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-058": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-059": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-060": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-061": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-062": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-063": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-064": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-065": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-066": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-067": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-068": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-069": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-070": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-071": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-072": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-073": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-074": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-075": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-076": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-077": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-078": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-079": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-080": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-081": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-082": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-083": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-084": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-085": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-086": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-087": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-088": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-089": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-090": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-091": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-092": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-093": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-094": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-095": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-096": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-097": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-098": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-099": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-100": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-101": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-102": {
+      "play": 0,
+      "dl": 0
+    },
+    "OBGM-103": {
+      "play": 0,
+      "dl": 0
+    }
+  }
+}
