@@ -7,8 +7,8 @@
 <meta property="og:description" content="全108曲、聴いて持ち帰れる自作ループBGM。商用含め自由、クレジット任意。">
 <link rel="icon" href="data:,"><title>自作BGMカタログ｜SHOTTOOL</title>
 <style>
-:root{--bg:#141922;--panel:#1e2430;--panel2:#232b3b;--line:#333f58;--ink:#e9eefb;--muted:#97a5c6;--faint:#6b7a9e;--amber:#d97706;--blue:#2563eb;--r:14px}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8;padding-bottom:118px}
+:root{--bg:#141922;--panel:#1e2430;--panel2:#232b3b;--line:#333f58;--ink:#e9eefb;--muted:#97a5c6;--faint:#6b7a9e;--amber:#d97706;--blue:#2563eb;--r:14px;--toolh:190px;--barh:0px}
+*{box-sizing:border-box} html{scroll-padding-top:calc(var(--toolh) + 14px);scroll-padding-bottom:calc(var(--barh) + 18px)} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8;padding-bottom:calc(var(--barh) + 64px)}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px 40px}
 .badge{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;margin:26px 0 14px}
 .badge b{color:var(--amber)} h1{font-size:clamp(34px,8vw,56px);line-height:1.2;margin:0 0 8px}
@@ -34,8 +34,8 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 .rchips{display:flex;gap:8px;flex-wrap:wrap}
 .rchip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px;min-height:44px}
 .rchip b{color:var(--amber)} .note{color:var(--faint);font-size:12px;margin:6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;scroll-margin-top:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding-bottom:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;scroll-margin-top:calc(var(--toolh) + 14px);scroll-margin-bottom:calc(var(--barh) + 18px)}
 .card.playing{border-color:var(--amber)} .card h3{margin:4px 0 6px;font-size:20px;line-height:1.4}
 .card.flash{outline:3px solid var(--amber);outline-offset:2px}
 .chead{display:flex;justify-content:space-between;align-items:center;min-height:36px}
@@ -65,6 +65,8 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 .rreason{display:block;color:var(--faint)}
 .rdl{flex:none;min-height:44px;padding:0 18px}
 .countnote{color:var(--faint);font-size:13px;margin:10px 2px 0}
+.ractions{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.rfav{margin:0} .credit.rcredit{width:auto;margin:0;padding:0 12px;font-size:13px;text-align:left}
 @media(max-width:600px){.rrow{gap:10px;padding:8px 12px} .rplay{width:44px;height:44px;min-height:44px} .rtitle{font-size:16px} .rdl{padding:0 14px}}
 </style></head><body><div class="wrap">
 <span class="badge">SHOTTOOL <b>Original BGM Library</b></span>
@@ -73,9 +75,9 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 <section id="ranking"><h2 id="ranktitle">まずこの3曲</h2>
 <p id="ranksub">108曲ありますが、入口はこの3曲で足ります。</p>
 <div id="rankrows">
-<div class="rrow"><span class="rno">—</span><button class="play rplay" data-src="obgm/OBGM-033.mp3" data-title="遠い余白" data-id="OBGM-033" aria-label="遠い余白を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-033"><b>OBGM-033</b> 遠い余白</a><p class="rmeta">静 ／ 64 BPM ／ 30秒<span class="rreason">声の下に敷くならこれ</span></p></div><a class="dl rdl" data-id="OBGM-033" href="obgm/OBGM-033.mp3" download="OBGM-033.mp3" aria-label="遠い余白のMP3を取る">DL</a></div>
-<div class="rrow"><span class="rno">—</span><button class="play rplay" data-src="obgm/OBGM-036.mp3" data-title="夕方の市場" data-id="OBGM-036" aria-label="夕方の市場を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-036"><b>OBGM-036</b> 夕方の市場</a><p class="rmeta">温 ／ 80 BPM ／ 60秒<span class="rreason">あたたかい側の代表</span></p></div><a class="dl rdl" data-id="OBGM-036" href="obgm/OBGM-036.mp3" download="OBGM-036.mp3" aria-label="夕方の市場のMP3を取る">DL</a></div>
-<div class="rrow"><span class="rno">—</span><button class="play rplay" data-src="obgm/OBGM-098.mp3" data-title="笑う風船" data-id="OBGM-098" aria-label="笑う風船を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-098"><b>OBGM-098</b> 笑う風船</a><p class="rmeta">軽 ／ 96 BPM ／ 60秒<span class="rreason">軽く弾む側の入口</span></p></div><a class="dl rdl" data-id="OBGM-098" href="obgm/OBGM-098.mp3" download="OBGM-098.mp3" aria-label="笑う風船のMP3を取る">DL</a></div>
+<div class="rrow"><button class="play rplay" data-src="obgm/OBGM-033.mp3" data-title="遠い余白" data-id="OBGM-033" aria-label="遠い余白を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-033"><b>OBGM-033</b> 遠い余白</a><p class="rmeta">静 ／ 64 BPM ／ 30秒<span class="rreason">声の下に敷くならこれ</span></p><div class="ractions"><button class="fav rfav" data-id="OBGM-033" aria-pressed="false" aria-label="遠い余白をお気に入りにする" title="お気に入り">☆</button><button class="credit rcredit" data-credit="BGM: 「遠い余白」(OBGM-033) by SHOTTOOL">クレジットをコピー</button></div></div><a class="dl rdl" data-id="OBGM-033" href="obgm/OBGM-033.mp3" download="OBGM-033.mp3" aria-label="遠い余白のMP3を取る">DL</a></div>
+<div class="rrow"><button class="play rplay" data-src="obgm/OBGM-036.mp3" data-title="夕方の市場" data-id="OBGM-036" aria-label="夕方の市場を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-036"><b>OBGM-036</b> 夕方の市場</a><p class="rmeta">温 ／ 80 BPM ／ 60秒<span class="rreason">あたたかい側の代表</span></p><div class="ractions"><button class="fav rfav" data-id="OBGM-036" aria-pressed="false" aria-label="夕方の市場をお気に入りにする" title="お気に入り">☆</button><button class="credit rcredit" data-credit="BGM: 「夕方の市場」(OBGM-036) by SHOTTOOL">クレジットをコピー</button></div></div><a class="dl rdl" data-id="OBGM-036" href="obgm/OBGM-036.mp3" download="OBGM-036.mp3" aria-label="夕方の市場のMP3を取る">DL</a></div>
+<div class="rrow"><button class="play rplay" data-src="obgm/OBGM-098.mp3" data-title="笑う風船" data-id="OBGM-098" aria-label="笑う風船を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-098"><b>OBGM-098</b> 笑う風船</a><p class="rmeta">軽 ／ 96 BPM ／ 60秒<span class="rreason">軽く弾む側の入口</span></p><div class="ractions"><button class="fav rfav" data-id="OBGM-098" aria-pressed="false" aria-label="笑う風船をお気に入りにする" title="お気に入り">☆</button><button class="credit rcredit" data-credit="BGM: 「笑う風船」(OBGM-098) by SHOTTOOL">クレジットをコピー</button></div></div><a class="dl rdl" data-id="OBGM-098" href="obgm/OBGM-098.mp3" download="OBGM-098.mp3" aria-label="笑う風船のMP3を取る">DL</a></div>
 </div></section>
 <section><h2>曲の一覧</h2>
 <div id="recent"><h3>最近聴いた曲</h3><div class="rchips" id="rchips"></div><p class="note">お気に入りと最近聴いた曲は、この端末の中だけに覚えます。どこにも送りません。</p></div>
@@ -1086,6 +1088,23 @@ const norm=x=>x.toLowerCase().replace(/[-_\s]/g,'');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=store.get('obgm_favs'),recent=store.get('obgm_recent');
+// 固定バーの高さは画面幅で変わるので実測して CSS 変数へ（末尾・先頭のカードがバーに覆われないため）
+function measureBars(){const t=document.querySelector('.toolbar'),b=document.getElementById('bar');
+ document.documentElement.style.setProperty('--toolh',(t?t.offsetHeight:0)+'px');
+ document.documentElement.style.setProperty('--barh',(b&&b.classList.contains('on')?b.offsetHeight:0)+'px')}
+addEventListener('resize',measureBars);
+if(window.ResizeObserver){const ro=new ResizeObserver(measureBars);
+ ro.observe(document.querySelector('.toolbar'));ro.observe(document.getElementById('bar'))}
+function flashCard(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+ setTimeout(()=>c.classList.remove('flash'),2600)}
+function revealCard(c){if(!c)return;measureBars();
+ const tool=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--toolh'))||0;
+ scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-tool-14),behavior:'smooth'});
+ flashCard(c)}
+let revealTimer=null;
+function revealResults(delay){clearTimeout(revealTimer);revealTimer=setTimeout(()=>{
+ const vis=cards.filter(c=>!c.classList.contains('hidden'));if(!vis.length)return;
+ revealCard(vis[0]);if(vis.length<=6)vis.slice(1).forEach(flashCard)},delay)}
 const byId=id=>document.getElementById(id);
 function apply(){const needle=norm(q.value.trim());let n=0;
  cards.forEach(c=>{const ok=(temp==='all'||c.dataset.temp.includes(temp))&&(prog.value==='all'||c.dataset.prog===prog.value)
@@ -1097,27 +1116,28 @@ function resetFilters(){temp='all';favOnly=false;prog.value='all';
  document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
  favchip.classList.remove('on');favchip.setAttribute('aria-pressed','false')}
 // 検索は近道なので、打ち始めたら温度・進行・お気に入りの絞り込みは外す（絞ったままだと「無い」になるため）
-q.addEventListener('input',()=>{if(q.value.trim())resetFilters();apply()});
+q.addEventListener('input',()=>{const has=!!q.value.trim();if(has)resetFilters();apply();if(has)revealResults(380);else clearTimeout(revealTimer)});
 clearBtn.onclick=()=>{q.value='';apply();q.focus()};
-document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');temp=b.dataset.f;apply()});
-favchip.onclick=()=>{favOnly=!favOnly;favchip.classList.toggle('on',favOnly);favchip.setAttribute('aria-pressed',favOnly);apply()};
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.f==='all'){q.value='';resetFilters();apply();return}
+ document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');temp=b.dataset.f;apply()});
+favchip.onclick=()=>{favOnly=!favOnly;favchip.classList.toggle('on',favOnly);favchip.setAttribute('aria-pressed',favOnly);apply();if(favOnly)revealResults(60)};
 prog.onchange=apply;
 function paintFavs(){document.querySelectorAll('.fav').forEach(b=>{const on=favs.includes(b.dataset.id);
  b.textContent=on?'★':'☆';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-document.querySelectorAll('.fav').forEach(b=>b.onclick=()=>{const id=b.dataset.id;
+document.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;const id=b.dataset.id;
  favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('obgm_favs',favs);paintFavs();apply()});
 function paintRecent(){const box=document.getElementById('recent'),wrap=document.getElementById('rchips');
  const items=recent.filter(id=>byId(id)).slice(0,8);box.classList.toggle('on',items.length>0);wrap.innerHTML='';
  items.forEach(id=>{const c=byId(id),b=document.createElement('button');b.className='rchip';
-  b.innerHTML='<b></b> <span></span>';b.querySelector('b').textContent=id;b.querySelector('span').textContent=c.dataset.title;
-  b.onclick=()=>goTo(id);wrap.appendChild(b)})}
+  b.innerHTML='▶ <b></b> <span></span>';b.querySelector('b').textContent=id;b.querySelector('span').textContent=c.dataset.title;
+  b.setAttribute('aria-label',c.dataset.title+'を再生してカードへ戻る');
+  b.onclick=()=>{playTrack(id);goTo(id)};wrap.appendChild(b)})}
 function goTo(id){const c=byId(id);if(!c)return false;
  if(c.classList.contains('hidden')){q.value='';resetFilters();apply()}
- c.scrollIntoView({behavior:'smooth',block:'center'});
- c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
- setTimeout(()=>c.classList.remove('flash'),2600);
+ revealCard(c);
  history.replaceState(null,'','#'+id);return true}
-document.querySelectorAll('.credit').forEach(b=>b.onclick=async()=>{const text=b.dataset.credit;let ok=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('.credit');if(!b)return;const text=b.dataset.credit;let ok=false;
  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
   const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
@@ -1142,7 +1162,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.dl[data-id]');
  const box=document.getElementById('rankrows');box.innerHTML='';
  items.forEach((c,i)=>{const id=c.dataset.id,row=document.createElement('div');row.className='rrow';
   row.innerHTML='<span class="rno"></span><button class="play rplay">▶</button><div class="rmain">'
-   +'<a class="rtitle"><b></b> <span></span></a><p class="rmeta"></p></div><a class="dl rdl">DL</a>';
+   +'<a class="rtitle"><b></b> <span></span></a><p class="rmeta"></p>'
+   +'<div class="ractions"><button class="fav rfav" title="お気に入り">☆</button>'
+   +'<button class="credit rcredit">クレジットをコピー</button></div></div><a class="dl rdl">DL</a>';
+  const fv=row.querySelector('.rfav');fv.dataset.id=id;fv.setAttribute('aria-pressed','false');
+  fv.setAttribute('aria-label',c.dataset.title+'をお気に入りにする');
+  row.querySelector('.rcredit').dataset.credit=c.querySelector('.credit').dataset.credit;
   row.querySelector('.rno').textContent=i+1;
   const b=row.querySelector('.rplay');b.dataset.src='obgm/'+id+'.mp3';b.dataset.title=c.dataset.title;b.dataset.id=id;
   b.setAttribute('aria-label',c.dataset.title+'を再生');
@@ -1152,7 +1177,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.dl[data-id]');
   const dl=row.querySelector('.rdl');dl.dataset.id=id;dl.href='obgm/'+id+'.mp3';dl.setAttribute('download',id+'.mp3');
   dl.setAttribute('aria-label',c.dataset.title+'のMP3を取る');
   box.appendChild(row)});
- paintPlay()})();
+ paintFavs();paintPlay()})();
 const player=document.getElementById('player'),bar=document.getElementById('bar'),now=document.getElementById('now');let cur=null;
 now.onclick=()=>{if(curId)goTo(curId)};
 let curId=null;
@@ -1160,19 +1185,19 @@ function paintPlay(){document.querySelectorAll('.play').forEach(b=>{
  const on=b.dataset.id===curId&&!player.paused,round=b.classList.contains('rplay');
  b.textContent=round?(on?'⏸':'▶'):(on?'⏸ 止める':'▶ 聴く')});
  cards.forEach(c=>c.classList.toggle('playing',c.dataset.id===curId))}
-document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;
- if(curId===b.dataset.id&&!player.paused){player.pause();return}
- if(curId!==b.dataset.id){player.src=b.dataset.src;curId=b.dataset.id;cur=b;
+function playTrack(id){const c=byId(id);if(!c)return;
+ if(curId===id&&!player.paused){player.pause();return}
+ if(curId!==id){player.src='obgm/'+id+'.mp3';curId=id;
   now.innerHTML='<span class="back">↑ カードへ戻る　</span><span class="t"></span>';
-  now.querySelector('.t').textContent=b.dataset.id+'　'+b.dataset.title;
-  bar.classList.add('on');
-  history.replaceState(null,'','#'+b.dataset.id);
-  recent=[b.dataset.id,...recent.filter(x=>x!==b.dataset.id)].slice(0,8);store.set('obgm_recent',recent);paintRecent()}
- const id=b.dataset.id;
- player.play().then(()=>countEvent('play',id)).catch(()=>{});paintPlay()});
+  now.querySelector('.t').textContent=id+'　'+c.dataset.title;
+  bar.classList.add('on');measureBars();
+  history.replaceState(null,'','#'+id);
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store.set('obgm_recent',recent);paintRecent()}
+ player.play().then(()=>countEvent('play',id)).catch(()=>{});paintPlay()}
+document.addEventListener('click',e=>{const b=e.target.closest('.play');if(b)playTrack(b.dataset.id)});
 player.addEventListener('pause',paintPlay);
 player.addEventListener('play',paintPlay);
-paintFavs();paintRecent();apply();
+paintFavs();paintRecent();apply();measureBars();
 // #OBGM-098 で直接開いたら、そのカードを見せて目立たせる（#license はブラウザの通常の動きに任せる）
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(/^OBGM-\d+$/.test(id))goTo(id)}
 if(location.hash){requestAnimationFrame(()=>setTimeout(fromHash,60))}
