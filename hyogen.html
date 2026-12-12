@@ -198,8 +198,6 @@ body.pv-flat .pv-face{backface-visibility:visible;-webkit-backface-visibility:vi
 body.pv-flat .pv-front{transform:none}
 body.pv-flat .pv-back{transform:none}
 body.pv-flat .pv-edge{display:none}
-/* AI生成画像を表面に貼ったときの受け皿 */
-.pv-genimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
 .pv-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pv-front{transform:translateZ(var(--pv-tz,.5px))}
 .pv-back{transform:rotateY(180deg) translateZ(var(--pv-tz,.5px))}
@@ -378,27 +376,6 @@ body.pv-flat .pv-edge{display:none}
 .pv-chip{display:inline-flex;flex:none;gap:6px;align-items:center;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}
 .pv-chip .pv-cat{font-size:11px;color:var(--shu);font-weight:900;white-space:nowrap}
 .pv-empty{font-size:14px;color:var(--ink2);line-height:1.7;white-space:nowrap}
-/* ---------- AIで生成エリア ---------- */
-.pv-ai{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
-.pv-ai-head{font-weight:900;font-size:15.5px}
-.pv-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pv-ai-btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-  padding:7px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;
-  display:inline-flex;align-items:center;
-}
-.pv-ai-btn:hover{border-color:var(--shu);color:var(--shu)}
-.pv-ai-btn.primary{background:var(--shu);border-color:var(--shu);color:#fff}
-.pv-ai-btn.primary:hover{background:var(--shu);color:#fff;opacity:.9}
-.pv-ai-btn:disabled{opacity:.45;cursor:default}
-.pv-ai-btn:disabled:hover{border-color:var(--line);color:var(--ink)}
-.pv-ai-btn[hidden]{display:none}
-.pv-ai-out{
-  width:100%;max-width:100%;margin-top:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);
-  color:var(--ink);padding:10px 12px;font-size:14.5px;line-height:1.7;height:118px;max-height:220px;resize:vertical;
-  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
-  overflow-x:hidden;overflow-y:auto;
-}
 .pv-dock.collapsed .pv-stage-wrap{display:none}
 @media (max-width:680px){
   .pv-dock{top:0;padding:6px 0 8px}
@@ -411,7 +388,6 @@ body.pv-flat .pv-edge{display:none}
   .pv-accent{width:9px;height:9px;right:7px;bottom:7px}
   .pv-title{font-size:15px}
   .pv-chip{font-size:12.5px;padding:3px 9px}
-  .pv-ai-out{font-size:16px}
   .pv-nameedit input{font-size:16px}
 }
 
@@ -520,7 +496,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
                 </div>
                 <div class="pv-accent" aria-hidden="true"></div>
                 <div class="pv-over" id="pvOver"></div>
-                <img class="pv-genimg" alt="AIで生成した画像" hidden>
               </div>
               <div class="pv-board pv-face pv-back" id="pvBoardBack" aria-hidden="true">
                 <div class="pv-base"></div>
@@ -552,18 +527,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
         </div>
         <div class="pv-nowlabel">いま乗っている表現</div>
         <div class="pv-now" id="pvNow"></div>
-        <div class="pv-ai" id="pvAi">
-          <div class="pv-ai-head">AIで生成</div>
-          <div class="pv-ai-btns">
-            <button type="button" class="pv-ai-btn primary" id="pvAiPromptBtn">AI用プロンプトをコピー</button>
-          </div>
-          <textarea id="pvAiOut" class="pv-ai-out" readonly hidden aria-label="生成プロンプト"></textarea>
-          <div class="pv-ai-btns">
-            <label class="pv-ai-btn" for="pvAiFile">生成画像を窓に戻す</label>
-            <input type="file" id="pvAiFile" accept="image/*" hidden>
-            <button type="button" class="pv-ai-btn" id="pvAiRemoveBtn" hidden>生成画像を外す</button>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -595,7 +558,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
             </div>
             <div class="pv-accent" aria-hidden="true"></div>
             <div class="pv-over" id="pvOverM"></div>
-            <img class="pv-genimg" alt="AIで生成した画像" hidden>
           </div>
           <div class="pv-board pv-face pv-back" id="pvBoardBackM" aria-hidden="true">
             <div class="pv-base"></div>
@@ -918,16 +880,45 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
 }
+/* 生成用プロンプト全文（見本の基本指定＋選択中の表現の組み立て結果＋生成時の注意）。
+   コピーの出口は下部バーの「持ち帰る」1つだけ：表現リストの後に区切りを入れて続ける。 */
+function buildGenPrompt(){
+  var nameEl = document.getElementById("pvNameInput");
+  var name = nameEl ? nameEl.value.replace(/\s+/g, " ").trim() : "";
+  if (!name) name = "サンプル";
+  var lines = [];
+  lines.push("名刺大の板を1枚描いてください（比率は横91：縦55）。");
+  lines.push("表面のデザイン：丸いモチーフを1つと、小さな四角のアクセントを1つ置き、名前「" + name + "」を大きく入れる。");
+  lines.push("構図は、板を正面から平らに置いて見た形。質感が分かる柔らかい光を当て、背景は無地にする。");
+  var sel = out.value.replace(/^\s+|\s+$/g, "");
+  if (sel){
+    lines.push("");
+    lines.push(sel);
+  }
+  lines.push("");
+  lines.push("注意：入れる文字は名前だけにし、それ以外の文字・数字・記号は描かない。ロゴはドット絵にしない（読みやすさを優先する）。");
+  return lines.join("\n");
+}
+function buildTakeHomeText(){
+  return out.value + "\n\n――――――\n【生成用プロンプト】\n" + buildGenPrompt();
+}
 copyBtn.addEventListener("click", function(){
   if (!out.value) return;
+  var text = buildTakeHomeText();
   function done(){ showToast("コピーしました。チャット欄に貼れます"); }
   if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(out.value).then(done, function(){ fallback(); });
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
   } else { fallback(); }
   function fallback(){
-    out.focus(); out.select();
+    var tmp = document.createElement("textarea");
+    tmp.value = text;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.focus(); tmp.select();
     try { document.execCommand("copy"); done(); }
     catch(e){ showToast("コピーできませんでした。欄の文字を長押しで選んでください"); }
+    document.body.removeChild(tmp);
   }
 });
 
@@ -1317,90 +1308,6 @@ pvSpinBtn.addEventListener("click", function(){
   pvSpinPaused = !pvSpinPaused;
   pvSpinBtn.textContent = pvSpinPaused ? "回転を再開" : "回転を止める";
   pvSpinBtn.setAttribute("aria-pressed", pvSpinPaused ? "true" : "false");
-});
-
-/* ============ AIで生成（代替フロー） ============
-   このページの中からは画像生成AIを直接呼べないので、
-   プロンプトを組み立てて Muse へ渡し、できあがった画像を窓に戻す形にする。
-   読み込んだ画像はメモリ上だけの保持（再読み込みで消える）。 */
-var pvAiOut = document.getElementById("pvAiOut");
-/* 1タップで「組み立て＋表示＋コピー」まで終わらせる（2段階にしない）。
-   組み上がった文は欄にも残るので、その場で全文を読める。 */
-document.getElementById("pvAiPromptBtn").addEventListener("click", function(){
-  var name = pvNameInput.value.replace(/\s+/g, " ").trim() || "サンプル";
-  var lines = [];
-  lines.push("名刺大の板を1枚描いてください（比率は横91：縦55）。");
-  lines.push("表面のデザイン：丸いモチーフを1つと、小さな四角のアクセントを1つ置き、名前「" + name + "」を大きく入れる。");
-  lines.push("構図は、板を正面から平らに置いて見た形。質感が分かる柔らかい光を当て、背景は無地にする。");
-  var sel = out.value.replace(/^\s+|\s+$/g, "");
-  if (sel){
-    lines.push("");
-    lines.push(sel);
-  }
-  lines.push("");
-  lines.push("注意：入れる文字は名前だけにし、それ以外の文字・数字・記号は描かない。ロゴはドット絵にしない（読みやすさを優先する）。");
-  pvAiOut.value = lines.join("\n");
-  if (pvAiOut.hidden){
-    /* プロンプト欄が現れて窓が伸びても、下の一覧が押し下げられて跳ねないよう補正する */
-    var aiStuck = pvDockStuck();
-    var aiH0 = pvDock.offsetHeight;
-    pvAiOut.hidden = false;
-    if (aiStuck) pvScrollByInstant(pvDock.offsetHeight - aiH0);
-    requestAnimationFrame(syncStick);
-  }
-  function done(){ showToast("AI用プロンプトをコピーしました"); }
-  function aiFallback(){
-    pvAiOut.focus(); pvAiOut.select();
-    try { document.execCommand("copy"); done(); }
-    catch(e){ showToast("コピーできませんでした。欄の文字を長押しで選んでください"); }
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(pvAiOut.value).then(done, function(){ aiFallback(); });
-  } else { aiFallback(); }
-});
-
-var pvGenUrl = null;
-var pvAiRemoveBtn = document.getElementById("pvAiRemoveBtn");
-function pvSetGenImage(file){
-  if (!file || (file.type && file.type.indexOf("image/") !== 0)){
-    showToast("画像ファイルを選んでください");
-    return;
-  }
-  if (pvGenUrl) URL.revokeObjectURL(pvGenUrl);
-  pvGenUrl = URL.createObjectURL(file);
-  document.querySelectorAll(".pv-genimg").forEach(function(img){
-    img.src = pvGenUrl;
-    img.hidden = false;
-  });
-  pvAiRemoveBtn.hidden = false;
-  showToast("生成画像を見本の表面に貼りました");
-}
-document.getElementById("pvAiFile").addEventListener("change", function(e){
-  if (e.target.files && e.target.files[0]) pvSetGenImage(e.target.files[0]);
-  e.target.value = "";
-});
-pvAiRemoveBtn.addEventListener("click", function(){
-  if (pvGenUrl) URL.revokeObjectURL(pvGenUrl);
-  pvGenUrl = null;
-  document.querySelectorAll(".pv-genimg").forEach(function(img){
-    img.removeAttribute("src");
-    img.hidden = true;
-  });
-  pvAiRemoveBtn.hidden = true;
-  showToast("生成画像を外しました");
-});
-/* 貼り付けでも読み込む（入力欄への貼り付けは邪魔しない） */
-document.addEventListener("paste", function(e){
-  var t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-  var items = (e.clipboardData && e.clipboardData.items) || [];
-  for (var i = 0; i < items.length; i++){
-    if (items[i].type && items[i].type.indexOf("image/") === 0){
-      var f = items[i].getAsFile();
-      if (f){ pvSetGenImage(f); e.preventDefault(); }
-      return;
-    }
-  }
 });
 
 /* ============ ポップアウト拡大 ============ */
