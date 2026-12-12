@@ -2,9 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="SHOTTOOLの自作ループBGM全109曲。その場で聴いて、そのままMP3を持ち帰れる。商用含め自由、クレジット任意。">
+<meta name="description" content="SHOTTOOLの自作ループBGM全110曲。その場で聴いて、そのままMP3を持ち帰れる。商用含め自由、クレジット任意。">
 <meta property="og:title" content="自作BGMカタログ｜SHOTTOOL">
-<meta property="og:description" content="全109曲、聴いて持ち帰れる自作ループBGM。商用含め自由、クレジット任意。">
+<meta property="og:description" content="全110曲、聴いて持ち帰れる自作ループBGM。商用含め自由、クレジット任意。">
 <link rel="icon" href="data:,"><title>自作BGMカタログ｜SHOTTOOL</title>
 <style>
 :root{--bg:#141922;--panel:#1e2430;--panel2:#232b3b;--line:#333f58;--ink:#e9eefb;--muted:#97a5c6;--faint:#6b7a9e;--amber:#d97706;--blue:#2563eb;--r:14px;--toolh:190px;--barh:0px}
@@ -71,9 +71,9 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 </style></head><body><div class="wrap">
 <span class="badge">SHOTTOOL <b>Original BGM Library</b></span>
 <h1>自作BGMカタログ</h1>
-<p class="lead">ショート動画用に作ったループBGM、<b>全109曲</b>。その場で聴いて、そのままMP3を持ち帰れます。声の下に敷く和音の曲と、旋律のある120BPMの曲（6曲、算数動画の話ごとの曲）が入っています。<b>商用含め自由、クレジット任意。</b><br><a class="liclink" href="#license">利用条件 v1.0 を読む ↓</a></p>
+<p class="lead">ショート動画用に作ったループBGM、<b>全110曲</b>。その場で聴いて、そのままMP3を持ち帰れます。声の下に敷く和音の曲と、旋律のある120BPMの曲（7曲、算数動画の話ごとの曲）が入っています。<b>商用含め自由、クレジット任意。</b><br><a class="liclink" href="#license">利用条件 v1.0 を読む ↓</a></p>
 <section id="ranking"><h2 id="ranktitle">まずこの3曲</h2>
-<p id="ranksub">109曲ありますが、入口はこの3曲で足ります。</p>
+<p id="ranksub">110曲ありますが、入口はこの3曲で足ります。</p>
 <div id="rankrows">
 <div class="rrow"><button class="play rplay" data-src="obgm/OBGM-033.mp3" data-title="遠い余白" data-id="OBGM-033" aria-label="遠い余白を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-033"><b>OBGM-033</b> 遠い余白</a><p class="rmeta">静 ／ 64 BPM ／ 30秒<span class="rreason">声の下に敷くならこれ</span></p><div class="ractions"><button class="fav rfav" data-id="OBGM-033" aria-pressed="false" aria-label="遠い余白をお気に入りにする" title="お気に入り">☆</button><button class="credit rcredit" data-credit="BGM: 「遠い余白」(OBGM-033) by SHOTTOOL">クレジットをコピー</button></div></div><a class="dl rdl" data-id="OBGM-033" href="obgm/OBGM-033.mp3" download="OBGM-033.mp3" aria-label="遠い余白のMP3を取る">DL</a></div>
 <div class="rrow"><button class="play rplay" data-src="obgm/OBGM-036.mp3" data-title="夕方の市場" data-id="OBGM-036" aria-label="夕方の市場を再生">▶</button><div class="rmain"><a class="rtitle" href="#OBGM-036"><b>OBGM-036</b> 夕方の市場</a><p class="rmeta">温 ／ 80 BPM ／ 60秒<span class="rreason">あたたかい側の代表</span></p><div class="ractions"><button class="fav rfav" data-id="OBGM-036" aria-pressed="false" aria-label="夕方の市場をお気に入りにする" title="お気に入り">☆</button><button class="credit rcredit" data-credit="BGM: 「夕方の市場」(OBGM-036) by SHOTTOOL">クレジットをコピー</button></div></div><a class="dl rdl" data-id="OBGM-036" href="obgm/OBGM-036.mp3" download="OBGM-036.mp3" aria-label="夕方の市場のMP3を取る">DL</a></div>
@@ -85,7 +85,7 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 <div class="searchrow"><input id="q" type="search" placeholder="番号か題名で探す（例：098、風船）" aria-label="番号か題名で探す" autocomplete="off"><button id="clear">消す</button></div>
 <div class="filters" role="group" aria-label="温度で絞り込み">
 <button class="chip on" data-f="all">すべて</button><button class="chip" data-f="静">静</button><button class="chip" data-f="温">温</button><button class="chip" data-f="軽">軽</button><button class="chip" id="favchip" aria-pressed="false">★ お気に入り</button>
-<select id="prog" aria-label="進行で絞り込み"><option value="all">進行：すべて</option><option value="I–IV–I–V">I–IV–I–V（行って帰る基本の輪）</option><option value="I–V–vi–IV">I–V–vi–IV（明るく回って戻る）</option><option value="ii–V–I 系">ii–V–I 系（落ち着いて着地する）</option><option value="カノン進行">カノン進行（ゆったり降りてくる）</option><option value="丸サ進行">丸サ進行（切なく回り続ける）</option><option value="小室進行">小室進行（勢いよく駆ける）</option><option value="王道進行">王道進行（前へ進む明るさ）</option></select><p class="count" id="count"></p></div>
+<select id="prog" aria-label="進行で絞り込み"><option value="all">進行：すべて</option><option value="I–IV–I–V">I–IV–I–V（行って帰る基本の輪）</option><option value="I–IV–vi–I–IV–V–I">I–IV–vi–I–IV–V–I（行って帰る基本の輪）</option><option value="I–V–vi–IV">I–V–vi–IV（明るく回って戻る）</option><option value="ii–V–I 系">ii–V–I 系（落ち着いて着地する）</option><option value="カノン進行">カノン進行（ゆったり降りてくる）</option><option value="丸サ進行">丸サ進行（切なく回り続ける）</option><option value="小室進行">小室進行（勢いよく駆ける）</option><option value="王道進行">王道進行（前へ進む明るさ）</option></select><p class="count" id="count"></p></div>
 </div>
 <div class="grid" id="grid">
 <article class="card" id="OBGM-001" data-id="OBGM-001" data-title="夜ふけの丸サ" data-temp="温〜静" data-prog="丸サ進行" data-bpm="72" data-dur="約53秒" data-search="OBGM-001 001 夜ふけの丸サ 温〜静 丸サ進行 切なく回り続ける  ">
@@ -1068,6 +1068,15 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 <div class="acts"><button class="play" data-src="obgm/OBGM-109.mp3" data-title="おにぎりが屋根になる" data-id="OBGM-109" aria-label="おにぎりが屋根になるを再生">▶ 聴く</button>
 <a class="dl" data-id="OBGM-109" href="obgm/OBGM-109.mp3" download="OBGM-109.mp3">MP3を取る（386KB）</a></div>
 <button class="credit" data-credit="BGM: 「おにぎりが屋根になる」(OBGM-109) by SHOTTOOL">クレジットをコピー</button>
+</article>
+<article class="card" id="OBGM-110" data-id="OBGM-110" data-title="たばのおひっこし" data-temp="軽" data-prog="I–IV–vi–I–IV–V–I" data-bpm="120" data-dur="24秒" data-search="OBGM-110 110 たばのおひっこし 軽 I–IV–vi–I–IV–V–I 行って帰る基本の輪 旋律あり ／ 算数ビジュアル 第7話「ひっ算」の曲 旋律 メロディー 算数">
+<div class="chead"><span class="temp">軽</span><button class="fav" data-id="OBGM-110" aria-pressed="false" aria-label="たばのおひっこしをお気に入りにする" title="お気に入り">☆</button></div>
+<h3><a class="cid" href="#OBGM-110">OBGM-110</a> <span>たばのおひっこし</span></h3>
+<p class="meta">キー G ／ BPM 120 ／ 24秒・ループ</p>
+<p class="meta">I–IV–vi–I–IV–V–I（行って帰る基本の輪）／ マリンバの旋律・ベース・パッド</p><p class="meta"><b>旋律あり ／ 算数ビジュアル 第7話「ひっ算」の曲</b></p>
+<div class="acts"><button class="play" data-src="obgm/OBGM-110.mp3" data-title="たばのおひっこし" data-id="OBGM-110" aria-label="たばのおひっこしを再生">▶ 聴く</button>
+<a class="dl" data-id="OBGM-110" href="obgm/OBGM-110.mp3" download="OBGM-110.mp3">MP3を取る（243KB）</a></div>
+<button class="credit" data-credit="BGM: 「たばのおひっこし」(OBGM-110) by SHOTTOOL">クレジットをコピー</button>
 </article>
 </div></section>
 <section id="license"><h2>利用条件 v1.0（2026-12-11）</h2><div class="panel">
