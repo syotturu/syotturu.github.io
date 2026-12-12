@@ -8,7 +8,9 @@
 <meta property="og:title" content="AI成果物の月イチ検品便｜お助けヴィラン 手下No.5" />
 <meta property="og:description" content="AIの仕事、出す前に疑います。3層検品と月1回の報告会で、「出していいか」だけを返す検品便。" />
 <meta property="og:image" content="https://syotturu.github.io/og_kenpin.png" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>AI成果物の月イチ検品便｜お助けヴィラン 手下No.5</title>
 <style>
   :root{
@@ -98,13 +100,24 @@
     color:var(--faint);font-size:13.5px;line-height:1.9;}
   footer a{color:var(--blue-ink);}
   @media (max-width:640px){ .layers,.scope{grid-template-columns:1fr;} }
+
+  /* --- rework 2026-12-12: 段階開示／基準明記 --- */
+  details.fold{padding:38px 0 4px;}
+  details.fold>summary{cursor:pointer;list-style:none;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold .fh2{font-size:clamp(21px,5vw,27px);font-weight:900;display:flex;align-items:center;gap:10px;margin:0;line-height:1.4;}
+  details.fold .fh2::after{content:"\25BE";font-size:15px;color:var(--faint);transition:transform .2s ease;}
+  details.fold[open ] .fh2::after{transform:rotate(180deg);}
+  details.fold .fsub{display:block;color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.7;}
+  details.fold .fold-body{margin-top:16px;}
+  .cap{color:var(--faint);font-size:13.5px;margin:0 0 10px;}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
     <p class="badge">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 3.85 64 64" aria-hidden="true" fill="#f4efe4"><mask id="tedeshita-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="32" cy="-2.5" r="24"/><circle cx="23.8" cy="35.2" r="2.7"/><g transform="translate(64 0) scale(-1 1)"><circle cx="23.8" cy="35.2" r="2.7"/></g><g transform="translate(0 1.6)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/><g transform="translate(64 0) scale(-1 1)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/></g></g></g></mask><g mask="url(#tedeshita-cut)"><circle cx="32" cy="32" r="27.8"/></g></svg>
       お助けヴィラン <span class="no">手下No.5（検品ヴィラン）</span>
     </p>
     <h1>AI成果物の月イチ検品便</h1>
@@ -134,8 +147,9 @@
     </div>
   </section>
 
-  <section aria-labelledby="flow-h">
-    <h2 id="flow-h">流れは5つ</h2>
+  <details class="fold">
+    <summary><span class="fh2">流れは5つ</span><span class="fsub">受付 → 3層検品 → 報告書1枚 → 月1回の報告会 → 結論は1つだけ</span></summary>
+    <div class="fold-body">
     <div class="panel flow">
       <div class="step"><div class="n">1</div><div><h3>受付</h3><p>検品したい成果物と、元の依頼内容を送ってもらいます。判定基準の物差しもここで固定。</p></div></div>
       <div class="step"><div class="n">2</div><div><h3>3層検品</h3><p>目的適合・事実・体裁の順に検品します。事実の層では数字と固有名詞の出どころまで照合。</p></div></div>
@@ -143,7 +157,8 @@
       <div class="step"><div class="n">4</div><div><h3>月1回の報告会</h3><p>その月の検品分をまとめて報告します。繰り返し出るズレのパターンもここで共有。</p></div></div>
       <div class="step"><div class="n">5</div><div><h3>結論は1つだけ</h3><p>返すのは「出していいか」だけ。出す判断は最後まで依頼した人のものです。</p></div></div>
     </div>
-  </section>
+    </div>
+  </details>
 
   <section aria-labelledby="report-h">
     <h2 id="report-h">報告書の見本</h2>
@@ -163,8 +178,9 @@
     </div>
   </section>
 
-  <section aria-labelledby="scope-h">
-    <h2 id="scope-h">対象と、対象でないもの</h2>
+  <details class="fold">
+    <summary><span class="fh2">対象と、対象でないもの</span><span class="fsub">検品できるもの／範囲外のもの</span></summary>
+    <div class="fold-body">
     <div class="scope">
       <div class="panel"><h3>検品できるもの</h3>
         <ul><li>文章（記事・告知文・商品説明）</li><li>動画の構成・字幕</li><li>SNS投稿の下書き</li><li>生成画像（用途との適合・体裁）</li></ul>
@@ -174,19 +190,23 @@
         <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">範囲外のものは、範囲外とはっきり返します。結論をごまかして出すことはしません。</p>
       </div>
     </div>
-  </section>
+    </div>
+  </details>
 
-  <section aria-labelledby="price-h">
-    <h2 id="price-h">料金の物差し</h2>
+  <details class="fold">
+    <summary><span class="fh2">料金の物差し</span><span class="fsub">入口は単発のお試し検品から</span></summary>
+    <div class="fold-body">
     <div class="panel price">
       <p class="big">月額制（毎月の検品量に応じた枠）＋ 追加検品は件数ぶんの従量。</p>
       <p>入口は <b>単発のお試し検品</b> から。1回試して、合えば定期枠へ移行できます。金額は検品量と対象の種類で変わるため、申し込み時に物差しを提示してお見積もりします（このページに定額の記載はありません）。</p>
       <p>支払いは月単位。原資の管理は貢献利益ベースで行い、続けるかどうかは1か月ごとの実測で判断します。</p>
     </div>
-  </section>
+    </div>
+  </details>
 
-  <section aria-labelledby="faq-h">
-    <h2 id="faq-h">よくある質問</h2>
+  <details class="fold">
+    <summary><span class="fh2">よくある質問</span></summary>
+    <div class="fold-body">
     <dl class="faq">
       <dt>結論だけ、というのはどういうことですか？</dt>
       <dd>報告書は「出していいか」の結論と、止めた場合の理由・直す場所だけです。細部の直し方まで踏み込む作業（書き直し・作り直し）は含みません。</dd>
@@ -195,7 +215,8 @@
       <dt>AIが作ったものでなくても頼めますか？</dt>
       <dd>3層の物差しは人の成果物にも使えます。まずはお試し検品でご相談ください。</dd>
     </dl>
-  </section>
+    </div>
+  </details>
 
   <section>
     <div class="cta">

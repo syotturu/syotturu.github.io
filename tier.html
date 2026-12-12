@@ -8,7 +8,9 @@
 <meta property="og:title" content="対戦ティアリスト玩具｜お助けヴィラン 手下No.6" />
 <meta property="og:description" content="好きを戦わせて、並べる。対戦でティア表を作り、関係線まで引ける格付け場。" />
 <meta property="og:image" content="https://syotturu.github.io/og_tier.png" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>対戦ティアリスト玩具｜お助けヴィラン 手下No.6</title>
 <style>
   :root{
@@ -110,13 +112,28 @@
     color:var(--faint);font-size:13.5px;line-height:1.9;}
   footer a{color:var(--blue-ink);}
   @media (max-width:560px){ .vs{grid-template-columns:1fr;} .vsmark{margin:0 auto;} }
+
+  /* --- rework 2026-12-12: 段階開示／基準明記 --- */
+  details.fold{padding:38px 0 4px;}
+  details.fold>summary{cursor:pointer;list-style:none;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold .fh2{font-size:clamp(21px,5vw,27px);font-weight:900;display:flex;align-items:center;gap:10px;margin:0;line-height:1.4;}
+  details.fold .fh2::after{content:"\25BE";font-size:15px;color:var(--faint);transition:transform .2s ease;}
+  details.fold[open ] .fh2::after{transform:rotate(180deg);}
+  details.fold .fsub{display:block;color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.7;}
+  details.fold .fold-body{margin-top:16px;}
+  .cap{color:var(--faint);font-size:13.5px;margin:0 0 10px;}
+
+  .reset-row .btn{white-space:normal;}
+  .tchip{max-width:100%;word-break:break-all;}
+  .items .it{max-width:100%;}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
     <p class="badge">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 3.85 64 64" aria-hidden="true" fill="#f4efe4"><mask id="tedeshita-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="32" cy="-2.5" r="24"/><circle cx="23.8" cy="35.2" r="2.7"/><g transform="translate(64 0) scale(-1 1)"><circle cx="23.8" cy="35.2" r="2.7"/></g><g transform="translate(0 1.6)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/><g transform="translate(64 0) scale(-1 1)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/></g></g></g></mask><g mask="url(#tedeshita-cut)"><circle cx="32" cy="32" r="27.8"/></g></svg>
       お助けヴィラン <span class="no">手下No.6</span>
     </p>
     <h1>対戦ティアリスト玩具</h1>
@@ -125,9 +142,10 @@
     <p class="who">好きなもの同士を対戦させて、S〜Dのティア表を作る「勝手な格付け場」。ふつうのティアメーカーと違うのは、項目同士の<b>関係線</b>（好敵手・相棒・因縁・師弟）が引けること。結果は画像で保存・共有できます。記録はこの端末の中だけ。</p>
   </header>
 
-  <section aria-labelledby="sample-h">
-    <h2 id="sample-h">できあがりは、こんなティア表</h2>
-    <p class="lead">対戦を重ねるとティア表が育ち、項目同士に <b>関係線</b>（好敵手・相棒・因縁・師弟）が引けます。まず見本を置きます。</p>
+  <details class="fold">
+    <summary><span class="fh2">できあがりは、こんなティア表</span><span class="fsub">対戦を重ねるとティア表が育ち、項目同士に<b>関係線</b>（好敵手・相棒・因縁・師弟）が引けます。まず見本を置きます。</span></summary>
+    <div class="fold-body">
+    <p class="cap">ティアの並び：Sが一番上</p>
     <div class="panel">
       <p class="sample-tag">見本</p>
       <div class="board">
@@ -141,7 +159,8 @@
       </div>
       <p class="note" style="margin-top:12px;">これは見本です（テーマ：最強の麺類）。線は結果画像にも入ります。</p>
     </div>
-  </section>
+    </div>
+  </details>
 
   <section aria-labelledby="setup-h">
     <h2 id="setup-h">1. テーマと項目</h2>
@@ -183,6 +202,7 @@
 
   <section aria-labelledby="board-h" id="board-sec" hidden>
     <h2 id="board-h">3. ティア表と関係線</h2>
+    <p class="cap">ティアの並び：Sが一番上／対決で勝つほど上がります</p>
     <p class="lead"><b>関係線モード</b>：まず関係の名前を選んでから、項目を2つタップすると線が引けます。線は結果画像にも入ります。</p>
     <div class="panel">
       <div class="labels" id="labels">
@@ -247,7 +267,7 @@
   var curPreset=0;
   function renderThemes(){
     $("themes").innerHTML=PRESETS.map(function(p,i){
-      return '<button class="chip'+(state.theme===p.name?" on":"")+'" type="button" data-th="'+i+'">'+esc(p.name)+'</button>';
+      return '<button class="chip'+(state.theme===p.name?" on":"")+'" type="button" aria-pressed="'+(state.theme===p.name)+'" data-th="'+i+'">'+esc(p.name)+'</button>';
     }).join("")+'<span class="chip" style="cursor:default">いまのテーマ：'+esc(state.theme)+'</span>';
   }
   $("themes").addEventListener("click",function(ev){

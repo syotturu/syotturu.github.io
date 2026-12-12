@@ -8,7 +8,9 @@
 <meta property="og:title" content="リンク金庫｜お助けヴィラン 手下No.7" />
 <meta property="og:description" content="開く前に、預けて。怪しいリンクを開かず預ける、家族で見られるリンク金庫。" />
 <meta property="og:image" content="https://syotturu.github.io/og_vault.png" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>リンク金庫｜お助けヴィラン 手下No.7</title>
 <style>
   :root{
@@ -27,7 +29,7 @@
   button,[role="button"]{min-height:44px;}
   .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
   a{color:var(--blue-ink);}
-  img{display:block;max-width:100%;}
+  img{display:block;max-width:100%;height:auto;}
   .badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);
     border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;
     font-weight:700;font-size:14px;margin:26px 0 14px;}
@@ -129,13 +131,28 @@
     color:var(--faint);font-size:13.5px;line-height:1.9;}
   footer a{color:var(--blue-ink);}
   @media (max-width:640px){ .steps{grid-template-columns:1fr;} .deposit-row{flex-direction:column;} .deposit-row .btn{width:100%;} }
+
+  /* --- rework 2026-12-12: 段階開示／基準明記 --- */
+  details.fold{padding:38px 0 4px;}
+  details.fold>summary{cursor:pointer;list-style:none;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold .fh2{font-size:clamp(21px,5vw,27px);font-weight:900;display:flex;align-items:center;gap:10px;margin:0;line-height:1.4;}
+  details.fold .fh2::after{content:"\25BE";font-size:15px;color:var(--faint);transition:transform .2s ease;}
+  details.fold[open ] .fh2::after{transform:rotate(180deg);}
+  details.fold .fsub{display:block;color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.7;}
+  details.fold .fold-body{margin-top:16px;}
+  .cap{color:var(--faint);font-size:13.5px;margin:0 0 10px;}
+
+  .entry{transition:border-color .2s ease,box-shadow .2s ease;}
+  .entry:active{border-color:var(--blue);}
+  .entry.flash{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft);}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="hero">
     <p class="badge">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 3.85 64 64" aria-hidden="true" fill="#f4efe4"><mask id="tedeshita-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="32" cy="-2.5" r="24"/><circle cx="23.8" cy="35.2" r="2.7"/><g transform="translate(64 0) scale(-1 1)"><circle cx="23.8" cy="35.2" r="2.7"/></g><g transform="translate(0 1.6)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/><g transform="translate(64 0) scale(-1 1)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/></g></g></g></mask><g mask="url(#tedeshita-cut)"><circle cx="32" cy="32" r="27.8"/></g></svg>
       お助けヴィラン <span class="no">手下No.7</span>
     </p>
     <h1>リンク金庫</h1>
@@ -148,8 +165,9 @@
     </figure>
   </header>
 
-  <section aria-labelledby="sample-h">
-    <h2 id="sample-h">判定は、こんなふうに返ります</h2>
+  <details class="fold">
+    <summary><span class="fh2">判定は、こんなふうに返ります</span><span class="fsub">保管／要確認／隔離——まず見本を1つ置きます</span></summary>
+    <div class="fold-body">
     <p class="lead"><b>保管</b>＝本物として残す。／<b>要確認</b>＝家族と一緒に確かめる。／<b>隔離</b>＝危ないので、開かずに分けておく。まず見本を1つ置きます。</p>
     <div class="verdict show quar" aria-label="判定の見本">
       <p class="sample-tag">見本</p>
@@ -163,7 +181,8 @@
       <p class="v-future"><b>この先どうなるか</b>開くと、本物そっくりの偽サイトで、入力したものが盗まれる可能性があります。開かなければ、何も起きません。</p>
     </div>
     <p class="sample-note">これは見本です。下の「預けてみる」で、実際のリンクを試せます。</p>
-  </section>
+    </div>
+  </details>
 
   <section id="deposit" aria-labelledby="deposit-h">
     <h2 id="deposit-h">預けてみる</h2>
@@ -198,14 +217,15 @@
       <h2 id="vault-h" style="margin:0">金庫の目録</h2>
       <span class="counts" id="counts"></span>
     </div>
+    <p class="cap">並び順：預けた日時の新しい順</p>
     <p class="lead">目録には、預けた日時と出所も一緒に残ります。目録の中のURLはリンクになっていません。「開かずに預ける」がこの金庫の約束です。要確認・隔離になったものも、消さずに目録へ残すか選べます。家族と目録を見ながら相談するのが、いちばん確実な再確認です。</p>
     <div class="empty" id="empty"><b>まだ何も預けられていない</b>怪しいと思ったリンクを、開かずにここへ。</div>
     <ul class="entry-list" id="entry-list"></ul>
   </section>
 
-  <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">仕組みは三つだけ</h2>
-    <p class="lead">判定で終わらせない。判定は入り口で、主製品はその先にあります。</p>
+  <details class="fold" id="how">
+    <summary><span class="fh2">仕組みは三つだけ</span><span class="fsub">判定で終わらせない。判定は入り口で、主製品はその先にあります。</span></summary>
+    <div class="fold-body">
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>預ける</h3><p>怪しいと思ったリンクは、<b>開かずに</b>金庫へ。メールやLINEで届いたURLを、そのまま預ける。</p></div>
       <div class="step"><div class="n">2</div><h3>見抜く</h3><p>金庫が形を調べる。<b>本物の名前と見比べて</b>、1文字だけ変えたような「似せた名前の偽物」を見抜く。</p></div>
@@ -215,16 +235,19 @@
       <p>判定の画面は、暗い場に1色と一文だけ。「保管」「要確認」「隔離」——大きな一色と、次にどうすればいいかの一文で完結させます。</p>
       <p>そして金庫が主製品にするのは、偽物かどうかの特定だけでなく、「この先どうなるか」。預けたリンクがこの先どうなるか、家族が何をすればいいかまでを目録に載せます。</p>
     </div>
-  </section>
+    </div>
+  </details>
 
-  <section id="plan" aria-labelledby="plan-h">
-    <h2 id="plan-h">家族プラン（準備中）</h2>
+  <details class="fold" id="plan">
+    <summary><span class="fh2">家族プラン（準備中）</span><span class="fsub">容量と共有できる人数で枠が分かれます</span></summary>
+    <div class="fold-body">
     <div class="panel plan">
       <p class="big">個人の利用は無料枠。家族で目録を共有する「家族プラン」を月額で準備しています。</p>
       <p>家族プランでは、預けたリンクの目録を家族と共有し、本物だけをずっと保管します。容量と共有できる人数で枠が分かれます。料金と開始時期は、準備が整い次第このページと X（@SHOTTOOL）で案内します。</p>
       <p>このページの簡易版は、預けた記録が <b>この端末のブラウザ内にだけ</b> 保存されます（外部送信なし）。</p>
     </div>
-  </section>
+    </div>
+  </details>
 
   <footer>
     <p>お助けヴィラン 手下No.7「リンク金庫」／提供：SHOTTOOL。判定は目安であり、安全を保証するものではありません。不審なリンクは開かず、公式の窓口や家族に相談してください。写真：金庫扉（rdner.de）。</p>
@@ -407,6 +430,19 @@
     chip.addEventListener("click",function(){ input.value=chip.getAttribute("data-url"); renderVerdict(checkUrl(input.value)); });
   });
   load(); renderCatalog();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var list=document.getElementById("entry-list");
+  if(!list)return;
+  list.addEventListener("click",function(ev){
+    if(ev.target.closest("button"))return;
+    var li=ev.target.closest("li.entry"); if(!li)return;
+    li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+    setTimeout(function(){li.classList.remove("flash");},900);
+  });
 })();
 </script>
 </body>
