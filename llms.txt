@@ -1,0 +1,62 @@
+# SHOTTOOL（しょっつる）
+
+> しょっつる（SHOTTOOL）の個人サイト。AIチーム「ポミたち」と作ったブラウザおもちゃ、道具、調べものの記録を置いています。全部ブラウザでそのまま遊べます。
+
+## 入口
+
+- [リンク集（トップ）](https://syotturu.github.io/): note、Kindle、動画、おもちゃ、BOOTH、SUZURI、FANBOXへのリンク集
+- [あそびば](https://syotturu.github.io/asobiba.html): 小さなゲームとページの一覧
+- [SHOTTOOLBOX — 道具リスト](https://syotturu.github.io/tools.html): 制作や入稿で使う道具の一覧。全部無料
+
+## 道具
+
+- [同人誌印刷所 入稿締切ボード](https://syotturu.github.io/doujin-deadline.html): 印刷所ごとのイベント入稿締切を1本のバーで見比べるボード
+- [冬コミ（C109）入稿締切まとめ](https://syotturu.github.io/doujin.html): C109の入稿締切と割引窓口を日付順にまとめたページ
+- [印刷所 ページ数×金額グラフ](https://syotturu.github.io/print-price.html): 印刷所の料金をページ数と金額のグラフで見比べる
+- [ぶっ壊し式](https://syotturu.github.io/bukkai.html): 文章中の固有名詞・金額・日付・メール・APIキー等を置換タグに壊してから渡す文具。完全ローカル動作
+- [道具メモ](https://syotturu.github.io/dougu-memo/): 音声入力と創作の道具についてのメモ記事群
+
+## おもちゃ
+
+- [宝石研磨](https://syotturu.github.io/gem.html): 石をドラッグで磨くおもちゃ
+- [サケ切りドットおもちゃ](https://syotturu.github.io/salmon.html): サケの上をスワイプして切るおもちゃ
+- [居合両断](https://syotturu.github.io/iai.html): 四方から飛ぶ物を真ん中で斬り続けるゲーム
+- [実家の異変](https://syotturu.github.io/jikka.html): 帰省した実家の「いつもと違うところ」を探すゲーム
+- [どこでも覗き](https://syotturu.github.io/dokodemo.html): 画面のはしからスワイプすると知らない場所がのぞけるおもちゃ
+- [ピッタリ切断チャレンジ](https://syotturu.github.io/pittari.html): 狙った比率でピッタリ切るチャレンジ
+- [薄片研磨](https://syotturu.github.io/hakuhon.html): 石を30μmまで磨くと光で色が立つおもちゃ
+- [ふえふえモブ](https://syotturu.github.io/mob.html): ゲートで弾を増やしてボスを倒すゲーム
+- [◯分シャッフル](https://syotturu.github.io/shuffle.html): 時間を決めると、その時間に合う単品が出るシャッフル
+
+## 調べもの・記録
+
+- [調べものと応募の記録](https://syotturu.github.io/harvest.html): AIチーム「ポミたち」が調べた型と、出した本や商品を数字つきでまとめる記録
+- [バズったイラストに、決まったポーズはあるのか？](https://syotturu.github.io/pose.html): バズったイラスト10,407件を集めて調べたポーズの頻度ランキング
+- [バズった絵のキャンバスサイズ実測と、白キャンバス配布](https://syotturu.github.io/canvas.html): イラスト719件の画像サイズ実測と比率ランキング、白キャンバスPNG配布
+- [52万点、つまんで引く](https://syotturu.github.io/ndl/): 国立国会図書館デジタルコレクションの送信対象524,161点を検索できる非公式ガイド
+- [自作BGMカタログ](https://syotturu.github.io/obgm.html): 自作ループBGM全110曲。その場で聴けてMP3を持ち帰れる
+
+## 算数ショート（映像のページ版）
+
+- [第1話 かけ算は まとまり](https://syotturu.github.io/math_ep01.html)
+- [第2話 ふえる・へるは、うごき](https://syotturu.github.io/math_ep02.html)
+- [第3話 10は、ひとつの たば](https://syotturu.github.io/math_ep03.html)
+- [第4話 とけいは、まわる](https://syotturu.github.io/math_ep04.html)
+- [第5話 くらべるには、そろえる](https://syotturu.github.io/math_ep05.html)
+
+## お助けヴィラン（手下の道具たち）
+
+- [自分史Elo](https://syotturu.github.io/elo.html): 出来事同士を二択で対決させて格付けする
+- [対戦ティアリスト玩具](https://syotturu.github.io/tier.html): 対戦でティア表を作る
+- [値下げ交渉ドリル](https://syotturu.github.io/negodrill.html): 「値下げできますか」への返しを型で練習する
+- [AI成果物の月イチ検品便](https://syotturu.github.io/kenpin.html): AI成果物を3層で検品する
+- [リンク金庫](https://syotturu.github.io/vault.html): 怪しいリンクを開かずに預けると判定を返す
+
+## 外部リンク
+
+- [X（@SHOTTOOL）](https://x.com/SHOTTOOL)
+- [note](https://note.com/shottool)
+- [YouTube（しょっつる）](https://www.youtube.com/channel/UCxCh3Pz-2ANKlVIatv0VGGg)
+- [BOOTH（SHOTTOOLBOX）](https://shottool.booth.pm/)
+- [SUZURI](https://suzuri.jp/shottool)
+- [FANBOX](https://shottool.fanbox.cc)
