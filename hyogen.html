@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box}
 :root{--bar-h:64px}
-html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--bar-h) + 20px)}
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--bar-h) + 32px)}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 body{
   margin:0; background:var(--paper); color:var(--ink);
@@ -76,18 +76,20 @@ h1{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-s
 /* ---------- phone: give the list back its screen ---------- */
 @media (max-width:680px){
   /* 上の帯は居座らせない。スクロールで流れていく */
-  .toolbar{position:static;padding:8px 0 8px}
+  .toolbar{position:static;padding:6px 0 6px}
   .searchhint{display:none}
   .navchips{margin-top:8px}
   /* 頭の説明も潰す。リストがすぐ始まる */
   header.top{padding-bottom:10px}
   h1{font-size:24px;margin:4px 0 4px}
-  .lede{font-size:13px;line-height:1.55}
-  .howto{margin-top:8px;padding:8px 10px;border-radius:10px}
-  .howto ol{font-size:12.5px;line-height:1.5}
-  .stats{margin-top:8px;gap:6px}
-  .stat{padding:3px 9px;font-size:11.5px}
-  section{margin-top:20px;scroll-margin-top:10px}
+  .lede{font-size:13px;line-height:1.5}
+  .howto{margin-top:8px;padding:7px 10px;border-radius:10px}
+  .howto ol{font-size:12.5px;line-height:1.4}
+  .stats{margin-top:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{padding:3px 9px;font-size:11.5px;flex:none}
+  section{margin-top:12px;scroll-margin-top:10px}
+  .sub{margin:4px 0 8px 10px}
   .thumb{width:64px;height:64px}
   .card{padding:8px;gap:10px}
   .nm{font-size:15px}
@@ -173,11 +175,11 @@ h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:20px;lin
 
 /* ---------- 着せ替えプレビュー窓 ---------- */
 section{scroll-margin-top:calc(var(--stick-total, 300px) + 12px)}
-.pv-dock{position:sticky;top:var(--toolbar-h,104px);z-index:19;background:var(--paper);padding:8px 0 10px}
-.pv-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:16px;align-items:flex-start}
-.pv-stage-wrap{flex:none;width:288px;max-width:46vw}
+.pv-dock{position:sticky;top:var(--toolbar-h,104px);z-index:19;background:var(--paper);padding:6px 0 8px}
+.pv-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px;display:flex;gap:12px;align-items:flex-start}
+.pv-stage-wrap{flex:none;width:236px;max-width:46vw}
 .pv-stage{
-  position:relative;border-radius:10px;overflow:hidden;padding:14px;
+  position:relative;border-radius:10px;overflow:hidden;padding:10px;
   background:
     radial-gradient(circle at 16% 18%, rgba(176,58,46,.55), rgba(176,58,46,0) 46%),
     radial-gradient(circle at 86% 12%, rgba(169,127,47,.6), rgba(169,127,47,0) 48%),
@@ -208,17 +210,24 @@ body.pv-flat .pv-edge{display:none}
 .pv-back-content .pv-motif{opacity:.85}
 .p-plain{background-image:linear-gradient(135deg,var(--a),var(--b))}
 .pv-stage{cursor:pointer}
-.pv-spinbtn{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.pv-spinbtn{margin-top:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
 .pv-spinbtn:hover{border-color:var(--shu);color:var(--shu)}
-.pv-nameedit{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pv-modal-actions{display:flex;justify-content:center;padding-top:10px}
+.pv-modal-actions .pv-spinbtn{margin-top:0}
+.pv-hint{font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.pv-name-note{font-size:11px;color:var(--mute);margin-top:4px;line-height:1.4}
+.pv-layer-hints{font-size:11px;color:var(--shu);font-weight:700;margin-top:5px;line-height:1.45}
+.pv-layer-hints:empty{display:none}
+.pv-chip-switch{background:var(--shu);color:#fff}
+.pv-nameedit{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
 .pv-nameedit label{font-size:12.5px;font-weight:900;letter-spacing:.1em;color:var(--ink2);flex:none}
 .pv-nameedit input{flex:1;min-width:110px;min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px;font-size:14px;font-weight:700}
 .pv-base{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#fffdf7,#f3ecdb)}
 .pv-under{position:absolute;inset:0;z-index:1;pointer-events:none}
 .pv-over{position:absolute;inset:0;z-index:3;pointer-events:none}
 .pv-l{position:absolute;inset:0}
-.pv-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 16px}
-.pv-motif{width:52px;height:52px;flex:none;position:relative}
+.pv-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pv-motif{width:44px;height:44px;flex:none;position:relative}
 .pv-motif svg{width:100%;height:100%;display:block}
 .pv-snowpat{
   display:none;position:absolute;inset:2px;border-radius:50%;
@@ -229,7 +238,7 @@ body.pv-flat .pv-edge{display:none}
 .pv-board.pr-snow .pv-snowpat{display:block}
 .pv-board.pr-snow .pv-motif svg{visibility:hidden}
 .pv-texts{flex:1;min-width:0}
-.pv-name{font-weight:900;font-size:21px;letter-spacing:.13em;line-height:1.15;color:var(--pv-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-name{font-weight:900;font-size:18px;letter-spacing:.13em;line-height:1.15;color:var(--pv-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-accent{position:absolute;right:12px;bottom:12px;width:15px;height:15px;background:var(--pv-accent);z-index:2}
 /* ①素材・質感レイヤー */
 .mat-matte{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><filter id="n"><feTurbulence baseFrequency="1.5" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/></filter><rect width="44" height="44" filter="url(%23n)"/></svg>'),linear-gradient(135deg,#f1ebdb,#e6dbc0)}
@@ -370,7 +379,7 @@ body.pv-flat .pv-edge{display:none}
 .pv-count{font-size:13px;color:var(--shu);font-weight:900}
 .pv-toggle{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
 .pv-toggle:hover{border-color:var(--shu);color:var(--shu)}
-.pv-nowlabel{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--ink2);margin-top:10px}
+.pv-nowlabel{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--ink2);margin-top:7px}
 .pv-now{display:flex;flex-wrap:nowrap;gap:6px;margin-top:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .pv-now::-webkit-scrollbar{display:none}
 .pv-chip{display:inline-flex;flex:none;gap:6px;align-items:center;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}
@@ -378,17 +387,26 @@ body.pv-flat .pv-edge{display:none}
 .pv-empty{font-size:14px;color:var(--ink2);line-height:1.7;white-space:nowrap}
 .pv-dock.collapsed .pv-stage-wrap{display:none}
 @media (max-width:680px){
-  .pv-dock{top:0;padding:6px 0 8px}
-  .pv-panel{padding:8px 10px;gap:10px}
-  .pv-stage-wrap{width:152px}
-  .pv-stage{padding:8px}
-  .pv-content{padding:8px 10px;gap:8px}
-  .pv-motif{width:30px;height:30px}
-  .pv-name{font-size:12.5px;letter-spacing:.08em}
-  .pv-accent{width:9px;height:9px;right:7px;bottom:7px}
-  .pv-title{font-size:15px}
-  .pv-chip{font-size:12.5px;padding:3px 9px}
-  .pv-nameedit input{font-size:16px}
+  .pv-dock{top:0;padding:4px 0 6px}
+  .pv-panel{padding:6px 8px;gap:8px}
+  .pv-stage-wrap{width:116px}
+  .pv-stage{padding:6px}
+  .pv-content{padding:6px 7px;gap:6px}
+  .pv-motif{width:22px;height:22px}
+  .pv-name{font-size:11.5px;letter-spacing:.06em}
+  .pv-accent{width:7px;height:7px;right:5px;bottom:5px}
+  .pv-title{font-size:13px}
+  .pv-toggle{padding:3px 9px;font-size:11.5px;min-height:26px}
+  .pv-chip{font-size:11.5px;padding:1px 6px}
+  .pv-nameedit{margin-top:3px;gap:6px}
+  .pv-nameedit label{font-size:11px}
+  .pv-nameedit input{font-size:16px;min-height:30px;padding:3px 7px}
+  .pv-nowlabel{font-size:11px;margin-top:4px}
+  .pv-now{margin-top:4px}
+  .pv-spinbtn{font-size:11.5px;padding:4px 10px;min-height:28px;margin-top:5px}
+  .pv-hint{font-size:10.5px;margin-top:2px}
+  .pv-name-note{font-size:10.5px;margin-top:2px}
+  .pv-layer-hints{font-size:10.5px;margin-top:3px}
 }
 
 /* ---------- footer ---------- */
@@ -521,12 +539,15 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
           <span class="pv-count" id="pvCount"></span>
           <button type="button" class="pv-toggle" id="pvToggle" aria-expanded="true">窓を畳む</button>
         </div>
+        <div class="pv-hint">チェックを付けると見本に乗ります</div>
         <div class="pv-nameedit">
           <label for="pvNameInput">見本の名前</label>
           <input type="text" id="pvNameInput" value="サンプル" maxlength="16" autocomplete="off" aria-label="見本に表示する名前">
         </div>
+        <div class="pv-name-note" id="pvNameNote">4 / 16文字（長い名前は見本で途中まで表示）</div>
         <div class="pv-nowlabel">いま乗っている表現</div>
         <div class="pv-now" id="pvNow"></div>
+        <div class="pv-layer-hints" id="pvLayerHints" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -574,6 +595,9 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
           <div class="pv-edge pv-edge-r" aria-hidden="true"></div>
         </div>
       </div>
+    </div>
+    <div class="pv-modal-actions">
+      <button type="button" class="pv-spinbtn" id="pvSpinBtnM" aria-pressed="false">回転を止める</button>
     </div>
   </div>
 </div>
@@ -841,11 +865,27 @@ function rebuild(){
   updatePreview();
 }
 
+var pvSwitchInfo = null;
+var pvSwitchTimer = null;
 catalog.addEventListener("change", function(e){
   var cb = e.target;
   if (cb.type !== "checkbox") return;
   var key = cb.getAttribute("data-key");
-  if (cb.checked) selected[key] = true; else delete selected[key];
+  if (cb.checked){
+    /* 同じ層に既に別の表現があるときは、切り替わりを合図する（後勝ち仕様は変えない） */
+    var mNew = (typeof PV_MAP !== "undefined") ? PV_MAP[key] : null;
+    if (mNew){
+      var hasSameLayer = Object.keys(selected).some(function(k){
+        return k !== key && PV_MAP[k] && PV_MAP[k].cat === mNew.cat;
+      });
+      if (hasSameLayer){
+        pvSwitchInfo = { name: PV_NAMES[key] || "", at: Date.now() };
+        clearTimeout(pvSwitchTimer);
+        pvSwitchTimer = setTimeout(function(){ pvSwitchInfo = null; updatePreview(); }, 4200);
+      }
+    }
+    selected[key] = true;
+  } else delete selected[key];
   rebuild();
 });
 
@@ -1069,6 +1109,7 @@ CATS.forEach(function(cat){
   });
 });
 var PV_CAT_LABEL = ["", "①素材", "②配色", "③印刷", "④仕上げ"];
+var PV_LAYER_FULL = ["", "①素材・質感", "②色・配色", "③印刷・描画技法", "④加工・仕上げ"];
 var PV_NAMES = {};
 CATS.forEach(function(cat){
   cat.items.forEach(function(it){ PV_NAMES[cat.id + "-" + it[0]] = it[1]; });
@@ -1135,11 +1176,26 @@ function updatePreview(){
   });
 
   /* いま乗っている表現：選択したもの全部を、層バッジつきで出す */
-  pvNow.innerHTML = active.length
+  var chipsHtml = active.length
     ? active.map(function(a){
         return '<span class="pv-chip"><span class="pv-cat">' + PV_CAT_LABEL[a.m.cat] + '</span>' + PV_NAMES[a.key] + '</span>';
       }).join("")
     : '<span class="pv-empty">まだ何も乗っていません</span>';
+  if (pvSwitchInfo && pvSwitchInfo.name){
+    chipsHtml = '<span class="pv-chip pv-chip-switch">' + pvSwitchInfo.name + 'に切り替わりました</span>' + chipsHtml;
+  }
+  pvNow.innerHTML = chipsHtml;
+  /* 同層の合図：選択中の層がある間だけ、その層は1つだけ前面に出ることを出す */
+  var hintsEl = document.getElementById("pvLayerHints");
+  if (hintsEl){
+    var seenLayer = {}, layerNames = [];
+    active.forEach(function(a){
+      if (!seenLayer[a.m.cat]){ seenLayer[a.m.cat] = true; layerNames.push(PV_LAYER_FULL[a.m.cat]); }
+    });
+    hintsEl.textContent = layerNames.length
+      ? layerNames.join("・") + "：この層は1つだけ前面に出ます。別のを選ぶと切り替わります"
+      : "";
+  }
   pvCount.textContent = active.length ? active.length + "件が反映中" : "";
   requestAnimationFrame(syncStick);
 }
@@ -1211,8 +1267,11 @@ var pvNameInput = document.getElementById("pvNameInput");
 function syncPvName(){
   var v = pvNameInput.value.replace(/\s+/g, " ").trim() || "サンプル";
   document.querySelectorAll(".js-pv-name").forEach(function(el){ el.textContent = v; });
+  var note = document.getElementById("pvNameNote");
+  if (note) note.textContent = pvNameInput.value.length + " / 16文字（長い名前は見本で途中まで表示）";
 }
 pvNameInput.addEventListener("input", syncPvName);
+syncPvName();
 
 /* ============ 回転（JS駆動＋2.5Dフォールバック） ============
    CSSアニメーション単独では iPhone の WebView で止まることがあるため、
@@ -1284,13 +1343,36 @@ function pvSyncThickness(){
 }
 window.addEventListener("resize", pvSyncThickness);
 
+/* 停止はその場で凍結せず、最寄りの正面（表面・名前が見える角度）まで寄せてから止める */
+var pvStopping = false;
+var pvStopFrom = 0, pvStopDelta = 0, pvStopStart = null, pvStopDur = 0;
+function pvNearestFrontDelta(angle){
+  var a = ((angle % 360) + 360) % 360;
+  if (a === 0) return 0;
+  return a <= 180 ? -a : 360 - a;
+}
 var pvLastT = null;
 function pvTick(t){
   if (pvLastT === null) pvLastT = t;
   var dt = t - pvLastT;
   pvLastT = t;
   if (dt > 120) dt = 120; /* 非表示から戻った直後の跳ねを抑える */
-  if (!pvSpinPaused && dt > 0){
+  if (pvStopping){
+    if (pvStopStart === null) pvStopStart = t;
+    var p = pvStopDur > 0 ? Math.min(1, (t - pvStopStart) / pvStopDur) : 1;
+    var ease = 1 - Math.pow(1 - p, 3);
+    pvAngle = pvStopFrom + pvStopDelta * ease;
+    pvAngle = ((pvAngle % 360) + 360) % 360;
+    pvApplyAngle();
+    if (p >= 1){
+      pvAngle = ((pvStopFrom + pvStopDelta) % 360 + 360) % 360;
+      pvApplyAngle();
+      pvStopping = false;
+      pvSpinPaused = true;
+      pvStopStart = null;
+      pvUpdateSpinBtns();
+    }
+  } else if (!pvSpinPaused && dt > 0){
     pvAngle = (pvAngle + PV_DEG_PER_MS * dt) % 360;
     pvApplyAngle();
   }
@@ -1304,11 +1386,45 @@ requestAnimationFrame(pvTick);
 
 /* ============ 回転の一時停止／再生（窓とポップアウトの両見本に効く） ============ */
 var pvSpinBtn = document.getElementById("pvSpinBtn");
-pvSpinBtn.addEventListener("click", function(){
-  pvSpinPaused = !pvSpinPaused;
-  pvSpinBtn.textContent = pvSpinPaused ? "回転を再開" : "回転を止める";
-  pvSpinBtn.setAttribute("aria-pressed", pvSpinPaused ? "true" : "false");
-});
+var pvSpinBtnM = document.getElementById("pvSpinBtnM");
+function pvUpdateSpinBtns(){
+  var label = pvStopping ? "正面へ移動中…" : (pvSpinPaused ? "回転を再開" : "回転を止める");
+  var pressed = (pvSpinPaused || pvStopping) ? "true" : "false";
+  [pvSpinBtn, pvSpinBtnM].forEach(function(b){
+    if (!b) return;
+    b.textContent = label;
+    b.setAttribute("aria-pressed", pressed);
+  });
+}
+function pvRequestStop(){
+  if (pvSpinPaused || pvStopping) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var delta = pvNearestFrontDelta(pvAngle);
+  if (reduce || delta === 0){
+    pvAngle = ((pvAngle + delta) % 360 + 360) % 360;
+    pvApplyAngle();
+    pvSpinPaused = true;
+    pvUpdateSpinBtns();
+    return;
+  }
+  pvStopping = true;
+  pvStopFrom = pvAngle;
+  pvStopDelta = delta;
+  pvStopStart = null;
+  pvStopDur = Math.min(700, Math.max(260, Math.abs(delta) * 3.2));
+  pvUpdateSpinBtns();
+}
+function pvRequestResume(){
+  pvStopping = false;
+  pvStopStart = null;
+  pvSpinPaused = false;
+  pvUpdateSpinBtns();
+}
+function pvToggleSpin(){
+  if (pvStopping || pvSpinPaused) pvRequestResume(); else pvRequestStop();
+}
+pvSpinBtn.addEventListener("click", pvToggleSpin);
+if (pvSpinBtnM) pvSpinBtnM.addEventListener("click", pvToggleSpin);
 
 /* ============ ポップアウト拡大 ============ */
 var pvModal = document.getElementById("pvModal");
