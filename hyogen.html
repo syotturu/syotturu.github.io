@@ -410,7 +410,21 @@ body.pv-flat .pv-edge{display:none}
 }
 
 /* ---------- footer ---------- */
-footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--mute)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--mute)}
+.flow-fig{max-width:520px;margin:0 auto;text-align:center}
+.flow-title{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin:0 0 16px;line-height:1.4}
+.flow-steps{display:flex;align-items:flex-start;justify-content:center;gap:6px}
+.flow-step{flex:0 1 120px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.flow-step svg{width:72px;height:56px;display:block}
+.flow-cap{font-size:13px;font-weight:900;color:var(--ink);letter-spacing:.08em}
+.flow-arrow{flex:none;align-self:center;margin-bottom:22px;color:var(--shu)}
+.flow-arrow svg{width:26px;height:14px;display:block}
+@media (max-width:680px){
+  .flow-title{font-size:17px}
+  .flow-step svg{width:58px;height:46px}
+  .flow-arrow svg{width:18px}
+  .flow-cap{font-size:12px}
+}
 
 /* ---------- bottom prompt bar ---------- */
 .promptbar{
@@ -464,14 +478,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
   <header class="top">
     <div class="kicker">ASA NO KAGO ・ 2026-12-12 ・ ZUROKU v2</div>
     <h1>表現図録</h1>
-    <p class="lede">言えなかった見た目に、名前を付けて渡すための図録。「高級感」と言わず素材の名前で頼むための質感100選に、ぼかし・日付の器・ドットの素などを全部まとめた。名前の横の見本（サムネイル）は、このページの中で描画と模様で再現したもの。他人の図版は載せていない。</p>
-    <div class="howto">
-      <ol>
-        <li>気になる表現に<b>チェック</b>を入れる（複数可）</li>
-        <li>下の欄に、貼るだけの<b>指示文（プロンプト）</b>が組み上がる</li>
-        <li><b>コピー</b>して、チャット欄や生成ツールに貼る</li>
-      </ol>
-    </div>
     <div class="stats">
       <span class="stat">全 <b>141</b> 件</span>
       <span class="stat"><b>10</b> 系統</span>
@@ -539,12 +545,11 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
           <span class="pv-count" id="pvCount"></span>
           <button type="button" class="pv-toggle" id="pvToggle" aria-expanded="true">窓を畳む</button>
         </div>
-        <div class="pv-hint">チェックを付けると見本に乗ります</div>
         <div class="pv-nameedit">
           <label for="pvNameInput">見本の名前</label>
           <input type="text" id="pvNameInput" value="サンプル" maxlength="16" autocomplete="off" aria-label="見本に表示する名前">
         </div>
-        <div class="pv-name-note" id="pvNameNote">4 / 16文字（長い名前は見本で途中まで表示）</div>
+        <div class="pv-name-note" id="pvNameNote">4 / 16文字</div>
         <div class="pv-nowlabel">いま乗っている表現</div>
         <div class="pv-now" id="pvNow"></div>
         <div class="pv-layer-hints" id="pvLayerHints" aria-live="polite"></div>
@@ -553,9 +558,47 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
   </div>
 
   <main id="catalog"></main>
-  <p class="noresult" id="noResult">見つかりませんでした。言葉を変えてみてください（擬音でも近い名前が出ることがあります）。</p>
+  <p class="noresult" id="noResult">見つかりませんでした。</p>
 
-  <footer>朝の籠（muse_Gorgonocephalidae）2026-12-12 の収穫から。出所：質感の名前100選（@Codex_jisen、図版を目視して数え直し100件一致）、ぼかしの名前（@katsedi10、8個を実読）、日付のデザイン160選（@kensy_tsukamoto、10系統）、ドット洗い（ダンジョンスラッシャー）、幾何学的モダニズム（@VoxcatAI の処方）、Diptych（@nono_ai_archive の作例から）。技法と名前だけを抜き、説明と指示文は自前で書いた。サムネイルは質感の見本としてこのページで描いたもので、実物の写真ではない。</footer>
+  <footer>
+    <div class="flow-fig" role="img" aria-label="選んで、乗せて、持ち帰る。チェックリストから選ぶ、見本の板に乗る、クリップボードに持ち帰る、の3ステップ図解">
+      <p class="flow-title">選んで、乗せて、持ち帰る。</p>
+      <div class="flow-steps" aria-hidden="true">
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="15" height="15" rx="3" stroke="var(--ink)" stroke-width="2.4" fill="var(--card)"/>
+            <path d="M9.5 15.5l3 3 5.5-6" stroke="var(--shu)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 12h36M28 23h36" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+            <rect x="6" y="33" width="15" height="15" rx="3" stroke="var(--ink)" stroke-width="2.4" fill="var(--card)"/>
+            <path d="M28 37h36M28 48h24" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+          </svg>
+          <span class="flow-cap">選ぶ</span>
+        </div>
+        <div class="flow-arrow"><svg viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M1 7h21M17 1.5L23 7l-6 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="4" y="12" width="64" height="38" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>
+            <path d="M4 22h64M4 32h64M4 42h64" stroke="var(--gold)" stroke-width="1.3" opacity=".45"/>
+            <circle cx="24" cy="31" r="9" fill="none" stroke="var(--shu)" stroke-width="3"/>
+            <circle cx="24" cy="31" r="3.4" fill="var(--shu)"/>
+            <rect x="54" y="40" width="7" height="7" fill="var(--gold)"/>
+            <path d="M38 26h22M38 34h16" stroke="var(--ink2)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <span class="flow-cap">乗る</span>
+        </div>
+        <div class="flow-arrow"><svg viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M1 7h21M17 1.5L23 7l-6 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="22" y="10" width="38" height="42" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2" opacity=".45"/>
+            <rect x="12" y="6" width="38" height="42" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.4"/>
+            <rect x="23" y="1.5" width="16" height="9" rx="4" fill="var(--shu)"/>
+            <path d="M20 20h22M20 28h22M20 36h14" stroke="var(--ink2)" stroke-width="2.3" stroke-linecap="round" opacity=".75"/>
+          </svg>
+          <span class="flow-cap">持ち帰る</span>
+        </div>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <div class="pv-modal" id="pvModal" hidden>
@@ -612,7 +655,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:12px;font-si
       <button type="button" class="pb-btn" id="clearBtn">全部外す</button>
       <button type="button" class="pb-btn copy" id="copyBtn" disabled>プロンプトを持ち帰る</button>
     </div>
-    <textarea id="promptOut" placeholder="チェックすると、ここに持ち帰り用の指示文が組み上がります。"></textarea>
+    <textarea id="promptOut" placeholder=""></textarea>
   </div>
 </div>
 <div class="toast" id="toast" role="status">コピーしました</div>
@@ -1268,7 +1311,7 @@ function syncPvName(){
   var v = pvNameInput.value.replace(/\s+/g, " ").trim() || "サンプル";
   document.querySelectorAll(".js-pv-name").forEach(function(el){ el.textContent = v; });
   var note = document.getElementById("pvNameNote");
-  if (note) note.textContent = pvNameInput.value.length + " / 16文字（長い名前は見本で途中まで表示）";
+  if (note) note.textContent = pvNameInput.value.length + " / 16文字";
 }
 pvNameInput.addEventListener("input", syncPvName);
 syncPvName();
