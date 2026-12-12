@@ -6982,6 +6982,58 @@
       "credit": "BGM: 「おにぎりが屋根になる」(OBGM-109) by SHOTTOOL",
       "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
       "public_file": "obgm/OBGM-109.mp3"
+    },
+    {
+      "file": "math_ep07.mp3",
+      "title": "たばのおひっこし",
+      "temperature": "軽",
+      "key": "G",
+      "bpm": 120.0,
+      "duration_sec": 24.0,
+      "melody": true,
+      "origin": {
+        "series": "算数ビジュアル",
+        "episode": 7,
+        "topic": "ひっ算",
+        "script": "math_visual/ep07/work/make_music.py",
+        "note": "話ごとに音符をコードへ直書きして合成した専用曲。生成スクリプト再実行でWAVがmd5完全一致（2026-12-11実測）。既存103曲（分散和音のみ）と違い旋律パートがあり、音量も大きめ（RMS約-16〜-19dBFS、既存は約-25）。"
+      },
+      "loop": {
+        "start_sec": 0.0,
+        "end_sec": 24.0,
+        "start_sample": 0,
+        "end_sample": 1058400,
+        "sample_rate": 44100,
+        "basis": "WAVマスター基準。120BPM 4/4×12小節=24.0秒で頭に戻る設計。mp3はパディングにより厳密なサンプル一致はない。"
+      },
+      "qa": {
+        "rms_dbfs": -17.2,
+        "peak_dbfs": -5.2
+      },
+      "recipe": {
+        "progression": "math_loop",
+        "progression_name": "I–IV–vi–I–IV–V–I",
+        "chords": "G–C–Am–G–C–D–G",
+        "chords_degrees": [
+          1,
+          4,
+          6,
+          1,
+          4,
+          5,
+          1,
+          1
+        ],
+        "parts": {
+          "melody": "marimba_pluck",
+          "bass": "soft",
+          "pad": "light"
+        }
+      },
+      "catalog_id": "OBGM-110",
+      "credit": "BGM: 「たばのおひっこし」(OBGM-110) by SHOTTOOL",
+      "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license",
+      "public_file": "obgm/OBGM-110.mp3"
     }
   ],
   "license": "© SHOTTOOL 自作BGM利用条件 v1.0（2026-12-11）: 商用・非商用を問わず自由に利用可。クレジット任意、改変・ループ・切り取り自由、報告・許可申請不要。不可: 曲そのものの再配布・転売・他の素材ライブラリへの掲載 / Content ID等の権利管理システムへの自分の曲としての登録 / 自分が作った曲だと偽ること。条件が変わる場合もダウンロードした時点の版の条件で使用可。無保証。詳細: https://syotturu.github.io/obgm.html#license"
