@@ -8,7 +8,9 @@
 <meta property="og:title" content="値下げ交渉ドリル｜お助けヴィラン 手下No.9" />
 <meta property="og:description" content="断らずに、型で返す。フリマの値下げ交渉を、延長→増額→最終宣言の3段で練習するドリル。" />
 <meta property="og:image" content="https://syotturu.github.io/og_drill.png" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>値下げ交渉ドリル｜お助けヴィラン 手下No.9</title>
 <style>
   :root{
@@ -88,13 +90,24 @@
     color:var(--faint);font-size:13.5px;line-height:1.9;}
   footer a{color:var(--blue-ink);}
   @media (max-width:560px){ .stages{grid-template-columns:1fr;} }
+
+  /* --- rework 2026-12-12: 段階開示／基準明記 --- */
+  details.fold{padding:38px 0 4px;}
+  details.fold>summary{cursor:pointer;list-style:none;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold .fh2{font-size:clamp(21px,5vw,27px);font-weight:900;display:flex;align-items:center;gap:10px;margin:0;line-height:1.4;}
+  details.fold .fh2::after{content:"\25BE";font-size:15px;color:var(--faint);transition:transform .2s ease;}
+  details.fold[open ] .fh2::after{transform:rotate(180deg);}
+  details.fold .fsub{display:block;color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.7;}
+  details.fold .fold-body{margin-top:16px;}
+  .cap{color:var(--faint);font-size:13.5px;margin:0 0 10px;}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
     <p class="badge">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 4l5 9c2-1.4 4-2 6-2s4 .6 6 2l5-9-1.2 11c3 2.6 4.7 6.4 4.4 11L40 44H8l1.6-18C9.3 21.4 11 17.6 14.2 15L13 4z" fill="#0b0e14" stroke="#D97706" stroke-width="1.6"/><circle cx="19" cy="24" r="2.2" fill="#D97706"/><circle cx="29" cy="24" r="2.2" fill="#D97706"/><path d="M19 33c1.8 1.2 8.2 1.2 10 0" stroke="#D97706" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 3.85 64 64" aria-hidden="true" fill="#f4efe4"><mask id="tedeshita-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="32" cy="-2.5" r="24"/><circle cx="23.8" cy="35.2" r="2.7"/><g transform="translate(64 0) scale(-1 1)"><circle cx="23.8" cy="35.2" r="2.7"/></g><g transform="translate(0 1.6)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/><g transform="translate(64 0) scale(-1 1)"><path d="M25.50 42.06 Q27.60 43.35 29.70 43.81 C28.74 46.89 27.73 48.56 26.51 49.27 C25.71 47.39 25.27 44.31 25.50 42.06 Z"/></g></g></g></mask><g mask="url(#tedeshita-cut)"><circle cx="32" cy="32" r="27.8"/></g></svg>
       お助けヴィラン <span class="no">手下No.9</span>
     </p>
     <h1>値下げ交渉ドリル</h1>
@@ -121,15 +134,17 @@
     </div>
   </section>
 
-  <section aria-labelledby="type-h">
-    <h2 id="type-h">型は3段だけ</h2>
+  <details class="fold">
+    <summary><span class="fh2">型は3段だけ</span><span class="fsub">1段目 延長／2段目 増額／3段目 最終宣言</span></summary>
+    <div class="fold-body">
     <div class="stages">
       <div class="stage"><span class="tag">1段目</span><h3>延長</h3><p>即答で下げない。お礼＋期限を置いて、相手の本気度を見る。</p></div>
       <div class="stage"><span class="tag">2段目</span><h3>増額</h3><p>下げる代わりに条件を足す。送料込み・即決・まとめ買いなど、こちらの歩み寄りを「値上げ材料」に変える。</p><p style="margin-top:6px;">※「増額」は値上げのことではありません。下げる代わりに、条件を足す段です。</p></div>
       <div class="stage"><span class="tag">3段目</span><h3>最終宣言</h3><p>ここが最終価格、と静かに言い切る。謝りすぎず、期限とセットで置く。</p></div>
     </div>
     <p class="lead">場面ごとに「いま何段目か」を見て、いちばん型に合う返信を選ぶのが型です。</p>
-  </section>
+    </div>
+  </details>
 
   <footer>
     <p>お助けヴィラン 手下No.9「値下げ交渉ドリル」／提供：SHOTTOOL。これは交渉の練習用ドリルです。実際の取引では各プラットフォームの規約と、相手への誠実さを優先してください。課金機能は準備中：カテゴリー別のテンプレ集（家電・アパレル・トレカ等）の買い切り販売を予定しています。基本の20問は無料です。</p>
