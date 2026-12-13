@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E19GY0SMLN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-E19GY0SMLN');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>表現図録（図庫形式モック v2 2026-12-13）</title>
+<link rel="canonical" href="https://syotturu.github.io/hyogen.html">
+<meta name="description" content="絵の表現を系統ごとに集めた図録。選んで、組み合わせて、絵づくりに使う。">
+<meta property="og:title" content="表現図録">
+<meta property="og:description" content="絵の表現を系統ごとに集めた図録。選んで、組み合わせて、絵づくりに使う。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syotturu.github.io/hyogen.html">
+<meta property="og:image" content="https://syotturu.github.io/ogp.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e6; --card:#fffdf7; --ink:#22304a; --ink2:#3c465c;
+  --shu:#b03a2e; --shu-soft:#f3ddd6; --gold:#a97f2f;
+  --mute:#71695a; --line:#ddd1ba; --bar:#1d2639; --bar-ink:#f3eddc;
+  --chip:#efe7d3; --shadow:0 1px 2px rgba(34,48,74,.06),0 4px 14px rgba(34,48,74,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141926; --card:#1f2739; --ink:#ece4cf; --ink2:#c9c2ae;
+    --shu:#e0786a; --shu-soft:#3d2a30; --gold:#d3ab55;
+    --mute:#9d9684; --line:#39415a; --bar:#0d1119; --bar-ink:#f3eddc;
+    --chip:#28304a; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+:root{--bar-h:64px}
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--bar-h) + 32px)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  line-height:1.65; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(var(--bar-h) + 18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+button, input, textarea{font:inherit}
+button, [role="button"]{min-height:36px}
+.wrap{max-width:1360px;margin:0 auto;padding:26px 22px 40px}
+@media (max-width:680px){ .wrap{padding:12px 10px 24px} }
+
+/* ---------- header ---------- */
+header.top{border-bottom:2px solid var(--ink);padding-bottom:16px}
+.kicker{font-size:11px;letter-spacing:.28em;color:var(--shu);font-weight:900}
+h1{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:32px;line-height:1.3;margin:6px 0 8px;font-weight:800}
+.lede{font-size:14px;color:var(--ink2);max-width:36em}
+.howto{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.howto ol{margin:0;padding-left:1.4em;font-size:13.5px;color:var(--ink2)}
+.howto ol b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.stat b{color:var(--shu);font-size:14px}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:8px}
+.searchrow input[type="search"]{
+  flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  color:var(--ink);padding:8px 12px;font-size:15px;min-width:0;
+}
+.searchrow button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
+  padding:8px 12px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap;
+}
+.searchrow button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.navchips{display:flex;flex-wrap:nowrap;gap:6px;margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.navchips::-webkit-scrollbar{display:none}
+.navchips a{
+  flex:none;display:inline-flex;align-items:center;min-height:32px;padding:4px 11px;border-radius:999px;
+  background:var(--chip);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700;white-space:nowrap;
+}
+.navchips a:hover{background:var(--shu-soft)}
+.noresult{display:none;text-align:center;color:var(--mute);font-size:14px;padding:28px 0}
+.noresult.show{display:block}
+
+/* ---------- phone: give the list back its screen ---------- */
+@media (max-width:680px){
+  /* 上の帯は居座らせない。スクロールで流れていく */
+  .toolbar{position:static;padding:6px 0 6px}
+  .searchhint{display:none}
+  .navchips{margin-top:8px}
+  /* 頭の説明も潰す。リストがすぐ始まる */
+  header.top{padding-bottom:10px}
+  h1{font-size:24px;margin:4px 0 4px}
+  .lede{font-size:13px;line-height:1.5}
+  .howto{margin-top:8px;padding:7px 10px;border-radius:10px}
+  .howto ol{font-size:12.5px;line-height:1.4}
+  .stats{margin-top:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{padding:3px 9px;font-size:11.5px;flex:none}
+  section{margin-top:12px;scroll-margin-top:10px}
+  .sub{margin:4px 0 8px 10px}
+  .thumb{width:64px;height:64px}
+  .card{padding:8px;gap:10px}
+  .nm{font-size:15px}
+}
+
+/* ---------- sections & cards ---------- */
+section{margin-top:30px;scroll-margin-top:96px}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-left:5px solid var(--shu);padding-left:11px}
+h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:20px;line-height:1.4;margin:0;font-weight:800}
+.sec-count{font-size:12px;color:var(--mute);font-weight:700}
+.sec-all{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.sec-all:hover{border-color:var(--shu);color:var(--shu)}
+.sub{font-size:12.5px;color:var(--mute);margin:5px 0 12px 16px}
+.grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
+@media (min-width:1024px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:1500px){ .grid{grid-template-columns:repeat(4,1fr)} }
+.card{
+  display:flex;gap:12px;align-items:stretch;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px;box-shadow:var(--shadow);cursor:pointer;position:relative;
+}
+.card:hover{border-color:var(--gold)}
+.card.checked{border-color:var(--shu);background:linear-gradient(0deg,var(--shu-soft),var(--shu-soft)) ,var(--card)}
+.card.checked .nm{color:var(--shu)}
+.card.hidden,.sec-hidden{display:none}
+.card-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.no{color:var(--shu);font-weight:900;font-size:11.5px;letter-spacing:.08em}
+.nm{font-weight:900;font-size:15.5px;line-height:1.45}
+.use{font-size:12.5px;color:var(--mute);line-height:1.55}
+.checkside{display:flex;align-items:center;padding-left:2px}
+.card input[type="checkbox"]{width:26px;height:26px;accent-color:var(--shu);cursor:pointer;flex:none;margin:0}
+
+/* ---------- thumbnails (all drawn with CSS / SVG, no external images) ---------- */
+.thumb{
+  width:78px;height:78px;flex:none;border-radius:11px;position:relative;overflow:hidden;
+  border:1px solid rgba(60,50,30,.18);
+  background-image:linear-gradient(135deg,var(--a),var(--b));
+}
+.p-gloss{background-image:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.8) 46%,rgba(255,255,255,.15) 55%,transparent 68%),linear-gradient(135deg,var(--a),var(--b))}
+.p-fiber{background-image:repeating-linear-gradient(93deg,rgba(120,100,60,.13) 0 1px,transparent 1px 5px),repeating-linear-gradient(2deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px),linear-gradient(135deg,var(--a),var(--b))}
+.p-weave{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.11) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.15) 0 2px,transparent 2px 5px),linear-gradient(135deg,var(--a),var(--b))}
+.p-grid{background-image:linear-gradient(rgba(70,110,140,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,140,.28) 1px,transparent 1px),linear-gradient(135deg,var(--a),var(--b));background-size:10px 10px,10px 10px,cover}
+.p-lines{background-image:repeating-linear-gradient(0deg,transparent 0 9px,rgba(60,60,60,.20) 9px 10px),linear-gradient(135deg,var(--a),var(--b))}
+.p-corrugate{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.17) 0 3px,rgba(255,255,255,.13) 3px 6px,transparent 6px 11px),linear-gradient(135deg,var(--a),var(--b))}
+.p-dots{background-image:radial-gradient(rgba(0,0,0,.30) 1.6px,transparent 1.7px),linear-gradient(135deg,var(--a),var(--b));background-size:9px 9px,cover}
+.p-diag{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.11) 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.11) 0 2px,transparent 2px 7px),linear-gradient(135deg,var(--a),var(--b))}
+.p-knit{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.20) 0 4px,transparent 4px 8px),repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 4px,transparent 4px 8px),linear-gradient(135deg,var(--a),var(--b))}
+.p-lace{background-image:radial-gradient(rgba(150,110,130,.38) 1.5px,transparent 1.6px),radial-gradient(rgba(150,110,130,.22) 2.6px,transparent 2.7px),linear-gradient(135deg,var(--a),var(--b));background-size:8px 8px,16px 16px,cover;background-position:0 0,4px 4px,0 0}
+.p-grain{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><filter id="n"><feTurbulence baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0"/></filter><rect width="60" height="60" filter="url(%23n)"/></svg>'),linear-gradient(135deg,var(--a),var(--b))}
+.p-marble{background-image:repeating-linear-gradient(115deg,transparent 0 14px,rgba(110,110,125,.20) 14px 15px,transparent 15px 27px),repeating-linear-gradient(35deg,transparent 0 21px,rgba(160,148,118,.16) 21px 22px,transparent 22px 36px),linear-gradient(120deg,var(--a),var(--b))}
+.p-speckle{background-image:radial-gradient(rgba(0,0,0,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.1px),radial-gradient(rgba(176,58,46,.35) 1.5px,transparent 1.6px),linear-gradient(135deg,var(--a),var(--b));background-size:11px 11px,7px 7px,15px 15px,cover;background-position:0 0,3px 2px,6px 5px,0 0}
+.p-brick{background-image:linear-gradient(rgba(255,236,220,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,236,220,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,236,220,.4) 2px,transparent 2px),linear-gradient(135deg,var(--a),var(--b));background-size:100% 17px,34px 17px,34px 17px,cover;background-position:0 0,0 0,17px 8.5px,0 0}
+.p-tile{background-image:linear-gradient(rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(135deg,var(--a),var(--b));background-size:21px 21px,21px 21px,cover}
+.p-wood{background-image:repeating-linear-gradient(93deg,rgba(90,50,20,.17) 0 2px,transparent 2px 7px,rgba(255,240,210,.13) 7px 9px,transparent 9px 16px),linear-gradient(100deg,var(--a),var(--b))}
+.p-glow{background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,.28) 34%,transparent 64%),linear-gradient(160deg,var(--a),var(--b))}
+.p-water{background-image:repeating-radial-gradient(circle at 50% 125%,rgba(255,255,255,.25) 0 6px,transparent 6px 15px),linear-gradient(160deg,var(--a),var(--b))}
+.p-blinds{background-image:repeating-linear-gradient(0deg,rgba(255,248,225,.9) 0 7px,rgba(70,58,35,.38) 7px 10px,rgba(255,240,200,.45) 10px 16px),linear-gradient(135deg,var(--a),var(--b))}
+.p-holo{background-image:linear-gradient(115deg,rgba(255,0,128,.20),rgba(255,200,0,.20),rgba(0,200,160,.20),rgba(0,120,255,.20),rgba(160,0,255,.20)),linear-gradient(135deg,var(--a),var(--b))}
+.p-halftone{background-image:radial-gradient(rgba(20,20,20,.85) 2.3px,transparent 2.4px),radial-gradient(rgba(176,58,46,.55) 1.4px,transparent 1.5px),linear-gradient(135deg,var(--a),var(--b));background-size:10px 10px,10px 10px,cover;background-position:0 0,5px 5px,0 0}
+.p-strokes{background-image:repeating-linear-gradient(100deg,rgba(255,255,255,.16) 0 5px,rgba(0,0,0,.11) 5px 7px,transparent 7px 13px),linear-gradient(120deg,var(--a),var(--b))}
+.p-neon{background-image:radial-gradient(circle at 50% 50%,transparent 30%,rgba(255,80,170,.25) 55%,transparent 75%),linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 0 16px rgba(255,80,170,.75),inset 0 0 3px rgba(255,255,255,.8)}
+.p-conic{background-image:conic-gradient(from 20deg,var(--a) 0 25%,var(--b) 25% 50%,#b03a2e 50% 68%,#47617e 68% 85%,var(--a) 85%)}
+.thumb .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.thumb svg{display:block}
+.inset-letter{font-family:"Shippori Mincho",serif;font-weight:800;font-size:30px;color:rgba(60,45,25,.55);text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 1px rgba(0,0,0,.25)}
+.stamp-mark{width:44px;height:44px;border:3px solid rgba(176,58,46,.85);border-radius:8px;color:rgba(176,58,46,.9);font-family:"Shippori Mincho",serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);background:rgba(255,253,247,.35)}
+.stamp-mark.blue{border-color:rgba(65,95,160,.6);color:rgba(65,95,160,.65);border-radius:50%;border-style:dashed}
+.tape-strip{position:absolute;width:64px;height:17px;background:rgba(255,214,150,.65);transform:rotate(-24deg);border-left:2px dotted rgba(160,120,40,.4);border-right:2px dotted rgba(160,120,40,.4)}
+.tape-strip.t2{background:rgba(160,205,235,.6);transform:rotate(18deg)}
+.pola-frame{width:52px;height:62px;background:#fffdf8;border-radius:2px;padding:5px 5px 14px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pola-frame i{display:block;width:100%;height:100%;background:linear-gradient(150deg,#a8c6d8,#e8cfa0 55%,#7d9b76)}
+.sticky-note{width:56px;height:56px;background:linear-gradient(160deg,#ffe98a,#ffd94d);transform:rotate(-4deg);box-shadow:0 3px 7px rgba(0,0,0,.22);padding:14px 7px 6px;background-image:repeating-linear-gradient(0deg,transparent 0 9px,rgba(120,90,20,.3) 9px 10px),linear-gradient(160deg,#ffe98a,#ffd94d)}
+.mini-date{font-family:"Shippori Mincho",serif;font-weight:800;color:#22304a;text-align:center;line-height:1.1}
+.mini-date .big{font-size:30px}
+.mini-date small{font-size:9px;letter-spacing:.14em;font-weight:700}
+.date-circle{width:56px;height:56px;border:2.5px solid #b03a2e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,253,247,.75)}
+.date-square{width:56px;height:56px;border:2.5px solid #22304a;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,253,247,.75)}
+.date-cal{width:56px;height:60px;background:#fffdf8;border-radius:5px;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.date-cal .band{background:#b03a2e;color:#fff;font-size:9px;letter-spacing:.2em;padding:3px 0;font-weight:700;text-align:center}
+.date-cal .big{font-size:27px;text-align:center}
+.date-cal .dow{font-size:9px;text-align:center;color:#71695a;letter-spacing:.3em}
+.word-glyph{font-family:"Shippori Mincho",serif;font-weight:800;font-size:21px;color:#22304a;background:rgba(255,253,247,.72);border-radius:6px;padding:3px 8px}
+
+/* ---------- 着せ替えプレビュー窓 ---------- */
+section{scroll-margin-top:calc(var(--stick-total, 300px) + 12px)}
+.pv-dock{position:sticky;top:var(--toolbar-h,104px);z-index:19;background:var(--paper);padding:6px 0 8px}
+.pv-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px;display:flex;gap:12px;align-items:flex-start}
+.pv-stage-wrap{flex:none;width:236px;max-width:46vw}
+.pv-stage{
+  position:relative;border-radius:10px;overflow:hidden;padding:10px;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(176,58,46,.55), rgba(176,58,46,0) 46%),
+    radial-gradient(circle at 86% 12%, rgba(169,127,47,.6), rgba(169,127,47,0) 48%),
+    radial-gradient(circle at 72% 92%, rgba(71,97,126,.6), rgba(71,97,126,0) 52%),
+    linear-gradient(135deg,#dfe7ee,#e9dfc8);
+}
+.pv-board{
+  position:absolute;inset:0;border-radius:6px;overflow:hidden;isolation:isolate;
+  box-shadow:0 6px 18px rgba(20,26,40,.28);
+  --pv-ink:#22304a; --pv-sub:#71695a; --pv-motif:#b03a2e; --pv-accent:#a97f2f;
+}
+/* ターンテーブル：中心を貫く縦軸で板が回る（正面→側面→裏面→正面） */
+.pv-spinwrap{position:relative;aspect-ratio:91/55;perspective:900px}
+.pv-spin{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+/* 2.5Dフォールバック（3Dが効かないWebView向け）：板を横方向に伸縮させて回転に見せる */
+body.pv-flat .pv-spin{transform-style:flat}
+body.pv-flat .pv-face{backface-visibility:visible;-webkit-backface-visibility:visible}
+body.pv-flat .pv-front{transform:none}
+body.pv-flat .pv-back{transform:none}
+body.pv-flat .pv-edge{display:none}
+.pv-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pv-front{transform:translateZ(var(--pv-tz,.5px))}
+.pv-back{transform:rotateY(180deg) translateZ(var(--pv-tz,.5px))}
+.pv-edge{position:absolute;top:0;bottom:0;width:var(--pv-thick,1px);background:linear-gradient(180deg,#d3c5a4,#b3a281 55%,#c9ba97);box-shadow:inset 0 0 3px rgba(90,70,30,.35)}
+.pv-edge-l{left:calc(var(--pv-tz,.5px) * -1);transform:rotateY(90deg)}
+.pv-edge-r{right:calc(var(--pv-tz,.5px) * -1);transform:rotateY(90deg)}
+.pv-back-content{justify-content:center}
+.pv-back-content .pv-motif{opacity:.85}
+.p-plain{background-image:linear-gradient(135deg,var(--a),var(--b))}
+.pv-stage{cursor:pointer}
+.pv-spinbtn{margin-top:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.pv-spinbtn:hover{border-color:var(--shu);color:var(--shu)}
+.pv-modal-actions{display:flex;justify-content:center;padding-top:10px}
+.pv-modal-actions .pv-spinbtn{margin-top:0}
+.pv-hint{font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.pv-name-note{font-size:11px;color:var(--mute);margin-top:4px;line-height:1.4}
+.pv-layer-hints{font-size:11px;color:var(--shu);font-weight:700;margin-top:5px;line-height:1.45}
+.pv-layer-hints:empty{display:none}
+.pv-chip-switch{background:var(--shu);color:#fff}
+.pv-nameedit{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.pv-nameedit label{font-size:12.5px;font-weight:900;letter-spacing:.1em;color:var(--ink2);flex:none}
+.pv-nameedit input{flex:1;min-width:110px;min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px;font-size:14px;font-weight:700}
+.pv-base{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#fffdf7,#f3ecdb)}
+.pv-under{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pv-over{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pv-l{position:absolute;inset:0}
+.pv-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pv-motif{width:44px;height:44px;flex:none;position:relative}
+.pv-motif svg{width:100%;height:100%;display:block}
+.pv-snowpat{
+  display:none;position:absolute;inset:2px;border-radius:50%;
+  background-color:#5d84a0;background-repeat:repeat;background-size:13px 13px;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11" stroke="white" stroke-width="2.2"/></svg>');
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);
+}
+.pv-board.pr-snow .pv-snowpat{display:block}
+.pv-board.pr-snow .pv-motif svg{visibility:hidden}
+.pv-texts{flex:1;min-width:0}
+.pv-name{font-weight:900;font-size:18px;letter-spacing:.13em;line-height:1.15;color:var(--pv-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-accent{position:absolute;right:12px;bottom:12px;width:15px;height:15px;background:var(--pv-accent);z-index:2}
+/* ①素材・質感レイヤー */
+.mat-matte{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><filter id="n"><feTurbulence baseFrequency="1.5" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/></filter><rect width="44" height="44" filter="url(%23n)"/></svg>'),linear-gradient(135deg,#f1ebdb,#e6dbc0)}
+.mat-thick{
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><filter id="n"><feTurbulence baseFrequency="0.45" numOctaves="3"/><feColorMatrix values="0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0 0.05 0 0 0 0.22 0"/></filter><rect width="60" height="60" filter="url(%23n)"/></svg>'),repeating-linear-gradient(93deg,rgba(120,100,60,.10) 0 1px,transparent 1px 5px),linear-gradient(135deg,#fbf7ec,#eadfc2);
+  box-shadow:inset 0 1px 5px rgba(90,70,30,.22),inset 0 -1px 3px rgba(255,255,255,.7);
+}
+.mat-glass{background:linear-gradient(115deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.14) 42%,rgba(170,215,230,.22) 72%,rgba(255,255,255,.5) 100%)}
+.pv-board.mat-glass .pv-base{opacity:.16}
+.mat-brass{background-image:radial-gradient(circle at 30% 22%,rgba(255,244,190,.5),rgba(255,244,190,0) 55%),linear-gradient(120deg,#8a6a1d 0%,#cfa92e 28%,#eed076 48%,#997b1d 72%,#c9a437 100%)}
+.pv-board.mat-brass{--pv-ink:#3a2c10;--pv-sub:#5a4718;--pv-motif:#4a380e;--pv-accent:#3a2c10}
+/* ②色・配色レイヤー */
+.col-palette{background:linear-gradient(135deg,#2e4a3a 0%,#476f57 34%,#7d9b84 64%,#b3c9b8 88%,#cfdfd2 100%);opacity:.96}
+.pv-board.col-palette{--pv-ink:#20392c;--pv-sub:#476f57;--pv-motif:#2e4a3a;--pv-accent:#d94f30}
+/* ③印刷・描画（中身への効き） */
+.pv-board.pr-letterpress .pv-content{text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 1px rgba(60,45,20,.35)}
+.pv-board.pr-letterpress .pv-motif{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 1px rgba(0,0,0,.3))}
+.pv-board.pr-letterpress .pv-accent{box-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 1px rgba(0,0,0,.3)}
+.pv-board.pr-riso{--pv-ink:#1f6f6a;--pv-sub:#1f6f6a;--pv-motif:#e4678a;--pv-accent:#8a5aa0}
+.pr-riso-grain{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><filter id="n"><feTurbulence baseFrequency="1.3" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0.5 0"/></filter><rect width="44" height="44" filter="url(%23n)"/></svg>');mix-blend-mode:multiply;opacity:.5}
+.pv-board.pr-misreg .pv-content{text-shadow:2.5px 0 0 rgba(224,90,70,.55),-2.5px 0 0 rgba(60,130,180,.5)}
+.pv-board.pr-misreg .pv-motif{filter:drop-shadow(3px 0 0 rgba(224,90,70,.55)) drop-shadow(-3px 0 0 rgba(60,130,180,.5))}
+.pv-board.pr-misreg .pv-accent{box-shadow:2.5px 0 0 rgba(224,90,70,.55),-2.5px 0 0 rgba(60,130,180,.5)}
+.pv-board.pr-stamp .pv-motif{filter:url(#pv-rough);opacity:.94}
+.pv-board.pr-stamp .pv-accent{filter:url(#pv-rough)}
+.pv-board.mat-thick .pv-content{text-shadow:0 1px 1px rgba(120,90,30,.25)}
+/* ④加工・仕上げレイヤー */
+.fin-glass-sheen{background:linear-gradient(120deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 55%,rgba(255,255,255,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.pv-board.fin-glassmorph{backdrop-filter:blur(9px) saturate(1.5);-webkit-backdrop-filter:blur(9px) saturate(1.5)}
+.pv-board.fin-glassmorph .pv-base{opacity:.4}
+.pv-board.fin-glassmorph .pv-under{opacity:.55}
+.fin-holo{
+  background:linear-gradient(115deg,rgba(255,0,128,.38),rgba(255,200,0,.38),rgba(0,200,160,.38),rgba(0,120,255,.38),rgba(160,0,255,.38));
+  background-size:220% 220%;mix-blend-mode:overlay;opacity:.8;animation:pv-holo 7s ease-in-out infinite alternate;
+}
+@keyframes pv-holo{from{background-position:0% 40%}to{background-position:100% 60%}}
+@media (prefers-reduced-motion: reduce){ .fin-holo{animation:none} }
+.fin-water{background:repeating-radial-gradient(circle at 50% 132%,rgba(255,255,255,.4) 0 5px,transparent 5px 13px),linear-gradient(160deg,rgba(132,183,202,.4),rgba(73,127,156,.4));mix-blend-mode:overlay}
+.pv-board.fin-water .pv-content{filter:url(#pv-water-dist)}
+.fin-bubble{background:
+  radial-gradient(circle at 80% 26%,rgba(255,255,255,.14) 0 15px,rgba(255,170,220,.4) 16px,rgba(150,210,255,.34) 18px,rgba(255,255,255,0) 20px),
+  radial-gradient(circle at 63% 70%,rgba(255,255,255,.12) 0 9px,rgba(170,255,230,.34) 10px,rgba(255,200,240,.3) 12px,rgba(255,255,255,0) 14px),
+  radial-gradient(circle at 26% 24%,rgba(255,255,255,.4),rgba(255,255,255,0) 52%)}
+/* ③の近似表現：ぼかし系（写真の効きを板に移す） */
+.fx-tilt-bands{backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);-webkit-mask-image:linear-gradient(180deg,#000 0 26%,transparent 40% 60%,#000 74% 100%);mask-image:linear-gradient(180deg,#000 0 26%,transparent 40% 60%,#000 74% 100%)}
+.pv-board.fx-spinblur .pv-content{transform:rotate(-3deg)}
+.fx-spin-swirl{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 9deg,transparent 9deg 24deg);mix-blend-mode:overlay}
+.fx-radial-rays{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(138,109,59,.20) 0 1.5deg,transparent 1.5deg 12deg)}
+.fx-panning{background:repeating-linear-gradient(0deg,rgba(93,132,160,.20) 0 3px,transparent 3px 9px),linear-gradient(90deg,rgba(168,198,216,.55),rgba(109,143,168,.55))}
+.pv-board.fx-motion .pv-name{text-shadow:-6px 0 0 rgba(71,97,126,.35),-12px 0 0 rgba(71,97,126,.18)}
+.pv-board.fx-motion .pv-motif{filter:drop-shadow(-6px 0 0 rgba(71,97,126,.35)) drop-shadow(-12px 0 0 rgba(71,97,126,.18))}
+.pv-board.fx-motion .pv-accent{box-shadow:-6px 0 0 rgba(71,97,126,.35)}
+.fx-night{background:linear-gradient(150deg,#2c3550,#171d30)}
+.pv-board.fx-longexp{--pv-ink:#f3eddc;--pv-sub:#c9d4e8;--pv-motif:#ffd94d;--pv-accent:#a8d8f0}
+.fx-lighttrails{background:linear-gradient(100deg,transparent 8%,rgba(255,217,77,0) 30%,rgba(255,217,77,.75) 46%,rgba(255,217,77,0) 60%,transparent 78%),linear-gradient(96deg,transparent 20%,rgba(168,216,240,.6) 55%,rgba(168,216,240,0) 72%);background-size:100% 34%,100% 22%;background-position:0 22%,0 68%;background-repeat:no-repeat;mix-blend-mode:screen}
+.fx-bokeh{background:radial-gradient(circle at 82% 24%,rgba(255,217,77,.55) 0 12px,transparent 13px),radial-gradient(circle at 66% 74%,rgba(168,216,240,.45) 0 16px,transparent 17px),radial-gradient(circle at 16% 78%,rgba(242,166,192,.45) 0 9px,transparent 10px),radial-gradient(circle at 38% 16%,rgba(255,255,255,.5) 0 6px,transparent 7px)}
+/* ③の近似表現：日付の器（組版の変化） */
+.pv-board.fx-date-circle .pv-texts{border:3px solid var(--pv-motif);border-radius:999px;padding:7px 16px}
+.pv-board.fx-date-square .pv-texts{border:3px solid var(--pv-ink);border-radius:4px;padding:7px 14px}
+.pv-board.fx-date-en .pv-name{letter-spacing:.32em;font-size:17px}
+.pv-board.fx-date-wa .pv-name{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;letter-spacing:.18em}
+.pv-board.fx-date-vert .pv-texts{writing-mode:vertical-rl}
+.pv-board.fx-date-vert .pv-name{letter-spacing:.2em}
+.pv-board.fx-date-serif .pv-name{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-style:italic;font-weight:500;letter-spacing:.06em}
+.pv-board.fx-date-big .pv-name{font-size:34px;letter-spacing:.02em}
+.pv-board.fx-date-line .pv-name{border-bottom:2.5px solid var(--pv-ink);padding-bottom:4px}
+.pv-board.fx-date-range .pv-name{letter-spacing:.18em}
+.pv-board.fx-date-range .pv-accent{width:64px;height:7px;border-radius:3px}
+.pv-board.fx-date-cal .pv-texts{background:linear-gradient(180deg,var(--pv-motif) 0 26%,#fffdf8 26%);border:2px solid rgba(60,50,30,.35);border-radius:6px;padding:15px 14px 7px}
+.pv-board.fx-date-cal .pv-name{color:#22304a}
+/* ③の近似表現：ドットの素（配分と輪郭の変化） */
+.pv-board.fx-dot-eyes .pv-motif{transform:scale(1.5)}
+.pv-board.fx-dot-outline{--pv-motif:#7a4030;box-shadow:0 6px 18px rgba(20,26,40,.28),inset 0 0 0 3px rgba(122,64,48,.6)}
+.fx-dot-hair{background:linear-gradient(180deg,#5d3d22 0 34%,#8a5f36 34% 67%,#c49a5f 67% 100%);background-size:100% 26%;background-repeat:no-repeat}
+.fx-dot-dark{background:linear-gradient(135deg,#2b3040,#1d222e)}
+.pv-board.fx-dot-silhouette{--pv-ink:#e8c766;--pv-sub:#d9dee2;--pv-motif:#d94f30;--pv-accent:#e8c766}
+.fx-dot-grid{background-image:linear-gradient(rgba(70,110,140,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,140,.25) 1px,transparent 1px);background-size:9px 9px}
+.pv-board.fx-dot-crisp .pv-motif svg{shape-rendering:crispEdges}
+.pv-board.fx-dot-logo .pv-name{letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px;text-decoration-color:var(--pv-accent)}
+.pv-board.fx-dot-rare{--pv-ink:#b03a2e;--pv-accent:#b03a2e}
+/* ③の近似表現：幾何学モダニズム */
+.pv-board.fx-geo-blocks .pv-motif{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pv-board.fx-geo-silhouette{--pv-ink:#26221c;--pv-sub:#26221c;--pv-motif:#26221c;--pv-accent:#26221c}
+.pv-board.fx-geo-hardedge{box-shadow:0 6px 18px rgba(20,26,40,.28),inset 0 0 0 2px rgba(38,34,28,.7)}
+.fx-geo-blankbg{background:radial-gradient(circle at 20% 20%,rgba(125,155,118,.35),rgba(125,155,118,0) 42%),linear-gradient(135deg,#faf6ec,#f0e8d4)}
+.pv-board.fx-geo-blank .pv-motif{opacity:.55}
+/* ③の近似表現：Diptychの錨 */
+.pv-board.fx-dip-anchor .pv-texts{border-bottom:3px solid var(--pv-motif);padding-bottom:5px}
+.pv-board.fx-dip-anchor .pv-accent{border-radius:50%;background:var(--pv-motif)}
+.fx-dip-split{background:linear-gradient(90deg,transparent 49.4%,rgba(60,50,30,.4) 49.4% 50.6%,transparent 50.6%),linear-gradient(90deg,#fffdf8 0 50%,#eef0ea 50% 100%)}
+/* ③の近似表現：言葉の棚（タイポグラフィの変化） */
+.pv-board.fx-w-boil .pv-content{animation:pv-boil 1.6s ease-in-out infinite alternate}
+@keyframes pv-boil{from{transform:rotate(-.6deg) translateY(0)}to{transform:rotate(.6deg) translateY(.6px)}}
+@media (prefers-reduced-motion: reduce){ .pv-board.fx-w-boil .pv-content{animation:none} }
+.pv-board.fx-w-dict .pv-texts{border-left:4px solid var(--pv-accent);padding-left:10px}
+.pv-board.fx-w-dict .pv-name{border-bottom:2px dotted var(--pv-sub);padding-bottom:3px}
+.pv-board.fx-w-onomat{--pv-ink:#b03a2e}
+.pv-board.fx-w-onomat .pv-name{font-size:26px;letter-spacing:.05em}
+.pv-board.fx-w-onomat .pv-motif{transform:scale(1.15)}
+.fx-w-gap{background:linear-gradient(90deg,transparent 0 40%,rgba(217,79,48,.55) 40% 52%,transparent 52%),repeating-linear-gradient(90deg,rgba(125,155,118,.45) 0 14px,transparent 14px 26px)}
+.pv-board.fx-w-three .pv-name{color:var(--pv-motif)}
+.pv-board.fx-w-three .pv-accent{width:10px;height:10px;border-radius:50%;box-shadow:-16px 0 0 var(--pv-accent),-32px 0 0 var(--pv-accent)}
+.pv-board.fx-w-gate .pv-content{opacity:.5}
+.fx-w-pause{background:linear-gradient(90deg,transparent 0 62%,rgba(176,58,46,.85) 62% 70%,transparent 70% 76%,rgba(176,58,46,.85) 76% 84%,transparent 84%);background-size:100% 46%;background-position:0 50%;background-repeat:no-repeat}
+.pv-board.fx-w-ability .pv-name{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:24px;letter-spacing:.1em}
+.fx-w-memory{background:#fffdf8;box-shadow:inset -10px -10px 0 rgba(201,186,134,.5),inset -20px -20px 0 rgba(201,186,134,.28)}
+@media (max-width:680px){
+  .pv-board.fx-date-big .pv-name{font-size:17px}
+  .pv-board.fx-w-onomat .pv-name{font-size:15px}
+  .pv-board.fx-w-ability .pv-name{font-size:14px}
+  .pv-board.fx-date-en .pv-name{font-size:11px}
+  .pv-board.fx-date-range .pv-accent{width:30px;height:5px}
+}
+
+/* ---------- ポップアウト拡大モーダル ---------- */
+.pv-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.pv-modal[hidden]{display:none}
+.pv-modal-backdrop{position:absolute;inset:0;background:rgba(13,17,28,.68)}
+.pv-modal-box{position:relative;width:min(660px,94vw);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.pv-modal-box .pv-stage{cursor:default}
+.pv-modal-box .pv-content{padding:22px 26px;gap:18px}
+.pv-modal-box .pv-motif{width:84px;height:84px}
+.pv-modal-box .pv-name{font-size:34px}
+.pv-modal-box .pv-accent{width:22px;height:22px;right:18px;bottom:18px}
+.pv-modal-x{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;line-height:1;cursor:pointer}
+@media (max-width:680px){
+  .pv-modal-box{padding:20px 12px 10px}
+  .pv-modal-box .pv-content{padding:12px 14px;gap:10px}
+  .pv-modal-box .pv-motif{width:44px;height:44px}
+  .pv-modal-box .pv-name{font-size:19px}
+  .pv-modal-box .pv-accent{width:12px;height:12px;right:10px;bottom:10px}
+}
+
+/* 窓の横の情報 */
+.pv-side{flex:1;min-width:0}
+.pv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pv-title{font-weight:900;font-size:16px}
+.pv-count{font-size:13px;color:var(--shu);font-weight:900}
+.pv-toggle{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.pv-toggle:hover{border-color:var(--shu);color:var(--shu)}
+.pv-nowlabel{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--ink2);margin-top:7px}
+.pv-now{display:flex;flex-wrap:nowrap;gap:6px;margin-top:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.pv-now::-webkit-scrollbar{display:none}
+.pv-chip{display:inline-flex;flex:none;gap:6px;align-items:center;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}
+.pv-chip .pv-cat{font-size:11px;color:var(--shu);font-weight:900;white-space:nowrap}
+.pv-empty{font-size:14px;color:var(--ink2);line-height:1.7;white-space:nowrap}
+.pv-dock.collapsed .pv-stage-wrap{display:none}
+@media (max-width:680px){
+  .pv-dock{top:0;padding:4px 0 6px}
+  .pv-panel{padding:6px 8px;gap:8px}
+  .pv-stage-wrap{width:116px}
+  .pv-stage{padding:6px}
+  .pv-content{padding:6px 7px;gap:6px}
+  .pv-motif{width:22px;height:22px}
+  .pv-name{font-size:11.5px;letter-spacing:.06em}
+  .pv-accent{width:7px;height:7px;right:5px;bottom:5px}
+  .pv-title{font-size:13px}
+  .pv-toggle{padding:3px 9px;font-size:11.5px;min-height:26px}
+  .pv-chip{font-size:11.5px;padding:1px 6px}
+  .pv-nameedit{margin-top:3px;gap:6px}
+  .pv-nameedit label{font-size:11px}
+  .pv-nameedit input{font-size:16px;min-height:30px;padding:3px 7px}
+  .pv-nowlabel{font-size:11px;margin-top:4px}
+  .pv-now{margin-top:4px}
+  .pv-spinbtn{font-size:11.5px;padding:4px 10px;min-height:28px;margin-top:5px}
+  .pv-hint{font-size:10.5px;margin-top:2px}
+  .pv-name-note{font-size:10.5px;margin-top:2px}
+  .pv-layer-hints{font-size:10.5px;margin-top:3px}
+}
+
+/* ---------- footer ---------- */
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--mute)}
+.flow-fig{max-width:520px;margin:0 auto;text-align:center}
+.flow-title{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:.06em;margin:0 0 16px;line-height:1.4}
+.flow-steps{display:flex;align-items:flex-start;justify-content:center;gap:6px}
+.flow-step{flex:0 1 120px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.flow-step svg{width:72px;height:56px;display:block}
+.flow-cap{font-size:13px;font-weight:900;color:var(--ink);letter-spacing:.08em}
+.flow-arrow{flex:none;align-self:center;margin-bottom:22px;color:var(--shu)}
+.flow-arrow svg{width:26px;height:14px;display:block}
+@media (max-width:680px){
+  .flow-title{font-size:17px}
+  .flow-step svg{width:58px;height:46px}
+  .flow-arrow svg{width:18px}
+  .flow-cap{font-size:12px}
+}
+
+/* ---------- bottom prompt bar ---------- */
+.promptbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar);color:var(--bar-ink);
+  box-shadow:0 -6px 24px rgba(10,14,24,.35);
+  padding:8px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+.pb-inner{max-width:1360px;margin:0 auto}
+.pb-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pb-btn{flex:none;white-space:nowrap}
+@media (max-width:680px){
+  .pb-title{font-size:12.5px}
+  .pb-head{gap:6px;flex-wrap:nowrap}
+  .pb-head .sp{display:none}
+  .pb-btn{padding:6px 9px;font-size:12px;min-height:34px}
+  .pb-btn.copy{font-size:13px;padding:6px 14px;margin-left:auto}
+  #promptOut{height:44px;margin-top:6px;font-size:12.5px}
+  .promptbar{padding:6px 10px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  .promptbar.collapsed{padding-top:6px;padding-bottom:calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+}
+.searchhint{font-size:11.5px;color:var(--mute);margin-top:6px}
+.pb-title{font-weight:900;font-size:14px;white-space:nowrap;flex:none}
+.pb-count{flex:none}
+.pb-count{background:var(--shu);color:#fff;border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;padding:0 8px}
+.pb-head .sp{flex:1}
+.pb-btn{
+  border:1px solid rgba(243,237,220,.4);background:transparent;color:var(--bar-ink);border-radius:9px;
+  padding:7px 13px;font-weight:700;cursor:pointer;font-size:13px;min-height:38px;
+}
+.pb-btn.copy{background:var(--shu);border-color:var(--shu);color:#fff;font-size:14px;padding:7px 18px}
+.pb-btn:disabled{opacity:.45;cursor:default}
+.pb-btn:active{transform:translateY(1px)}
+#promptOut{
+  width:100%;margin-top:8px;border:1px solid rgba(243,237,220,.25);border-radius:9px;
+  background:rgba(255,255,255,.07);color:var(--bar-ink);padding:8px 11px;font-size:13px;line-height:1.55;
+  height:52px;resize:vertical;
+}
+#promptOut::placeholder{color:rgba(243,237,220,.5)}
+.promptbar.collapsed #promptOut{display:none}
+
+/* ===== 図庫形式モック追加分（2026-12-13） ===== */
+.hero{
+  margin:18px 0 6px;padding:20px 18px 16px;
+  background:var(--paper, #f6f1e6);
+  border:2px solid var(--ink, #26221c);border-radius:14px;
+}
+.hero-num{display:flex;align-items:baseline;gap:10px;line-height:1}
+.hero-num b{font-size:64px;font-weight:900;letter-spacing:-.02em}
+.hero-num span{font-size:20px;font-weight:800}
+.hero-line{margin:10px 0 0;font-size:15px;font-weight:700;line-height:1.6}
+.hero-legend{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;align-items:center}
+.hero-note{margin:10px 0 0;font-size:12.5px;opacity:.75;line-height:1.6}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  border:1.5px solid var(--ink, #26221c);
+}
+.badge.b-ready{background:#dcebd2;color:#2e4a26}
+.badge.b-order{background:#f7d774;color:#5d4300}
+.badge.b-prep{background:transparent;opacity:.55}
+.card .badge{margin-top:5px}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(var(--bar-h) + 14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){ .toast{transition:none} }
+
+/* ===== 仕様追加（2026-12-13）：持ち帰り2種＋生成サムネイル ===== */
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-mode{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.pb-mode .pm-label{font-size:12px;font-weight:800;opacity:.85;white-space:nowrap}
+.pb-mode button{
+  border:1px solid rgba(243,237,220,.4);background:transparent;color:var(--bar-ink);
+  border-radius:999px;padding:5px 14px;font-weight:800;cursor:pointer;font-size:12.5px;min-height:32px;
+}
+.pb-mode button[aria-pressed="true"]{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink)}
+.pb-note{font-size:11.5px;line-height:1.55;opacity:.8;margin-top:5px}
+.promptbar.collapsed .pb-mode,.promptbar.collapsed .pb-note{display:none}
+
+/* ===== v2 強化（2026-12-13 semb 指摘「サムネに対してモックが貧弱」への対応） =====
+   方針：サムネイルを主役に（タイル型グリッド）、数字はヒーローが一手に担う、
+   着せ替え窓は初期で畳んで細い帯に（脇役）。データと持ち帰り2種は v1 のまま。 */
+header.top{padding-bottom:10px}
+.hero{margin:10px 0 2px;padding:16px 4px 4px;border:none;background:transparent}
+.hero-num b{font-size:clamp(96px,17vw,160px)}
+.hero-num span{font-size:clamp(20px,3.2vw,30px)}
+.hero-line{font-size:16px;max-width:34em}
+.hero-legend{gap:4px 12px;font-size:12px;margin-top:10px}
+.hero-note{font-size:12px;margin-top:8px}
+.hero-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:16px}
+.hero-strip .hs{aspect-ratio:1/1;border-radius:9px;overflow:hidden;position:relative;border:1px solid rgba(60,50,30,.18);background-image:linear-gradient(135deg,var(--a,#e8dfc8),var(--b,#c9ba86))}
+.hero-strip .hs img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:680px){ .hero-strip{grid-template-columns:repeat(4,1fr)} }
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:680px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:1024px){ .grid{grid-template-columns:repeat(4,1fr);gap:12px} }
+@media (min-width:1400px){ .grid{grid-template-columns:repeat(5,1fr)} }
+.card{flex-direction:column;align-items:stretch;gap:7px;padding:8px;border-radius:12px}
+.thumb{width:100%;height:auto;aspect-ratio:1/1;border-radius:9px}
+.thumb .in svg{width:100%;height:100%}
+.no-chip{position:absolute;top:6px;left:6px;z-index:2;background:rgba(24,30,48,.78);color:#f3eddc;font-size:10.5px;font-weight:900;letter-spacing:.05em;padding:2px 7px;border-radius:999px}
+.card-main{justify-content:flex-start;gap:1px}
+.nm{font-size:14.5px;line-height:1.4}
+.use{font-size:11.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.card-foot .badge{font-size:10.5px;padding:1px 7px}
+.checkside{padding:0}
+.card input[type="checkbox"]{width:24px;height:24px}
+section{margin-top:22px}
+.sub{margin:4px 0 10px 16px}
+.pv-dock.collapsed .pv-nameedit,.pv-dock.collapsed .pv-name-note,.pv-dock.collapsed .pv-nowlabel,.pv-dock.collapsed .pv-now,.pv-dock.collapsed .pv-layer-hints{display:none}
+.pv-dock.collapsed .pv-panel{padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">ASA NO KAGO ・ 2026-12-12 ・ ZUROKU v2 ・ GALLERY MOCK v2 2026-12-13</div>
+    <h1>表現図録</h1>
+  </header>
+  <div class="hero" aria-label="この図録について">
+    <div class="hero-num"><b>316</b><span>件の表現</span></div>
+    <p class="hero-line">選んで、そのまま使えます。持ち帰りは2通り。プロンプトとして、そのまま生成に。発注の文面として、制作を頼むときに。</p>
+    <div class="hero-legend">
+      <span><span class="badge b-ready">そのまま使える</span> 選んですぐ使える</span>
+      <span><span class="badge b-order">発注できる</span> 制作を頼める</span>
+      <span><span class="badge b-prep">準備中</span> まだ出していない</span>
+    </div>
+    <p class="hero-note">いまの図録は、全件「そのまま使える」です。発注の受け口はまだありません（発注用の文面は、頼む側の下書きとして持ち帰れます）。</p>
+    <div class="hero-strip" aria-hidden="true">
+      <span class="hs"><img src="thumbs/blur/blur-1.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-2.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-3.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-4.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-5.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-6.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-7.webp" alt="" loading="lazy"></span>
+      <span class="hs"><img src="thumbs/blur/blur-8.webp" alt="" loading="lazy"></span>
+      <span class="hs p-weave" style="--a:#ece3cb;--b:#c8b489"></span>
+      <span class="hs p-gloss" style="--a:#b9cfdd;--b:#7d9b76"></span>
+      <span class="hs p-marble" style="--a:#e8e4da;--b:#b9b2a2"></span>
+      <span class="hs p-dots" style="--a:#e5d9c3;--b:#b03a2e"></span>
+      <span class="hs p-fiber" style="--a:#f1ead6;--b:#d9c9a3"></span>
+      <span class="hs p-grid" style="--a:#dfe9ee;--b:#8fb0c4"></span>
+      <span class="hs p-lace" style="--a:#f3e3e8;--b:#c49bb0"></span>
+      <span class="hs p-grain" style="--a:#d8cfc0;--b:#8a7a5c"></span>
+    </div>
+  </div>
+
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <input type="search" id="searchBox" placeholder="名前・使い所でさがす" aria-label="図録内を検索">
+      <button type="button" id="onlySelBtn" aria-pressed="false">選んだものだけ</button>
+    </div>
+    <div class="searchhint">例：かすれ、名刺、ぼかし、月明かり、ZINE</div>
+    <nav class="navchips" id="navChips" aria-label="系統へ移動"></nav>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="pv-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+    <filter id="pv-water-dist" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+  </defs></svg>
+
+  <div class="pv-dock collapsed" id="pvDock">
+    <div class="pv-panel">
+      <div class="pv-stage-wrap">
+        <div class="pv-stage" id="pvStageHit" title="タップで拡大">
+          <div class="pv-spinwrap">
+            <div class="pv-spin">
+              <div class="pv-board pv-face pv-front" id="pvBoard" role="img" aria-label="表現の着せ替えプレビュー見本。名刺大の板に名前と丸のモチーフ。タップで拡大">
+                <div class="pv-base"></div>
+                <div class="pv-under" id="pvUnder"></div>
+                <div class="pv-content">
+                  <div class="pv-motif" aria-hidden="true">
+                    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" style="stroke:var(--pv-motif)" stroke-width="4"/><circle cx="26" cy="26" r="8.5" style="fill:var(--pv-motif)"/><circle cx="26" cy="5" r="3.2" style="fill:var(--pv-accent)"/></svg>
+                    <div class="pv-snowpat"></div>
+                  </div>
+                  <div class="pv-texts">
+                    <div class="pv-name js-pv-name">サンプル</div>
+                  </div>
+                </div>
+                <div class="pv-accent" aria-hidden="true"></div>
+                <div class="pv-over" id="pvOver"></div>
+              </div>
+              <div class="pv-board pv-face pv-back" id="pvBoardBack" aria-hidden="true">
+                <div class="pv-base"></div>
+                <div class="pv-under" id="pvUnderBack"></div>
+                <div class="pv-content pv-back-content">
+                  <div class="pv-motif" aria-hidden="true">
+                    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" style="stroke:var(--pv-motif)" stroke-width="4"/><circle cx="26" cy="26" r="8.5" style="fill:var(--pv-motif)"/><circle cx="26" cy="5" r="3.2" style="fill:var(--pv-accent)"/></svg>
+                    <div class="pv-snowpat"></div>
+                  </div>
+                </div>
+                <div class="pv-over" id="pvOverBack"></div>
+              </div>
+              <div class="pv-edge pv-edge-l" aria-hidden="true"></div>
+              <div class="pv-edge pv-edge-r" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pv-spinbtn" id="pvSpinBtn" aria-pressed="false">回転を止める</button>
+      </div>
+      <div class="pv-side">
+        <div class="pv-head">
+          <span class="pv-title">表現の着せ替え</span>
+          <span class="pv-count" id="pvCount"></span>
+          <button type="button" class="pv-toggle" id="pvToggle" aria-expanded="false">窓を開く</button>
+        </div>
+        <div class="pv-nameedit">
+          <label for="pvNameInput">見本の名前</label>
+          <input type="text" id="pvNameInput" value="サンプル" maxlength="16" autocomplete="off" aria-label="見本に表示する名前">
+        </div>
+        <div class="pv-name-note" id="pvNameNote">4 / 16文字</div>
+        <div class="pv-nowlabel">いま乗っている表現</div>
+        <div class="pv-now" id="pvNow"></div>
+        <div class="pv-layer-hints" id="pvLayerHints" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="catalog"></main>
+  <p class="noresult" id="noResult">見つかりませんでした。</p>
+
+  <footer>
+    <div class="flow-fig" role="img" aria-label="選んで、乗せて、持ち帰る。チェックリストから選ぶ、見本の板に乗る、クリップボードに持ち帰る、の3ステップ図解">
+      <p class="flow-title">選んで、乗せて、持ち帰る。</p>
+      <div class="flow-steps" aria-hidden="true">
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="15" height="15" rx="3" stroke="var(--ink)" stroke-width="2.4" fill="var(--card)"/>
+            <path d="M9.5 15.5l3 3 5.5-6" stroke="var(--shu)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 12h36M28 23h36" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+            <rect x="6" y="33" width="15" height="15" rx="3" stroke="var(--ink)" stroke-width="2.4" fill="var(--card)"/>
+            <path d="M28 37h36M28 48h24" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+          </svg>
+          <span class="flow-cap">選ぶ</span>
+        </div>
+        <div class="flow-arrow"><svg viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M1 7h21M17 1.5L23 7l-6 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="4" y="12" width="64" height="38" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>
+            <path d="M4 22h64M4 32h64M4 42h64" stroke="var(--gold)" stroke-width="1.3" opacity=".45"/>
+            <circle cx="24" cy="31" r="9" fill="none" stroke="var(--shu)" stroke-width="3"/>
+            <circle cx="24" cy="31" r="3.4" fill="var(--shu)"/>
+            <rect x="54" y="40" width="7" height="7" fill="var(--gold)"/>
+            <path d="M38 26h22M38 34h16" stroke="var(--ink2)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <span class="flow-cap">乗る</span>
+        </div>
+        <div class="flow-arrow"><svg viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M1 7h21M17 1.5L23 7l-6 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="flow-step">
+          <svg viewBox="0 0 72 56" fill="none" aria-hidden="true">
+            <rect x="22" y="10" width="38" height="42" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2" opacity=".45"/>
+            <rect x="12" y="6" width="38" height="42" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2.4"/>
+            <rect x="23" y="1.5" width="16" height="9" rx="4" fill="var(--shu)"/>
+            <path d="M20 20h22M20 28h22M20 36h14" stroke="var(--ink2)" stroke-width="2.3" stroke-linecap="round" opacity=".75"/>
+          </svg>
+          <span class="flow-cap">持ち帰る</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="pv-modal" id="pvModal" hidden>
+  <div class="pv-modal-backdrop"></div>
+  <div class="pv-modal-box" role="dialog" aria-modal="true" aria-label="着せ替えプレビューの拡大表示">
+    <button type="button" class="pv-modal-x" id="pvModalClose" aria-label="閉じる">×</button>
+    <div class="pv-stage">
+      <div class="pv-spinwrap">
+        <div class="pv-spin">
+          <div class="pv-board pv-face pv-front" id="pvBoardM">
+            <div class="pv-base"></div>
+            <div class="pv-under" id="pvUnderM"></div>
+            <div class="pv-content">
+              <div class="pv-motif" aria-hidden="true">
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" style="stroke:var(--pv-motif)" stroke-width="4"/><circle cx="26" cy="26" r="8.5" style="fill:var(--pv-motif)"/><circle cx="26" cy="5" r="3.2" style="fill:var(--pv-accent)"/></svg>
+                <div class="pv-snowpat"></div>
+              </div>
+              <div class="pv-texts">
+                <div class="pv-name js-pv-name">サンプル</div>
+              </div>
+            </div>
+            <div class="pv-accent" aria-hidden="true"></div>
+            <div class="pv-over" id="pvOverM"></div>
+          </div>
+          <div class="pv-board pv-face pv-back" id="pvBoardBackM" aria-hidden="true">
+            <div class="pv-base"></div>
+            <div class="pv-under" id="pvUnderBackM"></div>
+            <div class="pv-content pv-back-content">
+              <div class="pv-motif" aria-hidden="true">
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" style="stroke:var(--pv-motif)" stroke-width="4"/><circle cx="26" cy="26" r="8.5" style="fill:var(--pv-motif)"/><circle cx="26" cy="5" r="3.2" style="fill:var(--pv-accent)"/></svg>
+                <div class="pv-snowpat"></div>
+              </div>
+            </div>
+            <div class="pv-over" id="pvOverBackM"></div>
+          </div>
+          <div class="pv-edge pv-edge-l" aria-hidden="true"></div>
+          <div class="pv-edge pv-edge-r" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pv-modal-actions">
+      <button type="button" class="pv-spinbtn" id="pvSpinBtnM" aria-pressed="false">回転を止める</button>
+    </div>
+  </div>
+</div>
+
+<div class="promptbar" id="promptBar">
+  <div class="pb-inner">
+    <div class="pb-head">
+      <span class="pb-title">プロンプトとして持ち帰る</span>
+      <span class="pb-count" id="selCount">0</span>
+      <span class="sp"></span>
+      <button type="button" class="pb-btn" id="toggleBar">欄を畳む</button>
+      <button type="button" class="pb-btn" id="clearBtn">全部外す</button>
+      <button type="button" class="pb-btn copy" id="copyBtn" disabled>プロンプトを持ち帰る</button>
+    </div>
+    <div class="pb-mode" role="group" aria-label="持ち帰りの種類">
+      <span class="pm-label">持ち帰り：</span>
+      <button type="button" id="modePrompt" aria-pressed="true">プロンプト用</button>
+      <button type="button" id="modeOrder" aria-pressed="false">発注用</button>
+    </div>
+    <div class="pb-note" id="modeNote">プロンプト用：選んだ表現を、生成AIにそのまま渡せる文で持ち帰ります。</div>
+    <textarea id="promptOut" placeholder=""></textarea>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">コピーしました</div>
+
+<script>
+/* ============ data: 全316件（〜100は元図録、101〜は2026-12-13拡張分） ============
+   item = [番号, 名前, 使い所, パターン, 色A, 色B, (任意)指示文, (任意)サムネイル内HTML,
+           (任意)生成サムネイル画像のパス（系統シートから切り抜き。あれば画像を優先表示）] */
+var CATS = [
+{ id:"paper", title:"質感の名前 ― 紙・布", range:"1〜25", kind:"texture",
+  sub:"「高級感」と言わず、素材の名前で頼むための辞書",
+  items:[
+   [1,"つや消しの紙","上品な名刺に","plain","#efe9dc","#ded2b8"],
+   [2,"光沢紙","写真を鮮やかに","gloss","#ffffff","#d7e4ec"],
+   [3,"和紙","和の招待状に","fiber","#f4edd9","#e6dab9"],
+   [4,"クラフト紙","手作り感の箱に","grain","#c99f6b","#a97e4b"],
+   [5,"トレーシングペーパー","重ねて透かす","gloss","#f4f4ef","#ccd4da"],
+   [6,"厚手の画用紙","子ども向けの案内","plain","#fbf7ec","#eadfc2"],
+   [7,"新聞紙","ニュース風の見出し","lines","#eae7de","#d5d1c4"],
+   [8,"方眼紙","計画表・設計図","grid","#f2f7f3","#d9e6de"],
+   [9,"段ボール","通販・配送の話","corrugate","#cb9c64","#a1763f"],
+   [10,"古い本のページ","物語・歴史の話","lines","#ecdcae","#d8bf85"],
+   [11,"麻の布の織り目","自然派の商品に","weave","#dccda6","#bda87a"],
+   [12,"綿のシーツ","寝具・くらしに","plain","#f8f6f0","#e6e3d8"],
+   [13,"ベルベット","夜の高級感","grain","#57253a","#331423"],
+   [14,"デニム","カジュアル服に","diag","#37536f","#22364e"],
+   [15,"ニット","冬のあたたかさ","knit","#b0503f","#8c3a2d"],
+   [16,"フェルト","やわらかい小物","grain","#84a37c","#5f7f59"],
+   [17,"シルク","なめらかな光沢","gloss","#ecdcf0","#c9aed4"],
+   [18,"帆布","丈夫なかばんに","weave","#dbd1b2","#b7a67f"],
+   [19,"ツイード","落ち着いた上着","diag","#6f6455","#4c443a"],
+   [20,"レース","ウエディングに","lace","#ffffff","#f1e6ef"],
+   [21,"しわ加工の布","ゆるい服に","fiber","#e2e6db","#bfc9b8"],
+   [22,"刺しゅう","手仕事の雰囲気","weave","#efe6d2","#d9c9a4","",'<span style="font-size:26px;filter:drop-shadow(0 1px 0 rgba(120,60,30,.5))">✿</span>'],
+   [23,"タオル地","お風呂・温泉に","dots","#f3eee3","#ddd2ba"],
+   [24,"レザー","財布・手帳に","grain","#8f5c33","#6b4223"],
+   [25,"スエード","秋冬の小物に","grain","#bb9263","#96703f"]
+  ]},
+{ id:"light", title:"質感の名前 ― 光・透明", range:"26〜50", kind:"texture",
+  sub:"光も素材と同じく、名前で頼める",
+  items:[
+   [26,"すりガラス越しの光","やわらかい背景","glow","#e6efec","#aec6c0"],
+   [27,"透明なガラス","清潔感を出す","gloss","#eef7f8","#c6dee4"],
+   [28,"色ガラス","レトロな窓に","conic","#7fb069","#e0a458"],
+   [29,"水滴のついたガラス","冷たい飲み物に","dots","#d6e7f0","#a9c6da"],
+   [30,"アクリル板","今っぽい展示に","gloss","#f0f3f5","#ccd6dd"],
+   [31,"氷","夏・冷たさに","diag","#e2f3fa","#a5d2e8"],
+   [32,"水面のゆらぎ","涼しげな背景に","water","#84b7ca","#497f9c"],
+   [33,"しゃぼん玉","子ども・夢","holo","#f7dce9","#bfe2f2"],
+   [34,"ネオン管","夜の街・お店に","neon","#232742","#14162a"],
+   [35,"ろうそくの光","静かな夜に","glow","#4a3520","#241a10"],
+   [36,"木もれ日","朝・自然体に","dots","#dceab9","#7d9b57"],
+   [37,"ブラインド越しの光","映画のような影","blinds","#f3e3bb","#c9a86a"],
+   [38,"逆光のふち取り","人物を印象的に","glow","#584a3a","#221c16"],
+   [39,"窓辺のやわらかい光","朝の商品写真に","glow","#fdf3d8","#eed096"],
+   [40,"夕焼けの反射","エモい背景に","plain","#f2a65a","#8d5570"],
+   [41,"霧","静けさ・神秘に","plain","#e6eae8","#bcc7c3"],
+   [42,"湯気","温かい料理に","fiber","#d3dedd","#a9bcba"],
+   [43,"レンズのにじみ","やさしい写真に","holo","#f6e3ee","#cfdff0"],
+   [44,"ホログラム","近未来の商品に","holo","#dfe9f5","#c9bfe8"],
+   [45,"真珠のつや","上品な女性向けに","glow","#fdfbf5","#e3d3e0"],
+   [46,"オーロラ色のつや","特別感の演出に","holo","#3d5a50","#4a3a6e"],
+   [47,"スポットライト","主役を目立たせる","glow","#4d4a42","#17150f"],
+   [48,"ちょうちんの明かり","夏祭り・和食に","lines","#f6b352","#dd7f36"],
+   [49,"雪の照り返し","冬の明るさに","plain","#ffffff","#dde9f5"],
+   [50,"月明かり","夜のしっとり感","glow","#5d6f92","#232c44"]
+  ]},
+{ id:"hard", title:"質感の名前 ― かたい物", range:"51〜75", kind:"texture",
+  sub:"建物・看板・器の格は素材名が決める",
+  items:[
+   [51,"大理石","高級な背景に","marble","#f5f3ef","#d5d0c6"],
+   [52,"御影石","重厚な看板に","speckle","#96969a","#5c5d62"],
+   [53,"コンクリート打ちっぱなし","都会的なお店に","grain","#bcbcb7","#8e8e89"],
+   [54,"漆喰の壁","白いカフェに","plain","#fbf8f1","#eae3d3"],
+   [55,"れんが","あたたかい店先","brick","#ba6043","#8c4030"],
+   [56,"タイル","キッチン・浴室に","tile","#eef4f1","#7fa79c"],
+   [57,"テラゾー","おしゃれな床に","speckle","#ead9c2","#d8c3a2"],
+   [58,"木目（明るい）","北欧風の家具に","wood","#e2ba85","#c2955a"],
+   [59,"木目（濃い）","重厚な書斎に","wood","#7d5531","#59391f"],
+   [60,"焼き杉","和モダンに","wood","#403934","#221d1a"],
+   [61,"竹","和・涼しさに","lines","#ccd39a","#99a85e"],
+   [62,"コルク","掲示板・手作り","speckle","#d6ab6d","#b08247"],
+   [63,"陶器のつや","器・料理の写真","gloss","#eef1ea","#bfcec0"],
+   [64,"素焼き","植木鉢・素朴に","grain","#c4895a","#9d683d"],
+   [65,"漆塗り","和の高級感に","gloss","#571d18","#2a0d0b"],
+   [66,"金箔","お正月・お祝い","gloss","#ecca6d","#b8892c"],
+   [67,"銅のさび","古い看板に","grain","#84b3a2","#4e7a68"],
+   [68,"真ちゅう","クラシックな金具","gloss","#cfa92e","#997b1d"],
+   [69,"ステンレスのヘアライン","家電・工具に","fiber","#dadee1","#aab1b8"],
+   [70,"アルミのつや消し","ガジェットに","plain","#d2d6d9","#a3a9ad"],
+   [71,"鉄の黒皮","無骨な家具に","grain","#43464d","#26282d"],
+   [72,"クロームめっき","車・バイクに","gloss","#eef4f8","#9db4c4"],
+   [73,"黒板","手書きメニューに","grain","#333f39","#212a26"],
+   [74,"石畳","ヨーロッパの街に","tile","#a19b90","#6e685e"],
+   [75,"砂浜の砂","夏の旅行に","grain","#eedcae","#d8ba7c"]
+  ]},
+{ id:"print", title:"質感の名前 ― 印刷・手描き", range:"76〜100", kind:"texture",
+  sub:"印刷方式と手の痕跡の名前。紙の仕事の本命",
+  items:[
+   [76,"活版印刷のへこみ","名刺・招待状に","plain","#f3ecdb","#e2d5b6","文字と図は活版印刷で刷ったように、紙にわずかにへこみ、インクが紙に食い込んだ質感にする。影は印刷の圧で生まれる浅い陰影だけにし、立体感の演出は足さない",'<span class="inset-letter">字</span>'],
+   [77,"シルクスクリーン","Tシャツ・ポスター","conic","#e8e2d2","#47617e","シルクスクリーン印刷のように、色はベタ塗りの面で分け、グラデーションは使わない。色数は少なく、インクの厚みが感じられる平らな色面にする"],
+   [78,"リソグラフのかすれ","ZINE・チラシに","grain","#f2b8c6","#7fc4bd","リソグラフ印刷のように、インクの乗りが均一でなく、ところどころかすれて紙の地が透ける質感にする。色は2色まで、重なった部分は混ざって見えるようにする"],
+   [79,"網点","アメコミ・レトロ","halftone","#f4efe2","#e6ddc6","陰影は網点（ハーフトーン）の大小で表現する。点の粗さはレトロ印刷の粒度に合わせ、色は少なめにする"],
+   [80,"版ずれ","手刷り感の演出","plain","#f2ead8","#e0d2ae","色版ごとに1〜2ミリずれた版ずれを入れる。輪郭がぴったり合わない手刷り感を残し、色の重なり部分にだけ別の色が見えるようにする",'<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="24" cy="28" r="14" fill="rgba(176,58,46,.65)"/><circle cx="33" cy="28" r="14" fill="rgba(50,110,160,.55)"/></svg>'],
+   [81,"インクのにじみ","手紙・アートに","plain","#eef0ee","#d8dcd8","輪郭はインクが紙ににじんだように、縁だけがわずかに広がる。全体をぼかすのではなく、にじむのは境界だけにする",'<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="13" fill="#2c3e63" opacity=".85"/><circle cx="28" cy="28" r="17" fill="#2c3e63" opacity=".18"/></svg>'],
+   [82,"水彩のにじみ","やさしい挿絵に","plain","#f7ecec","#e9dfe8","水彩のにじみで描く。色の境界に水の溜まり跡（濃い縁）を残し、にじむのは境界だけにする",'<svg width="58" height="58" viewBox="0 0 58 58"><path d="M12 34c4-14 14-22 24-20 9 2 12 12 8 21-4 10-14 15-23 12-8-3-12-6-9-13z" fill="rgba(120,160,205,.55)" stroke="rgba(70,110,160,.65)" stroke-width="2.4"/></svg>'],
+   [83,"油絵の厚塗り","重厚なアートに","strokes","#7d6a4a","#4c5a3c"],
+   [84,"色鉛筆","子どもの絵に","diag","#f3d9a4","#a8c69a"],
+   [85,"クレヨン","楽しい手描きに","strokes","#f2b04a","#d96a4a"],
+   [86,"パステル","ふんわり挿絵に","plain","#f6dce4","#cfe0d8"],
+   [87,"木炭","力強いデッサン","grain","#5a5a5c","#2e2e30"],
+   [88,"鉛筆のデッサン","ラフ・下書きに","lines","#f2f1ec","#dcdad2"],
+   [89,"筆ペン","年賀状・和の文字","plain","#f5f1e6","#e6dcc4","",'<svg width="58" height="40" viewBox="0 0 58 40"><path d="M4 30 C18 8 34 6 54 12 C38 14 22 20 10 33 C6 36 2 34 4 30z" fill="#26221c"/></svg>'],
+   [90,"墨の飛び","和の勢いに","dots","#f2efe8","#ddd9cd","",'<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="24" cy="30" r="9" fill="#26221c"/><circle cx="40" cy="18" r="3" fill="#26221c"/><circle cx="44" cy="34" r="2.2" fill="#26221c"/><circle cx="14" cy="14" r="1.8" fill="#26221c"/><circle cx="36" cy="44" r="1.5" fill="#26221c"/></svg>'],
+   [91,"切り絵","影絵のような絵","plain","#f7f3ea","#ece2cc","",'<svg width="52" height="52" viewBox="0 0 52 52"><path d="M26 6 L31 19 L45 19 L34 28 L38 42 L26 33 L14 42 L18 28 L7 19 L21 19z" fill="#26221c"/></svg>'],
+   [92,"貼り絵","工作のような絵","conic","#e8b4a0","#a8c69a"],
+   [93,"消しゴムはんこ","手作りの印に","plain","#f5efe0","#e7dbc0","",'<span class="stamp-mark">印</span>'],
+   [94,"マスキングテープ","手帳・ノートに","lines","#f6efdd","#eadfc6","",'<span class="tape-strip"></span><span class="tape-strip t2"></span>'],
+   [95,"古いポスターの色あせ","昭和レトロに","plain","#e3b98a","#b0765a"],
+   [96,"フィルム写真の粒子","思い出の写真に","grain","#c9b998","#8d8272","フィルム写真の粒子を全体に薄く載せ、色は少し褪せさせる。コピー機のかすれとはどちらか一方だけを使う"],
+   [97,"ポラロイドの枠","日常の記録に","plain","#d9dee2","#bcc6cd","",'<span class="pola-frame"><i></i></span>'],
+   [98,"コピー機のかすれ","ZINE・パンクに","grain","#e9e9e7","#c9c9c5","白黒の濃淡にコピー機のかすれとしてざらつきと抜けを入れ、ZINEのコピー感を出す。フィルム写真の粒子とはどちらか一方だけを使う"],
+   [99,"スタンプのかすれ","郵便・検品風に","plain","#eef0ea","#d9ded4","",'<span class="stamp-mark blue">検</span>'],
+   [100,"手書きの付せん","メモ・注意書きに","plain","#f2e9cf","#e2d3a8","",'<span class="sticky-note"></span>']
+  ]},
+{ id:"blur", title:"ぼかしの名前", range:"8個", kind:"tech",
+  sub:"見た目は知っているのに名前が無いもの。1語で指示が終わる",
+  items:[
+   [1,"チルトシフト","上下をぼかしてミニチュア感。街をジオラマのように見せる","plain","#b8cdd8","#7d9b76","ぼかしは『チルトシフト』で指定する：上下をぼかしてミニチュア感を出し、街をジオラマのように見せる",'<svg width="78" height="78" viewBox="0 0 78 78"><defs><filter id="bf1"><feGaussianBlur stdDeviation="2.6"/></filter></defs><rect width="78" height="26" fill="#8fb0c4" filter="url(#bf1)"/><rect y="52" width="78" height="26" fill="#7d9b76" filter="url(#bf1)"/><rect x="12" y="30" width="12" height="18" fill="#b03a2e"/><rect x="30" y="27" width="14" height="21" fill="#e0a458"/><rect x="50" y="31" width="12" height="17" fill="#47617e"/></svg>',"thumbs/blur/blur-1.webp"],
+   [2,"スピンブラー","回転の勢い。回る物の演出に","plain","#d8cfc0","#a89a80","ぼかしは『スピンブラー』で指定する：回転方向に流して、回る物の勢いを出す",'<svg width="78" height="78" viewBox="0 0 78 78"><g fill="none" stroke="#47617e" stroke-width="5" opacity=".8"><path d="M39 10a29 29 0 0 1 27 17"/><path d="M68 39a29 29 0 0 1-16 26" stroke="#b03a2e"/><path d="M39 68a29 29 0 0 1-27-16"/><path d="M10 39a29 29 0 0 1 16-26" stroke="#e0a458"/></g><circle cx="39" cy="39" r="7" fill="#22304a"/></svg>',"thumbs/blur/blur-2.webp"],
+   [3,"ラディアルブラー","中心から放射する勢い。ズーム感に","plain","#e8dfc8","#c9ba86","ぼかしは『ラディアルブラー』で指定する：中心から放射状に流してズーム感を出す",'<svg width="78" height="78" viewBox="0 0 78 78"><g stroke="#8a6d3b" stroke-width="3" opacity=".75"><path d="M39 39L6 8"/><path d="M39 39L72 8"/><path d="M39 39L6 70"/><path d="M39 39L72 70"/><path d="M39 39L39 4"/><path d="M39 39L39 74"/><path d="M39 39L4 39"/><path d="M39 39L74 39"/></g><circle cx="39" cy="39" r="8" fill="#b03a2e"/></svg>',"thumbs/blur/blur-3.webp"],
+   [4,"流し撮り","被写体は止まり、背景が流れる。速さの表現に","plain","#a8c6d8","#6d8fa8","『流し撮り』で指定する：被写体は止めて、背景だけを横に流して速さを表現する",'<svg width="78" height="78" viewBox="0 0 78 78"><g stroke="#5d84a0" stroke-width="4" opacity=".7"><path d="M2 22h50"/><path d="M2 36h44"/><path d="M2 52h52"/><path d="M2 64h40"/></g><circle cx="56" cy="40" r="13" fill="#b03a2e"/></svg>',"thumbs/blur/blur-4.webp"],
+   [5,"モーションブラー","動く物だけが流れる。動きの方向を伝える","plain","#e6ddc8","#c4b590","『モーションブラー』で指定する：動く物だけを進行方向に流し、動きの方向を伝える",'<svg width="78" height="78" viewBox="0 0 78 78"><rect x="6" y="30" width="30" height="18" rx="9" fill="#47617e" opacity=".35"/><rect x="16" y="30" width="30" height="18" rx="9" fill="#47617e" opacity=".6"/><rect x="28" y="30" width="34" height="18" rx="9" fill="#47617e"/></svg>',"thumbs/blur/blur-5.webp"],
+   [6,"長時間露光","光と水が絹のようになる。夜景・滝・雲に","plain","#2c3550","#171d30","『長時間露光』で指定する：光と水が絹のように流れる表現にする。夜景・滝・雲に使う",'<svg width="78" height="78" viewBox="0 0 78 78"><rect width="78" height="78" fill="#1d2639"/><path d="M4 26 C22 20 34 34 52 27 S74 24 78 28" stroke="#ffd94d" stroke-width="3" fill="none" opacity=".9"/><path d="M2 44 C20 38 36 50 54 43 S74 42 78 45" stroke="#a8d8f0" stroke-width="3" fill="none" opacity=".8"/><path d="M4 60 C24 55 38 66 58 59" stroke="#f2a6c0" stroke-width="3" fill="none" opacity=".7"/></svg>',"thumbs/blur/blur-6.webp"],
+   [7,"虹彩絞りぼかし","玉ぼけの形で空気を作る。夜の街に","plain","#3a3f5c","#232742","『虹彩絞りぼかし』で指定する：玉ぼけの形で空気を作る。夜の街に使う",'<svg width="78" height="78" viewBox="0 0 78 78"><rect width="78" height="78" fill="#262b45"/><circle cx="20" cy="24" r="9" fill="#ffd94d" opacity=".55"/><circle cx="52" cy="18" r="6" fill="#f2a6c0" opacity=".55"/><circle cx="62" cy="46" r="11" fill="#a8d8f0" opacity=".45"/><circle cx="28" cy="56" r="7" fill="#ffe98a" opacity=".55"/><circle cx="46" cy="66" r="4" fill="#fff" opacity=".5"/></svg>',"thumbs/blur/blur-7.webp"],
+   [8,"グラスモーフィズム","すりガラスのUI。カードやメニューの下地に","plain","#a8c6d8","#e8b4c6","『グラスモーフィズム』で指定する：すりガラスのUIにする。カードやメニューの下地に使う",'<svg width="78" height="78" viewBox="0 0 78 78"><circle cx="24" cy="26" r="15" fill="#e0a458"/><circle cx="56" cy="52" r="17" fill="#47617e"/><rect x="14" y="20" width="50" height="38" rx="8" fill="rgba(255,255,255,.38)" stroke="rgba(255,255,255,.8)"/></svg>',"thumbs/blur/blur-8.webp"]
+  ]},
+{ id:"date", title:"日付の器", range:"10系統", kind:"tech",
+  sub:"日が主役、月・年・曜日は添え物。系統は掛け算表で持つ",
+  items:[
+   [1,"丸で囲む","丸い枠で日を包む。やわらかい行事・記念日に","plain","#f2ead8","#e4d6b4","日付の器は『丸で囲む』にする：丸い枠で日を包む。日は大きく、月・年・曜日は小さく添える",'<span class="mini-date date-circle"><span class="big">12</span><small>DEC</small></span>'],
+   [2,"四角で整える","四角の枠で端正に。予定表・公式の告知に","plain","#eef0ea","#d8dcd2","日付の器は『四角で整える』にする：四角の枠で端正に組む。日は大きく、月・年・曜日は小さく添える",'<span class="mini-date date-square"><span class="big">12</span><small>DEC</small></span>'],
+   [3,"英語で見せる","月を英語で。洋風の招待・展示に","plain","#e9eef2","#ccd6de","日付の器は『英語で見せる』にする：月を英語で書き、洋風に組む。日は大きく置く",'<span class="mini-date"><small>DECEMBER</small><span class="big">12</span></span>'],
+   [4,"和文で見せる","漢字とかなで。式典・和の案内に","plain","#f4edd9","#e2d3ac","日付の器は『和文で見せる』にする：漢字とかなで組み、式典・和の案内に合わせる",'<span class="mini-date" style="font-size:14px;line-height:1.5">十二月<br>十二日</span>'],
+   [5,"縦に組む","縦書きの日付。和文の本文の脇に","plain","#f4edd9","#e6dab9","日付の器は『縦に組む』にする：日付を縦書きにし、和文の本文の脇に置く",'<span class="mini-date" style="writing-mode:vertical-rl;font-size:15px;letter-spacing:.12em">十二月十二日</span>'],
+   [6,"セリフ体で魅せる","明朝・セリフの細い線で格を出す","plain","#f7f3ea","#e9dfc9","日付の器は『セリフ体で魅せる』にする：明朝・セリフ体の細い線で格を出す",'<span class="mini-date" style="font-style:italic"><span class="big">12</span><small> / DEC</small></span>'],
+   [7,"数字を主役に","日を特大に。締切・カウントダウンに","plain","#f2ead8","#e0d0a4","日付は「日」の数字を月・年・曜日の3〜5倍の大きさにする。説明文を足す前に、大きさの差だけで「何日か」が先に届く組版にする",'<span class="mini-date"><span style="font-size:46px;line-height:1">12</span></span>'],
+   [8,"線で区切る","罫線1本で月日を分ける。静かな組版に","plain","#f4f2ec","#e0ddd2","日付の器は『線で区切る』にする：罫線1本で月日を分け、静かに組む",'<span class="mini-date" style="font-size:15px">12<span style="display:block;border-top:2px solid #22304a;margin:4px 2px"></span>DEC</span>'],
+   [9,"期間を伝える","始まり—終わり＋長さ（6 DAYS）を添える","plain","#eef2ee","#d3ded4","期間は「14—20」とだけ書かず、「6 DAYS」のように長さそのものを数字で添える。始まりと終わりに、体感できる長さを足す",'<span class="mini-date" style="font-size:16px">14—20<small style="display:block;margin-top:3px;color:#b03a2e">6 DAYS</small></span>'],
+   [10,"暦の形で伝える","上帯＋大きな日＋曜日。文字が読めなくても日付と分かる器","plain","#e9e4d6","#d5cbb2","日付の器は『暦の形で伝える』にする：上帯＋大きな日＋曜日で組み、文字が読めなくても日付と分かる形にする",'<span class="date-cal"><span class="band">DEC</span><span class="big" style="display:block">12</span><span class="dow" style="display:block">FRI</span></span>']
+  ]},
+{ id:"dot", title:"ドットの素", range:"8件", kind:"tech",
+  sub:"ダンジョンスラッシャーを洗って拾った、小さい絵の配分",
+  items:[
+   [1,"目にドットを集中させ、鼻口は捨てる","小さい顔の配分は目8割","plain","#e9dcc2","#d3bf96","小さいドット絵の顔では、ドットの8割を目に使う。太いまつげ線、虹彩、白い光の点を2つ。鼻と口は1〜2ドットか、置かない",'<svg width="62" height="62" viewBox="0 0 62 62"><rect x="10" y="8" width="42" height="42" rx="8" fill="#f2d8b8"/><rect x="17" y="24" width="9" height="13" fill="#26221c"/><rect x="37" y="24" width="9" height="13" fill="#26221c"/><rect x="20" y="27" width="3" height="4" fill="#fff"/><rect x="40" y="27" width="3" height="4" fill="#fff"/><rect x="29" y="44" width="5" height="2" fill="#b0765a"/></svg>'],
+   [2,"輪郭は黒でなく暗い色","赤茶・青灰で柔らかさを保つ","plain","#e9e2d2","#cfc4a8","ドット絵の輪郭は黒でなく暗い色（暗い赤茶・青灰）で引き、柔らかさを保つ",'<svg width="62" height="62" viewBox="0 0 62 62"><rect x="12" y="10" width="38" height="38" rx="9" fill="none" stroke="#7a4030" stroke-width="5"/><rect x="26" y="24" width="10" height="10" fill="#47617e"/></svg>'],
+   [3,"髪は3色の筋","グラデーションを作らない","plain","#e9dcc2","#d8c69a","ドット絵の髪はグラデーションでなく、3色の筋で表す",'<svg width="62" height="62" viewBox="0 0 62 62"><rect x="8" y="8" width="46" height="14" fill="#5d3d22"/><rect x="8" y="22" width="46" height="9" fill="#8a5f36"/><rect x="8" y="31" width="46" height="8" fill="#c49a5f"/><rect x="14" y="42" width="34" height="12" rx="5" fill="#f2d8b8"/></svg>'],
+   [4,"小さいキャラは武器＋髪色のシルエット","顔を描かずに分ける","plain","#3a4152","#262b3a","小さいキャラ同士の見分けは顔でなく、武器＋髪色＋1つの色のシルエットで付ける。顔は2〜3ドットで済ませ、背景は暗く落としてキャラが立つ床の線だけ明るくする",'<svg width="62" height="62" viewBox="0 0 62 62"><rect width="62" height="62" fill="#2b3040"/><rect x="24" y="12" width="14" height="10" fill="#d94f30"/><rect x="22" y="22" width="18" height="20" fill="#47617e"/><rect x="42" y="8" width="4" height="26" fill="#d9dee2" transform="rotate(18 44 20)"/><rect x="6" y="48" width="50" height="3" fill="#e8c766"/></svg>'],
+   [5,"ドットは世界、滑らかな絵は売る顔","レジスタを混ぜない","plain","#d8cfc0","#b3a68c","ドット絵の世界の中に、売る顔（買う・引く対象）だけ滑らかな絵で置く。世界と顔の描き方（レジスタ）は混ぜず、対象だけを別レジスタにする",'<svg width="62" height="62" viewBox="0 0 62 62"><g fill="#7d9b76"><rect x="4" y="4" width="12" height="12"/><rect x="4" y="20" width="12" height="12"/><rect x="4" y="36" width="12" height="12"/></g><circle cx="40" cy="30" r="17" fill="#e8a87c"/><circle cx="34" cy="26" r="2.6" fill="#26221c"/><circle cx="46" cy="26" r="2.6" fill="#26221c"/><path d="M34 38q6 4 12 0" stroke="#26221c" fill="none" stroke-width="2"/></svg>'],
+   [6,"雪の結晶は白い十字の繰り返し","魔法は1形で済ませる","plain","#5d84a0","#3c6076","ドット絵の雪の結晶は白い十字の繰り返しで表す。魔法は1形で済ませる",'<svg width="62" height="62" viewBox="0 0 62 62"><g stroke="#fff" stroke-width="3"><path d="M16 10v16M8 18h16M22 30v16M14 38h16M42 22v16M34 30h16"/></g><g fill="#fff"><rect x="14" y="16" width="4" height="4"/><rect x="40" y="28" width="4" height="4"/></g></svg>'],
+   [7,"ロゴはドットにしない","読みやすさが純粋さに勝つ","plain","#2b3040","#1d222e","ロゴはドットにしない。読みやすさが純粋さに勝つ",'<span style="font-weight:900;font-size:16px;color:#fff;letter-spacing:.06em;text-shadow:none">LOGO</span>'],
+   [8,"数の少ない側の言葉が入口","残された・最後、と希少の側から言う","plain","#f2ead8","#e2d2ac","言葉は数の少ない側から言う：「残された」「最後」と、希少の側を入口にする",'<span class="word-glyph">最後</span>']
+  ]},
+{ id:"geo", title:"ソフトな幾何学的モダニズムの処方", range:"5件", kind:"tech",
+  sub:"色塊と明度で構造を分ける絵の作り方",
+  items:[
+   [1,"色塊で組む","線画でなく、台形・楔形・弧面の塊で髪・身体・衣装を作る","conic","#c96f4a","#47617e","キャラクターは線画でなく色塊で組む。台形・楔形・弧面の塊で髪・身体・衣装を作り、描線はほぼ無しにする",'<svg width="62" height="62" viewBox="0 0 62 62"><polygon points="31,6 48,26 14,26" fill="#b03a2e"/><polygon points="18,28 44,28 50,56 12,56" fill="#47617e"/><polygon points="31,28 44,28 47,44 31,44" fill="#e0a458"/></svg>'],
+   [2,"剪影を先に成立させる","シルエットが先。細部は目・関節・身分記号だけ","plain","#e9e2d2","#d5cbb2","シルエットを先に成立させる。細部は目・関節・身分記号だけに残し、それ以外は塊へ圧縮する",'<svg width="62" height="62" viewBox="0 0 62 62"><path d="M31 6a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM20 28h22l4 28H16z" fill="#26221c"/><circle cx="28" cy="14" r="1.8" fill="#f6f1e6"/><circle cx="34" cy="14" r="1.8" fill="#f6f1e6"/></svg>'],
+   [3,"主色1 → 同色系4〜6段 ＋ 強調色1","深・中間・灰化・浅・高亮。強調色は小面積だけ","plain","#eef0ea","#dde3da","配色は主色1色から同色系4〜6段（深・中間・灰化・浅・高亮）に展開し、強調色は小面積で1つだけ置く",'<svg width="66" height="40" viewBox="0 0 66 40"><rect x="2" y="6" width="11" height="28" fill="#2e4a3a"/><rect x="14" y="6" width="11" height="28" fill="#476f57"/><rect x="26" y="6" width="11" height="28" fill="#7d9b84"/><rect x="38" y="6" width="11" height="28" fill="#b3c9b8"/><rect x="50" y="6" width="6" height="28" fill="#e6f0e4"/><rect x="57" y="6" width="7" height="28" fill="#d94f30"/></svg>'],
+   [4,"縁は硬く、内部だけ紙粒子","境界は明確に、面の中にだけ刷痕と粒子","grain","#7d9b76","#5d7f56","形の縁（輪郭・境界）は硬く明確に保ち、手触り（紙の粒子・刷痕・かすれ）は内部の面にだけ入れる。縁まで柔らかくしない"],
+   [5,"背景は暖白の留白","雲状の幾何塊と半透明の弧面を少し。場面は作らない","plain","#faf6ec","#f0e8d4","背景は暖白の大面積の余白にし、雲状の幾何塊と半透明の弧面を少しだけ置く。具体的な場面は作らない",'<svg width="62" height="62" viewBox="0 0 62 62"><rect width="62" height="62" fill="#faf6ec"/><ellipse cx="20" cy="18" rx="13" ry="7" fill="rgba(125,155,118,.35)"/><path d="M34 44a14 14 0 0 1 24-8" stroke="rgba(71,97,126,.4)" stroke-width="7" fill="none"/></svg>']
+  ]},
+{ id:"diptych", title:"Diptychの錨", range:"2件", kind:"tech",
+  sub:"シリーズの一貫性を保つ3つの錨",
+  items:[
+   [1,"モチーフ＋色＋日付の3つの錨","全点で揃える。一貫性はキャラ固定でなく錨の反復","plain","#f2ead8","#e0d2ac","シリーズの一貫性は、モチーフ＋色＋日付の3つの錨を全点で揃えて保つ。キャラクター固定でなく、錨の反復で揃える",'<svg width="66" height="52" viewBox="0 0 66 52"><rect x="3" y="5" width="28" height="42" rx="3" fill="#fffdf8" stroke="#c9ba86"/><circle cx="17" cy="22" r="8" fill="#b03a2e"/><text x="17" y="42" font-size="10" text-anchor="middle" fill="#22304a" font-weight="bold">12</text><rect x="35" y="5" width="28" height="42" rx="3" fill="#fffdf8"/><circle cx="49" cy="22" r="8" fill="#b03a2e"/><text x="49" y="42" font-size="10" text-anchor="middle" fill="#22304a" font-weight="bold">12</text></svg>'],
+   [2,"器を替えて繰り返す","招待状→ポスター→箱→皿→急須。同じ錨で展開する","plain","#eef0ea","#d8ded2","同じモチーフを、器（招待状→ポスター→箱→皿→急須など）だけ替えて繰り返し展開する。錨は全点で揃える",'<svg width="66" height="52" viewBox="0 0 66 52"><rect x="4" y="8" width="24" height="36" fill="#fffdf8"/><circle cx="16" cy="24" r="7" fill="#b03a2e"/><ellipse cx="49" cy="30" rx="15" ry="11" fill="#fffdf8"/><circle cx="49" cy="28" r="6" fill="#b03a2e"/></svg>']
+  ]},
+{ id:"words", title:"言葉の棚（その他）", range:"8件", kind:"tech",
+  sub:"運用と解説に効く言い回し",
+  items:[
+   [1,"ボイラーライン","線の揺れ。生命感は動きの量でなく線の不安定さで出す","plain","#e9eef2","#ccd6de","静止画に、同じ絵を描き直したような線の微妙な揺れを付け、数フレーム周期でループさせる。絵は動かさず線だけを揺らす。揺れ幅は小さく、周期は短く保つ",'<svg width="62" height="40" viewBox="0 0 62 40"><path d="M4 22 C14 12 22 30 32 20 S52 14 58 20" stroke="#22304a" stroke-width="2.6" fill="none"/><path d="M4 25 C14 15 22 33 32 23 S52 17 58 23" stroke="#b03a2e" stroke-width="1.6" fill="none" opacity=".65"/></svg>'],
+   [2,"名前＋使い所1行","辞書の形式。名前だけでは引けない、使い所までが1件","plain","#f4edd9","#e6dab9","辞書は「名前＋使い所1行」で1件にする。名前だけでは引けないので、使い所までをセットで載せる",'<span class="word-glyph" style="font-size:15px">名＋所</span>'],
+   [3,"擬音を入口に置く","名前を知らない人は擬音（ブワッと）でしか探せない","plain","#f6e3ee","#ecd9c8","名前が分からない見た目を探すときは、困っている人の擬音（ブワッと、さらっと等）を入口に置き、正式な名前を1語1例で引けるようにする",'<span class="word-glyph">ブワッ</span>'],
+   [4,"Citation Gap","競合は載って自分が載っていない引用ページの差分","plain","#e9eef2","#d3dce4","対象分野でAI検索が実際に引用したページを全部集め、「競合は載っているが自分が載っていないページ」を差分として出す。推測で候補を作らず、引用元から逆算する",'<svg width="60" height="44" viewBox="0 0 60 44"><rect x="6" y="8" width="9" height="28" fill="#7d9b76"/><rect x="20" y="8" width="9" height="28" fill="#7d9b76"/><rect x="34" y="8" width="9" height="28" fill="#d9d4c8" stroke="#b03a2e" stroke-width="2" stroke-dasharray="3 3"/><rect x="48" y="8" width="9" height="28" fill="#7d9b76"/></svg>'],
+   [5,"待てない3つだけ","受信箱は要約でなく上限3件。無断返信はしない","plain","#f2ead8","#e6d9ba","受信箱を読むときは要約を全部返さず、「待てないもの」を最大3つだけ知らせる。返信の下書きは作ってよいが、許可なく送信しない",'<span class="word-glyph" style="color:#b03a2e">3つだけ</span>'],
+   [6,"切る前に承認を待つ","生成と公開の間に停止点を1つ置く","plain","#eef2ee","#d8e2d8","生成から公開の間に、候補を提示して承認を待つ停止点を必ず1つ置く。承認前のものは下書きとして保存だけし、公開・送信には進めない",'<svg width="52" height="52" viewBox="0 0 52 52"><rect x="10" y="8" width="9" height="36" rx="3" fill="#b03a2e"/><rect x="26" y="8" width="9" height="36" rx="3" fill="#b03a2e"/><path d="M42 14l8 12-8 12z" fill="#47617e" opacity=".45"/></svg>'],
+   [7,"能力そのものが出力","成果物でなく能力が返る、という言い回し（WSP）","plain","#f4edd9","#e2d3ac","難しい概念の解説では前提知識の範囲を先に宣言し、必要な概念を全部図で用意してから進める。出力は成果物でなく「能力そのものが返る」形を目指す",'<span class="word-glyph">能力</span>'],
+   [8,"画風メモリ","一貫性は頼み方でなく、覚えている側に寄せる","plain","#e9e4f0","#d3cbe4","画風の一貫性が要る量産では、毎回のプロンプトの工夫より、参照画像＋特徴メモを覚えている側（画風メモリ）に寄せる。生成比較ではプロンプトの言語（日／英）を変数として固定し、記録する",'<svg width="60" height="48" viewBox="0 0 60 48"><rect x="6" y="12" width="34" height="26" rx="3" fill="#fffdf8" opacity=".55"/><rect x="13" y="8" width="34" height="26" rx="3" fill="#fffdf8" opacity=".8"/><rect x="20" y="4" width="34" height="26" rx="3" fill="#fffdf8"/><circle cx="30" cy="14" r="4" fill="#e0a458"/><path d="M22 30l9-9 6 6 5-4 8 7z" fill="#7d9b76"/></svg>']
+  ]},
+{ id:"film", title:"フィルムの名前", range:"101〜114", kind:"texture",
+  sub:"銘柄と現像の名前で、写真の色と粒子が決まる",
+  items:[
+   [101,"ポートラの色","ポートレート・肌の写真","plain","#eed9b8","#b8cdb4","フィルムは『ポートラ』の色作りにする：肌は暖かくなめらかに、ハイライトは柔らかく転がり、全体は低コントラストで淡くまとめる"],
+   [102,"ヴェルヴィアの極彩色","風景・自然の写真","gloss","#7fb069","#2e5e8c","フィルムは『ヴェルヴィア』の色作りにする：緑と青と赤が跳ねる高飽和、影は純黒に締め、粒子はほぼ無くす"],
+   [103,"エクターのパンチ","風景・看板の写真","plain","#e0a458","#47617e","フィルムは『エクター』の色作りにする：粒子は細かく、色はパンチのある原色に寄せ、風景を鮮やかに締める"],
+   [104,"ゴールドの日常色","晴れた日のスナップ","plain","#f2c14e","#e07b39","フィルムは『ゴールド』の色作りにする：晴天の日常の明るい暖色、少し懐かしい家庭スナップの色にする"],
+   [105,"白黒フィルムの粒子","ドキュメンタリー風の写真","grain","#8a8a8c","#3a3a3c","白黒フィルムの粒子で撮る：豊かな粒子と締まったコントラスト、階調は広く残し、色は使わない"],
+   [106,"シネスティルの夜","夜景・ネオンの写真","neon","#3a4a6b","#8c2e2e","映画フィルム『シネスティル800T』の夜色にする：タングステン下で青く寄り、強い光の周りに赤いハレーション（にじみ輪）を出す"],
+   [107,"コダクロームの赤","70年代の旅行写真","plain","#e8b04a","#a03a2a","フィルムは『コダクローム』の色作りにする：濃い赤と深い飽和、70年代の旅行写真の時代色にする"],
+   [108,"オートクロームの点描色","古いカラー写真","speckle","#d8c9a0","#8a9a7d","初期カラー写真『オートクローム』にする：染色した澱粉粒子の点描状の色粒子で、全体を柔らかくにじませる"],
+   [109,"銀残し","硬い映画の画面","grain","#9a958c","#4c4a44","現像は『銀残し』にする：彩度を落として銀を残し、硬く荒い階調の映画調にする"],
+   [110,"クロスプロセスの色ずれ","実験的な写真・広告","plain","#cfe06a","#3a7ca5","現像は『クロスプロセス』にする：わざと違う現像液で処理した化学的な色ずれ（黄緑のハイライト、シアンの影、飛んだ肌）を出す"],
+   [111,"ハレーション","夜の光源まわり","glow","#f2a65a","#8c2e2e","強い光の周りに『ハレーション』を出す：赤橙の暈が滲む、フィルム特有の光の漏れを入れる"],
+   [112,"期限切れインスタント","思い出の写真","plain","#e8d8e0","#a8b8c8","期限切れのインスタントフィルムで撮る：縁に化学シミと筋、色はにじんで青とピンクが被り、白枠を残す"],
+   [113,"高感度のざらつき","暗い場所の写真","grain","#5a5a60","#2c2c30","高感度で撮ったざらつきを入れる：粗いノイズ、柔らかい焦点、抑えた色、低照度の空気にする"],
+   [114,"昭和の紙焼き","懐かしい家族写真","grain","#e3b98a","#b0765a","昭和の紙焼き写真にする：少し色褪せた暖色トーン、やわらかいコントラスト、軽いフィルム粒子と自然な光漏れを入れる"]
+  ]},
+{ id:"membrane", title:"質感の名前 ― 膜・液体・発光", range:"115〜126", kind:"texture",
+  sub:"光を透かす・割る・溜める素材の名前",
+  items:[
+   [115,"薄膜干渉の虹色","シャボン・油膜の表現","holo","#dfe9f5","#c9bfe8","被膜の色は『薄膜干渉』で指定する：見る角度でシアン→マゼンタ→琥珀→紫と移る、光学現象としての虹色にする"],
+   [116,"ダイヤの分散","宝石・ガラスの写真","gloss","#eef4f8","#9db4c4","高屈折の素材には『分散』を出す：内部で光が虹に割れて燃えるように見せる"],
+   [117,"内側から光る半透明","果物・蝋・蜂蜜の写真","glow","#f6c453","#c96f2e","半透明の素材は内側で光が散乱してほんのり光るようにする（サブサーフェス・スキャタリング）。表面でなく内側から明るくする"],
+   [118,"濡れの縁","雨・汗・飲み物の写真","gloss","#d6e7f0","#7d9bb5","濡れた面には水滴の縁にハイライトと内部の屈折を立てる。乾いた面との境目で『濡れている』ことが分かるようにする"],
+   [119,"水中のゆらめく光","プール・水槽の写真","water","#84b7ca","#2e5e7c","水中では波がレンズになって、底や肌に明るい網目模様の光（コースティクス）が揺れるようにする"],
+   [120,"液体金属","近未来の商品写真","gloss","#d2d6d9","#7a8894","液体金属の流動する折り目にする：真珠のようなつやとホログラフィックな反射を持ち、継ぎ目なく流れる面にする"],
+   [121,"イリデセント流体","抽象・背景の素材","holo","#7fd4c9","#b06ab3","イリデセントな流体にする：青緑・ピンク・金・紫が滑らかな勾配と結晶的な縁で混ざり、内部の色が屈折で踊るようにする"],
+   [122,"虹色ガラスの屈折","香水瓶・グラスの写真","gloss","#eef7f8","#c9aed4","透明な虹色ガラスにする：屈折で色が分散し、縁に反射の光が回り、背景は暗く落として素材だけを光らせる"],
+   [123,"回路の見えるガラス","ガジェット・近未来","gloss","#2c3550","#4ac8dc","透明ガラスの中に、発光する微細な回路とデータの線が見える二重構造にする"],
+   [124,"結露と砕けた氷","冷たい飲み物の広告","dots","#e2f3fa","#a5d2e8","冷たさは結露と砕氷で出す：重い結露の水滴、鋭い縁の砕けた氷と霜のハイライト、果物に付く炭酸の泡を入れる"],
+   [125,"凍った飛沫","飲料・化粧品の広告","gloss","#fdf3d8","#e8a8c0","液体の飛沫を空中で彫刻的に凍らせる：飛沫と泡に鋭い輪郭光を入れ、背景は柔らかい金と薔薇色にぼかす"],
+   [126,"紙の断層ジオラマ","立体の挿絵・装飾","plain","#f2ead8","#d8c69a","厚紙の断面を層に重ねたジオラマにする：切り口は硬く、単方向の光で層ごとに深い影を落とす。柔らかい縁や発光は入れない"]
+  ]},
+{ id:"lighting", title:"光の当て方", range:"127〜141", kind:"texture",
+  sub:"光は素材でなく、当て方の型でも頼める",
+  items:[
+   [127,"レンブラント光","肖像・絵画的な写真","glow","#584a3a","#221c16","照明は『レンブラント光』にする：影側の頬に小さな三角形の明部が残る、古典的な肖像の配置にする"],
+   [128,"バタフライ光","美容・グラマーの写真","glow","#fdf3d8","#d8c9a8","照明は『バタフライ光』にする：正面やや上から当て、鼻の下に蝶形の影を作るグラマーの型にする"],
+   [129,"スプリット光","ドラマチックな肖像","plain","#4d4a42","#17150f","照明は『スプリット光』にする：顔の半分だけに光を当て、半分を闇に落とす二分割にする"],
+   [130,"クラムシェル光","美容・化粧品の写真","glow","#fdfbf5","#e8ddd0","照明は『クラムシェル光』にする：上下から挟むように当てて影を消し、肌を均一に明るくする美容の配置にする"],
+   [131,"三点照明","映画・インタビュー","glow","#e8dfc8","#8a7a5a","照明は『三点照明』にする：キー光で形を彫り、フィルで質感を起こし、背面の輪郭光で背景から切り離す"],
+   [132,"実用光源","室内の夜の場面","glow","#f6b352","#4a3520","光源そのものを画面に写す『実用光源』にする：ランプや裸電球、看板の光で場面を照らす"],
+   [133,"単一光源","静物・劇的な場面","plain","#3a3630","#14120e","光源は1つだけにする：窓・ランプ・火など動機のある単一光源で、深い影を作る"],
+   [134,"北窓光","陶芸・静物の写真","plain","#eef0ea","#c9cfc4","『北窓光』にする：北向きの窓の安定した柔らかい間接光で、影が動かない静物の光にする"],
+   [135,"ローキー","夜・緊張感の場面","plain","#2c2c30","#101012","照明は『ローキー』にする：暗部を主体にし、輪郭光で被写体を背景から切り離す"],
+   [136,"ハイキー","広告・喜劇の明るさ","plain","#ffffff","#e8e8e4","照明は『ハイキー』にする：明るく影の薄い、全面均一な光にする"],
+   [137,"曇天の白箱","商品・料理の写真","plain","#f4f4f2","#d8d8d4","曇天の光にする：巨大なソフトボックスのような、影のない均一な拡散光にする"],
+   [138,"蛍光灯の緑","無機質な室内","plain","#d8e8d0","#8aa888","室内光は蛍光灯にする：緑の被った無機質な光で、均一に照らす"],
+   [139,"ナトリウム街灯","夜の街の写真","glow","#e88a2e","#5a3410","夜の街灯は『ナトリウム灯』にする：橙色の単色に寄り、色情報が潰れる夜の光にする"],
+   [140,"ネオンの漏れ光","夜の看板まわり","neon","#232742","#b03a6e","看板の光が隣の面に漏れて染める『ネオンスピル』を入れる：光源でなく、漏れた光で面を染める"],
+   [141,"生物発光","闇の中の生き物","glow","#2e8c7a","#0e2a24","光源は生物発光にする：生き物自身の発光が闇の中で光源になるようにする"]
+  ]},
+{ id:"color", title:"色の名前", range:"142〜160", kind:"texture",
+  sub:"配色と調律を、名前で頼むための辞書",
+  items:[
+   [142,"ティール＆オレンジ","映画の画面","plain","#2e6f79","#e88a3a","色調は『ティール＆オレンジ』にする：影を青緑、肌とハイライトを橙に分離し、黒を締める映画の配色にする"],
+   [143,"青鋼色","スリラー・都会の画面","plain","#8fa8bc","#2e4250","色調は『青鋼色』にする：冷たい青と金属的な灰色で、臨床的なスリラーの色にする"],
+   [144,"一色だけ残す","印象的な広告","plain","#d8d8d4","#b03a2e","全体を白黒にし、一色だけを残す部分的カラー化にする。残す色は1つだけに絞る"],
+   [145,"暖かい単色","時代もの・回想","plain","#d8a86a","#8a5f36","色調は暖かい単色にする：セピアに寄せた単色の階調で、時代と記憶の色にする"],
+   [146,"二色だけに絞る","ポスター・イラスト","conic","#22304a","#f2c14e","使う色は2色だけに制限する。白地に2色で組み、色数制限そのものを表現にする"],
+   [147,"藍一色","和のイラスト・表紙","plain","#2e3a6e","#7d94c4","藍一色とその淡色だけで階調を作る単色の編集イラストにする"],
+   [148,"スプリットトーン","写真の調律","diag","#7d94a8","#e8a86a","『スプリットトーン』で調律する：影とハイライトに別々の色温度を割り当てる"],
+   [149,"色温度を割る","夜と室内の場面","diag","#e88a3a","#4a6a9c","一枚の中で色温度を割る：暖かい火の光と冷たい月明かりのように、暖色と寒色をせめぎ合わせる"],
+   [150,"単色の部屋","広告・ミュージックビデオ","plain","#d94f6a","#8c2438","環境ごと単色にする：鮮やかな一色の部屋で、壁からの跳ね返り光で人物まで同じ色に染める"],
+   [151,"持ち上げた黒","眠い・夢のような画面","plain","#6a6f78","#3c4048","黒を持ち上げる：黒が締まらず浮いた、低コントラストで眠い階調にする"],
+   [152,"色面で割る","ポスター・ファッション","conic","#e0a458","#47617e","構成は『カラーブロッキング』にする：色面を大きく割り、硬い斜めの影で面を分ける"],
+   [153,"桜色","春の商品・招待状","plain","#f6d3dc","#e8a8bc","色は『桜色』にする：淡い桜のピンク。色名と場面をセットで指定して再現率を上げる"],
+   [154,"和色で呼ぶ","和のデザイン","plain","#b03a2e","#2e4a7a","色は和色の名前で呼ぶ：茜色・瑠璃色・群青・菖蒲色のように、染料由来の名前で深みと和の気配を出す"],
+   [155,"渋い和色","落ち着いた和の場面","plain","#7d8471","#4c4438","色は渋い和色の組にする：苔色・墨色・利休茶・白茶で、落ち着いた侘びの色面を作る"],
+   [156,"感性ワードで色を変える","色の微調整","plain","#e8c9d8","#a86a8c","色名の前に感性ワードを付けて変える：やわらかい／深い／鮮やかな／くすんだ／淡い／濃厚な、を前置して同じ色の表情を変える"],
+   [157,"生成りと三色","和の表紙・包装","plain","#f2ead8","#b0765a","配色は生成り＋3色に絞る：生成り色の無地の地に、茶・橙など3色だけで和の落ち着きを作る"],
+   [158,"三色配色","ロゴ・イラストの配色","conic","#b03a2e","#e0a458","配色は『三色配色（トライアド）』にする：色相環で120度ずつ離れた3色で組む"],
+   [159,"分裂補色","緊張感のある配色","conic","#47617e","#d94f30","配色は『分裂補色』にする：補色そのものでなく、その両隣の色を使い、衝突しすぎない緊張を作る"],
+   [160,"類似色でまとめる","穏やかな配色","plain","#7d9b76","#47617e","配色は類似色でまとめる：隣り合う色相だけで統一し、穏やかに溶ける配色にする"]
+  ]},
+{ id:"camera", title:"撮り方の名前", range:"161〜186", kind:"texture",
+  sub:"レンズ・露光・視点の技法を名前で頼む",
+  items:[
+   [161,"アナモルフィックの横筋","映画のワンシーン","plain","#3a4a6b","#141c2e","レンズは『アナモルフィック』にする：光源から横一文字に伸びる青いフレアと、楕円形のボケを出す"],
+   [162,"ハイライトの色収差","強い光の写真","gloss","#eef4f8","#b03a6e","強い反射の輪郭にだけ『色収差』のフリンジを出す：ハイライトの縁に色ズレを残す"],
+   [163,"赤外線写真","夢のような風景","plain","#f2d8e0","#2e3a5e","『赤外線写真』にする：葉は白から淡ピンクに、空は濃紺になる偽色の夢のような色にする"],
+   [164,"二重露光","幻想的な合成写真","fiber","#d8cfc0","#7d6a9c","『二重露光』にする：輪郭の中に別の風景が溶け込む、フィルム機内合成の重なりを作る"],
+   [165,"残像のゴースティング","幽玄な写真","fiber","#5d6f92","#232c44","『多重露光のゴースティング』を入れる：半透明の残像が色をずらして重なり、闇に消えていくようにする"],
+   [166,"縦の光ストリーク","夜景・ライブ写真","lines","#2c2c34","#101014","輪郭から細い縦筋が垂れる『光ストリーク』を入れる：露光の引きずりで光を縦に伸ばす"],
+   [167,"スワーリーボケ","森・ポートレート","conic","#7d9b76","#4c6a44","背景のボケは『スワーリーボケ』にする：渦巻くように回るボケと、光の漏れを入れる"],
+   [168,"ホルガの周辺落ち","トイカメラの写真","plain","#8a94a0","#2c2c30","トイカメラ『ホルガ』で撮る：四隅が黒く落ち、縁だけ滲んで中心だけが鋭い写真にする"],
+   [169,"中判の階調","上質なポートレート","plain","#e8dcc8","#a89a80","中判カメラの見た目にする：なめらかな階調と浅い被写界深度、作り込まない生の質感にする"],
+   [170,"使い捨てカメラ","カジュアルなスナップ","plain","#f2d8a8","#c96f4a","使い捨てカメラで撮る：直射フラッシュの素朴な色とゆるさ、日付の入る時代のスナップにする"],
+   [171,"直射フラッシュ","80年代のスナップ","plain","#4a4a50","#141416","フラッシュを直射する：硬い正面光で被写体だけが浮き、背景が黒く落ちる80年代のスナップにする"],
+   [172,"ガラケー写メ","平成の日常写真","grain","#c9c2b0","#8d8272","ガラケーの写メにする：低解像、強いノイズ、白飛びのある黎明期のケータイ写真にする"],
+   [173,"監視カメラの画","不穏な場面","grain","#6a7a6e","#2c342c","監視カメラの映像にする：粗い画質、ちらつく光、薄暗い室内で、低画質そのものが空気を作るようにする"],
+   [174,"手持ちの揺れ","ドキュメンタリー","diag","#a8a094","#5d5648","カメラは手持ちにする：微振動と追尾の感じを残し、臨場感を出す"],
+   [175,"ストロボ凍結","スポーツ・ダンス","plain","#eef4f8","#47617e","動きはストロボで凍結する：瞬間光で動きの途中を硬く止める"],
+   [176,"痕跡で動きを示す","静かな躍動感","fiber","#e6ddc8","#a89a80","動きそのものでなく痕跡で示す：舞う埃、翻る布、持ち上がる髪で、動きがあったことを示唆する"],
+   [177,"望遠圧縮","山並み・街の写真","plain","#a8c6d8","#5d84a0","望遠で撮る：遠近感を潰して背景を迫らせ、被写体を切り離して見せる圧縮効果にする"],
+   [178,"超広角の歪み","室内・POVの写真","conic","#d8cfc0","#7d6a5a","超広角で撮る：樽型の歪みと誇張された近さで、切迫した広がりにする"],
+   [179,"魚眼","丸い世界の写真","conic","#84b7ca","#2e5e7c","魚眼レンズで撮る：画面の縁が丸く歪み、世界が球に閉じる見え方にする"],
+   [180,"ピンホール","古典的な写真","plain","#d8c9a8","#8a7a5a","ピンホールで撮る：無限の被写界深度と柔らかい周辺、長時間露光の古典写真にする"],
+   [181,"遠近を偽る","トリック写真","diag","#e0a458","#47617e","『遠近を偽る』構図にする：遠くの物と近くの物を重ね、大小の錯覚でトリック写真にする"],
+   [182,"空気遠近法","山・遠景の絵","plain","#a8c6d8","#e8eef2","『空気遠近法』で描く：遠景ほど空気の色に溶かし、奥行きを色で作る"],
+   [183,"透視図法で組む","建築・背景の絵","grid","#eef0ea","#8a94a0","空間は透視図法で組む：一点・二点・三点の指定で、空間の硬さと奥行きを決める"],
+   [184,"ノーリング","道具の紹介写真","grid","#f2ead8","#c9ba86","『ノーリング』で撮る：道具を直角・等間隔に並べた真俯瞰の整列写真にする"],
+   [185,"地を這う視点","巨大さの演出","plain","#8a7a5f","#3c3630","視点は地面すれすれに置く：見上げることで被写体を記念碑のように巨大化する"],
+   [186,"画面を傾ける","不安・緊張の場面","diag","#7d6a5a","#33291f","画面を傾ける（ダッチアングル）：水平を崩して緊張と不安を作る"]
+  ]},
+{ id:"style", title:"画風の名前", range:"187〜206", kind:"texture",
+  sub:"描き方と様式を、名前で頼むための辞書",
+  items:[
+   [187,"セルシェーディング","アニメ・ゲームの絵","conic","#e88a6a","#47617e","描き方は『セルシェーディング』にする：アニメ塗りの階調を立体に適用し、影を面で落とす"],
+   [188,"ノンフォトリアル","3DCGの絵","plain","#a8c6d8","#5d84a0","描き方は『ノンフォトリアル（NPR）』にする：写真的にせず、輪郭と階調の量子化で絵として描く"],
+   [189,"レイトレースCG","製品・建築のCG","gloss","#eef4f8","#7d94a8","描き方は『レイトレースCG』にする：光線追跡の物理的な反射と屈折を売りにする"],
+   [190,"ボクセル","ドットの立体版","grid","#7d9b76","#b03a2e","『ボクセル』で組む：立方体の素子だけで形を作る、ドット絵の立体版にする"],
+   [191,"ローポリ","ゲーム・抽象の立体","conic","#84b7ca","#c96f4a","『ローポリ』にする：少ない面数とフラットな陰影の、意図的な粗さを残す"],
+   [192,"クレイアニメ","粘土の人形劇","grain","#d98a68","#8c5a3a","『クレイアニメ』にする：粘土の指跡とコマ撮りの質感で、立体アニメの様式にする"],
+   [193,"成形プラスチック","3Dイラスト","gloss","#f2a6c0","#7d94c4","『成形プラスチック』の3Dイラストにする：丸みの強い形とツヤのある面、スタジオの光で統一する"],
+   [194,"マットペインティング","映画の遠景","plain","#8a9a7d","#4c5a44","遠景は『マットペインティング』にする：写真と絵の継ぎ目を消した、映画の背景画にする"],
+   [195,"スフマート","古典絵画の柔らかさ","fiber","#d8c9b0","#8a7a5f","技法は『スフマート』にする：輪郭を煙のように溶かし、硬い線を無くす"],
+   [196,"ペンティメント","描き直しの透ける絵","fiber","#c9b998","#7d6a4a","『ペンティメント』を入れる：下層の描き直しの跡が透けて見え、時間の重なりを残す"],
+   [197,"ズグラッフィート","掻き落としの壁画","strokes","#b0765a","#4c3a2c","技法は『ズグラッフィート』にする：表層を引っ掻いて下層の色を出す、掻き落としにする"],
+   [198,"エンカウスティック","蝋の絵画","grain","#e8c98a","#a87a3a","画法は『エンカウスティック』にする：熱した蜜蝋で描く、蝋の半透明な重なりを出す"],
+   [199,"大和絵","和の物語絵","lines","#f4edd9","#a8b89a","様式は『大和絵』にする：日本の風景と物語を、やわらかい色づかいとのびやかな線で描く"],
+   [200,"琳派の金地","屏風・装飾の絵","gloss","#ecca6d","#7a4a8c","様式は『琳派』にする：金地・銀地の装飾性の高い平面的な構成で、屏風絵のように描く"],
+   [201,"狩野派","公式の場の絵","lines","#d8c69a","#5d3d22","様式は『狩野派』にする：力強い線と金地の華やかさで、公式の場の絵画にする"],
+   [202,"絵巻物","物語の挿絵","lines","#f2ead8","#b0765a","形式は『絵巻物』にする：横長の巻物を繰るように場面が続き、物語の連続性を持たせる"],
+   [203,"日本画（岩絵の具）","和の絵画","grain","#47617e","#b03a2e","『日本画』にする：岩絵の具と墨の濃淡、線と余白の美しさで描く"],
+   [204,"80年代レトロアニメ","懐かしいアニメ","plain","#e8a87c","#5d84a0","『1980年代レトロアニメ』にする：セル画風の塗りとわずかに色あせたトーンで描く"],
+   [205,"日常系アニメ","ほのぼのした日常","plain","#f2d8b8","#84b7ca","『日常系アニメ』にする：放課後の寄り道のような、温かく陽気な空気で描く"],
+   [206,"印象派の短い筆致","風景の絵画","strokes","#a8c69a","#7d6ab0","筆致は印象派の短いタッチにする：目に見える短い筆の跡と、葉越しのまだらな光で描く"]
+  ]},
+{ id:"world", title:"世界観の名前", range:"207〜224", kind:"texture",
+  sub:"時代×技術の組み合わせで、世界の様式が決まる",
+  items:[
+   [207,"ディーゼルパンク","戦間期の工業世界","grain","#8a7a5f","#3c3630","世界観は『ディーゼルパンク』にする：戦間期の内燃機関、リベットの鋼板、煤けた工業の未来像にする"],
+   [208,"クロックパンク","時計仕掛けの世界","gloss","#cfa92e","#4c3a1e","世界観は『クロックパンク』にする：ゼンマイと脱進機、真ちゅうの時計仕掛けで世界を組む"],
+   [209,"アトムパンク","原子力時代の未来","conic","#f2a6c0","#84b7ca","世界観は『アトムパンク』にする：丸いコンソールとクローム、パステルのプラスチックの楽観的な原子力時代にする"],
+   [210,"レイガンゴシック","パルプSFの世界","conic","#d94f30","#2e6f79","世界観は『レイガンゴシック』にする：ロケットのひれと肋のあるクローム、パルプSFの飽和した色にする"],
+   [211,"テスラパンク","放電の工業世界","neon","#3a3f6e","#7d4ab0","世界観は『テスラパンク』にする：コイルと碍子、青紫の放電の弧が走る暗い工業空間にする"],
+   [212,"デコパンク","アール・デコの技術世界","gloss","#26221c","#cfa92e","世界観は『デコパンク』にする：段状のアール・デコ幾何、黒漆と真ちゅうの扇のモチーフで技術世界を組む"],
+   [213,"スチールパンク","溶接鋼の世界","grain","#6a6f78","#e07b39","世界観は『スチールパンク』にする：溶接した鋼の骨組みと露出したボルト、炉の橙色の光の重量級工業にする"],
+   [214,"ソーラーパンク","緑と共生する未来","plain","#a8d8a0","#3a7ca5","世界観は『ソーラーパンク』にする：緑の技術と有機的な形の、楽観的な未来にする"],
+   [215,"ルナパンク","月の緑の世界","glow","#4a6a8c","#a8d8c0","世界観は『ルナパンク』にする：月光と生物発光、夜行性の緑の世界にする"],
+   [216,"ミスパンク","神話と技術の世界","fiber","#c9a86a","#6a4a7a","世界観は『ミスパンク』にする：神話のモチーフと異種の技術を混交させた世界にする"],
+   [217,"アフロフューチュリズム","アフリカ×未来","conic","#e0a458","#7a2e4a","世界観は『アフロフューチュリズム』にする：アフリカの文化と未来技術を同じ様式で組む"],
+   [218,"ヴェイパーウェイヴ","退廃した消費文化","holo","#f2a6c0","#4ac8dc","様式は『ヴェイパーウェイヴ』にする：黒の上のピンクとシアン、CRTの走査線の粒子、退廃した消費文化の懐かしさにする"],
+   [219,"Y2K","世紀末の銀とプラスチック","gloss","#d2d6d9","#f2a6c0","様式は『Y2K』にする：銀のプラスチック、すりガラスの光、膨らむ家具、低解像デジカメの粒子で1999年の未来感にする"],
+   [220,"メンフィス","80年代の柄と原色","dots","#f2c14e","#2e8c7a","様式は『メンフィス』にする：大胆でキッチュな幾何学模様と原色の、80年代デザイン運動の柄にする"],
+   [221,"淡いサイバーパンク","淡色ネオンの未来","holo","#cfe8f5","#f2c9dc","サイバーパンクは淡い色で作る：淡いシアンとピンク、ラベンダーと琥珀のネオンに、柔らかい色分離とクリーミーなボケ、フィルム粒子を重ねる"],
+   [222,"クワイエットラグジュアリー","抑制された高級感","plain","#e8e2d4","#a89a80","様式は『クワイエットラグジュアリー』にする：抑制した中間色、カシミアや大理石の細かい素材感、余白で組み、ロゴは置かない"],
+   [223,"ダークアカデミア","学究の闇","grain","#6a4a3a","#2c2018","空気は『ダークアカデミア』にする：蝋燭の光、暖かい茶とクリーム、古い紙の色調で、学究の闇を作る"],
+   [224,"コテージコア","田園の手触り","fiber","#dccda6","#7d9b76","空気は『コテージコア』にする：リネンと野花、柔らかい自然光で、田園の穏やかな手触りにする"]
+  ]},
+{ id:"mood", title:"空気感の名前", range:"225〜247", kind:"texture",
+  sub:"出来事でなく、空気の質で頼むための辞書",
+  items:[
+   [225,"リミナルスペース","無人の通過空間","plain","#d8dcd2","#8a9484","空気は『リミナルスペース』にする：普段は賑わう通過空間が無人で残る、不穏な懐かしさ。蛍光灯と色あせた絨毯、整った余白で作る"],
+   [226,"ドリームコア","解けない記憶の部屋","plain","#e8d8e8","#a8b8c8","空気は『ドリームコア』にする：子どもの頃の光がどこか狂った、コントラストの低い夢の部屋。黒を霞ませ、淡い郊外のパステルで作る"],
+   [227,"切ない","甘くて痛い場面","plain","#e8b8c4","#7d94b8","雰囲気は『切ない』にする：甘さと切なさの混在を、暖色と寒色の混ぜ合わせ、柔らかい陰影と薄い霞で出す"],
+   [228,"密やか","距離の近い場面","glow","#d8a88a","#6a4a3a","雰囲気は『密やか』にする：心理的な距離の近さを、密度の高い寄りの構図と柔らかな焦点で出す"],
+   [229,"しみじみ","静かな感傷の場面","plain","#c9c2b0","#7d7a6a","雰囲気は『しみじみ』にする：静かなコントラストと低彩度、柔らかなビネットと静かな構図で感傷を出す"],
+   [230,"霊妙","透けるような非現実","glow","#e8f0f5","#a8c8d8","雰囲気は『霊妙』にする：淡い発光と輪郭のほのかな光、薄霧と空気のような淡色で、透けるような非現実感を出す"],
+   [231,"異世界感","現実離れした場面","holo","#b8a8d8","#4a6a8c","雰囲気は『異世界感』にする：色ずれと不思議な光、体積光と霧で、現実離れした色調にする"],
+   [232,"重苦しい内省","沈んだ場面","plain","#5a5a60","#26262a","雰囲気は『重苦しい内省』にする：太い影と圧、低角度の光と詰まった構図、暗い色調で沈ませる"],
+   [233,"余韻の残る怖さ","静かなホラー","fiber","#9aa8a0","#3c4440","怖さは『余韻の残る怖さ』にする：漂う影とかすかな発光、長く残る霧と長い影で、音の残響のように残す"],
+   [234,"影の存在感","影が主役の場面","plain","#4c4a44","#1c1a16","『影の存在感』を出す：影そのものを主役にし、深い陰と側光、隠れた細部と柔らかな縁で組む"],
+   [235,"物思い","窓辺の静かな場面","glow","#e8dcc0","#9a8a6a","雰囲気は『物思い』にする：柔らかなハイライトと抑えた色調、窓の光で静かな内省のトーンにする"],
+   [236,"心温まる","家族・友情の場面","glow","#f6c98a","#c97a4a","雰囲気は『心温まる』にする：優しさと親しみを思わせる、温かいトーンで作る"],
+   [237,"まったり","力の抜けた日常","plain","#d8e0cc","#9ab08a","雰囲気は『まったり』にする：力の抜けた空気、和らいだ光と柔らかな色、簡素な場面で作る"],
+   [238,"名前も分からない一日","記憶の質感の場面","grain","#d8cbb2","#a08a68","出来事でなく記憶の質感で指定する：『昔の記憶の中に残っている、名前も分からない一日』を切り取ったような絵にする"],
+   [239,"匂いまで書く空気","五感の場面","fiber","#c9d8c0","#7d9b76","空気は五感まで書く：夏の湿気、冬の冷気、雨上がりの匂いのように、嗅覚と触覚まで含めて空気を指定する"],
+   [240,"使い込まれた層","時間の積もった場所","grain","#b09a78","#6a5638","質感は『使い込まれた』にする：新品でなく、使い込まれた家具や建物の時間の層を出す"],
+   [241,"映画のワンシーン","物語の途中の場面","plain","#8a94a8","#3c4454","『映画のワンシーンのような』絵にする：物語の途中であることが伝わる、余白の多い構図にする"],
+   [242,"幽玄","奥深い余韻の場面","fiber","#7d8a94","#3a444c","美意識は『幽玄』にする：言葉にできない奥深さと余韻を残す"],
+   [243,"もののあはれ","移ろいの場面","plain","#e0bcc8","#8a7a94","美意識は『もののあはれ』にする：移ろいゆくものへの哀惜を、静かな色調で出す"],
+   [244,"風雅","季節と調和する場面","fiber","#c9d8b8","#7d9b76","美意識は『風雅』にする：自然との調和と季節感そのものを美とする"],
+   [245,"侘び寂び","不完全の美の場面","grain","#b8ab90","#6a5f4a","美意識は『侘び寂び』にする：不完全さと経年、非対称を美として組む"],
+   [246,"霞がかった","淡くにじむ場面","plain","#dcd8d2","#a8a49c","空気は『霞がかった』にする：霞で輪郭をぼかし、コントラストを下げ、黒を持ち上げて淡くする"],
+   [247,"中心を空ける闇","言葉を載せる背景","plain","#2c2c34","#101014","言葉を載せる器として作る：周辺だけに質感と影、中心は空白の暗い背景にする"]
+  ]},
+{ id:"season", title:"季節と刻の名前", range:"248〜275", kind:"texture",
+  sub:"季節・時間・天気は、場面の空気まで連れてくる",
+  items:[
+   [248,"青の刻","日没後の街","glow","#4a5e8c","#232c44","時間帯は『青の刻』にする：日没後の藍色の時間。街灯が映え、コバルト色の空と反射で作る"],
+   [249,"黄金刻","夕方の人物・風景","glow","#f2a65a","#8d5570","時間帯は『黄金刻』にする：低い太陽で黄金色の縁取りと長い影、ほのかな輝きを出す"],
+   [250,"薄明","夜明け・日暮れの境","plain","#8a94b8","#4a4a6a","時間帯は『薄明』にする：青みの静けさと移ろい、最初の星と柔らかな輪郭光で作る"],
+   [251,"星明かり","深夜の野外","glow","#2c3550","#10131f","光は『星明かり』だけにする：微光の深い夜、密な星と静けさで作る"],
+   [252,"光の粒子","光が舞う場面","dots","#fdf3d8","#c9a86a","『光の粒子が舞う』表現を入れる：光の粒が空中を漂い、十字状の輝きも混ぜる"],
+   [253,"かすかな光","暗い場面の灯り","glow","#6a6255","#2c2822","光は『かすかな光』にする：微弱な光と映画的な淡い影で作る"],
+   [254,"コントルジュール","逆光のシルエット","plain","#f2d8a0","#4a3a28","光は『コントルジュール』にする：完全な逆光で輪郭だけを残すシルエットにする"],
+   [255,"夏空","夏の屋外","plain","#3a94d8","#e8f2f8","空は『夏空』と書く：カラッとした鮮やかな青と入道雲まで付いてくる、日本語の含みで指定する"],
+   [256,"天気雨","晴れ間の雨","water","#a8d8f0","#e8c766","天気は『天気雨』にする：晴れながら降る雨。明るい空と雨粒を同居させる"],
+   [257,"霧雨","細かい雨の場面","fiber","#c9d4d8","#8a9aa0","天気は『霧雨』にする：非常に細かい雨粒が、霧のように見える雨にする"],
+   [258,"土砂降り","激しい雨の場面","lines","#5d7a94","#2e4250","雨の強さは段階で書く：小雨→雨→本降り→土砂降り。『土砂降り』は激しい雨の場面にする"],
+   [259,"朝もや","朝の野外","plain","#e8ece6","#b8c4b4","『朝もや』を入れる：地面に残る薄い霧と、柔らかい朝の光で作る"],
+   [260,"陽炎","真夏の道路・野外","fiber","#e8d8a8","#c9a86a","『陽炎』を入れる：熱で空気が揺らぎ、蒸し暑さと湿度感まで伝わる夏の空気にする"],
+   [261,"春霞","春の野外","plain","#f2d8dc","#b8c8d8","季節は『春霞』にする：淡い青空にかかる霞を、春の始まりの記号として入れる"],
+   [262,"桜吹雪","春の動く景色","dots","#f6d3dc","#e88aa8","春は満開でなく『桜吹雪』で表す：風に舞う花びらで、春を動的に見せる"],
+   [263,"新緑と若葉","初夏の森・公園","plain","#a8d88a","#4c8c3a","季節は『新緑・若葉』にする：鮮やかな緑と木漏れ日で、明るく透明感のある雰囲気にする"],
+   [264,"梅雨のしっとり","雨の季節の街","water","#8aa8b8","#4c6a7a","季節は『梅雨』にする：濡れたアスファルトと水たまりの反射、葉の雨粒で、しっとりした空気にする"],
+   [265,"入道雲","真夏の空","plain","#f7f3ec","#5d94c8","夏は『入道雲』で表す：真夏の暑さそのものを、空の景色で見せる"],
+   [266,"彼岸花と稲穂","秋口の里","plain","#d94f30","#c9a86a","季節は9月の組にする：彼岸花と稲穂、夕暮れで、夏の終わりの物悲しさを出す"],
+   [267,"金木犀と秋晴れ","秋の街角","plain","#e8a83a","#7d9b76","季節は10月の組にする：金木犀と秋晴れ。香りまで連想させる花を季節の記号にする"],
+   [268,"晩秋の日差し","秋の夕方","glow","#e8a86a","#8a5f36","季節は『晩秋の日差し』にする：紅葉と落ち葉に、低く黄金色に寄った秋の光を当てる"],
+   [269,"白い息","冬の朝","fiber","#eef2f5","#a8bcc8","季節は1月の組にする：白い息と低い冬の朝日、長い影で、冷たく澄んだ空気を体感の言葉で書く"],
+   [270,"残雪と梅","冬の終わりの庭","plain","#f7f3ec","#c96a7a","季節は2月の組にする：残雪と梅、少し柔らかくなった午後の日差しで、冬の終わりを出す"],
+   [271,"季節で光を変える","同じ場所の四季","diag","#a8d88a","#e8a86a","同じ場所の季節違いは光だけで作る：春は柔らかく、夏は強く、秋は黄金色、冬は低く淡い光にする"],
+   [272,"春の朝の清澄さ","春の朝の野外","glow","#e8f2d8","#a8c8a0","春の朝の空気にする：露の草、柔らかい朝の霧、冷たい空気と暖まり始める金の光で、移行期の清澄さを作る"],
+   [273,"秋の乾いた清澄さ","秋の遠景","plain","#d8c9a0","#7d94b8","秋の空気は乾いた清澄さにする：遠くまで澄んだ見通し、霜が霧に変わる朝、琥珀の葉を抜ける低い光で作る"],
+   [274,"湿気で拡散する光","雨上がり・夏の夜","fiber","#9ab8b0","#4c6a62","夏の湿気で光を拡散させる：湿った空気の柔らかい拡散と、雨上がりに熱い面から立つ蒸気を入れる"],
+   [275,"季節の粒子","四季の前景","dots","#f2c9d8","#7d9b76","前景に季節の粒子を置く：桜の花びら、蛍、銀杏、雪を前景の粒にし、暖かいキー光と冷たい輪郭光の二色で受ける"]
+  ]}
+];
+
+/* 壊れた色指定の保険：16進数でない色は落とす */
+function safeColor(c){ return /^#[0-9a-fA-F]{6}$/.test(c) ? c : "#d8cfc0"; }
+
+function fragmentFor(cat, it){
+  if (it[6]) return it[6];
+  if (cat.kind === "texture") return "『" + it[1] + "』の質感にする（" + it[2] + "）";
+  return "『" + it[1] + "』を使う：" + it[2];
+}
+
+/* ============ render ============ */
+var catalog = document.getElementById("catalog");
+var nav = document.getElementById("navChips");
+var html = "", navHtml = "";
+CATS.forEach(function(cat){
+  navHtml += '<a href="#sec-' + cat.id + '">' + cat.title.replace("質感の名前 ― ","") + " " + cat.range + "</a>";
+  html += '<section id="sec-' + cat.id + '" data-cat="' + cat.id + '">'
+    + '<div class="sec-head"><h2>' + cat.title + '</h2><span class="sec-count">' + cat.range + ' ・ ' + cat.items.length + '件</span>'
+    + '<button type="button" class="sec-all" data-sec="' + cat.id + '">この系統を全部選ぶ</button></div>'
+    + '<p class="sub">' + cat.sub + '</p><div class="grid">';
+  cat.items.forEach(function(it){
+    var key = cat.id + "-" + it[0];
+    var inner = it[7] ? '<span class="in">' + it[7] + "</span>" : "";
+    var chip = '<span class="no-chip">No.' + it[0] + '</span>';
+    var thumb = it[8]
+      ? '<span class="thumb has-img"><img src="' + it[8] + '" alt="" loading="lazy">' + chip + '</span>'
+      : '<span class="thumb p-' + it[3] + '" style="--a:' + safeColor(it[4]) + ';--b:' + safeColor(it[5]) + '">' + inner + chip + "</span>";
+    html += '<label class="card" data-key="' + key + '" data-text="' + (it[1] + " " + it[2]).replace(/"/g,"") + '">'
+      + thumb
+      + '<span class="card-main"><span class="nm">' + it[1] + '</span>'
+      + '<span class="use">' + it[2] + '</span></span>'
+      + '<span class="card-foot"><span class="badge b-ready">そのまま使える</span><span class="checkside"><input type="checkbox" data-key="' + key + '" aria-label="' + it[1].replace(/"/g,"") + 'を選ぶ"></span></span>'
+      + "</label>";
+  });
+  html += "</div></section>";
+});
+catalog.innerHTML = html;
+nav.innerHTML = navHtml;
+
+/* ============ 持ち帰り2種：プロンプト用／発注用（2026-12-13 仕様追加） ============
+   プロンプト用＝選んだ表現を生成AIにそのまま渡せる文（従来の組み立て＋生成用プロンプト全文）。
+   発注用＝制作を「頼む側」がメール等に貼るための文面の下書き。図録が発注を受けるものではない。
+   金額欄は空欄プレースホルダ（見積もりは各自で）。文面は項目の名前・使い所・指示文から自動生成する。 */
+var copyMode = "prompt";
+function buildOrderText(selItems){
+  var lines = [];
+  lines.push("【制作のお願い】");
+  lines.push("下記の表現で制作をお願いしたいです。表現は「表現図録」で選んだものです。");
+  lines.push("");
+  lines.push("■ 使いたい表現");
+  selItems.forEach(function(s, i){
+    lines.push((i + 1) + ". 『" + s.it[1] + "』");
+    lines.push("　使い所：" + s.it[2]);
+    lines.push("　表現の指定：" + s.frag);
+  });
+  lines.push("");
+  lines.push("■ 作るもの（ご記入ください）");
+  lines.push("・用途：");
+  lines.push("・サイズ／形式：");
+  lines.push("・数量：");
+  lines.push("・希望納期：");
+  lines.push("");
+  lines.push("■ お見積もり");
+  lines.push("・金額：＿＿＿＿＿＿円");
+  lines.push("　※ 金額は各自でご記入ください。この文面に金額の指定は含まれていません。");
+  lines.push("");
+  lines.push("■ 連絡先");
+  lines.push("・お名前：");
+  lines.push("・連絡先：");
+  lines.push("");
+  lines.push("よろしくお願いいたします。");
+  return lines.join("\n");
+}
+var modeNoteEl = document.getElementById("modeNote");
+var modePromptBtn = document.getElementById("modePrompt");
+var modeOrderBtn = document.getElementById("modeOrder");
+function setCopyMode(mode){
+  copyMode = mode;
+  modePromptBtn.setAttribute("aria-pressed", mode === "prompt" ? "true" : "false");
+  modeOrderBtn.setAttribute("aria-pressed", mode === "order" ? "true" : "false");
+  var narrow = window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
+  if (!narrow){
+    var titleEl = document.querySelector(".pb-title");
+    if (titleEl) titleEl.textContent = mode === "order" ? "発注の文面として持ち帰る" : "プロンプトとして持ち帰る";
+    copyBtn.textContent = mode === "order" ? "発注文面を持ち帰る" : "プロンプトを持ち帰る";
+  }
+  modeNoteEl.textContent = mode === "order"
+    ? "発注用：制作を頼む側が、メールなどに貼って使うための下書きです。この図録が発注を受けるものではありません。金額欄は空欄です（お見積もりは各自で）。"
+    : "プロンプト用：選んだ表現を、生成AIにそのまま渡せる文で持ち帰ります。";
+  rebuild();
+}
+modePromptBtn.addEventListener("click", function(){ setCopyMode("prompt"); });
+modeOrderBtn.addEventListener("click", function(){ setCopyMode("order"); });
+
+/* ============ selection & prompt assembly ============ */
+var selected = {}; /* key -> fragment (document orderで組み立てる) */
+var out = document.getElementById("promptOut");
+var countEl = document.getElementById("selCount");
+var copyBtn = document.getElementById("copyBtn");
+
+function rebuild(){
+  var frags = [];
+  var selItems = [];
+  CATS.forEach(function(cat){
+    cat.items.forEach(function(it){
+      var key = cat.id + "-" + it[0];
+      if (selected[key]){
+        var f = fragmentFor(cat, it);
+        frags.push(f);
+        selItems.push({ cat: cat, it: it, frag: f });
+      }
+    });
+  });
+  countEl.textContent = frags.length;
+  copyBtn.disabled = frags.length === 0;
+  if (!frags.length) out.value = "";
+  else if (copyMode === "order") out.value = buildOrderText(selItems);
+  else out.value = "次の表現を使ってください：\n" + frags.map(function(f){ return "・" + f; }).join("\n");
+  document.querySelectorAll(".card").forEach(function(card){
+    card.classList.toggle("checked", !!selected[card.getAttribute("data-key")]);
+  });
+  applyFilter();
+  updatePreview();
+}
+
+var pvSwitchInfo = null;
+var pvSwitchTimer = null;
+catalog.addEventListener("change", function(e){
+  var cb = e.target;
+  if (cb.type !== "checkbox") return;
+  var key = cb.getAttribute("data-key");
+  if (cb.checked){
+    /* 同じ層に既に別の表現があるときは、切り替わりを合図する（後勝ち仕様は変えない） */
+    var mNew = (typeof PV_MAP !== "undefined") ? PV_MAP[key] : null;
+    if (mNew){
+      var hasSameLayer = Object.keys(selected).some(function(k){
+        return k !== key && PV_MAP[k] && PV_MAP[k].cat === mNew.cat;
+      });
+      if (hasSameLayer){
+        pvSwitchInfo = { name: PV_NAMES[key] || "", at: Date.now() };
+        clearTimeout(pvSwitchTimer);
+        pvSwitchTimer = setTimeout(function(){ pvSwitchInfo = null; updatePreview(); }, 4200);
+      }
+    }
+    selected[key] = true;
+  } else delete selected[key];
+  rebuild();
+});
+
+document.querySelectorAll(".sec-all").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var cat = CATS.filter(function(c){ return c.id === btn.getAttribute("data-sec"); })[0];
+    var allOn = cat.items.every(function(it){ return selected[cat.id + "-" + it[0]]; });
+    cat.items.forEach(function(it){
+      var key = cat.id + "-" + it[0];
+      if (allOn) delete selected[key]; else selected[key] = true;
+      var cb = catalog.querySelector('input[data-key="' + key + '"]');
+      if (cb) cb.checked = !allOn;
+    });
+    btn.textContent = allOn ? "この系統を全部選ぶ" : "この系統を全部外す";
+    rebuild();
+  });
+});
+
+document.getElementById("clearBtn").addEventListener("click", function(){
+  selected = {};
+  catalog.querySelectorAll('input[type="checkbox"]').forEach(function(cb){ cb.checked = false; });
+  document.querySelectorAll(".sec-all").forEach(function(b){ b.textContent = "この系統を全部選ぶ"; });
+  rebuild();
+});
+
+/* ============ copy ============ */
+var toast = document.getElementById("toast");
+var toastTimer = null;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+}
+/* 生成用プロンプト全文（見本の基本指定＋選択中の表現の組み立て結果＋生成時の注意）。
+   コピーの出口は下部バーの「持ち帰る」1つだけ：表現リストの後に区切りを入れて続ける。 */
+function buildGenPrompt(){
+  var nameEl = document.getElementById("pvNameInput");
+  var name = nameEl ? nameEl.value.replace(/\s+/g, " ").trim() : "";
+  if (!name) name = "サンプル";
+  var lines = [];
+  lines.push("名刺大の板を1枚描いてください（比率は横91：縦55）。");
+  lines.push("表面のデザイン：丸いモチーフを1つと、小さな四角のアクセントを1つ置き、名前「" + name + "」を大きく入れる。");
+  lines.push("構図は、板を正面から平らに置いて見た形。質感が分かる柔らかい光を当て、背景は無地にする。");
+  var sel = out.value.replace(/^\s+|\s+$/g, "");
+  if (sel){
+    lines.push("");
+    lines.push(sel);
+  }
+  lines.push("");
+  lines.push("注意：入れる文字は名前だけにし、それ以外の文字・数字・記号は描かない。ロゴはドット絵にしない（読みやすさを優先する）。");
+  return lines.join("\n");
+}
+function buildTakeHomeText(){
+  return out.value + "\n\n――――――\n【生成用プロンプト】\n" + buildGenPrompt();
+}
+copyBtn.addEventListener("click", function(){
+  if (!out.value) return;
+  var isOrder = copyMode === "order";
+  var text = isOrder ? out.value : buildTakeHomeText();
+  function done(){ showToast(isOrder ? "コピーしました。メール等に貼れます" : "コピーしました。チャット欄に貼れます"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var tmp = document.createElement("textarea");
+    tmp.value = text;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.focus(); tmp.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ showToast("コピーできませんでした。欄の文字を長押しで選んでください"); }
+    document.body.removeChild(tmp);
+  }
+});
+
+/* ============ bar collapse ============ */
+var bar = document.getElementById("promptBar");
+var toggleBtn = document.getElementById("toggleBar");
+function syncBarHeight(){
+  if (!bar) return;
+  document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  syncStick();
+}
+function syncStick(){
+  var dock = document.getElementById("pvDock");
+  var tb = document.querySelector(".toolbar");
+  var th = (window.innerWidth > 680 && tb) ? tb.offsetHeight : 0;
+  document.documentElement.style.setProperty("--toolbar-h", th + "px");
+  var dh = dock ? dock.offsetHeight : 0;
+  document.documentElement.style.setProperty("--stick-total", (th + dh) + "px");
+}
+/* スマホでは最初から畳む：見えるのは件数とコピーだけの細い帯にする。
+   指示文は畳んでいても組み上がり、コピーはそのまま効く */
+if (window.matchMedia && window.matchMedia("(max-width: 680px)").matches){
+  bar.classList.add("collapsed");
+  toggleBtn.textContent = "欄を開く";
+  /* 見出しは短い形にして、件数・開く・全部外す・持ち帰りを必ず1行に収める */
+  var pbTitle = document.querySelector(".pb-title");
+  if (pbTitle) pbTitle.textContent = "持ち帰り";
+  var pbCopy = document.getElementById("copyBtn");
+  if (pbCopy) pbCopy.textContent = "持ち帰る";
+}
+toggleBtn.addEventListener("click", function(){
+  var collapsed = bar.classList.toggle("collapsed");
+  toggleBtn.textContent = collapsed ? "欄を開く" : "欄を畳む";
+  requestAnimationFrame(syncBarHeight);
+});
+window.addEventListener("resize", syncBarHeight);
+window.addEventListener("load", syncBarHeight);
+
+/* ============ search & filter ============ */
+var searchBox = document.getElementById("searchBox");
+var onlySelBtn = document.getElementById("onlySelBtn");
+var onlySel = false;
+onlySelBtn.addEventListener("click", function(){
+  onlySel = !onlySel;
+  onlySelBtn.setAttribute("aria-pressed", onlySel ? "true" : "false");
+  applyFilter();
+});
+searchBox.addEventListener("input", applyFilter);
+function applyFilter(){
+  var q = searchBox.value.trim();
+  var anyVisible = false;
+  document.querySelectorAll("section[data-cat]").forEach(function(sec){
+    var visInSec = 0;
+    sec.querySelectorAll(".card").forEach(function(card){
+      var key = card.getAttribute("data-key");
+      var matchText = !q || card.getAttribute("data-text").indexOf(q) !== -1;
+      var matchSel = !onlySel || !!selected[key];
+      var show = matchText && matchSel;
+      card.classList.toggle("hidden", !show);
+      if (show) visInSec++;
+    });
+    sec.classList.toggle("sec-hidden", visInSec === 0);
+    if (visInSec > 0) anyVisible = true;
+  });
+  document.getElementById("noResult").classList.toggle("show", !anyVisible);
+}
+/* ============ 着せ替えプレビュー ============
+   全316件すべてに、プレビュー窓での視覚表現を持たせる。
+   質感・印刷系は素材パターンや専用クラスで、言葉・構成系など抽象的な表現は
+   タイポグラフィやレイアウトの変化で、その表現の意味に近似する。
+   重ね順は ①素材・質感 → ②色・配色 → ③印刷・描画 → ④加工・仕上げ、
+   同じ層では後から付けたものが前面（DOMの後ろ＝上）に来る。
+   見本はターンテーブルで常時回転し、表現は表裏両面に同じく乗る。 */
+var PV_MAP = {
+  /* 質感・印刷系の専用表現（従来の見せ方を維持） */
+  "paper-1":  {cat:1, cls:"mat-matte",      under:"mat-matte"},
+  "paper-6":  {cat:1, cls:"mat-thick",      under:"mat-thick"},
+  "light-27": {cat:1, cls:"mat-glass",      under:"mat-glass"},
+  "hard-68":  {cat:1, cls:"mat-brass",      under:"mat-brass"},
+  "geo-3":    {cat:2, cls:"col-palette",    under:"col-palette"},
+  "print-76": {cat:3, cls:"pr-letterpress"},
+  "print-78": {cat:3, cls:"pr-riso",        over:"pr-riso-grain"},
+  "print-80": {cat:3, cls:"pr-misreg"},
+  "print-93": {cat:3, cls:"pr-stamp"},
+  "dot-6":    {cat:3, cls:"pr-snow"},
+  "blur-8":   {cat:4, cls:"fin-glassmorph", over:"fin-glass-sheen"},
+  "light-44": {cat:4, cls:"fin-holo",       over:"fin-holo"},
+  "light-32": {cat:4, cls:"fin-water",      over:"fin-water"},
+  "light-33": {cat:4, cls:"fin-bubble",     over:"fin-bubble"},
+  /* ぼかし系：写真の効きを板の効きに移す */
+  "blur-1": {cat:3, cls:"fx-tilt", over:"fx-tilt-bands"},
+  "blur-2": {cat:3, cls:"fx-spinblur", over:"fx-spin-swirl"},
+  "blur-3": {cat:3, over:"fx-radial-rays"},
+  "blur-4": {cat:3, under:"fx-panning"},
+  "blur-5": {cat:3, cls:"fx-motion"},
+  "blur-6": {cat:3, cls:"fx-longexp", under:"fx-night", over:"fx-lighttrails"},
+  "blur-7": {cat:3, over:"fx-bokeh"},
+  /* 日付の器：組版の変化で近似する */
+  "date-1":  {cat:3, cls:"fx-date-circle"},
+  "date-2":  {cat:3, cls:"fx-date-square"},
+  "date-3":  {cat:3, cls:"fx-date-en"},
+  "date-4":  {cat:3, cls:"fx-date-wa"},
+  "date-5":  {cat:3, cls:"fx-date-vert"},
+  "date-6":  {cat:3, cls:"fx-date-serif"},
+  "date-7":  {cat:3, cls:"fx-date-big"},
+  "date-8":  {cat:3, cls:"fx-date-line"},
+  "date-9":  {cat:3, cls:"fx-date-range"},
+  "date-10": {cat:3, cls:"fx-date-cal"},
+  /* ドットの素：配分と輪郭の変化で近似する */
+  "dot-1": {cat:3, cls:"fx-dot-eyes"},
+  "dot-2": {cat:3, cls:"fx-dot-outline"},
+  "dot-3": {cat:3, over:"fx-dot-hair"},
+  "dot-4": {cat:3, cls:"fx-dot-silhouette", under:"fx-dot-dark"},
+  "dot-5": {cat:3, cls:"fx-dot-crisp", under:"fx-dot-grid"},
+  "dot-7": {cat:3, cls:"fx-dot-logo", under:"fx-dot-grid"},
+  "dot-8": {cat:3, cls:"fx-dot-rare"},
+  /* 幾何学モダニズム：塊と剪影の変化で近似する */
+  "geo-1": {cat:3, cls:"fx-geo-blocks", under:"p-conic", ustyle:"--a:#c96f4a;--b:#47617e"},
+  "geo-2": {cat:3, cls:"fx-geo-silhouette"},
+  "geo-4": {cat:3, cls:"fx-geo-hardedge", under:"p-grain", ustyle:"--a:#7d9b76;--b:#5d7f56"},
+  "geo-5": {cat:3, cls:"fx-geo-blank", under:"fx-geo-blankbg"},
+  /* Diptychの錨 */
+  "diptych-1": {cat:3, cls:"fx-dip-anchor"},
+  "diptych-2": {cat:3, under:"fx-dip-split"},
+  /* 言葉の棚：タイポグラフィの変化で近似する */
+  "words-1": {cat:3, cls:"fx-w-boil"},
+  "words-2": {cat:3, cls:"fx-w-dict"},
+  "words-3": {cat:3, cls:"fx-w-onomat"},
+  "words-4": {cat:3, under:"fx-w-gap"},
+  "words-5": {cat:3, cls:"fx-w-three"},
+  "words-6": {cat:3, cls:"fx-w-gate", over:"fx-w-pause"},
+  "words-7": {cat:3, cls:"fx-w-ability"},
+  "words-8": {cat:3, under:"fx-w-memory"},
+  /* 拡張分：色は層②、照明は層④として先行登録（自動生成より優先される） */
+  "lighting-127": {cat:4, under:"p-glow", ustyle:"--a:#584a3a;--b:#221c16"},
+  "lighting-128": {cat:4, under:"p-glow", ustyle:"--a:#fdf3d8;--b:#d8c9a8"},
+  "lighting-129": {cat:4, under:"p-plain", ustyle:"--a:#4d4a42;--b:#17150f"},
+  "lighting-130": {cat:4, under:"p-glow", ustyle:"--a:#fdfbf5;--b:#e8ddd0"},
+  "lighting-131": {cat:4, under:"p-glow", ustyle:"--a:#e8dfc8;--b:#8a7a5a"},
+  "lighting-132": {cat:4, under:"p-glow", ustyle:"--a:#f6b352;--b:#4a3520"},
+  "lighting-133": {cat:4, under:"p-plain", ustyle:"--a:#3a3630;--b:#14120e"},
+  "lighting-134": {cat:4, under:"p-plain", ustyle:"--a:#eef0ea;--b:#c9cfc4"},
+  "lighting-135": {cat:4, under:"p-plain", ustyle:"--a:#2c2c30;--b:#101012"},
+  "lighting-136": {cat:4, under:"p-plain", ustyle:"--a:#ffffff;--b:#e8e8e4"},
+  "lighting-137": {cat:4, under:"p-plain", ustyle:"--a:#f4f4f2;--b:#d8d8d4"},
+  "lighting-138": {cat:4, under:"p-plain", ustyle:"--a:#d8e8d0;--b:#8aa888"},
+  "lighting-139": {cat:4, under:"p-glow", ustyle:"--a:#e88a2e;--b:#5a3410"},
+  "lighting-140": {cat:4, under:"p-neon", ustyle:"--a:#232742;--b:#b03a6e"},
+  "lighting-141": {cat:4, under:"p-glow", ustyle:"--a:#2e8c7a;--b:#0e2a24"},
+  "color-142": {cat:2, under:"p-plain", ustyle:"--a:#2e6f79;--b:#e88a3a"},
+  "color-143": {cat:2, under:"p-plain", ustyle:"--a:#8fa8bc;--b:#2e4250"},
+  "color-144": {cat:2, under:"p-plain", ustyle:"--a:#d8d8d4;--b:#b03a2e"},
+  "color-145": {cat:2, under:"p-plain", ustyle:"--a:#d8a86a;--b:#8a5f36"},
+  "color-146": {cat:2, under:"p-conic", ustyle:"--a:#22304a;--b:#f2c14e"},
+  "color-147": {cat:2, under:"p-plain", ustyle:"--a:#2e3a6e;--b:#7d94c4"},
+  "color-148": {cat:2, under:"p-diag", ustyle:"--a:#7d94a8;--b:#e8a86a"},
+  "color-149": {cat:2, under:"p-diag", ustyle:"--a:#e88a3a;--b:#4a6a9c"},
+  "color-150": {cat:2, under:"p-plain", ustyle:"--a:#d94f6a;--b:#8c2438"},
+  "color-151": {cat:2, under:"p-plain", ustyle:"--a:#6a6f78;--b:#3c4048"},
+  "color-152": {cat:2, under:"p-conic", ustyle:"--a:#e0a458;--b:#47617e"},
+  "color-153": {cat:2, under:"p-plain", ustyle:"--a:#f6d3dc;--b:#e8a8bc"},
+  "color-154": {cat:2, under:"p-plain", ustyle:"--a:#b03a2e;--b:#2e4a7a"},
+  "color-155": {cat:2, under:"p-plain", ustyle:"--a:#7d8471;--b:#4c4438"},
+  "color-156": {cat:2, under:"p-plain", ustyle:"--a:#e8c9d8;--b:#a86a8c"},
+  "color-157": {cat:2, under:"p-plain", ustyle:"--a:#f2ead8;--b:#b0765a"},
+  "color-158": {cat:2, under:"p-conic", ustyle:"--a:#b03a2e;--b:#e0a458"},
+  "color-159": {cat:2, under:"p-conic", ustyle:"--a:#47617e;--b:#d94f30"},
+  "color-160": {cat:2, under:"p-plain", ustyle:"--a:#7d9b76;--b:#47617e"}
+};
+/* 質感・印刷系の残りは、各カード自身のサムネイル模様（パターン＋色）を
+   素材レイヤーとしてそのまま使う。全カードが固有の色と模様を持つので、
+   付ければ必ず見た目が変わる */
+CATS.forEach(function(cat){
+  if (cat.kind !== "texture") return;
+  cat.items.forEach(function(it){
+    var k = cat.id + "-" + it[0];
+    if (PV_MAP[k]) return;
+    PV_MAP[k] = {
+      cat: cat.id === "print" ? 3 : 1,
+      under: "p-" + it[3],
+      ustyle: "--a:" + safeColor(it[4]) + ";--b:" + safeColor(it[5])
+    };
+  });
+});
+var PV_CAT_LABEL = ["", "①素材", "②配色", "③印刷", "④仕上げ"];
+var PV_LAYER_FULL = ["", "①素材・質感", "②色・配色", "③印刷・描画技法", "④加工・仕上げ"];
+var PV_NAMES = {};
+CATS.forEach(function(cat){
+  cat.items.forEach(function(it){ PV_NAMES[cat.id + "-" + it[0]] = it[1]; });
+});
+var selOrder = []; /* チェックを付けた順。外したら抜ける */
+function pvFace(boardId, underId, overId, backId, backUnderId, backOverId){
+  return {
+    board: document.getElementById(boardId),
+    under: document.getElementById(underId),
+    over: document.getElementById(overId),
+    back: document.getElementById(backId),
+    backUnder: document.getElementById(backUnderId),
+    backOver: document.getElementById(backOverId)
+  };
+}
+/* 窓の見本と、ポップアウト内の見本。同じ表現を両方に描く */
+var pvFaces = [
+  pvFace("pvBoard", "pvUnder", "pvOver", "pvBoardBack", "pvUnderBack", "pvOverBack"),
+  pvFace("pvBoardM", "pvUnderM", "pvOverM", "pvBoardBackM", "pvUnderBackM", "pvOverBackM")
+];
+var pvNow = document.getElementById("pvNow");
+var pvCount = document.getElementById("pvCount");
+
+function pvLayerDivs(active, prop){
+  return active.filter(function(a){ return a.m[prop]; })
+    .map(function(a){
+      return '<div class="pv-l ' + a.m[prop] + '"' + (a.m.ustyle ? ' style="' + a.m.ustyle + '"' : "") + "></div>";
+    }).join("");
+}
+
+function updatePreview(){
+  if (!pvFaces[0].board) return;
+  /* selOrder を選択状態に同期（残っている順序は保持し、新規は末尾へ） */
+  var present = {};
+  CATS.forEach(function(cat){
+    cat.items.forEach(function(it){
+      var k = cat.id + "-" + it[0];
+      if (selected[k]) present[k] = true;
+    });
+  });
+  selOrder = selOrder.filter(function(k){ return present[k]; });
+  CATS.forEach(function(cat){
+    cat.items.forEach(function(it){
+      var k = cat.id + "-" + it[0];
+      if (present[k] && selOrder.indexOf(k) === -1) selOrder.push(k);
+    });
+  });
+
+  var active = selOrder.map(function(k, i){ return {key:k, m:PV_MAP[k], ord:i}; });
+  active.sort(function(a, b){ return (a.m.cat - b.m.cat) || (a.ord - b.ord); });
+
+  /* 板のクラス（中身への効き）と、上下レイヤーを表裏・窓とポップアウトの両方へ */
+  var cls = active.map(function(a){ return a.m.cls; }).filter(Boolean).join(" ");
+  var uHtml = pvLayerDivs(active, "under");
+  var oHtml = pvLayerDivs(active, "over");
+  pvFaces.forEach(function(f){
+    if (!f.board) return;
+    f.board.className = "pv-board pv-face pv-front" + (cls ? " " + cls : "");
+    f.back.className = "pv-board pv-face pv-back" + (cls ? " " + cls : "");
+    f.under.innerHTML = uHtml;
+    f.backUnder.innerHTML = uHtml;
+    f.over.innerHTML = oHtml;
+    f.backOver.innerHTML = oHtml;
+  });
+
+  /* いま乗っている表現：選択したもの全部を、層バッジつきで出す */
+  var chipsHtml = active.length
+    ? active.map(function(a){
+        return '<span class="pv-chip"><span class="pv-cat">' + PV_CAT_LABEL[a.m.cat] + '</span>' + PV_NAMES[a.key] + '</span>';
+      }).join("")
+    : '<span class="pv-empty">まだ何も乗っていません</span>';
+  if (pvSwitchInfo && pvSwitchInfo.name){
+    chipsHtml = '<span class="pv-chip pv-chip-switch">' + pvSwitchInfo.name + 'に切り替わりました</span>' + chipsHtml;
+  }
+  pvNow.innerHTML = chipsHtml;
+  /* 同層の合図：選択中の層がある間だけ、その層は1つだけ前面に出ることを出す */
+  var hintsEl = document.getElementById("pvLayerHints");
+  if (hintsEl){
+    var seenLayer = {}, layerNames = [];
+    active.forEach(function(a){
+      if (!seenLayer[a.m.cat]){ seenLayer[a.m.cat] = true; layerNames.push(PV_LAYER_FULL[a.m.cat]); }
+    });
+    hintsEl.textContent = layerNames.length
+      ? layerNames.join("・") + "：この層は1つだけ前面に出ます。別のを選ぶと切り替わります"
+      : "";
+  }
+  pvCount.textContent = active.length ? active.length + "件が反映中" : "";
+  requestAnimationFrame(syncStick);
+}
+
+var pvDock = document.getElementById("pvDock");
+var pvToggle = document.getElementById("pvToggle");
+/* 窓の開閉で下のカード一覧が跳ねないようにする仕掛け。
+   ドックがスティッキーで張り付いている間は、高さの変化分だけスクロール位置を
+   補正して、窓より下の内容が画面上で動かないようにする。
+   開閉そのものも高さをアニメーションさせて、ガクッとした段差をなくす。 */
+function pvDockStuck(){
+  var stickTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--toolbar-h")) || 0;
+  return pvDock.getBoundingClientRect().top <= stickTop + 1;
+}
+function pvScrollByInstant(dy){
+  if (!dy) return;
+  var de = document.documentElement;
+  var prev = de.style.scrollBehavior;
+  de.style.scrollBehavior = "auto";
+  window.scrollBy(0, dy);
+  de.style.scrollBehavior = prev;
+}
+var pvAnimId = null;
+pvToggle.addEventListener("click", function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stuck = pvDockStuck();
+  if (pvAnimId !== null){
+    cancelAnimationFrame(pvAnimId);
+    pvAnimId = null;
+    pvDock.style.height = "";
+    pvDock.style.overflow = "";
+  }
+  var h0 = pvDock.offsetHeight;
+  var collapsed = pvDock.classList.toggle("collapsed");
+  pvToggle.textContent = collapsed ? "窓を開く" : "窓を畳む";
+  pvToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  var h1 = pvDock.offsetHeight;
+  if (reduce || h0 === h1){
+    if (stuck) pvScrollByInstant(h1 - h0);
+    requestAnimationFrame(syncStick);
+    return;
+  }
+  pvDock.style.height = h0 + "px";
+  pvDock.style.overflow = "hidden";
+  var startT = null, prevH = h0, dur = 240;
+  function step(t){
+    if (startT === null) startT = t;
+    var p = Math.min(1, (t - startT) / dur);
+    var e = 1 - Math.pow(1 - p, 3);
+    var h = h0 + (h1 - h0) * e;
+    pvDock.style.height = h + "px";
+    if (stuck) pvScrollByInstant(h - prevH);
+    prevH = h;
+    syncStick();
+    if (p < 1){
+      pvAnimId = requestAnimationFrame(step);
+    } else {
+      pvAnimId = null;
+      pvDock.style.height = "";
+      pvDock.style.overflow = "";
+      syncStick();
+    }
+  }
+  pvAnimId = requestAnimationFrame(step);
+});
+
+/* ============ 見本の名前（その場で書き換えられる） ============ */
+var pvNameInput = document.getElementById("pvNameInput");
+function syncPvName(){
+  var v = pvNameInput.value.replace(/\s+/g, " ").trim() || "サンプル";
+  document.querySelectorAll(".js-pv-name").forEach(function(el){ el.textContent = v; });
+  var note = document.getElementById("pvNameNote");
+  if (note) note.textContent = pvNameInput.value.length + " / 16文字";
+}
+pvNameInput.addEventListener("input", syncPvName);
+syncPvName();
+
+/* ============ 回転（JS駆動＋2.5Dフォールバック） ============
+   CSSアニメーション単独では iPhone の WebView で止まることがあるため、
+   requestAnimationFrame で角度を進めて transform に直接書く（約18秒で1回転）。
+   回転の制御は下のボタンだけに一本化し、既定は回転ON。
+   3D が flatten されて効かない環境では、検出して 2.5D モード
+   （scaleX の伸縮＋端向きでの表裏差し替え＋影の寄り）に切り替える。
+   ページが非表示の間は rAF が止まるが、戻れば再開する。 */
+var pvSpins = Array.prototype.slice.call(document.querySelectorAll(".pv-spin"));
+var pvFronts = [], pvBacks = [];
+pvFaces.forEach(function(f){
+  if (f.board) pvFronts.push(f.board);
+  if (f.back) pvBacks.push(f.back);
+});
+var pvAngle = 0;                 /* 度 */
+var pvSpinPaused = false;
+var pvFlat = false;
+var PV_DEG_PER_MS = 360 / 18000;
+
+function pvDetect3D(){
+  var spin = document.querySelector("#pvDock .pv-spin");
+  var board = document.getElementById("pvBoard");
+  if (!spin || !board) return true;
+  spin.style.transform = "rotateY(60deg)";
+  var wTilt = board.getBoundingClientRect().width;
+  spin.style.transform = "rotateY(0deg)";
+  var wFull = board.getBoundingClientRect().width;
+  spin.style.transform = "";
+  if (!wFull || !wTilt) return true;
+  /* 60度傾けても幅がほぼ変わらなければ、3D は潰れている */
+  return (wTilt / wFull) < 0.85;
+}
+
+function pvApplyAngle(){
+  var rad = pvAngle * Math.PI / 180;
+  if (pvFlat){
+    var c = Math.cos(rad);
+    var sx = Math.abs(c);
+    if (sx < 0.02) sx = 0.02;
+    var front = c >= 0;
+    var shX = Math.round(-Math.sin(rad) * 14);
+    pvSpins.forEach(function(s){
+      s.style.transform = "scaleX(" + sx.toFixed(4) + ")";
+      s.style.filter = "drop-shadow(" + shX + "px 7px 9px rgba(20,26,40,.30))";
+    });
+    pvFronts.forEach(function(b){ b.style.display = front ? "" : "none"; });
+    pvBacks.forEach(function(b){ b.style.display = front ? "none" : ""; });
+  } else {
+    var tf = "rotateY(" + pvAngle.toFixed(2) + "deg)";
+    pvSpins.forEach(function(s){ s.style.transform = tf; });
+  }
+}
+
+/* ============ 板の厚み（実測比） ============
+   名刺の実寸は 91×55mm。紙厚は活版印刷が成立する下限の約0.35mm とし、
+   厚み = 表示幅 × (0.35 / 91) ≒ 幅の0.385%（約0.4%）で決める。
+   窓とポップアウトで表示幅が違うので、板ごとに測って CSS 変数へ渡す。 */
+var PV_THICK_RATIO = 0.35 / 91;
+function pvSyncThickness(){
+  document.querySelectorAll(".pv-spin").forEach(function(spin){
+    var board = spin.querySelector(".pv-board");
+    if (!board) return;
+    var w = board.offsetWidth;
+    if (!w) return;
+    var t = Math.max(w * PV_THICK_RATIO, 0.4);
+    spin.style.setProperty("--pv-thick", t.toFixed(2) + "px");
+    spin.style.setProperty("--pv-tz", (t / 2).toFixed(2) + "px");
+  });
+}
+window.addEventListener("resize", pvSyncThickness);
+
+/* 停止はその場で凍結せず、最寄りの正面（表面・名前が見える角度）まで寄せてから止める */
+var pvStopping = false;
+var pvStopFrom = 0, pvStopDelta = 0, pvStopStart = null, pvStopDur = 0;
+function pvNearestFrontDelta(angle){
+  var a = ((angle % 360) + 360) % 360;
+  if (a === 0) return 0;
+  return a <= 180 ? -a : 360 - a;
+}
+var pvLastT = null;
+function pvTick(t){
+  if (pvLastT === null) pvLastT = t;
+  var dt = t - pvLastT;
+  pvLastT = t;
+  if (dt > 120) dt = 120; /* 非表示から戻った直後の跳ねを抑える */
+  if (pvStopping){
+    if (pvStopStart === null) pvStopStart = t;
+    var p = pvStopDur > 0 ? Math.min(1, (t - pvStopStart) / pvStopDur) : 1;
+    var ease = 1 - Math.pow(1 - p, 3);
+    pvAngle = pvStopFrom + pvStopDelta * ease;
+    pvAngle = ((pvAngle % 360) + 360) % 360;
+    pvApplyAngle();
+    if (p >= 1){
+      pvAngle = ((pvStopFrom + pvStopDelta) % 360 + 360) % 360;
+      pvApplyAngle();
+      pvStopping = false;
+      pvSpinPaused = true;
+      pvStopStart = null;
+      pvUpdateSpinBtns();
+    }
+  } else if (!pvSpinPaused && dt > 0){
+    pvAngle = (pvAngle + PV_DEG_PER_MS * dt) % 360;
+    pvApplyAngle();
+  }
+  requestAnimationFrame(pvTick);
+}
+pvFlat = !pvDetect3D();
+if (pvFlat) document.body.classList.add("pv-flat");
+pvSyncThickness();
+pvApplyAngle();
+requestAnimationFrame(pvTick);
+
+/* ============ 回転の一時停止／再生（窓とポップアウトの両見本に効く） ============ */
+var pvSpinBtn = document.getElementById("pvSpinBtn");
+var pvSpinBtnM = document.getElementById("pvSpinBtnM");
+function pvUpdateSpinBtns(){
+  var label = pvStopping ? "正面へ移動中…" : (pvSpinPaused ? "回転を再開" : "回転を止める");
+  var pressed = (pvSpinPaused || pvStopping) ? "true" : "false";
+  [pvSpinBtn, pvSpinBtnM].forEach(function(b){
+    if (!b) return;
+    b.textContent = label;
+    b.setAttribute("aria-pressed", pressed);
+  });
+}
+function pvRequestStop(){
+  if (pvSpinPaused || pvStopping) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var delta = pvNearestFrontDelta(pvAngle);
+  if (reduce || delta === 0){
+    pvAngle = ((pvAngle + delta) % 360 + 360) % 360;
+    pvApplyAngle();
+    pvSpinPaused = true;
+    pvUpdateSpinBtns();
+    return;
+  }
+  pvStopping = true;
+  pvStopFrom = pvAngle;
+  pvStopDelta = delta;
+  pvStopStart = null;
+  pvStopDur = Math.min(700, Math.max(260, Math.abs(delta) * 3.2));
+  pvUpdateSpinBtns();
+}
+function pvRequestResume(){
+  pvStopping = false;
+  pvStopStart = null;
+  pvSpinPaused = false;
+  pvUpdateSpinBtns();
+}
+function pvToggleSpin(){
+  if (pvStopping || pvSpinPaused) pvRequestResume(); else pvRequestStop();
+}
+pvSpinBtn.addEventListener("click", pvToggleSpin);
+if (pvSpinBtnM) pvSpinBtnM.addEventListener("click", pvToggleSpin);
+
+/* ============ ポップアウト拡大 ============ */
+var pvModal = document.getElementById("pvModal");
+function openPvModal(){
+  pvModal.hidden = false;
+  pvSyncThickness();
+  document.body.style.overflow = "hidden";
+  var x = document.getElementById("pvModalClose");
+  if (x) x.focus();
+}
+function closePvModal(){
+  pvModal.hidden = true;
+  document.body.style.overflow = "";
+}
+document.getElementById("pvStageHit").addEventListener("click", openPvModal);
+document.getElementById("pvModalClose").addEventListener("click", closePvModal);
+pvModal.querySelector(".pv-modal-backdrop").addEventListener("click", closePvModal);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !pvModal.hidden) closePvModal();
+});
+
+rebuild();
+syncBarHeight();
+</script>
+</body>
+</html>
