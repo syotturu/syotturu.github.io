@@ -155,6 +155,21 @@
   .updated { margin-top: 8px; font-weight: 700; }
 
   /* ---------- 情報募集 ---------- */
+  .changes { background: #fff5f5; border: 1px solid #ffc9c9; border-radius: 14px; padding: 14px 16px; margin: 14px 0 4px; }
+  .chg-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .chg-title { font-size: 17px; font-weight: 800; color: #c92a2a; }
+  .chg-note { font-size: 12px; color: #868e96; }
+  .chg { border-top: 1px solid #ffe3e3; padding: 10px 0 4px; margin-top: 10px; }
+  .chg .chg-meta { font-size: 12px; color: #868e96; }
+  .chg .chg-name { font-weight: 800; color: #212529; }
+  .chg .kind { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px; color: #fff; }
+  .kind-closed { background: #c92a2a; }
+  .kind-few { background: #f08c00; }
+  .kind-extended { background: #2f9e44; }
+  .kind-changed { background: #1971c2; }
+  .chg .chg-text { font-size: 13.5px; line-height: 1.65; color: #343a40; margin-top: 4px; }
+  .chg .chg-src { font-size: 12px; margin: 4px 14px 0 0; display: inline-block; }
+  .chg-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #fff !important; background: #c92a2a; border-radius: 999px; padding: 2px 9px; margin-left: 8px; text-decoration: none; vertical-align: 2px; }
   .recruit {
     margin-top: 26px; background: #fff; border: 3px solid #1971c2; border-radius: 16px;
     padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
@@ -210,6 +225,11 @@
 
   <div class="events" id="events"></div>
 
+  <section class="changes" id="changesSec" style="display:none">
+    <div class="chg-head"><span class="chg-title">締切の変更・お知らせ</span><span class="chg-note">公式ページで確認できた変化だけを載せています</span></div>
+    <div id="changesBody"></div>
+  </section>
+
   <div class="days" id="days"></div>
 
   <section class="gantt" id="ganttSec">
@@ -228,11 +248,11 @@
   </section>
 
   <footer>
-    <h3>出典（各社公式ページ・2026-12-04確認、追加18社は2026-12-09確認）</h3>
+    <h3>出典（各社公式ページ・2026-12-04確認、追加18社は2026-12-09確認、締切の変更は2026-12-14確認）</h3>
     <ul id="sources"></ul>
     <p style="margin-top:8px">掲載している締切は、各社公式サイトの公開情報をもとにしています。締切はセット・仕様・オプションで前後します。代表的なセットの締切を表示していますので、必ず公式ページで最終確認をしてください。日付を確認できなかった項目は「要確認」として、確認できなかった理由を添えて表示しています（推測で日付は作っていません）。C109以外のイベントの締切は2026-12-04に各社公式ページで確認しました。</p>
     <p style="margin-top:8px">このページは、個人が各社公式サイトの公開情報をまとめた非公式のボードです。</p>
-    <p class="updated">最終更新日：2026年12月9日</p>
+    <p class="updated">最終更新日：2026年12月14日</p>
   </footer>
 </div>
 
@@ -383,13 +403,13 @@ const PRINTERS = [
     contact: { label: "公式〆切表で確認・問い合わせ", url: "https://www.shippo.co.jp/neko/schedule/c109_limit.shtml" },
     extras: ["店頭引取", "直接入稿（新丸子受付窓口）", "書店定期便納品", "預かり在庫"],
     days: {
-      d1: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+      d1: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで。2026-12-14再確認：公式〆切表の無線綴じの表に「新規受付を終了しました」の表示があります（詳しくは「締切の変更・お知らせ」）"),
             delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていない（この表は会場直接搬入用）。優遇イベント一覧の一般ルールでは、宅配搬入の対象イベントには専用の宅配搬入〆切表が用意されるが、C109には用意されておらず、宅配搬入を使う場合は主催者の宅配搬入要綱のコピーを入稿時に用意することが条件の個別対応とされている。2026-12-04にC109専用〆切表を再確認したが、この表は「会場直接搬入の場合の〆切表」と明記されたままで、宅配搬入の日程は引き続き載っていない"),
             home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式C109表）。通常納品の〆切表でも、12/28〜1/3納品分は「コミックマーケット109の〆切と同じ」と公式に明記。コミケ時期合わせ分は12/26までに発送予定") },
-      d2: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+      d2: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで。2026-12-14再確認：公式〆切表の無線綴じの表に「新規受付を終了しました」の表示があります（詳しくは「締切の変更・お知らせ」）"),
             delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていない（この表は会場直接搬入用）。優遇イベント一覧の一般ルールでは、宅配搬入の対象イベントには専用の宅配搬入〆切表が用意されるが、C109には用意されておらず、宅配搬入を使う場合は主催者の宅配搬入要綱のコピーを入稿時に用意することが条件の個別対応とされている。2026-12-04にC109専用〆切表を再確認したが、この表は「会場直接搬入の場合の〆切表」と明記されたままで、宅配搬入の日程は引き続き載っていない"),
             home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式C109表）。通常納品の〆切表でも、12/28〜1/3納品分は「コミックマーケット109の〆切と同じ」と公式に明記。コミケ時期合わせ分は12/26までに発送予定") },
-      d3: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで"),
+      d3: { venue: OK("2026-12-15T13:00+09:00", "2026-12-19T13:00+09:00", "本文オフセット1色刷り・無線綴じの締切（表紙・本文共通）。公式〆切表は参加日で分かれておらず全日共通。オンライン申込は当日10:00まで、原稿アップロードは13:00まで。2026-12-14再確認：公式〆切表の無線綴じの表に「新規受付を終了しました」の表示があります（詳しくは「締切の変更・お知らせ」）"),
             delivery: CHECK("宅配搬入の日程はC109専用〆切表に載っていない（この表は会場直接搬入用）。優遇イベント一覧の一般ルールでは、宅配搬入の対象イベントには専用の宅配搬入〆切表が用意されるが、C109には用意されておらず、宅配搬入を使う場合は主催者の宅配搬入要綱のコピーを入稿時に用意することが条件の個別対応とされている。2026-12-04にC109専用〆切表を再確認したが、この表は「会場直接搬入の場合の〆切表」と明記されたままで、宅配搬入の日程は引き続き載っていない"),
             home: OK("2026-12-15T13:00+09:00", "2026-12-15T13:00+09:00", "自宅宅配は特急入稿不可・各ぱっくの〆切厳守（公式C109表）。通常納品の〆切表でも、12/28〜1/3納品分は「コミックマーケット109の〆切と同じ」と公式に明記。コミケ時期合わせ分は12/26までに発送予定") },
     },
@@ -419,13 +439,13 @@ const PRINTERS = [
     contact: { label: "公式サイトで問い合わせる", url: "https://www.graphic.jp/comic/event/detail/316" },
     extras: ["見本誌お届け（事前にご自宅などへ）", "書店・ご自宅など会場以外への分納", "ポスター・クリアファイルも直接搬入可"],
     days: {
-      d1: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了"),
+      d1: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了。2026-12-14再確認：公式の注文状況は12/29分＝余裕あり、12/30・12/31分＝残りわずか、クリアファイルは受付終了（詳しくは「締切の変更・お知らせ」）"),
             delivery: NA("グラフィックのイベント搬入は、スペースへ直接お届けする「直接搬入」のみです。荷物置き場あての宅配搬入は行っていません（公式の直接搬入サービスページ）"),
             home: CHECK("自宅へのお届けは、直接搬入の分納（書店・ご自宅など会場以外への分納）や通常の注文で可能ですが、C109向けの自宅納品そのものの締切日はイベントページに公表されていません（2026-12-04にC109直接搬入ページを確認）") },
-      d2: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了"),
+      d2: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了。2026-12-14再確認：公式の注文状況は12/29分＝余裕あり、12/30・12/31分＝残りわずか、クリアファイルは受付終了（詳しくは「締切の変更・お知らせ」）"),
             delivery: NA("グラフィックのイベント搬入は、スペースへ直接お届けする「直接搬入」のみです。荷物置き場あての宅配搬入は行っていません（公式の直接搬入サービスページ）"),
             home: CHECK("自宅へのお届けは、直接搬入の分納（書店・ご自宅など会場以外への分納）や通常の注文で可能ですが、C109向けの自宅納品そのものの締切日はイベントページに公表されていません（2026-12-04にC109直接搬入ページを確認）") },
-      d3: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了"),
+      d3: { venue: OK("2026-12-09T23:59+09:00", "2026-12-24T23:59+09:00", "直接搬入（スペースまで直接お届け）の完全データ入稿締切。段階は超早割11/20・早割11/30・通常12/9・駆込12/19・直前12/24で、出展日による違いはありません。締切時刻は公式FAQで「24時」（コミグラ共通）。オンデマンド冊子・クリアファイルは通常締切で受付終了。2026-12-14再確認：公式の注文状況は12/29分＝余裕あり、12/30・12/31分＝残りわずか、クリアファイルは受付終了（詳しくは「締切の変更・お知らせ」）"),
             delivery: NA("グラフィックのイベント搬入は、スペースへ直接お届けする「直接搬入」のみです。荷物置き場あての宅配搬入は行っていません（公式の直接搬入サービスページ）"),
             home: CHECK("自宅へのお届けは、直接搬入の分納（書店・ご自宅など会場以外への分納）や通常の注文で可能ですが、C109向けの自宅納品そのものの締切日はイベントページに公表されていません（2026-12-04にC109直接搬入ページを確認）") },
     },
@@ -1063,6 +1083,39 @@ DATA.scck2027 = [
   },
 ];
 
+/* ---------- 締切の変更・お知らせ（公式ページで確認できた変化だけ） ----------
+   検知は既存の更新経路（公式ページの再確認）に乗せる。
+   正本データ: ~/workspace/doujin_deadline_board/changes/changes_log.json
+   差分ツール: 同フォルダの check_changes.py（snapshot / diff）
+   kind: closed=受付終了 / few=残りわずか / extended=延長 / changed=締切変更 */
+const CHANGES = [
+  {
+    date: "2026-12-14", event: "c109", printer: "shippo", kind: "closed",
+    title: "オンデマンドフルカラー本の新規受付を早期終了",
+    text: "ねこのしっぽ公式の発表（2026-12-11）で、キャパシティを超える見込みのため、オンデマンドフルカラー本の新規受付を早期終了したことが案内されました。すでに申し込み済みの方は、予定どおりの締切まで入稿できます。あわせて公式〆切表では、本文オフセット1色刷り・本文オンデマンド1色刷りの無線綴じの表に「新規受付を終了しました」の表示があります（2026-12-14確認）。",
+    source: "https://www.shippo.co.jp/neko/schedule/c109_limit.shtml",
+  },
+  {
+    date: "2026-12-14", event: "c109", printer: "graphic", kind: "few",
+    title: "直接搬入の注文状況：12/30・12/31分は残りわずか、クリアファイルは受付終了",
+    text: "グラフィック公式のC109直接搬入ページの注文状況（2026-12-14確認）では、12/29分は「余裕あり」、12/30分・12/31分は「残りわずか」となっています。クリアファイルは「受付終了しました」と表示されています。同人誌印刷の締切（通常12/9・駆込12/19・直前12/24）に変更はありません。",
+    source: "https://www.graphic.jp/comic/event/detail/316",
+  },
+];
+const CHANGE_KINDS = { closed: "受付終了", few: "残りわずか", extended: "延長", changed: "締切変更" };
+function renderChanges() {
+  const sec = document.getElementById("changesSec");
+  const body = document.getElementById("changesBody");
+  const list = CHANGES.filter(c => c.event === currentEvent);
+  if (!list.length) { sec.style.display = "none"; body.innerHTML = ""; return; }
+  sec.style.display = "";
+  body.innerHTML = list.map(c => {
+    const p = PRINTERS.find(x => x.id === c.printer);
+    const name = p ? p.name : c.printer;
+    return `<div class="chg"><div><span class="kind kind-${c.kind}">${CHANGE_KINDS[c.kind] || "変更"}</span><span class="chg-name">${name}</span> <span class="chg-meta">${c.date.replace(/-/g, "/")} 確認</span></div><div class="chg-text"><b>${c.title}</b> ― ${c.text}</div><a class="chg-src" href="${c.source}" target="_blank" rel="noopener">公式ページで確認する</a><a class="chg-src" href="#card-${c.printer}">この会社の締切を見る</a></div>`;
+  }).join("");
+}
+
 /* ---------- 状態判定（現在日時との差で自動で変わる） ---------- */
 const WD = ["日","月","火","水","木","金","土"];
 const dtf = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -1282,7 +1335,7 @@ function render() {
     const extras = (p.extras && p.extras.length)
       ? `<div class="extras"><div class="extras-h">その他の受け取り方・届け方</div><ul>${p.extras.map(x => `<li>${x}</li>`).join("")}</ul><div class="extras-note">公式に締切日付は公表されていないため、上の締切・ガントには含めていません。締切は要問合せです。</div></div>`
       : "";
-    return `<section class="card" id="card-${p.id}"><h2>${p.name}<a href="${p.source}">公式ページ</a></h2>${tel}${rows}${extras}</section>`;
+    return `<section class="card" id="card-${p.id}"><h2>${p.name}${CHANGES.some(c => c.event === currentEvent && c.printer === p.id) ? `<a class="chg-badge" href="#changesSec">変更あり</a>` : ""}<a href="${p.source}">公式ページ</a></h2>${tel}${rows}${extras}</section>`;
   }).join("");
 
   const dayLabel = ev.days.find(d => d.key === currentDay);
@@ -1294,6 +1347,7 @@ function render() {
     `<li>${p.name}：<a href="${p.source}">${p.sourceLabel}</a></li>`).join("");
 
   renderGantt(now);
+  renderChanges();
 }
 document.getElementById("sortBtn").addEventListener("click", () => { sortByFinal = !sortByFinal; render(); });
 (function () {
