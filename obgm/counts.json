@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T02:02:15+00:00",
+  "updated_at": "2026-12-13T23:56:56+00:00",
   "mode": "editorial",
   "formula": "dl*3+play; ties: more dl, then lower id",
   "switch": "total play+dl > 50 and 3rd track has counts",
@@ -18,7 +18,7 @@
     }
   ],
   "totals": {
-    "play": 4,
+    "play": 8,
     "dl": 0
   },
   "anomalies": [],
@@ -152,7 +152,7 @@
       "dl": 0
     },
     "OBGM-033": {
-      "play": 0,
+      "play": 1,
       "dl": 0
     },
     "OBGM-034": {
@@ -164,7 +164,7 @@
       "dl": 0
     },
     "OBGM-036": {
-      "play": 0,
+      "play": 1,
       "dl": 0
     },
     "OBGM-037": {
@@ -408,11 +408,11 @@
       "dl": 0
     },
     "OBGM-097": {
-      "play": 1,
+      "play": 2,
       "dl": 0
     },
     "OBGM-098": {
-      "play": 1,
+      "play": 2,
       "dl": 0
     },
     "OBGM-099": {
