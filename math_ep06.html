@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ものは、かたちで できてる | 算数ショート 第6話</title>
+<meta name="description" content="おにぎり・ほん・とけいの細部を消すと、さんかく・しかく・まるだけが残ります。組み合わせるとおうちとおひさまに。名前は最後に一度だけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 44px; font-size: 32px; font-weight: bold; letter-spacing: 0.02em; color: #555; opacity: 0; white-space: nowrap; }
+  #formula .dot-sep { color: #B9A98E; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第6話</div>
+  <h1>ものは、かたちで<br>できてる</h1>
+  <p class="lede">おにぎり、ほん、とけい。細かいところを消していくと、形だけが残ります。その形を組み合わせると、別の絵になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">みぢかな もの</div>
+    <div class="caption" id="cap-b">かたちだけ のこすと</div>
+    <div class="caption" id="cap-c">くみあわせると</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <line id="ground" x1="-158" y1="152" x2="78" y2="152" stroke="#3FA46A" stroke-width="7" stroke-linecap="round" opacity="0"/>
+          <g id="rays" stroke="#E8A020" stroke-width="7" stroke-linecap="round" opacity="0"></g>
+          <g id="g-sq">
+            <rect x="-46" y="-46" width="92" height="92" rx="9" fill="#4A7DD4"/>
+            <g class="detail">
+              <rect x="-46" y="-46" width="15" height="92" rx="7" fill="#3863B4"/>
+              <rect x="34" y="-40" width="8" height="80" rx="4" fill="#FFFFFF"/>
+              <circle cx="2" cy="-14" r="15" fill="#E8A020"/>
+              <rect x="-18" y="12" width="40" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9"/>
+              <rect x="-12" y="27" width="28" height="7" rx="3.5" fill="#FFFFFF" opacity="0.65"/>
+            </g>
+          </g>
+          <g id="g-tri">
+            <polygon points="0,-50 56,38 -56,38" fill="#FFF1D6" stroke="#E7D3AC" stroke-width="7" stroke-linejoin="round"/>
+            <polygon class="solid" points="0,-50 56,38 -56,38" fill="#FF7A59" stroke="#FF7A59" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+            <g class="detail">
+              <rect x="-20" y="6" width="40" height="36" rx="5" fill="#2F4A3E"/>
+              <circle cx="-16" cy="-16" r="3" fill="#C9AE7E"/>
+              <circle cx="14" cy="-24" r="3" fill="#C9AE7E"/>
+              <circle cx="24" cy="-4" r="3" fill="#C9AE7E"/>
+            </g>
+          </g>
+          <g id="g-cir">
+            <circle class="solid" r="48" fill="#E8A020" opacity="0"/>
+            <g class="detail">
+              <circle r="48" fill="#FFFFFF" stroke="#8FA3C4" stroke-width="8"/>
+              <g id="ticks"></g>
+              <line x1="0" y1="0" x2="0" y2="-30" stroke="#8FA3C4" stroke-width="6" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="20" y2="8" stroke="#444444" stroke-width="8" stroke-linecap="round"/>
+              <circle r="6" fill="#444444"/>
+            </g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><span style="color:#FF7A59">さんかく</span><span class="dot-sep">・</span><span style="color:#4A7DD4">しかく</span><span class="dot-sep">・</span><span style="color:#D98E0B">まる</span></div>
+    <div id="curri"><span class="curri-main">かたち</span><span class="curri-sub">小学校1年・身の回りにあるものの形</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">身の回りのものは、色や模様を取っていくと、形だけが残ります。おにぎりはさんかく、ほんはしかく、とけいはまるです。</p>
+  <p class="body">形だけになった3つは、まわして組み合わせると、おうちとおひさまの絵になります。同じ形が、屋根にも、おにぎりにもなります。形で見る、というのは、ものの中に同じ部品を見つけることです。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 12000;
+  var formula = document.getElementById("formula");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c") };
+  var NS = "http://www.w3.org/2000/svg";
+  // 時計の目盛りの点（第4話と同じ描き方）
+  var ticks = document.getElementById("ticks");
+  for (var i = 0; i < 12; i++) {
+    var a = i * Math.PI / 6, c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", (36 * Math.sin(a)).toFixed(1)); c.setAttribute("cy", (-36 * Math.cos(a)).toFixed(1));
+    c.setAttribute("r", i % 3 === 0 ? 4.5 : 3); c.setAttribute("fill", i % 3 === 0 ? "#FF7A59" : "#D8CDB8");
+    ticks.appendChild(c);
+  }
+  // おひさまの光（組み替わった後にだけ出る）
+  var rays = document.getElementById("rays");
+  for (var j = 0; j < 8; j++) {
+    var b = j * Math.PI / 4 + Math.PI / 8, l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", (118 + 50 * Math.cos(b)).toFixed(1)); l.setAttribute("y1", (-100 + 50 * Math.sin(b)).toFixed(1));
+    l.setAttribute("x2", (118 + 64 * Math.cos(b)).toFixed(1)); l.setAttribute("y2", (-100 + 64 * Math.sin(b)).toFixed(1));
+    rays.appendChild(l);
+  }
+  // 物 -> 形 -> 絵。同じ要素が消えずに移動する（連続性）
+  var SHAPES = [
+    { el: document.getElementById("g-tri"), from: [-126, 6, 0, 1, 1],   to: [-40, -22, 360, 1.65, 1.05], delay: 0,   arc: -34 },
+    { el: document.getElementById("g-sq"),  from: [0, 0, 0, 1, 1],      to: [-40, 78, 90, 1.42, 1.42],   delay: 200, arc: 22 },
+    { el: document.getElementById("g-cir"), from: [126, 0, 0, 1, 1],    to: [118, -100, 180, 0.84, 0.84], delay: 400, arc: -26 }
+  ];
+  SHAPES.forEach(function (s) {
+    s.detail = s.el.querySelector(".detail");
+    s.solid = s.el.querySelector(".solid");
+  });
+  var ground = document.getElementById("ground");
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+
+  // タイムライン(ms):
+  //     0-2400  みぢかなもの（おにぎり・ほん・とけい）
+  //  2400-4000  細部が消えて、かたちだけが色で残る
+  //  4000-5400  3つの形を見せる
+  //  5400-8000  まわって組み替わり、おうちとおひさまになる
+  //  8300-8900  名前を最後に一度だけ、大きく濃く
+  // 11200-11900 フェードアウト -> ループ
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 11200, 11900);
+    var fadeIn = seg(t, 100, 600);
+    var morph = easeIO(seg(t, 2400, 4000));
+    SHAPES.forEach(function (s) {
+      var p = easeIO(seg(t, 5400 + s.delay, 7600 + s.delay));
+      var x = mix(s.from[0], s.to[0], p);
+      var y = mix(s.from[1], s.to[1], p) + s.arc * Math.sin(Math.PI * p);
+      var r = mix(s.from[2], s.to[2], p);
+      var sx = mix(s.from[3], s.to[3], p), sy = mix(s.from[4], s.to[4], p);
+      s.el.setAttribute("transform", "translate(" + x + " " + y + ") rotate(" + r + ") scale(" + sx + " " + sy + ")");
+      s.el.setAttribute("opacity", fadeIn * gFade);
+      s.detail.setAttribute("opacity", 1 - morph);
+      if (s.solid) s.solid.setAttribute("opacity", morph);
+    });
+    var picture = seg(t, 7800, 8400) * gFade;
+    rays.setAttribute("opacity", picture);
+    ground.setAttribute("opacity", picture);
+    // キャプション窓は重ねない（a 400-2200 / b 2600-5000 / c 5500-7900、間隔400ms以上）
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1800, 2200)) * gFade;
+    caps.b.style.opacity = seg(t, 2600, 3100) * (1 - seg(t, 4600, 5000)) * gFade;
+    caps.c.style.opacity = seg(t, 5500, 6000) * (1 - seg(t, 7500, 7900)) * gFade;
+    formula.style.opacity = seg(t, 8300, 8900) * gFade;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(formula.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  // 開いた瞬間に途中から流れない: 止まった最初の場面で待つ
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(10000);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
