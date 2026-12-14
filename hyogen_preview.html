@@ -138,6 +138,13 @@ h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:20px;lin
 .use{font-size:12.5px;color:var(--mute);line-height:1.55}
 .checkside{display:flex;align-items:center;padding-left:2px}
 .card input[type="checkbox"]{width:26px;height:26px;accent-color:var(--shu);cursor:pointer;flex:none;margin:0}
+/* 組み合わせの競合（同じダイヤルは1つだけ）：選べない項目はグレーアウトし、理由を一言添える */
+.card.conflict{opacity:.48;filter:grayscale(.55);cursor:default}
+.card.conflict:hover{border-color:var(--line)}
+.card.conflict input[type="checkbox"]{cursor:not-allowed}
+.conflict-note{font-size:11.5px;line-height:1.5;color:var(--shu);font-weight:700;margin-top:2px}
+.sec-all:disabled{opacity:.55;cursor:default}
+.sec-all:disabled:hover{border-color:var(--line);color:var(--ink)}
 
 /* ---------- thumbnails (all drawn with CSS / SVG, no external images) ---------- */
 .thumb{
@@ -812,7 +819,7 @@ CATS.forEach(function(cat){
     html += '<label class="card" data-key="' + key + '" data-text="' + (it[1] + " " + it[2]).replace(/"/g,"") + '">'
       + thumb
       + '<span class="card-main"><span class="nm">' + it[1] + '</span>'
-      + '<span class="use">' + it[2] + '</span></span>'
+      + '<span class="use">' + it[2] + '</span><span class="conflict-note" hidden></span></span>'
       + '<span class="card-foot"><span class="badge b-ready">そのまま使える</span><span class="checkside"><input type="checkbox" data-key="' + key + '" aria-label="' + it[1].replace(/"/g,"") + 'を選ぶ"></span></span>'
       + "</label>";
   });
@@ -907,6 +914,71 @@ function setCopyMode(mode){
 modePromptBtn.addEventListener("click", function(){ setCopyMode("prompt"); });
 modeOrderBtn.addEventListener("click", function(){ setCopyMode("order"); });
 
+/* ============ 組み合わせの競合ルール（2026-12-14 semb裁定） ============
+   項目はどれも、絵の「どこか1か所」を決める指定。その場所をダイヤルと呼び、
+   同じダイヤルは1つだけ選べる。ダイヤルが違えば共存できる。
+   割り当て表の正本：expansion_2026-12-13/DIAL_MAP_2026-12-14.md
+   ・素材ダイヤルだけが4系統（紙・布／光・透明／かたい物／膜・液体・発光）にまたがる。
+   ・印刷・手描きは地の上に乗る加工なので、素材とは別の「仕上げ」ダイヤル。 */
+var CAT_DIAL = {
+  paper: "material", light: "material", hard: "material", membrane: "material",
+  print: "finish", film: "film", lighting: "light", color: "color",
+  camera: "camera", blur: "blur", style: "style", world: "world",
+  mood: "mood", season: "season", date: "date", dot: "dot",
+  geo: "geo", diptych: "diptych", words: "words"
+};
+var DIAL_NAME = {
+  material: "素材", finish: "仕上げ", film: "フィルム", light: "光の当て方",
+  color: "色", camera: "撮り方", blur: "ぼかし", style: "画風",
+  world: "世界観", mood: "空気感", season: "季節と刻", date: "日付の器",
+  dot: "ドットの素", geo: "絵の組み立て", diptych: "シリーズの錨", words: "言葉"
+};
+var KEY_INFO = {}; /* key -> {dial, name} */
+CATS.forEach(function(cat){
+  cat.items.forEach(function(it){
+    KEY_INFO[cat.id + "-" + it[0]] = { dial: CAT_DIAL[cat.id], name: it[1] };
+  });
+});
+var DIAL_CAT_COUNT = {};
+Object.keys(CAT_DIAL).forEach(function(k){
+  DIAL_CAT_COUNT[CAT_DIAL[k]] = (DIAL_CAT_COUNT[CAT_DIAL[k]] || 0) + 1;
+});
+function refreshDialUI(){
+  /* ダイヤルごとに「選ばれている項目」を確定し、同じダイヤルの他項目を止める */
+  var dialSel = {}; /* dial -> {key, name} */
+  Object.keys(selected).forEach(function(key){
+    var info = KEY_INFO[key];
+    if (info && !dialSel[info.dial]) dialSel[info.dial] = { key: key, name: info.name };
+  });
+  document.querySelectorAll(".card").forEach(function(card){
+    var key = card.getAttribute("data-key");
+    var info = KEY_INFO[key];
+    var cb = card.querySelector('input[type="checkbox"]');
+    var note = card.querySelector(".conflict-note");
+    var sel = info ? dialSel[info.dial] : null;
+    var blocked = !!(sel && sel.key !== key && !selected[key]);
+    card.classList.toggle("conflict", blocked);
+    if (cb) cb.disabled = blocked;
+    if (note){
+      if (blocked){
+        note.textContent = DIAL_NAME[info.dial] + "は『" + sel.name + "』を選んでいるので選べません";
+        note.hidden = false;
+      } else {
+        note.textContent = "";
+        note.hidden = true;
+      }
+    }
+  });
+  /* 「全部選ぶ」は1つだけの決めと両立しないので、理由を示して止める */
+  document.querySelectorAll(".sec-all").forEach(function(btn){
+    var dial = CAT_DIAL[btn.getAttribute("data-sec")];
+    btn.disabled = true;
+    btn.textContent = (DIAL_CAT_COUNT[dial] > 1)
+      ? DIAL_NAME[dial] + "は全体で1つだけ選べます"
+      : "この系統は1つだけ選べます";
+  });
+}
+
 /* ============ selection & prompt assembly ============ */
 var selected = {}; /* key -> fragment (document orderで組み立てる) */
 var out = document.getElementById("promptOut");
@@ -934,6 +1006,7 @@ function rebuild(){
   document.querySelectorAll(".card").forEach(function(card){
     card.classList.toggle("checked", !!selected[card.getAttribute("data-key")]);
   });
+  refreshDialUI();
   applyFilter();
   updatePreview();
 }
