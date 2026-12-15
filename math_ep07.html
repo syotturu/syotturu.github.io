@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ひっ算は、たばの おひっこし | 算数ショート 第7話</title>
+<meta name="description" content="筆算は、10の束の引っ越しです。28+15では10の丸が束になって隣の位へ、43-15では束がほどけてから取ります。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 34px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.3; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第7話</div>
+  <h1>ひっ算は、たばの<br>おひっこし</h1>
+  <p class="lede">数をたてに並べると、位ごとに分けて考えられます。一の位で10が集まると束になって十の位へ。足りない時は、束がほどけて一の位へ来ます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">たてに ならべると</div>
+    <div class="caption" id="cap-b">あつまると</div>
+    <div class="caption" id="cap-c">たばになって おとなりへ</div>
+    <div class="caption" id="cap-d">ひくときは</div>
+    <div class="caption" id="cap-e">たばを ほどくと</div>
+    <div class="caption" id="cap-f">とると のこる</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <line id="sep" x1="-172" y1="100" x2="172" y2="100" stroke="#E3D9C8" stroke-width="4" stroke-linecap="round"/>
+          <line id="colsep" x1="8" y1="-178" x2="8" y2="178" stroke="#F0E7D5" stroke-width="4" stroke-linecap="round"/>
+          <g id="add-layer"></g>
+          <g id="sub-layer" opacity="0"></g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">28 + 15 = 43</div>
+    <div id="f2">43 − 15 = 28</div></div>
+    <div id="curri"><span class="curri-main">ひっ算</span><span class="curri-sub">小学校2年・加法及び減法（筆算）</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">たし算の筆算で大事なのは、繰り上がりです。一の位に10が集まったら、その10はばらばらの丸ではなく、1つの束になって十の位へ引っ越します。28と15では、一の位の13のうち10が束になり、残りは3。十の位は束が4つで、答えは43です。</p>
+  <p class="body">ひき算の筆算では、逆のことが起きます。43から15を引く時、一の位の3では5が引けません。そこで十の位の束を1つほどいて、一の位へ持ってきます。13から5を引いて8、十の位は2つ残って、答えは28です。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e"), f: document.getElementById("cap-f") };
+  var NS = "http://www.w3.org/2000/svg";
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+
+  // 束 (第3話と同一: 金枠 + オレンジ丸10個 5x2) と 1の丸 (青)
+  function makeBundle(parent, x, y) {
+    var g = document.createElementNS(NS, "g");
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", -65); r.setAttribute("y", -31); r.setAttribute("width", 130); r.setAttribute("height", 62);
+    r.setAttribute("rx", 12); r.setAttribute("fill", "#FFF6E0"); r.setAttribute("stroke", "#E8A020"); r.setAttribute("stroke-width", 5);
+    g.appendChild(r);
+    for (var i = 0; i < 10; i++) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", -44 + 22 * (i % 5)); c.setAttribute("cy", i < 5 ? -14 : 14); c.setAttribute("r", 9); c.setAttribute("fill", "#FF7A59");
+      g.appendChild(c);
+    }
+    g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    parent.appendChild(g);
+    return g;
+  }
+  function makeDot(parent, x, y) {
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", 17); c.setAttribute("fill", "#4A7DD4");
+    c.setAttribute("transform", "translate(" + x + " " + y + ")");
+    parent.appendChild(c);
+    return c;
+  }
+  // 要素 = [{el, segs:[[a,b,fx,fy,fo,fs, tx,ty,to,ts], ...]}]
+  function place(item, t) {
+    var s = null, p = 0, st = item.segs[0];
+    var cur = [st[2], st[3], st[4], st[5]];
+    for (var i = 0; i < item.segs.length; i++) {
+      var g = item.segs[i];
+      if (t < g[0]) break;
+      if (t >= g[1]) { cur = [g[6], g[7], g[8], g[9]]; continue; }
+      p = easeIO((t - g[0]) / (g[1] - g[0])); s = g; break;
+    }
+    if (s) cur = [mix(s[2], s[6], p), mix(s[3], s[7], p), mix(s[4], s[8], p), mix(s[5], s[9], p)];
+    item.el.setAttribute("transform", "translate(" + cur[0].toFixed(1) + " " + cur[1].toFixed(1) + ") scale(" + cur[3].toFixed(3) + ")");
+    item.el.setAttribute("opacity", cur[2].toFixed(3));
+  }
+  function S(a, b, fx, fy, fo, fs, tx, ty, to, ts) { return [a, b, fx, fy, fo, fs, tx, ty, to, ts]; }
+  function still(x, y) { return [S(0, 1, x, y, 1, 1, x, y, 1, 1)]; }
+
+  var TENS_X = -105, SLOT = [-150, -78, -6, 66];
+  var COLX = [55, 110, 165], ROWY = [-150, -95, -40, 15, 70];
+  function grid(i) { return [COLX[i % 3], ROWY[Math.floor(i / 3)]]; }
+
+  var addLayer = document.getElementById("add-layer");
+  var subLayer = document.getElementById("sub-layer");
+  var sep = document.getElementById("sep");
+  var items = [];
+  function add(parent, kind, segs) {
+    var el = kind === "b" ? makeBundle(parent, segs[0][2], segs[0][3]) : makeDot(parent, segs[0][2], segs[0][3]);
+    var it = { el: el, segs: segs }; items.push(it); return it;
+  }
+  // ---- たし算 28 + 15 ----
+  add(addLayer, "b", still(TENS_X, SLOT[0]));
+  add(addLayer, "b", still(TENS_X, SLOT[1]));
+  var aDots = [];
+  for (var i = 0; i < 8; i++) { var gp = grid(i); aDots.push(add(addLayer, "d", still(gp[0], gp[1]))); }
+  // 下の数 15: 束は区切り線の下から十の位の空き枠へ、丸は一の位の続きへ
+  add(addLayer, "b", [S(2400, 4200, TENS_X, 138, 1, 1, TENS_X, SLOT[2], 1, 1)]);
+  var bStart = [[55, 122], [110, 122], [165, 122], [55, 172], [110, 172]];
+  var bDots = [];
+  for (var j = 0; j < 5; j++) {
+    var tp = grid(8 + j);
+    bDots.push(add(addLayer, "d", [S(2500 + j * 120, 4300 + j * 120, bStart[j][0], bStart[j][1], 1, 1, tp[0], tp[1], 1, 1)]));
+  }
+  // 繰り上がり: 先に揃った10丸が縮んで束が生まれ、十の位へ飛ぶ
+  var carry10 = aDots.concat([bDots[0], bDots[1]]);
+  carry10.forEach(function (it) {
+    var last = it.segs[it.segs.length - 1];
+    it.segs.push(S(5000, 5900, last[6], last[7], 1, 1, 110, -50, 0, 0.2));
+  });
+  add(addLayer, "b", [S(5600, 6400, 110, -50, 0, 0.3, 110, -50, 1, 1),
+                      S(6600, 7800, 110, -50, 1, 1, TENS_X, SLOT[3], 1, 1)]);
+  // ---- ひき算 43 - 15 ----
+  var sB = [];
+  for (var k = 0; k < 4; k++) sB.push(add(subLayer, "b", still(TENS_X, SLOT[k])));
+  var sDots = [];
+  for (var m = 0; m < 3; m++) { var sp = grid(m); sDots.push(add(subLayer, "d", still(sp[0], sp[1]))); }
+  // 繰り下がり: 一番下の束が一の位へ来て、ほどけて10丸になる
+  sB[3].segs.push(S(11800, 13300, TENS_X, SLOT[3], 1, 1, 110, 55, 1, 1));
+  sB[3].segs.push(S(13300, 14100, 110, 55, 1, 1, 110, 55, 0, 0.6));
+  var borrowDots = [];
+  for (var n = 0; n < 10; n++) {
+    var bp = grid(3 + n);
+    borrowDots.push(add(subLayer, "d", [S(13300 + n * 90, 14200 + n * 90, 110, 55, 0, 0.3, bp[0], bp[1], 1, 1)]));
+  }
+  // 取る: 丸5個と束1つが下へ抜けて消える
+  [8, 9, 10, 11, 12].forEach(function (gi, idx) {
+    var dot = gi < 3 ? sDots[gi] : borrowDots[gi - 3];
+    var lp = grid(gi);
+    dot.segs.push(S(15400 + idx * 80, 17000, lp[0], lp[1], 1, 1, lp[0], lp[1] + 95, 0, 1));
+  });
+  sB[2].segs.push(S(15400, 17000, TENS_X, SLOT[2], 1, 1, TENS_X, SLOT[2] + 95, 0, 1));
+
+  // タイムライン(ms):
+  //     0-2400  たてに並んだ 28 と 15
+  //  2400-4800  下の数が上へ合流する
+  //  5000-7800  10丸が束になって十の位へ引っ越す (繰り上がり)
+  //  8100-9400  式1 28 + 15 = 43
+  //  9400-10300 たし算が消えて 43 が現れる
+  // 11800-14800 束が一の位へ来てほどける (繰り下がり)
+  // 15400-17000 丸5個と束1つを取る
+  // 17400-19200 式2つとラベル
+  // 19200-19900 フェードアウト -> ループ
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    items.forEach(function (it) { place(it, t); });
+    addLayer.setAttribute("opacity", fadeIn * (1 - seg(t, 9400, 10000)) * gFade);
+    subLayer.setAttribute("opacity", seg(t, 9600, 10300) * gFade);
+    sep.setAttribute("opacity", fadeIn * (1 - seg(t, 2400, 4200)) * gFade);
+    // キャプション窓は重ねない (間隔500ms以上)
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1700, 2100)) * gFade;
+    caps.b.style.opacity = seg(t, 2600, 3100) * (1 - seg(t, 3900, 4300)) * gFade;
+    caps.c.style.opacity = seg(t, 5200, 5700) * (1 - seg(t, 7100, 7500)) * gFade;
+    caps.d.style.opacity = seg(t, 10400, 10900) * (1 - seg(t, 11700, 12100)) * gFade;
+    caps.e.style.opacity = seg(t, 12600, 13100) * (1 - seg(t, 14400, 14800)) * gFade;
+    caps.f.style.opacity = seg(t, 15600, 16100) * (1 - seg(t, 16700, 17100)) * gFade;
+    var f1o = seg(t, 8100, 8700) * (1 - seg(t, 9400, 9900)) + seg(t, 17400, 18000);
+    f1.style.opacity = Math.min(1, f1o) * gFade;
+    f2.style.opacity = seg(t, 17400, 18000) * gFade;
+    curri.style.opacity = f2.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f2.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  // 開いた瞬間に途中から流れない: 止まった最初の場面で待つ
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
