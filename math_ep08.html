@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>めもりは、ちいさいの あつまり | 算数ショート 第8話</title>
+<meta name="description" content="1cmは、小さい目盛り10個分です。10 mm = 1 cm。水のかさも同じで、小さいコップ10個分が1リットル。10 dL = 1 L。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 34px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.3; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第8話</div>
+  <h1>めもりは、ちいさいの<br>あつまり</h1>
+  <p class="lede">ものさしの1cmは、小さい目盛り10個に分かれています。その1つ分が1mm。水のかさも同じ仕組みで、小さい単位が10集まると大きい単位になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">ものさしを みると</div>
+    <div class="caption" id="cap-b">ちいさい めもりが</div>
+    <div class="caption" id="cap-c">あつまると おおきく</div>
+    <div class="caption" id="cap-d">みずも おなじ</div>
+    <div class="caption" id="cap-e">ちいさい コップが</div>
+    <div class="caption" id="cap-f">あつまると いっぱいに</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="len-layer">
+            <line x1="-160" y1="-118" x2="160" y2="-118" stroke="#4A7DD4" stroke-width="12" stroke-linecap="round"/>
+            <rect x="-160" y="-40" width="320" height="92" rx="10" fill="#FFF6E0" stroke="#E8A020" stroke-width="5"/>
+            <g id="cells"></g>
+            <rect id="wholeband" x="-160" y="-40" width="320" height="92" rx="10" fill="#FF7A59" opacity="0"/>
+            <line x1="-160" y1="-40" x2="-160" y2="-2" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="-128" y1="-40" x2="-128" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="-96" y1="-40" x2="-96" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="-64" y1="-40" x2="-64" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="-32" y1="-40" x2="-32" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="-40" x2="0" y2="-10" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="32" y1="-40" x2="32" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="64" y1="-40" x2="64" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="96" y1="-40" x2="96" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="128" y1="-40" x2="128" y2="-20" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/><line x1="160" y1="-40" x2="160" y2="-2" stroke="#B99B5F" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="vol-layer" opacity="0">
+            <rect x="-22" y="-182" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/>
+            <rect x="-58" y="-150" width="116" height="262" rx="18" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/>
+            <rect id="water" x="-48" y="102" width="96" height="0" rx="10" fill="#FF7A59" opacity="0.9"/>
+            <g id="cups"></g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">10 mm = 1 cm</div>
+    <div id="f2">10 dL = 1 L</div></div>
+    <div id="curri"><span class="curri-main">めもり</span><span class="curri-sub">小学校2年・量の単位と測定</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">長さの単位は、小さい方から mm（ミリメートル）、cm（センチメートル）、m（メートル）です。1cmは10mm。ものさしで物の端を0に合わせ、もう一方の端の目盛りを読むと、長さが数字で表せます。cmの目盛りが100集まると1mになります。</p>
+  <p class="body">水などのかさの単位は、mL（ミリリットル）、dL（デシリットル）、L（リットル）です。1Lは10dL、1dLは100mL。小さいコップで何杯分かを数える代わりに、単位を使うと、かさを数字で伝えられます。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e"), f: document.getElementById("cap-f") };
+  var NS = "http://www.w3.org/2000/svg";
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+  function place(item, t) {
+    var s = null, p = 0, st = item.segs[0];
+    var cur = [st[2], st[3], st[4], st[5]];
+    for (var i = 0; i < item.segs.length; i++) {
+      var g = item.segs[i];
+      if (t < g[0]) break;
+      if (t >= g[1]) { cur = [g[6], g[7], g[8], g[9]]; continue; }
+      p = easeIO((t - g[0]) / (g[1] - g[0])); s = g; break;
+    }
+    if (s) cur = [mix(s[2], s[6], p), mix(s[3], s[7], p), mix(s[4], s[8], p), mix(s[5], s[9], p)];
+    item.el.setAttribute("transform", "translate(" + cur[0].toFixed(1) + " " + cur[1].toFixed(1) + ") scale(" + cur[3].toFixed(3) + ")");
+    item.el.setAttribute("opacity", cur[2].toFixed(3));
+  }
+  function S(a, b, fx, fy, fo, fs, tx, ty, to, ts) { return [a, b, fx, fy, fo, fs, tx, ty, to, ts]; }
+
+  var items = [];
+  function reg(el, segs) { var it = { el: el, segs: segs }; items.push(it); return it; }
+  // 長さ: 小さい目盛りのセル10個 (青) が満ちて、帯全体 (オレンジ) になる
+  var cellsG = document.getElementById("cells");
+  for (var i = 0; i < 10; i++) {
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", -158 + i * 32); r.setAttribute("y", -38); r.setAttribute("width", 28); r.setAttribute("height", 88);
+    r.setAttribute("rx", 6); r.setAttribute("fill", "#4A7DD4");
+    cellsG.appendChild(r);
+    reg(r, [S(700 + i * 160, 1300 + i * 160, 0, 0, 0, 1, 0, 0, 1, 1),
+            S(4900, 5600, 0, 0, 1, 1, 0, 0, 0, 1)]);
+  }
+  reg(document.getElementById("wholeband"), [S(4900, 5600, 0, 0, 0, 1, 0, 0, 1, 1)]);
+  // かさ: 小さいコップ10個が口へ移動して消え、水位が上がる
+  function makeCup(parent, x, y) {
+    var g = document.createElementNS(NS, "g");
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", -19); r.setAttribute("y", -13); r.setAttribute("width", 38); r.setAttribute("height", 26);
+    r.setAttribute("rx", 5); r.setAttribute("fill", "#4A7DD4");
+    g.appendChild(r);
+    g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    parent.appendChild(g);
+    return g;
+  }
+  var cupsG = document.getElementById("cups");
+  for (var j = 0; j < 10; j++) {
+    var cx = -152 + (j % 5) * 76, cy = j < 5 ? 140 : 174;
+    var cup = makeCup(cupsG, cx, cy);
+    reg(cup, [S(11900 + j * 260, 12600 + j * 260, cx, cy, 1, 1, 0, -196, 0, 0.7)]);
+  }
+  var water = document.getElementById("water");
+  var lenLayer = document.getElementById("len-layer");
+  var volLayer = document.getElementById("vol-layer");
+  // タイムライン(ms):
+  //     0-3000  ものさしと青い線、小さい目盛りが左から満ちる
+  //  4900-5800  セルが溶けて帯全体がオレンジに (1cm)
+  //  8100-9400  式1 10 mm = 1 cm
+  //  9600-10300 入れ物へ切り替え
+  // 11900-15200 コップ10個が注がれ、水位が上がる
+  // 17400-19200 式2つとラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    items.forEach(function (it) { place(it, t); });
+    var wp = easeIO(seg(t, 12100, 15400));
+    water.setAttribute("y", (102 - 218 * wp).toFixed(1));
+    water.setAttribute("height", (218 * wp).toFixed(1));
+    lenLayer.setAttribute("opacity", fadeIn * (1 - seg(t, 9400, 10000)) * gFade);
+    volLayer.setAttribute("opacity", seg(t, 9600, 10300) * gFade);
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 2800, 3300) * (1 - seg(t, 4300, 4700)) * gFade;
+    caps.c.style.opacity = seg(t, 5300, 5800) * (1 - seg(t, 7200, 7600)) * gFade;
+    caps.d.style.opacity = seg(t, 10400, 10900) * (1 - seg(t, 11400, 11800)) * gFade;
+    caps.e.style.opacity = seg(t, 12400, 12900) * (1 - seg(t, 14400, 14800)) * gFade;
+    caps.f.style.opacity = seg(t, 15800, 16300) * (1 - seg(t, 16900, 17300)) * gFade;
+    var f1o = seg(t, 8100, 8700) * (1 - seg(t, 9400, 9900)) + seg(t, 17400, 18000);
+    f1.style.opacity = Math.min(1, f1o) * gFade;
+    f2.style.opacity = seg(t, 17400, 18000) * gFade;
+    curri.style.opacity = f2.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f2.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
