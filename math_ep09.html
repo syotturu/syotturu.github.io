@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>じかんは、はりで すすむ | 算数ショート 第9話</title>
+<meta name="description" content="ながい針がぐるっと1周すると、みじかい針が1目盛り進みます。それが1時間。1じかん = 60ぷん。半周なら30分。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 34px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.3; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第9話</div>
+  <h1>じかんは、はりで<br>すすむ</h1>
+  <p class="lede">時計の長い針がぐるっと1周する間に、短い針は1目盛りだけ進みます。その幅が1時間です。針の周りには小さい目盛りが60個あり、長い針が1周すると60分になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">とけいを みると</div>
+    <div class="caption" id="cap-b">ながい はりが</div>
+    <div class="caption" id="cap-c">ぐるっと まわると</div>
+    <div class="caption" id="cap-d">みじかい はりも</div>
+    <div class="caption" id="cap-e">ひとつ すすんだ</div>
+    <div class="caption" id="cap-f">はんぶん まわすと</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <circle cx="0" cy="0" r="170" fill="#FFFFFF" stroke="#E8A020" stroke-width="6"/>
+          <g id="ticks"><line class="tick" x1="0.0" y1="-136.0" x2="0.0" y2="-158.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="15.3" y1="-145.2" x2="16.5" y2="-157.1" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="30.4" y1="-142.8" x2="32.9" y2="-154.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="45.1" y1="-138.9" x2="48.8" y2="-150.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="59.4" y1="-133.4" x2="64.3" y2="-144.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="68.0" y1="-117.8" x2="79.0" y2="-136.8" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="85.8" y1="-118.1" x2="92.9" y2="-127.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="97.7" y1="-108.5" x2="105.7" y2="-117.4" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="108.5" y1="-97.7" x2="117.4" y2="-105.7" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="118.1" y1="-85.8" x2="127.8" y2="-92.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="117.8" y1="-68.0" x2="136.8" y2="-79.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="133.4" y1="-59.4" x2="144.3" y2="-64.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="138.9" y1="-45.1" x2="150.3" y2="-48.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="142.8" y1="-30.4" x2="154.5" y2="-32.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="145.2" y1="-15.3" x2="157.1" y2="-16.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="136.0" y1="-0.0" x2="158.0" y2="-0.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="145.2" y1="15.3" x2="157.1" y2="16.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="142.8" y1="30.4" x2="154.5" y2="32.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="138.9" y1="45.1" x2="150.3" y2="48.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="133.4" y1="59.4" x2="144.3" y2="64.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="117.8" y1="68.0" x2="136.8" y2="79.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="118.1" y1="85.8" x2="127.8" y2="92.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="108.5" y1="97.7" x2="117.4" y2="105.7" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="97.7" y1="108.5" x2="105.7" y2="117.4" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="85.8" y1="118.1" x2="92.9" y2="127.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="68.0" y1="117.8" x2="79.0" y2="136.8" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="59.4" y1="133.4" x2="64.3" y2="144.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="45.1" y1="138.9" x2="48.8" y2="150.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="30.4" y1="142.8" x2="32.9" y2="154.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="15.3" y1="145.2" x2="16.5" y2="157.1" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="0.0" y1="136.0" x2="0.0" y2="158.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-15.3" y1="145.2" x2="-16.5" y2="157.1" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-30.4" y1="142.8" x2="-32.9" y2="154.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-45.1" y1="138.9" x2="-48.8" y2="150.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-59.4" y1="133.4" x2="-64.3" y2="144.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-68.0" y1="117.8" x2="-79.0" y2="136.8" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-85.8" y1="118.1" x2="-92.9" y2="127.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-97.7" y1="108.5" x2="-105.7" y2="117.4" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-108.5" y1="97.7" x2="-117.4" y2="105.7" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-118.1" y1="85.8" x2="-127.8" y2="92.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-117.8" y1="68.0" x2="-136.8" y2="79.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-133.4" y1="59.4" x2="-144.3" y2="64.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-138.9" y1="45.1" x2="-150.3" y2="48.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-142.8" y1="30.4" x2="-154.5" y2="32.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-145.2" y1="15.3" x2="-157.1" y2="16.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-136.0" y1="0.0" x2="-158.0" y2="0.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-145.2" y1="-15.3" x2="-157.1" y2="-16.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-142.8" y1="-30.4" x2="-154.5" y2="-32.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-138.9" y1="-45.1" x2="-150.3" y2="-48.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-133.4" y1="-59.4" x2="-144.3" y2="-64.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-117.8" y1="-68.0" x2="-136.8" y2="-79.0" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-118.1" y1="-85.8" x2="-127.8" y2="-92.9" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-108.5" y1="-97.7" x2="-117.4" y2="-105.7" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-97.7" y1="-108.5" x2="-105.7" y2="-117.4" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-85.8" y1="-118.1" x2="-92.9" y2="-127.8" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-68.0" y1="-117.8" x2="-79.0" y2="-136.8" stroke="#D9CFBF" stroke-width="6" stroke-linecap="round"/><line class="tick" x1="-59.4" y1="-133.4" x2="-64.3" y2="-144.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-45.1" y1="-138.9" x2="-48.8" y2="-150.3" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-30.4" y1="-142.8" x2="-32.9" y2="-154.5" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/><line class="tick" x1="-15.3" y1="-145.2" x2="-16.5" y2="-157.1" stroke="#D9CFBF" stroke-width="3" stroke-linecap="round"/></g>
+          <circle cx="0.0" cy="-116.0" r="9" fill="#FF7A59"/><circle cx="58.0" cy="-100.5" r="6" fill="#D9CFBF"/><circle cx="100.5" cy="-58.0" r="6" fill="#D9CFBF"/><circle cx="116.0" cy="-0.0" r="9" fill="#FF7A59"/><circle cx="100.5" cy="58.0" r="6" fill="#D9CFBF"/><circle cx="58.0" cy="100.5" r="6" fill="#D9CFBF"/><circle cx="0.0" cy="116.0" r="9" fill="#FF7A59"/><circle cx="-58.0" cy="100.5" r="6" fill="#D9CFBF"/><circle cx="-100.5" cy="58.0" r="6" fill="#D9CFBF"/><circle cx="-116.0" cy="0.0" r="9" fill="#FF7A59"/><circle cx="-100.5" cy="-58.0" r="6" fill="#D9CFBF"/><circle cx="-58.0" cy="-100.5" r="6" fill="#D9CFBF"/>
+          <g id="hour-hand"><line x1="0" y1="18" x2="0" y2="-88" stroke="#FF7A59" stroke-width="20" stroke-linecap="round"/></g>
+          <g id="min-hand"><line x1="0" y1="22" x2="0" y2="-140" stroke="#4A7DD4" stroke-width="14" stroke-linecap="round"/></g>
+          <circle cx="0" cy="0" r="14" fill="#444444"/>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">1じかん = 60ぷん</div>
+    <div id="f2">はんぶん = 30ぷん</div></div>
+    <div id="curri"><span class="curri-main">じかん</span><span class="curri-sub">小学校2年・時刻と時間</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">時刻は「何時何分」という一瞬の位置、時間はその間の長さです。長い針が1周する60分が、短い針の1目盛り分、つまり1時間と同じ長さです。半周なら30分で、短い針も半目盛りだけ進みます。</p>
+  <p class="body">1日は午前と午後に分かれ、短い針が2周すると1日になります。時計の針は止まらずに動き続けていて、時間はその動きの幅で測れます。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e"), f: document.getElementById("cap-f") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+  var minHand = document.getElementById("min-hand");
+  var hourHand = document.getElementById("hour-hand");
+  var tickEls = document.querySelectorAll("#ticks .tick");
+  // タイムライン(ms):
+  //     0-2300  時計が現れる (3時ちょうど: 短針90deg, 長針0deg)
+  //  5600-9400  長針が1周 (0->360) と同時に短針が1目盛り (90->120)
+  // 14600-16600 長針が半周 (360->540) と同時に短針が半目盛り (120->135)
+  // 17600-19200 式2つとラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var p1 = easeIO(seg(t, 5600, 9400));
+    var p2 = easeIO(seg(t, 14600, 16600));
+    var minA = 360 * p1 + 180 * p2;
+    var hourA = 90 + 30 * p1 + 15 * p2;
+    minHand.setAttribute("transform", "rotate(" + minA.toFixed(2) + ")");
+    hourHand.setAttribute("transform", "rotate(" + hourA.toFixed(2) + ")");
+    for (var i = 0; i < tickEls.length; i++) {
+      tickEls[i].setAttribute("stroke", (i * 6 <= 360 * p1) ? "#4A7DD4" : "#D9CFBF");
+    }
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 3000, 3500) * (1 - seg(t, 4600, 5000)) * gFade;
+    caps.c.style.opacity = seg(t, 5600, 6100) * (1 - seg(t, 7800, 8200)) * gFade;
+    caps.d.style.opacity = seg(t, 8800, 9300) * (1 - seg(t, 10400, 10800)) * gFade;
+    caps.e.style.opacity = seg(t, 11400, 11900) * (1 - seg(t, 13200, 13600)) * gFade;
+    caps.f.style.opacity = seg(t, 14000, 14500) * (1 - seg(t, 16800, 17200)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    f2.style.opacity = seg(t, 17600, 18200) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f2.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
