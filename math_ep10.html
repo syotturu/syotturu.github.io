@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わけるは、おなじずつ | 算数ショート 第10話</title>
+<meta name="description" content="12個の丸が3つのお皿へ同じ数ずつ配られると、どのお皿も4個ずつになります。それが割り算です。12 ÷ 3 = 4。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 34px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.3; }
+  #formula #f1 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第10話</div>
+  <h1>わけるは、<br>おなじずつ</h1>
+  <p class="lede">12個の丸を3つのお皿へ同じ数ずつ配ると、どのお皿も4個ずつになります。全体の数を、同じ数ずつに分ける計算が割り算です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">12この まる</div>
+    <div class="caption" id="cap-b">3つの おさらに</div>
+    <div class="caption" id="cap-c">おなじずつ わけると</div>
+    <div class="caption" id="cap-d">どの おさらも</div>
+    <div class="caption" id="cap-e">おなじ かず</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="plates"><ellipse cx="-128" cy="118" rx="64" ry="56" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/><ellipse cx="-128" cy="118" rx="46" ry="40" fill="#F2F7FF" stroke="none"/><ellipse cx="0" cy="118" rx="64" ry="56" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/><ellipse cx="0" cy="118" rx="46" ry="40" fill="#F2F7FF" stroke="none"/><ellipse cx="128" cy="118" rx="64" ry="56" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/><ellipse cx="128" cy="118" rx="46" ry="40" fill="#F2F7FF" stroke="none"/></g>
+          <g id="balls"><circle class="ball" id="ball-0" cx="-78" cy="-158" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-0" cx="-85" cy="-165" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-1" cx="-26" cy="-158" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-1" cx="-33" cy="-165" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-2" cx="26" cy="-158" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-2" cx="19" cy="-165" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-3" cx="78" cy="-158" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-3" cx="71" cy="-165" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-4" cx="-78" cy="-106" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-4" cx="-85" cy="-113" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-5" cx="-26" cy="-106" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-5" cx="-33" cy="-113" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-6" cx="26" cy="-106" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-6" cx="19" cy="-113" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-7" cx="78" cy="-106" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-7" cx="71" cy="-113" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-8" cx="-78" cy="-54" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-8" cx="-85" cy="-61" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-9" cx="-26" cy="-54" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-9" cx="-33" cy="-61" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-10" cx="26" cy="-54" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-10" cx="19" cy="-61" r="6" fill="#FFB59F" opacity="0.7"/><circle class="ball" id="ball-11" cx="78" cy="-54" r="20" fill="#FF7A59" stroke="none"/><circle class="ball-hl" id="ballhl-11" cx="71" cy="-61" r="6" fill="#FFB59F" opacity="0.7"/></g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">12 ÷ 3 = 4</div></div>
+    <div id="curri"><span class="curri-main">わける</span><span class="curri-sub">小学校3年・除法</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">割り算には2つの見方があります。この話の見方は「全体を同じ数ずつに分ける」方で、12個を3つのお皿に分けると1つのお皿は4個になります。もう1つは「いくつ分取れるか」で、12個から4個ずつ取ると3回取れます。どちらも同じ式 12 ÷ 3 = 4 になります。</p>
+  <p class="body">分けきれずに残ることもあります。13個を3つのお皿に同じずつ分けると、1個だけ残ります。その残りが「余り」です。余りが出るかどうかも、配ってみると目で分かります。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+  var BALLS = [
+    {sx:-78,sy:-158,tx:-153,ty:97,round:0},
+    {sx:-26,sy:-158,tx:-25,ty:97,round:0},
+    {sx:26,sy:-158,tx:103,ty:97,round:0},
+    {sx:78,sy:-158,tx:-103,ty:97,round:1},
+    {sx:-78,sy:-106,tx:25,ty:97,round:1},
+    {sx:-26,sy:-106,tx:153,ty:97,round:1},
+    {sx:26,sy:-106,tx:-153,ty:139,round:2},
+    {sx:78,sy:-106,tx:-25,ty:139,round:2},
+    {sx:-78,sy:-54,tx:103,ty:139,round:2},
+    {sx:-26,sy:-54,tx:-103,ty:139,round:3},
+    {sx:26,sy:-54,tx:25,ty:139,round:3},
+    {sx:78,sy:-54,tx:153,ty:139,round:3}
+  ];
+  var ballEls = [], hlEls = [];
+  for (var bi = 0; bi < 12; bi++) {
+    ballEls.push(document.getElementById("ball-" + bi));
+    hlEls.push(document.getElementById("ballhl-" + bi));
+  }
+  // タイムライン(ms): 配布ラウンドは 5600/7600/9600/11600 開始・各1200ms移動
+  // 17600-19200 式とラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    for (var i = 0; i < 12; i++) {
+      var B = BALLS[i];
+      var p = easeIO(seg(t, 5600 + B.round * 2000, 6800 + B.round * 2000));
+      var x = mix(B.sx, B.tx, p);
+      var y = mix(B.sy, B.ty, p) - Math.sin(p * Math.PI) * 30;
+      ballEls[i].setAttribute("cx", x.toFixed(1));
+      ballEls[i].setAttribute("cy", y.toFixed(1));
+      hlEls[i].setAttribute("cx", (x - 7).toFixed(1));
+      hlEls[i].setAttribute("cy", (y - 7).toFixed(1));
+    }
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 3000, 3500) * (1 - seg(t, 4600, 5000)) * gFade;
+    caps.c.style.opacity = seg(t, 5300, 5800) * (1 - seg(t, 7100, 7500)) * gFade;
+    caps.d.style.opacity = seg(t, 10200, 10700) * (1 - seg(t, 12000, 12400)) * gFade;
+    caps.e.style.opacity = seg(t, 13400, 13900) * (1 - seg(t, 15200, 15600)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
