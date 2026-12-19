@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://syotturu.github.io/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://syotturu.github.io/math.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://syotturu.github.io/asobiba.html</loc></url>
   <url><loc>https://syotturu.github.io/tools.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://syotturu.github.io/salmon.html</loc></url>
@@ -34,12 +35,6 @@
   <url><loc>https://syotturu.github.io/math_ep04.html</loc></url>
   <url><loc>https://syotturu.github.io/math_ep05.html</loc></url>
   <url><loc>https://syotturu.github.io/ndl/</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/en-voice-dictation.html</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/articles/voice-dictation-apps.html</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/articles/usb-mic-guide.html</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/articles/voice-input-setup.html</loc></url>
-  <url><loc>https://syotturu.github.io/dougu-memo/articles/doujin-tools.html</loc></url>
   <url><loc>https://syotturu.github.io/hyogen.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://syotturu.github.io/links.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
