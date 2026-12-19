@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょうすうは、10に わける | 算数ショート 第11話</title>
+<meta name="description" content="1を10等分した1つ分が0.1、3つ分で0.3。それが小数です。帯が10個の同じ大きさに割れる動きで見せます。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 30px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第11話</div>
+  <h1>しょうすうは、<br>10に わける</h1>
+  <p class="lede">1を10個の同じ大きさに分けると、その1つ分が0.1です。0.1が3つ分で0.3。1より小さい大きさを表す数が、小数です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">1の まとまり</div>
+    <div class="caption" id="cap-b">10に わけると</div>
+    <div class="caption" id="cap-c">この 1つ分が 0.1</div>
+    <div class="caption" id="cap-d">0.1が 3つで 0.3</div>
+    <div class="caption" id="cap-e">1より ちいさい かず</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="band">
+            <rect id="bandframe" x="-162" y="-144" width="324" height="68" fill="none" stroke="#E85A3A" stroke-width="3"/>
+            <rect class="piece" id="piece-0" x="-160" y="-142" width="32" height="64" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-1" x="-128" y="-142" width="32" height="64" fill="#FF9E85" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-2" x="-96" y="-142" width="32" height="64" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-3" x="-64" y="-142" width="32" height="64" fill="#FF9E85" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-4" x="-32" y="-142" width="32" height="64" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-5" x="0" y="-142" width="32" height="64" fill="#FF9E85" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-6" x="32" y="-142" width="32" height="64" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-7" x="64" y="-142" width="32" height="64" fill="#FF9E85" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-8" x="96" y="-142" width="32" height="64" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/><rect class="piece" id="piece-9" x="128" y="-142" width="32" height="64" fill="#FF9E85" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0"/>
+          </g>
+          <g id="line" opacity="0">
+            <line x1="-172" y1="110" x2="172" y2="110" stroke="#4A7DD4" stroke-width="5"/>
+            <line x1="-160" y1="94" x2="-160" y2="126" stroke="#4A7DD4" stroke-width="4"/><line x1="-128" y1="100" x2="-128" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="-96" y1="100" x2="-96" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="-64" y1="100" x2="-64" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="-32" y1="100" x2="-32" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="0" y1="100" x2="0" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="32" y1="100" x2="32" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="64" y1="100" x2="64" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="96" y1="100" x2="96" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="128" y1="100" x2="128" y2="120" stroke="#4A7DD4" stroke-width="4"/><line x1="160" y1="94" x2="160" y2="126" stroke="#4A7DD4" stroke-width="4"/>
+            <rect id="strip3" x="-160" y="90" width="32" height="20" fill="#E85A3A" opacity="0"/>
+            <rect id="hero" x="-173.5" y="-142" width="32" height="64" fill="#FF7A59" stroke="#E85A3A" stroke-width="3" opacity="0"/>
+            <circle id="dot01" cx="-128" cy="110" r="0" fill="#E85A3A"/>
+            <circle id="dot03" cx="-64" cy="110" r="0" fill="#E85A3A"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">0.1 × 10 = 1</div><div id="f2">0.1 × 3 = 0.3</div></div>
+    <div id="curri"><span class="curri-main">しょうすう</span><span class="curri-sub">小学校3年・小数とその表し方</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">小数は、1を10等分した1つ分を0.1と書く数です。帯を10個の同じ大きさに分けると、その1つが0.1。数直線でも、0から1までを10に分けた1目盛り分がちょうど0.1になります。第10話の「同じずつ分ける」と同じ動きが、ここでは新しい数の名前になります。</p>
+  <p class="body">0.1が3つ集まると0.3、10個集まるとちょうど1に戻ります。ものさしの目盛り（第8話）も、1cmを10に分けた1つ分が1mmでした。小さい単位が集まって大きな単位になる見方は、小数でも同じです。0.1をさらに10等分した0.01は、4年生で出てきます。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(u, v, p) { return u + (v - u) * p; }
+  var pieceEls = [];
+  for (var pi = 0; pi < 10; pi++) pieceEls.push(document.getElementById("piece-" + pi));
+  var bandframe = document.getElementById("bandframe");
+  var lineG = document.getElementById("line");
+  var hero = document.getElementById("hero");
+  var strip3 = document.getElementById("strip3");
+  var dot01 = document.getElementById("dot01");
+  var dot03 = document.getElementById("dot03");
+  // タイムライン(ms): 2600-4600 帯が10等分に割れる / 7000-9400 1片が持ち上がる
+  // 9800-10600 数直線が出る / 10400-12400 1片が0.1の幅へ降りる
+  // 12800-14400 3片分へ伸びる / 17600-19200 式とラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var gap = easeIO(seg(t, 2600, 4600));
+    var pulse = seg(t, 7000, 7700) * (1 - seg(t, 8600, 9400));
+    for (var i = 0; i < 10; i++) {
+      var el = pieceEls[i];
+      el.setAttribute("x", (-160 + 32 * i + (i - 4.5) * 3 * gap).toFixed(1));
+      var dy = (i === 0 ? -14 * pulse : 0);
+      el.setAttribute("y", (-142 + dy).toFixed(1));
+      el.setAttribute("stroke-opacity", gap.toFixed(3));
+    }
+    bandframe.setAttribute("opacity", (1 - gap).toFixed(3));
+    lineG.setAttribute("opacity", seg(t, 9800, 10600).toFixed(3));
+    var hp = easeIO(seg(t, 10400, 12400));
+    hero.setAttribute("opacity", (seg(t, 9800, 10400) * (1 - seg(t, 12600, 13200))).toFixed(3));
+    hero.setAttribute("x", mix(-173.5, -160, hp).toFixed(1));
+    hero.setAttribute("y", mix(-142, 90, hp).toFixed(1));
+    hero.setAttribute("height", mix(64, 20, hp).toFixed(1));
+    strip3.setAttribute("opacity", seg(t, 12600, 13200).toFixed(3));
+    strip3.setAttribute("width", (32 + 64 * easeIO(seg(t, 12800, 14400))).toFixed(1));
+    dot01.setAttribute("r", (7 * seg(t, 13800, 14400)).toFixed(1));
+    dot03.setAttribute("r", (7 * seg(t, 14200, 14800)).toFixed(1));
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 3000, 3500) * (1 - seg(t, 4800, 5200)) * gFade;
+    caps.c.style.opacity = seg(t, 7000, 7500) * (1 - seg(t, 8800, 9200)) * gFade;
+    caps.d.style.opacity = seg(t, 13000, 13500) * (1 - seg(t, 14800, 15200)) * gFade;
+    caps.e.style.opacity = seg(t, 15600, 16100) * (1 - seg(t, 17000, 17400)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    f2.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
