@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぶんすうは、おなじに わける | 算数ショート 第12話</title>
+<meta name="description" content="1つの丸を同じ大きさに4つに分けると、その1つ分が1/4、2つ分で2/4。それが分数です。丸が4等分に割れる動きで見せます。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 30px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第12話</div>
+  <h1>ぶんすうは、<br>おなじに わける</h1>
+  <p class="lede">1つの丸を同じ大きさに4つに分けると、その1つ分が1/4です。2つ分で2/4。分けた大きさに名前を付けた数が、分数です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">1つの まる</div>
+    <div class="caption" id="cap-b">おなじに わけると</div>
+    <div class="caption" id="cap-c">この 1つ分が 1/4</div>
+    <div class="caption" id="cap-d">2つ分で 2/4</div>
+    <div class="caption" id="cap-e">わけた かずの なまえ</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="pie" transform="translate(0,-10)">
+            <path class="piece" id="piece-0" d="M0 0 L0 -110 A110 110 0 0 1 110 0 Z" fill="#FF7A59" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0"/><path class="piece" id="piece-1" d="M0 0 L110 0 A110 110 0 0 1 0 110 Z" fill="#FF9E85" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0"/><path class="piece" id="piece-2" d="M0 0 L0 110 A110 110 0 0 1 -110 0 Z" fill="#FF7A59" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0"/><path class="piece" id="piece-3" d="M0 0 L-110 0 A110 110 0 0 1 0 -110 Z" fill="#FF9E85" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0"/>
+            <g id="cross" opacity="0" stroke="#4A7DD4" stroke-width="5">
+              <line x1="-118" y1="0" x2="118" y2="0"/>
+              <line x1="0" y1="-118" x2="0" y2="118"/>
+            </g>
+            <circle id="rim" cx="0" cy="0" r="110" fill="none" stroke="#E85A3A" stroke-width="3"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">1つ分 = 1/4</div><div id="f2">2つ分 = 2/4</div></div>
+    <div id="curri"><span class="curri-main">ぶんすう</span><span class="curri-sub">小学校3年・分数とその表し方</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">分数は、1つのものを同じ大きさに分けた1つ分に名前を付けた数です。丸を4つに分けると1つ分は1/4、2つ分は2/4、4つ分でちょうど1に戻ります。第10話の「同じずつ分ける」、第11話の「1を10に分ける」と同じ動きが、ここでは分けた大きさの名前になります。</p>
+  <p class="body">大事なのは「同じ大きさ」に分けることです。大きさがばらばらでは、1つ分がいくつなのか決まりません。2/4は丸の半分と同じ大きさで、この「切り方を変えても同じ大きさ」という見方は、4年生の同分母分数や5年生の約分・通分へつながります。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var pieceEls = [];
+  for (var pi = 0; pi < 4; pi++) pieceEls.push(document.getElementById("piece-" + pi));
+  var dirs = [[1, -1], [1, 1], [-1, 1], [-1, -1]];
+  var cross = document.getElementById("cross");
+  var rim = document.getElementById("rim");
+  // タイムライン(ms): 2600-4600 丸が4等分に割れる / 7000-9400 1片が持ち上がる
+  // 12800-14400 2片だけ濃く残り2つ分になる / 17600-19200 式とラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var gap = easeIO(seg(t, 2600, 4600));
+    var pulse = seg(t, 7000, 7700) * (1 - seg(t, 8600, 9400));
+    var two = easeIO(seg(t, 12800, 14400));
+    for (var i = 0; i < 4; i++) {
+      var el = pieceEls[i];
+      var dx = dirs[i][0] * 11 * gap, dy = dirs[i][1] * 11 * gap;
+      if (i === 0) dy += -40 * pulse;
+      el.setAttribute("transform", "translate(" + dx.toFixed(1) + "," + dy.toFixed(1) + ")");
+      el.setAttribute("stroke-opacity", gap.toFixed(3));
+      var op = (i >= 2) ? (1 - 0.65 * two) : 1;
+      el.setAttribute("opacity", op.toFixed(3));
+    }
+    cross.setAttribute("opacity", (gap * (1 - two)).toFixed(3));
+    rim.setAttribute("opacity", (1 - gap).toFixed(3));
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 3000, 3500) * (1 - seg(t, 4800, 5200)) * gFade;
+    caps.c.style.opacity = seg(t, 7000, 7500) * (1 - seg(t, 8800, 9200)) * gFade;
+    caps.d.style.opacity = seg(t, 13000, 13500) * (1 - seg(t, 14800, 15200)) * gFade;
+    caps.e.style.opacity = seg(t, 15600, 16100) * (1 - seg(t, 17000, 17400)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    f2.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
