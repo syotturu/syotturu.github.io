@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まるも さんかくも、ながさで きまる | 算数ショート 第13話</title>
+<meta name="description" content="中心の1点から同じ長さで回すと円になります。辺が2つ同じ三角形が二等辺三角形、3つとも同じ三角形が正三角形。形は長さで決まることを、回す動きと辺が重なる動きで見せます。名前は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 30px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第13話</div>
+  <h1>まるも さんかくも、<br>ながさで きまる</h1>
+  <p class="lede">中心の1点から同じ長さで回すと、円ができます。三角形は辺の長さで決まります。辺が2つ同じものが二等辺三角形、3つとも同じものが正三角形です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">まんなかの てんから</div>
+    <div class="caption" id="cap-b">まわすと まるに なる</div>
+    <div class="caption" id="cap-c">どこも おなじ ながさ</div>
+    <div class="caption" id="cap-d">へんが 2つ おなじ</div>
+    <div class="caption" id="cap-e">へんが 3つ おなじ</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g transform="translate(0,-10)">
+          <g id="circG">
+            <circle id="trace" cx="0" cy="0" r="110" fill="#FF7A59" fill-opacity="0.10" stroke="#FF7A59" stroke-width="6" stroke-dasharray="691" stroke-dashoffset="691" transform="rotate(-90)"/>
+            <g id="radii" opacity="0" stroke="#4A7DD4" stroke-width="5" stroke-linecap="round"><line x1="0" y1="0" x2="0.0" y2="-110.0"/><line x1="-9.0" y1="-55.0" x2="9.0" y2="-55.0"/><circle cx="0.0" cy="-110.0" r="6" fill="#FF7A59" stroke="none"/><line x1="0" y1="0" x2="95.3" y2="55.0"/><line x1="52.1" y1="19.7" x2="43.1" y2="35.3"/><circle cx="95.3" cy="55.0" r="6" fill="#FF7A59" stroke="none"/><line x1="0" y1="0" x2="-95.3" y2="55.0"/><line x1="-43.1" y1="35.3" x2="-52.1" y2="19.7"/><circle cx="-95.3" cy="55.0" r="6" fill="#FF7A59" stroke="none"/></g>
+            <g id="armG">
+              <line x1="0" y1="0" x2="110" y2="0" stroke="#4A7DD4" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="110" cy="0" r="9" fill="#FF7A59"/>
+            </g>
+            <circle cx="0" cy="0" r="7" fill="#4A7DD4"/>
+          </g>
+          
+          <g id="isoG" opacity="0">
+            <line x1="0" y1="-105" x2="-115" y2="85" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-105" x2="115" y2="85" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+            <line x1="-115" y1="85" x2="115" y2="85" stroke="#4A7DD4" stroke-width="11" stroke-linecap="round"/>
+            <g id="isoTicks" opacity="0" stroke="#444" stroke-width="4" stroke-linecap="round">
+              <line x1="-48.9" y1="-4.8" x2="-66.1" y2="-15.2"/>
+              <line x1="66.1" y1="-15.2" x2="48.9" y2="-4.8"/>
+            </g>
+            <line id="ghost" x1="0" y1="-105" x2="-115" y2="85" stroke="#E85A3A" stroke-width="11" stroke-linecap="round" opacity="0"/>
+          </g>
+          
+          <g id="equiG" opacity="0">
+            <path d="M0 -115.5 L-100 57.7 L100 57.7 Z" fill="none" stroke="#4A7DD4" stroke-width="3" opacity="0.55"/>
+            <g id="equiRot">
+              <line x1="0" y1="-115.5" x2="-100" y2="57.7" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+              <line x1="0" y1="-115.5" x2="100" y2="57.7" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+              <line x1="-100" y1="57.7" x2="100" y2="57.7" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+              <g stroke="#444" stroke-width="4" stroke-linecap="round">
+                <line x1="-41.3" y1="-23.9" x2="-58.7" y2="-33.9"/>
+                <line x1="58.7" y1="-33.9" x2="41.3" y2="-23.9"/>
+                <line x1="0.0" y1="47.7" x2="0.0" y2="67.7"/>
+              </g>
+            </g>
+          </g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">円は まんなかから おなじ</div><div id="f2">二等辺三角形・正三角形</div></div>
+    <div id="curri"><span class="curri-main">まる と さんかく</span><span class="curri-sub">小学校3年・円と三角形</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">円は、中心の1点からいつも同じ長さのところを結んだ形です。コンパスの針を中心に刺して、鉛筆側を同じ長さのまま回すと円が描けるのはそのためです。中心からの長さがどこも同じ、というのが円の決め手です。</p>
+  <p class="body">三角形は辺の長さで種類が決まります。2つの辺が同じ長さの三角形を二等辺三角形、3つの辺が全部同じ長さの三角形を正三角形といいます。辺を回して重ねると、同じ長さかどうかが目で分かります。この単元では、ほかに角（2つの辺が開いたところ）と球（ボールの形）も出てきます。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var trace = document.getElementById("trace");
+  var armG = document.getElementById("armG");
+  var radii = document.getElementById("radii");
+  var circG = document.getElementById("circG");
+  var isoG = document.getElementById("isoG");
+  var isoTicks = document.getElementById("isoTicks");
+  var ghost = document.getElementById("ghost");
+  var equiG = document.getElementById("equiG");
+  var equiRot = document.getElementById("equiRot");
+  // タイムライン(ms): 2600-6600 腕が回って円を描く / 7400-8200 半径3本(どこも同じ長さ)
+  // 10800-11500 二等辺三角形 / 12400-14000 辺の写しが回って重なる / 15400-16000 正三角形
+  // 16200-17400 120度回って自分に重なる / 17600-19200 名前とラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var spin = easeIO(seg(t, 2600, 6600));
+    armG.setAttribute("transform", "rotate(" + (-90 + spin * 360).toFixed(1) + ")");
+    trace.setAttribute("stroke-dashoffset", (691 * (1 - spin)).toFixed(1));
+    trace.setAttribute("fill-opacity", (0.10 * seg(t, 6600, 7400)).toFixed(3));
+    armG.setAttribute("opacity", (1 - seg(t, 7000, 7600)).toFixed(3));
+    radii.setAttribute("opacity", (seg(t, 7400, 8200)).toFixed(3));
+    circG.setAttribute("opacity", (fadeIn * (1 - seg(t, 10600, 11300))).toFixed(3));
+    isoG.setAttribute("opacity", (seg(t, 10800, 11500) * (1 - seg(t, 14600, 15200))).toFixed(3));
+    isoTicks.setAttribute("opacity", (seg(t, 11800, 12400)).toFixed(3));
+    var gp = easeIO(seg(t, 12400, 14000));
+    ghost.setAttribute("transform", "rotate(" + (-62.4 * gp).toFixed(1) + " 0 -105)");
+    ghost.setAttribute("opacity", (0.55 * seg(t, 12000, 12600) * (1 - seg(t, 14200, 14700))).toFixed(3));
+    equiG.setAttribute("opacity", (seg(t, 15400, 16000)).toFixed(3));
+    var er = easeIO(seg(t, 16200, 17400));
+    equiRot.setAttribute("transform", "rotate(" + (120 * er).toFixed(1) + ")");
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 3000, 3500) * (1 - seg(t, 5800, 6200)) * gFade;
+    caps.c.style.opacity = seg(t, 7400, 7900) * (1 - seg(t, 10000, 10400)) * gFade;
+    caps.d.style.opacity = seg(t, 11400, 11900) * (1 - seg(t, 14200, 14600)) * gFade;
+    caps.e.style.opacity = seg(t, 15600, 16100) * (1 - seg(t, 17000, 17400)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    f2.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
