@@ -2837,7 +2837,7 @@ function spawnGuardImpact(v){ // ガード発動時の衝撃エフェクト（�
   shakeUntil=now+80; // 画面の微振動（1〜2px、約80ms）
   hitstopUntil=Math.max(hitstopUntil,now+65); // 節突破（100ms）より短いマイクロヒットストップ（ガード時のみ）
 }
-/* ===== チャンクP：磨きチューニング（ストレスと緩和の波／Claude設計） =====
+/* ===== チャンクP：磨きチューニング（ストレスと緩和の波） =====
    除去レート r = base × POLISH_S × K_stage / (H0 × L(x)) を「仕事量」モデルで実装する:
    1ヒットの仕事量 = POLISH_S × K_stage、各母岩ボクセルの必要仕事量 = baseResist × H0 × L。
    POLISH_S は現行ベースライン実測（定常ブラシで母岩98%除去まで、全9種×2シード平均 73.5s）から

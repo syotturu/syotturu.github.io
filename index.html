@@ -51,8 +51,7 @@
     color:var(--ink);
     overflow-x:hidden;
   }
-  /* 紙の質感（v8：画用紙に寄せる。粗いパルプのむら＋繊維＋細粒の3層。
-     蒸留ライブラリ Web #11「フィルムグレイン＋色調の統一」の膜の作法を紙そのものへ応用） */
+  /* 紙の質感（v8：画用紙に寄せる。粗いパルプのむら＋繊維＋細粒の3層） */
   .paper{
     position:fixed;inset:0;
     background:
@@ -71,7 +70,7 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.28 0.02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E"),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* 質感の膜：入り口とメニューを1枚の紙に統一するグレイン（棚 Web #11） */
+  /* 質感の膜：入り口とメニューを1枚の紙に統一するグレイン */
   .grain{
     position:fixed;inset:0;z-index:8;pointer-events:none;
     opacity:.5;mix-blend-mode:multiply;
@@ -124,12 +123,7 @@
   }
   .tree .reading{margin-top:6px;font-size:14px;letter-spacing:.34em;color:var(--ink-soft);text-indent:.34em;}
   .tree .rule{width:44px;height:1px;background:var(--ink-soft);opacity:.55;margin:22px 0 26px;}
-  /* ===== メニュー（v8：サムネイルグリッド）=====
-     使った棚素（蒸留ライブラリ）：
-     - Web #10「マスクリビール＋インナーパララックス」：カードは clip-path で幕が開き、内側は scale 1.28→1 で沈む
-     - パーツ集「ホバー画像ズーム＋色復活」：サムネは紺の単調（saturate .28）→ 触れると色が戻り 1.05 倍、0.6秒 expo-out
-     - UI「モノとして扱う（オブジェクトUIと段階的開示）」：項目は行ではなく紙カードという「モノ」として並ぶ
-     - UI「色コード＋比喩アニメーション」：入り口の3色を役割コードに（黄＝入口／赤＝作品・映像／紺＝言葉） */
+  /* ===== メニュー（v8：サムネイルグリッド）===== */
   .grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .card{
     position:relative;display:block;text-decoration:none;color:var(--ink);

@@ -28,7 +28,7 @@
 </main>
 <script>
 (function(){
-  // bfcache guard (team audit, 2026-12-06): if this document was restored
+  // bfcache guard: if this document was restored
   // from the back/forward cache instead of freshly loaded, its script
   // state may belong to a PREVIOUS relay trip. Force a real reload so the
   // parameters are re-read from the URL the browser actually navigated to.
@@ -40,7 +40,7 @@
     try { done = !!sessionStorage.getItem("go_redirected"); } catch (e) {}
     if (ev.persisted && !done) location.reload();
   });
-  // Relay page (semb's design, 2026-12-06): every trip to an X post starts
+  // Relay page: every trip to an X post starts
   // from THIS fresh page on our own origin, never directly from the
   // ranking / ratio pages. Repeated navigations issued by one long-lived
   // document could keep resurfacing the first-opened post on the user's
@@ -56,7 +56,7 @@
   function go(url){
     btn.href = url;
     btn.style.display = "inline-block";
-    // Show the destination in small monospace (team audit, 2026-12-06):
+    // Show the destination in small monospace:
     // if a trip ever looks wrong again, one screenshot of this page
     // proves which URL the relay was actually given.
     dest.textContent = url;
@@ -64,7 +64,7 @@
     // Auto-advance from this fresh document, immediately: a delayed timer
     // can be interrupted (app switch, tab suspension) and a stale timer
     // from a restored document could then fire the PREVIOUS destination
-    // (team audit, 2026-12-06). The button stays as a plain anchor
+    // The button stays as a plain anchor
     // fallback: if the automatic move is suppressed, a manual tap is a
     // pure browser navigation from this page.
     location.replace(url);

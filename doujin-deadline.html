@@ -262,11 +262,11 @@
    status: "ok" = 日付確認済み / "check" = 要確認 / "na" = 非対応
    normal = 通常締切, final = 最終締切（特急の最終段階）
    日時はすべて日本時間（+09:00）。出典は source に保持。
-   extras = その他の受け取り方・届け方（公式確認済み、出典は terminology_research2.md）。
+   extras = その他の受け取り方・届け方（公式確認済み）。
    締切日付が公式に無い形態なので、締切データ・ガントには混ぜずカード内の注記欄でのみ表示する。
    ============================================================ */
 /* 方法ラベルはここで一元管理する（用語が変わったらこの配列だけ差し替える）。
-   主ラベルは案B（行動ベースの言い換え、2026-12-03 semb 決定：「混乱してたら違いを演算する余裕がない」）。
+   主ラベルは案B（行動ベースの言い換え）。
    official は公式の呼び方で、詳細カードの見出しに小さく併記する（各社の固有呼称は
    PRINTERS 側の methodOfficial で上書きできる）。color/pattern は v3 までの方法別レーン用で、
    v4 のガント（会社1本化）では使わないが、差し替え時の参照として残してある。 */
@@ -816,8 +816,7 @@ const PRINTERS = [
 
 /* ---------- 複数イベント対応：会社マスタとイベント別締切データの分離 ----------
    PRINTERS は会社マスタ（name／contact／extras／methodOfficial）として残し、
-   source・sourceLabel・days は DATA[eventId] 側のエントリへ移す。
-   新イベントの数値は other_events_research_2026-12-04.md の実測値のみを使う。 */
+   source・sourceLabel・days は DATA[eventId] 側のエントリへ移す。 */
 const FOOT_VENUE_ONLY = "このイベントで掲載しているのは会場搬入の締切です。宅配搬入・自宅納品の締切は公式ページでご確認ください。";
 const DATA = {
   c109: PRINTERS.map(p => ({ printer: p.id, source: p.source, sourceLabel: p.sourceLabel, days: p.days })),
@@ -1085,8 +1084,6 @@ DATA.scck2027 = [
 
 /* ---------- 締切の変更・お知らせ（公式ページで確認できた変化だけ） ----------
    検知は既存の更新経路（公式ページの再確認）に乗せる。
-   正本データ: ~/workspace/doujin_deadline_board/changes/changes_log.json
-   差分ツール: 同フォルダの check_changes.py（snapshot / diff）
    kind: closed=受付終了 / few=残りわずか / extended=延長 / changed=締切変更 */
 const CHANGES = [
   {

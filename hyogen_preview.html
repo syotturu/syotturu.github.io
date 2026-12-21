@@ -532,7 +532,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;font-si
 .pb-note{font-size:11.5px;line-height:1.55;opacity:.8;margin-top:5px}
 .promptbar.collapsed .pb-mode,.promptbar.collapsed .pb-note{display:none}
 
-/* ===== v2 強化（2026-12-13 semb 指摘「サムネに対してモックが貧弱」への対応） =====
+/* ===== v2 強化 =====
    方針：サムネイルを主役に（タイル型グリッド）、数字はヒーローが一手に担う、
    着せ替え窓は初期で畳んで細い帯に（脇役）。データと持ち帰り2種は v1 のまま。 */
 header.top{padding-bottom:10px}
@@ -829,7 +829,7 @@ catalog.innerHTML = html;
 nav.innerHTML = navHtml;
 
 /* ============ 動きサムネ（v8プレビュー版・13系統212件） ============
-   形式は GIF (2026-12-14 semb裁定)。静止ポスターで一覧を軽く保ち、
+   形式は GIF。静止ポスターで一覧を軽く保ち、
    画面に入ったタイルだけ動きGIFに差し替えてループ再生する。
    画面の外に出たら静止ポスターに戻し、読み込みと再生を止める。
    読み込むのは画面内＋上下300pxの範囲だけ (212件全件同時読み込みはしない)。 */
@@ -914,10 +914,9 @@ function setCopyMode(mode){
 modePromptBtn.addEventListener("click", function(){ setCopyMode("prompt"); });
 modeOrderBtn.addEventListener("click", function(){ setCopyMode("order"); });
 
-/* ============ 組み合わせの競合ルール（2026-12-14 semb裁定） ============
+/* ============ 組み合わせの競合ルール ============
    項目はどれも、絵の「どこか1か所」を決める指定。その場所をダイヤルと呼び、
    同じダイヤルは1つだけ選べる。ダイヤルが違えば共存できる。
-   割り当て表の正本：expansion_2026-12-13/DIAL_MAP_2026-12-14.md
    ・素材ダイヤルだけが4系統（紙・布／光・透明／かたい物／膜・液体・発光）にまたがる。
    ・印刷・手描きは地の上に乗る加工なので、素材とは別の「仕上げ」ダイヤル。 */
 var CAT_DIAL = {
