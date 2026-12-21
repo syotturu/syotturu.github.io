@@ -109,42 +109,6 @@ body { position: fixed; inset: 0; width: 100%; touch-action: none; }
 </div>
 <script>
 "use strict";
-/* ============================================================
-   居合両断 v4.3（v4.2 の改修版）
-   v4.3 改修（2026-11-29 semb 決定による仕様変更。設計書末尾の変更記録が正）:
-   (1) 締めの大物による強制終了を廃止しエンドレス化。難易度はスコア帯
-   （DIFF_STEP ごと）で上がり続ける：接近速度は指数ランプ（テトリス型）、
-   出現間隔と同時数は密度側で加速（Fruit Ninja 型）、新要素の解禁直後は
-   一時的に緩める鋸歯（フローチャンネル）。大物はレア出現の巨大岩として
-   残し、扱いは通常物と同じ（刻めば高得点、到達すれば被弾）
-   (2) 達人は v1 のチビ剣士（semb 確定）を、飛来物と同じ描画言語
-   （ピクセルマップ＋法線ベイクの陰影段＋輪郭）で立体化して描く
-   (3) 爆弾は「斬った瞬間に距離判定」から「導火線 0.4 秒→爆発時点で判定」
-   に変更。爆発半径 BOMB_BLAST_R は常時リング表示（semb 承認「半径を出す」）
-   (4) 画面占有率の監査（棚カード「狭い縦画面の占有率」）：車と壁と巨大岩の
-   vs を下げ、最大スケール時の幅占有を約65%以内に収めた
-   v4.2 改修（semb 実プレイ所見4点）: (1) 「両断」の可視化——比率バーに
-   両断ゾーン（帯は定数 RYODAN_BAND）を描き、惜しい時は「あと◯」を数字で
-   返し、成立時は輪と火花の形の演出（色は役割のまま C-15）＋リザルトに
-   真半分の帯図 (2) 終了理由——最後の被弾は短いスロー＋当該物の輪郭強調で
-   見せ、リザルトに「最後は◯◯の激突／破片／爆弾の巻き込み」または
-   「大物を刻み切って終了」を1行 (3) 達人は v4 の影絵（Muse作・丸い
-   マスコット寄り）を採用 (4) スプライト描画——ボクセル単位のランダムな
-   ざらつき（jitter）を廃止しフラットな素材色＋陰影段に。拡大は最近傍。
-   完成フレームに背景隣接の輪郭パスを1回かけて縁を立てる
-   v4.1 修正: (1) 締めの大物を接近中に斬ると残片の速度が 0 になり
-   画面端で固まって進行停止するバグ (2) 飛行中の締め破片を斬ると
-   dist を持たない本体が生まれる潜在バグ (3) 達人の描画を v1 方式に
-   仕様の正: iai_ryodan_v4_design.md（定義16項＋決定 C-01/C-08/C-15/C-16
-   ＋デフラグ解消＋C-03/C-04 訂正＝当初ルール）
-   - 達人は中央固定。四方から物が中央へ直進し拡大して迫る
-   - 全アイテムはコード定義のボクセル体積（画像素材なし）＋ Moon stack 描画
-   - スワイプ: 200px/秒以上＋80px以上で成立（KATANA SLICE 由来）
-   - 採点主軸は体積比（C-08）。中心距離は即時の返し（停止・音・閃光）
-   - コンボ: 猶予 COMBO_WINDOW 秒、+0.1 ずつ最大 2.0 倍（K13）
-   - 被弾は小さい核のみ・3回まで。爆弾は距離管理（C-04 訂正）
-   - 食べ物は斬ると消滅、体で受けると回復（定義15）
-   ============================================================ */
 
 // ---------- アートバッファ ----------
 const BW = 200, BH = 433;
@@ -165,7 +129,7 @@ const CATCH_R = 36;           // 食べ物の接触判定（核より大きい�
 const BOMB_BLAST_R = 80;      // 爆発半径：爆発時点で中心がこの距離内だと巻き込まれる。常時リング表示（直径＝画面幅の80%、輪郭のみ）
 const BOMB_FUSE_SEC = 0.4;    // 斬ってから爆発までの導火線（秒）。爆弾は斬られた位置に留まり、判定は爆発時点の距離
 const SPAWN_DIST = 262;       // 出現距離（画面端の外）
-// ---- エンドレス難易度（v4.3。出典は棚カード3枚：フロー／テトリス型ランプ／密度加速） ----
+// ---- エンドレス難易度（v4.3） ----
 const DIFF_STEP = 1000;       // スコアこの幅ごとに難易度帯 D が1上がる（上限なし）
 const SPEED_BASE = 83;        // 接近速度の起点（D=0 で v4.2 のレベル1相当）
 const SPEED_GROWTH = 1.055;   // 帯ごとの乗数（テトリス型の指数ランプ）
@@ -183,7 +147,7 @@ const GIANT_CHANCE = 0.05;    // 出現抽選の確率（1回の出現判定ご�
 const GIANT_VS = 4.4;         // 巨大岩の倍率（占有率監査：最大幅 約61%）
 const GIANT_SPEED_FACTOR = 0.55; // 巨大岩は遅く迫る
 const GIANT_SCORE_MULT = 2;   // 巨大岩とその破片の斬撃スコア倍率
-// ---- 画面占有率の調整（棚カード「狭い縦画面の占有率」） ----
+// ---- 画面占有率の調整 ----
 const VS_BY_TYPE = { car: 2.75, wall: 2.8 }; // 既定3から下げた種（最大幅：車 約66%→61%、壁 約59%→55%）
 const GAUGE_PER_CUT = 0.25;   // 斬るたびに溜まる（K2/I8 のゲージ解放型）
 const SLOW_TIME = 3;          // スロー持続（秒）
@@ -227,7 +191,7 @@ function isBoundary(v, x, y, z) {
 }
 function countVoxels(vox) { let n = 0; for (let i = 0; i < vox.length; i++) if (vox[i]) n++; return n; }
 
-// ---------- アイテム別ジェネレータ（寸法は v2 設計メモ） ----------
+// ---------- アイテム別ジェネレータ ----------
 // 岩 r30–64 相当（試作で実証済みの生成器）
 function genRock(seed) {
   const v = makeGrid(32, 32, 24, 0);
@@ -425,7 +389,7 @@ function bakeLayers(vol, cutMask) {
       const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
       const lam = Math.max(0, nx * SUN[0] + ny * SUN[1] + nz * SUN[2]);
       const base = pal[lb] || [200, 200, 200];
-      // フラットな素材色×陰影段のみ。ボクセル単位のランダム jitter は廃止（所見4）
+      // フラットな素材色×陰影段のみ。ボクセル単位のランダム jitter は廃止
       const s = SHADE_STEPS[Math.min(3, Math.floor(lam * 4))];
       img.data[p] = Math.min(255, base[0] * s);
       img.data[p + 1] = Math.min(255, base[1] * s);
@@ -697,7 +661,7 @@ function draw() {
   }
   for (const o of state.objects) drawStacked(o);
   for (const h of state.halves) drawStacked(h);
-  // 爆発半径の常時表示（v4.3、semb 承認「半径を出す」）：爆弾を中心に BOMB_BLAST_R の輪。
+  // 爆発半径の常時表示（v4.3）：爆弾を中心に BOMB_BLAST_R の輪。
   // 中心（達人）が輪の内側＝このまま爆発すると巻き込まれる、は実線で強く、外側は破線で弱く
   for (const o of state.objects) {
     if (o.type !== 'bomb') continue;
@@ -813,7 +777,7 @@ function draw() {
   if (state.tReal < state.slowUntil) {
     ctx.fillStyle = 'rgba(71,106,138,0.10)'; ctx.fillRect(0, 0, BW, BH);
   }
-  // 体積比の返し（定義6＋所見1）：数字＋比率バー。中央の帯が両断ゾーン、
+  // 体積比の返し：数字＋比率バー。中央の帯が両断ゾーン、
   // 境界マーカーが実績。帯に届かない惜しい時は「あと◯」を数字で返す
   if (state.lastRatio && state.tGame < state.ratioUntil) {
     const [a, b] = state.lastRatio;
@@ -853,7 +817,7 @@ function registerHit(cause) {
   state.grayFlash = 1;
   playLow(); vibrate(70);
   if (state.hits >= MAX_HITS) {
-    // 即モーダルにせず、短いスロー＋当該物の輪郭強調で「何で終わったか」を見せてから開く（所見2）
+    // 即モーダルにせず、短いスロー＋当該物の輪郭強調で「何で終わったか」を見せてから開く
     state.dying = { until: state.tReal + 0.75, cause: cause || { kind: 'crash', type: 'rock' } };
     state.culprit = cause ? { x: cause.x, y: cause.y, r: Math.max(16, cause.r || 20) } : null;
   }
@@ -1142,7 +1106,7 @@ function gameOver() {
   document.getElementById('finalScore').textContent = state.score;
   document.getElementById('finalRyodan').textContent = state.ryodan;
   document.getElementById('bestScore').textContent = state.best;
-  // 終わり方を1行で（所見2）
+  // 終わり方を1行で
   const ec = state.endCause;
   let reason = '';
   if (ec) {
