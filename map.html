@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コミケ C109 始発到達圏マップ｜東京ビッグサイト</title>
+<link rel="stylesheet" href="assets/hatch-maps.css">
+<style>
+  :root{ --ink:#1c2733; --mut:#5b6b7a; --line:#d7dee5; --acc:#0b6fa4; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif; color:var(--ink); background:#f6f8fa; }
+  header{ padding:10px 14px 6px; }
+  h1{ font-size:17px; margin:0 0 2px; }
+  .langs{ display:flex; gap:5px; flex-wrap:wrap; margin-top:7px; }
+  button.lang{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 11px; font-size:12px; cursor:pointer; }
+  button.lang[aria-pressed="true"]{ background:var(--acc); color:#fff; border-color:var(--acc); }
+  .note1{ color:var(--mut); font-size:12px; }
+  .views{ display:flex; gap:6px; padding:8px 14px; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:6; flex-wrap:wrap; }
+  button.vw{ border:1px solid var(--line); background:#fff; border-radius:12px; padding:6px 12px; font-size:13.5px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left; }
+  button.vw[aria-pressed="true"]{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .vwsub{ font-size:10.5px; font-weight:400; opacity:.75; line-height:1.25; }
+  /* Nintendo 遷移モデル（CEDEC 2018）：決定フィードバック 0.2s、退場 0.09s→入場 0.09s を並行させ合計約0.2s */
+  button.vw{ transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .1s ease; }
+  button.vw:active{ transform:scale(.97); }
+  #legend{ transition:opacity .09s ease; }
+  .vfade{ opacity:0; }
+  /* §18：地図まわりは固定高さのスタックにし、上部の操作で地図がリフローしない構造にした。
+     着地の1行と操作部は地図の上に重ねる（流れの中に置くと表示・非表示で地図が押し下げられるため）。
+     高さは svh（URLバーの出入りで変わらない小さい方のビューポート）を本命にし、vh をフォールバックにする */
+  .mapstack{ position:relative; height:64vh; height:64svh; min-height:360px; width:100%; background:#e8eef2; }
+  .mapview{ position:absolute; inset:0; visibility:hidden; opacity:0; transition:opacity .09s ease; }
+  .mapview.on{ visibility:visible; opacity:1; }
+  #viewNote{ display:none; position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:5; max-width:92%; padding:6px 14px; font-size:12.5px; text-align:center; background:rgba(28,39,51,.88); color:#fff; border-radius:999px; pointer-events:none; }
+  #viewNote.show{ display:block; animation:vnin .09s ease; }
+  @keyframes vnin{ from{ opacity:0; } to{ opacity:1; } }
+  a.printgate{ display:flex; align-items:center; gap:8px; margin-top:10px; padding:12px; background:#fff; border:1px solid var(--line); border-radius:8px; font-weight:700; font-size:14px; color:var(--acc); text-decoration:none; }
+  /* §18：操作部は地図スタック左下の重ねカードにした（右下の地図クレジットには被せない） */
+  .controls{ position:absolute; left:8px; bottom:8px; z-index:4; max-width:calc(100% - 64px); display:flex; flex-wrap:wrap; gap:5px 7px; align-items:center; padding:6px 8px; background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:10px; box-shadow:0 1px 6px rgba(20,30,40,.18); }
+  .controls.off{ display:none; }
+  button.chip{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px; font-size:12.5px; cursor:pointer; }
+  button.chip[aria-pressed="true"]{ background:var(--acc); color:#fff; border-color:var(--acc); }
+  label.tgl{ font-size:12.5px; display:inline-flex; gap:3px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 9px; cursor:pointer; }
+  #mapFallback{ display:none; padding:10px 14px; background:#fff3cd; font-size:13px; }
+  .legend{ padding:7px 14px; font-size:12.5px; background:#fff; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:4px 14px; }
+  .dot{ display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:-1px; margin-right:3px; }
+  section.data{ padding:6px 14px 22px; }
+  details{ background:#fff; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
+  summary{ cursor:pointer; font-weight:700; font-size:14px; padding:10px 12px; }
+  details .scroll{ overflow-x:auto; padding:0 8px 10px; }
+  table{ border-collapse:collapse; width:100%; font-size:12.5px; }
+  th,td{ border:1px solid var(--line); padding:5px 7px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th{ background:#eef3f6; white-space:nowrap; }
+  .sortnote{ font-size:11.5px; color:var(--mut); padding:0 12px 2px; }
+  td.goto{ color:var(--acc); text-decoration:underline dotted; text-underline-offset:2px; cursor:pointer; font-weight:700; }
+  .cards{ display:none; padding:0 8px 10px; }
+  .card{ border:1px solid var(--line); border-radius:8px; padding:8px 10px 6px; margin-top:8px; background:#fff; }
+  .cardttl{ display:block; width:100%; text-align:left; background:none; border:none; padding:2px 0 6px; margin:0; font-size:14px; font-weight:700; color:var(--ink); cursor:pointer; font-family:inherit; }
+  .cardttl.static{ cursor:default; }
+  .gomark{ font-size:11px; color:var(--acc); font-weight:700; white-space:nowrap; }
+  .kv{ margin:0; }
+  .kvrow{ display:flex; gap:8px; padding:3px 0; border-top:1px dashed #e3e9ee; }
+  .kvrow dt{ flex:0 0 32%; color:var(--mut); font-size:12px; margin:0; overflow-wrap:anywhere; }
+  .kvrow dd{ flex:1 1 auto; margin:0; font-size:12.5px; min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+  #spotInfo{ display:none; padding:9px 14px; background:#fff8e1; border-bottom:1px solid var(--line); font-size:13px; overflow-wrap:anywhere; }
+  #spotInfo b{ font-size:14px; }
+  #spotInfo .x{ float:right; border:1px solid var(--line); background:#fff; border-radius:999px; width:24px; height:24px; font-size:13px; line-height:1; cursor:pointer; }
+  @media (max-width:900px){ th{ white-space:normal; } }
+  @media (max-width:700px){
+    details .scroll{ display:none; }
+    .cards{ display:block; }
+  }
+  .pin{ width:22px; height:22px; border-radius:50%; background:var(--acc); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .pin--on{ background:#d43d2a; }
+  footer{ padding:10px 14px 24px; font-size:11.5px; color:var(--mut); }
+  @media (max-width:640px){ h1{ font-size:15px; } .mapstack{ height:58vh; height:58svh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="h1">コミケ C109「始発で間に合う範囲」マップ</h1>
+  <div class="note1" data-i18n="note1">徒歩圏と車圏は概算。時刻は公式時刻表ベース。</div>
+  <div class="langs" role="group" aria-label="Language">
+    <button class="lang" data-lang="ja" aria-pressed="true">日本語</button>
+    <button class="lang" data-lang="en" aria-pressed="false">EN</button>
+    <button class="lang" data-lang="ko" aria-pressed="false">한국어</button>
+    <button class="lang" data-lang="zhs" aria-pressed="false">简体</button>
+    <button class="lang" data-lang="zht" aria-pressed="false">繁體</button>
+  </div>
+</header>
+
+<div class="views" role="group" aria-label="ビュー切替">
+  <button class="vw" id="vw-local" aria-pressed="true"><span data-i18n="vw_local">周辺・始発</span><span class="vwsub" data-i18n="vws_local">路線と限界駅だけを表示</span></button>
+  <button class="vw" id="vw-zone" aria-pressed="false"><span data-i18n="vw_zone">区分</span><span class="vwsub" data-i18n="vws_zone">間に合う・間に合わないを色分け</span></button>
+  <button class="vw" id="vw-band" aria-pressed="false"><span data-i18n="vw_band">到着の帯</span><span class="vwsub" data-i18n="vws_band">何時台に会場へ着くかで色分け</span></button>
+  <button class="vw" id="vw-intl" aria-pressed="false"><span data-i18n="vw_intl">世界</span><span class="vwsub" data-i18n="vws_intl">世界30都市からその日中に着けるか</span></button>
+</div>
+
+<div class="mapstack" id="mapstack" aria-label="地図">
+  <div class="mapview" id="map-local"></div>
+  <div class="mapview" id="map-zone"></div>
+  <div class="mapview" id="map-band"></div>
+  <div class="mapview" id="map-intl"></div>
+  <div id="viewNote" role="status"></div>
+  <div class="controls" id="localControls" role="group" aria-label="表示切替">
+    <button class="chip" id="dl-circle" aria-pressed="true" data-i18n="dl_circle">始発・サークル入場</button>
+    <button class="chip" id="dl-general" aria-pressed="false" data-i18n="dl_general">始発・一般開場</button>
+    <button class="chip" id="dl-end" aria-pressed="false" data-i18n="dl_end">終了16:00（逆算）</button>
+    <label class="tgl"><input type="checkbox" id="ly-walk"> 🚶<span data-i18n="ly_walk">徒歩</span></label>
+    <label class="tgl"><input type="checkbox" id="ly-car"> 🚗<span data-i18n="ly_car">車</span></label>
+    <label class="tgl"><input type="checkbox" id="ly-bus"> 🚌<span data-i18n="ly_bus">バス</span></label>
+    <label class="tgl"><input type="checkbox" id="ly-hotel"> 🛏<span data-i18n="ly_hotel">ホテル</span></label>
+  </div>
+</div>
+<div id="mapFallback" data-i18n="fallback">地図を表示できませんでした。下の表に全データを掲載しています。</div>
+<div id="spotInfo" role="status"></div>
+
+<div class="legend" id="legend"></div>
+
+<section class="data">
+  <a class="printgate" href="print.html" data-i18n="print_gate">🖨 本は刷った？ 当日の印刷マップ →</a>
+  <details><summary data-i18n="sum_limit">🚃 限界駅（始発）</summary><div class="sortnote" id="sn-limit"></div><div class="scroll"><table id="tbl-limit"></table></div><div class="cards" id="cards-limit"></div></details>
+  <details><summary data-i18n="sum_end">🕓 終了16:00 からの逆算（最終出発）</summary><div class="sortnote" id="sn-end"></div><div class="scroll"><table id="tbl-end"></table></div><div class="cards" id="cards-end"></div></details>
+  <details><summary data-i18n="sum_band">🕐 到着の帯（何時台に会場へ着くか）</summary><div class="sortnote" id="sn-band"></div><div class="scroll"><table id="tbl-band"></table></div><div class="cards" id="cards-band"></div></details>
+  <details><summary data-i18n="sum_intl">✈ 世界から（その日中に着けるか）</summary><div class="sortnote" id="sn-intl"></div><div class="scroll"><table id="tbl-intl"></table></div><div class="cards" id="cards-intl"></div></details>
+  <details><summary data-i18n="sum_walk">🚶 徒歩圏で着ける駅</summary><div class="sortnote" id="sn-walk"></div><div class="scroll"><table id="tbl-walk"></table></div><div class="cards" id="cards-walk"></div></details>
+  <details><summary data-i18n="sum_bus">🚌 バス（都営バス・片道210円）</summary><div class="sortnote" id="sn-bus"></div><div class="scroll"><table id="tbl-bus"></table></div><div class="cards" id="cards-bus"></div></details>
+  <details><summary data-i18n="sum_hotel">🛏 ホテル（会期中 12/29〜31 の中央値）</summary><div class="sortnote" id="sn-hotel"></div><div class="scroll"><table id="tbl-hotel"></table></div><div class="cards" id="cards-hotel"></div></details>
+</section>
+
+<footer data-i18n="footer">出典・計算方法・未確認事項の詳細は research.md を参照。</footer>
+
+<script src="assets/hatch-maps.js"></script>
+<script src="assets/map_helpers.js"></script>
+<script>
+"use strict";
+const BS = { lat: 35.6299, lng: 139.7944, label: "東京ビッグサイト" };
+
+/* ---------- 路線（主要駅のみを結んだ概略線） ---------- */
+const LINES = [
+ { name:"りんかい線", color:"#00418e", path:[[35.6197,139.7286],[35.6064,139.7347],[35.6450,139.7498],[35.6254,139.7786],[35.6344,139.7917]] },
+ { name:"埼京・川越線→りんかい線", color:"#80c241", path:[[35.9076,139.4825],[35.8800,139.6050],[35.9064,139.6237],[35.8472,139.6472],[35.7774,139.7208],[35.7295,139.7109],[35.6896,139.7006],[35.6580,139.7016],[35.6467,139.7101],[35.6197,139.7286],[35.6064,139.7347],[35.6450,139.7498],[35.6254,139.7786],[35.6344,139.7917]] },
+ { name:"ゆりかもめ（新橋方面）", color:"#e03a8c", path:[[35.6655,139.7583],[35.6626,139.7634],[35.6553,139.7622],[35.6497,139.7628],[35.6422,139.7536],[35.6308,139.7697],[35.6283,139.7719],[35.6200,139.7728],[35.6172,139.7797],[35.6253,139.7834],[35.6299,139.7936]] },
+ { name:"ゆりかもめ（豊洲方面）", color:"#e03a8c", path:[[35.6550,139.7956],[35.6466,139.7920],[35.6478,139.7930],[35.6378,139.7900],[35.6347,139.7930],[35.6299,139.7936]] },
+ { name:"有楽町線→豊洲乗換", color:"#c1a470", path:[[35.7883,139.6125],[35.7769,139.6319],[35.7589,139.6539],[35.7492,139.6711],[35.7339,139.6986],[35.7295,139.7109],[35.7022,139.7450],[35.6789,139.7400],[35.6751,139.7633],[35.6742,139.7672],[35.6703,139.7736],[35.6647,139.7842],[35.6550,139.7956]] },
+ { name:"有楽町線（新木場方面）", color:"#c1a470", path:[[35.6550,139.7956],[35.6460,139.8100],[35.6460,139.8274]] },
+ { name:"京葉線→新木場乗換", color:"#c9252d", path:[[35.5839,140.1318],[35.5986,140.1028],[35.6289,140.0736],[35.6453,140.0500],[35.6486,140.0303],[35.6686,140.0136],[35.6828,139.9886],[35.6944,139.9586],[35.6711,139.9400],[35.6494,139.9122],[35.6361,139.8836],[35.6450,139.8619],[35.6460,139.8274],[35.6590,139.8169],[35.6686,139.7942],[35.6744,139.7783],[35.6812,139.7671]] },
+ { name:"都営大江戸線", color:"#ce045b", path:[[35.7611,139.6289],[35.7375,139.6539],[35.7083,139.6828],[35.6922,139.6922],[35.6896,139.7006],[35.6836,139.7022],[35.6800,139.7144],[35.6728,139.7242],[35.6628,139.7314],[35.6544,139.7372],[35.6550,139.7436],[35.6572,139.7550],[35.6607,139.7629],[35.6622,139.7675],[35.6586,139.7772],[35.6647,139.7842],[35.6719,139.7961],[35.6819,139.7989]] },
+ { name:"東西線→門前仲町・東陽町", color:"#009ad6", path:[[35.7056,139.6657],[35.7128,139.7036],[35.7092,139.7192],[35.7036,139.7347],[35.7022,139.7450],[35.6919,139.7511],[35.6908,139.7572],[35.6864,139.7661],[35.6819,139.7744],[35.6797,139.7800],[35.6719,139.7961],[35.6697,139.8064],[35.6697,139.8175],[35.6719,139.8297],[35.6644,139.8586],[35.6636,139.8736],[35.6661,139.8936],[35.6700,139.9050],[35.6778,139.9150],[35.6869,139.9236],[35.6950,139.9411],[35.7072,139.9592]] },
+ { name:"中央線→新宿・大崎", color:"#e85404", path:[[36.2304,137.9643],[35.9186,137.9486],[36.0564,138.0450],[35.8636,138.3167],[35.7100,138.4536],[35.6670,138.5688],[35.6578,138.6350],[35.6133,138.9428],[35.6236,139.1136],[35.6420,139.2818],[35.6556,139.3389],[35.6978,139.4137],[35.7003,139.4802],[35.7028,139.5608],[35.7031,139.5797],[35.7036,139.6199],[35.7056,139.6657],[35.6896,139.7006]] },
+ { name:"高崎線→赤羽・大崎", color:"#00b2e5", path:[[36.3833,139.0696],[36.3789,139.0472],[36.3228,139.0129],[36.1397,139.3903],[36.0611,139.5086],[35.9731,139.5886],[35.9064,139.6237],[35.8586,139.6572],[35.7774,139.7208],[35.7469,139.7531],[35.7141,139.7774],[35.6812,139.7671]] },
+ { name:"常磐線→上野", color:"#00b261", path:[[37.0579,140.8920],[37.0069,140.8478],[36.5819,140.6286],[36.3950,140.5250],[36.3709,140.4764],[36.3486,140.3047],[36.1917,140.2686],[36.0778,140.2069],[35.9639,140.1414],[35.8969,140.0631],[35.8722,140.0103],[35.8622,139.9708],[35.7844,139.9006],[35.7494,139.8048],[35.7278,139.7706],[35.7141,139.7774]] },
+ { name:"東北本線（宇都宮線）→上野", color:"#f68b1e", path:[[37.3983,140.3887],[37.2861,140.3736],[37.1319,140.2119],[36.9700,140.0600],[36.5593,139.8986],[36.3128,139.8061],[36.1936,139.7086],[35.9936,139.6647],[35.9064,139.6237],[35.8586,139.6572],[35.7774,139.7208],[35.7141,139.7774]] },
+ { name:"東海道線→品川・大崎", color:"#80c241", path:[[34.7037,137.7348],[34.7122,137.8886],[34.7697,138.0147],[34.8300,138.1764],[34.8497,138.2528],[34.8719,138.3186],[34.9717,138.3889],[35.0233,138.4889],[35.1514,138.6511],[35.1033,138.8597],[35.1272,138.9108],[35.1039,139.0778],[35.1472,139.1000],[35.2564,139.1556],[35.3272,139.3272],[35.3303,139.4069],[35.3389,139.4872],[35.3539,139.5314],[35.3806,139.5347],[35.4662,139.6226],[35.5317,139.6969],[35.6284,139.7387]] },
+ { name:"横須賀線・総武快速→東京", color:"#1069b4", path:[[35.2333,139.7030],[35.2514,139.6608],[35.2800,139.6578],[35.2969,139.5806],[35.3192,139.5503],[35.3539,139.5314],[35.3806,139.5347],[35.4662,139.6226],[35.5769,139.6597],[35.6019,139.7219],[35.6284,139.7387],[35.6655,139.7583],[35.6812,139.7671],[35.6892,139.7744],[35.6919,139.7828],[35.6961,139.8139],[35.7167,139.8572],[35.7292,139.9078],[35.7021,139.9853],[35.6914,140.0206],[35.6369,140.0928],[35.6135,140.1135]] },
+ { name:"総武本線（佐倉・銚子方面）", color:"#ffd400", path:[[35.6135,140.1135],[35.7100,140.2250],[35.6686,140.3186],[35.6028,140.4136],[35.7200,140.6636],[35.7322,140.8581]] },
+ { name:"総武本線（成田方面）", color:"#ffd400", path:[[35.7100,140.2250],[35.7772,140.3144],[35.7720,140.3929]] },
+ { name:"京急線→品川", color:"#00a3e4", path:[[35.1797,139.6611],[35.1872,139.6528],[35.2319,139.7033],[35.2786,139.6708],[35.3319,139.6206],[35.3425,139.6211],[35.4097,139.5961],[35.4662,139.6226],[35.5322,139.7019],[35.5608,139.7239],[35.5986,139.7422],[35.6284,139.7387]] },
+ { name:"東急東横線→渋谷・大崎", color:"#da0442", path:[[35.4428,139.6455],[35.4469,139.6419],[35.4497,139.6361],[35.4572,139.6322],[35.4662,139.6226],[35.5097,139.6319],[35.5536,139.6472],[35.5769,139.6597],[35.5897,139.6686],[35.5969,139.6672],[35.6136,139.6686],[35.6444,139.6992],[35.6580,139.7016]] },
+ { name:"小田急線→新宿", color:"#0d82c7", path:[[35.2564,139.1556],[35.3419,139.1722],[35.3686,139.2219],[35.3978,139.3136],[35.4397,139.3647],[35.4528,139.3906],[35.5322,139.4372],[35.5417,139.4456],[35.6036,139.5072],[35.6211,139.5697],[35.6406,139.6000],[35.6614,139.6681],[35.6692,139.6797],[35.6896,139.7006]] },
+ { name:"小田急江ノ島線", color:"#0d82c7", path:[[35.5322,139.4372],[35.5097,139.4450],[35.4697,139.4619],[35.3953,139.4789],[35.3389,139.4872],[35.3097,139.4836]] },
+ { name:"京王線→新宿", color:"#c8006b", path:[[35.6639,139.3425],[35.6439,139.3547],[35.6622,139.3961],[35.6686,139.4686],[35.6722,139.4800],[35.6522,139.5447],[35.6586,139.5750],[35.6678,139.6011],[35.6750,139.6506],[35.6836,139.6672],[35.6896,139.7006]] },
+ { name:"西武池袋線・秩父線→池袋", color:"#009ad6", path:[[35.9875,139.0833],[35.9250,139.1750],[35.8556,139.3200],[35.8514,139.3186],[35.8436,139.3900],[35.7869,139.4742],[35.7786,139.4961],[35.7519,139.5447],[35.7436,139.6061],[35.7375,139.6539],[35.7295,139.7109]] },
+ { name:"東武東上線→池袋", color:"#00418e", path:[[36.0578,139.2625],[36.0436,139.4100],[36.0419,139.3997],[35.9572,139.4286],[35.9076,139.4825],[35.9136,139.4772],[35.8586,139.5200],[35.8222,139.5750],[35.8147,139.5869],[35.7883,139.6125],[35.7769,139.6319],[35.7295,139.7109]] },
+ { name:"東武日光線→浅草", color:"#e64618", path:[[36.7483,139.6206],[36.6928,139.6872],[36.5586,139.7386],[36.3822,139.7272],[36.1361,139.7011],[36.1136,139.7150],[36.0264,139.7169],[36.0103,139.7522],[35.8919,139.7886],[35.8286,139.8036],[35.7769,139.7903],[35.7494,139.8048],[35.7106,139.8131],[35.7119,139.7986]] },
+ { name:"京成スカイアクセス→押上", color:"#ec6e00", path:[[35.7720,140.3929],[35.7733,140.3878],[35.7897,140.2911],[35.7850,140.2700],[35.8040,140.1240],[35.7792,139.9997],[35.7700,139.9436],[35.7511,139.8669],[35.7450,139.8561],[35.7106,139.8131]] },
+ { name:"京成本線→上野", color:"#ec6e00", path:[[35.7772,140.3144],[35.7297,140.2311],[35.7161,140.1261],[35.7042,140.1022],[35.6836,140.0242],[35.7000,139.9861],[35.7450,139.8561],[35.7278,139.7706],[35.7114,139.7736]] },
+ { name:"つくばエクスプレス→秋葉原", color:"#00418e", path:[[36.0825,140.1114],[36.0825,140.1000],[36.0300,140.0750],[35.9950,140.0450],[35.9506,139.9919],[35.8928,139.9528],[35.8719,139.9250],[35.8372,139.9028],[35.8286,139.8750],[35.8228,139.8386],[35.7700,139.8086],[35.7494,139.8048],[35.7119,139.7986],[35.7072,139.7786],[35.6984,139.7731]] }
+];
+
+/* ---------- 限界駅（始発） ---------- */
+/* dep=初電出発, arr=最寄り駅への最速到着, fare=片道運賃。家出発目安は dep-10分で自動計算 */
+const LIMITS_CIRCLE = [
+ { name:"大崎", line:"りんかい線", lat:35.6197, lng:139.7286, dep:"5:39", arr:"5:53", fare:"約340円", note:"全線が対象（終端）。到着は実測" },
+ { name:"新橋", line:"ゆりかもめ", lat:35.6655, lng:139.7583, dep:"5:45", arr:"6:07", fare:"390円", note:"全線が対象。到着は実測" },
+ { name:"豊洲", line:"ゆりかもめ", lat:35.6550, lng:139.7956, dep:"5:15", arr:"5:24", fare:"260円", note:"全経路で最速到着（実測）" },
+ { name:"川越", line:"埼京・川越線", lat:35.9076, lng:139.4825, dep:"5:05", arr:"6:15", fare:"約860円", note:"全線が対象（推定）" },
+ { name:"和光市", line:"有楽町線", lat:35.7883, lng:139.6125, dep:"4:57", arr:"6:08", fare:"約890円", note:"全線が対象（推定）。豊洲乗換" },
+ { name:"蘇我", line:"京葉線", lat:35.5839, lng:140.1318, dep:"4:47", arr:"6:00", fare:"約1,170円", note:"全線が対象（推定）。新木場乗換" },
+ { name:"光が丘", line:"都営大江戸線", lat:35.7611, lng:139.6289, dep:"5:00", arr:"6:15", fare:"約530円", note:"全線が対象（推定）。汐留乗換" },
+ { name:"西船橋", line:"東西線", lat:35.7072, lng:139.9592, dep:"5:00", arr:"6:40", fare:"約620円", note:"全線が対象（推定）。門前仲町からバス/徒歩" },
+ { name:"高尾", line:"中央線", lat:35.6420, lng:139.2818, dep:"4:52", arr:"6:35", fare:"約1,140円", note:"推定" },
+ { name:"甲府", line:"中央線", lat:35.6670, lng:138.5688, dep:"4:40", arr:"8:45", fare:"約2,640円", note:"★サークル締切の限界（普通列車）。これより西は不可" },
+ { name:"前橋", line:"高崎線", lat:36.3833, lng:139.0696, dep:"4:55", arr:"7:50", fare:"約2,640円", note:"★サークル締切の限界（推定）" },
+ { name:"高崎", line:"高崎線", lat:36.3228, lng:139.0129, dep:"5:10", arr:"7:40", fare:"2,430円", note:"初電は新前橋5:00始発。運賃は実測（IC）" },
+ { name:"水戸", line:"常磐線", lat:36.3709, lng:140.4764, dep:"5:00", arr:"7:45", fare:"約2,420円", note:"推定" },
+ { name:"いわき", line:"常磐線", lat:37.0579, lng:140.8920, dep:"4:35", arr:"9:00", fare:"約4,290円", note:"★サークル締切の限界（普通列車）。余裕は小さい" },
+ { name:"黒磯", line:"東北本線", lat:36.9700, lng:140.0600, dep:"5:00", arr:"8:15", fare:"約2,860円", note:"★サークル締切の限界（推定）" },
+ { name:"宇都宮", line:"東北本線", lat:36.5593, lng:139.8986, dep:"4:55", arr:"7:00", fare:"約2,310円", note:"推定" },
+ { name:"小田原", line:"東海道線", lat:35.2564, lng:139.1556, dep:"4:58", arr:"6:40", fare:"約1,700円", note:"推定" },
+ { name:"熱海", line:"東海道線", lat:35.1039, lng:139.0778, dep:"4:47", arr:"6:55", fare:"約2,200円", note:"推定" },
+ { name:"静岡", line:"東海道線", lat:34.9717, lng:138.3889, dep:"4:52", arr:"8:25", fare:"約3,740円", note:"★サークル締切の限界（推定）" },
+ { name:"久里浜", line:"横須賀線", lat:35.2333, lng:139.7030, dep:"4:52", arr:"6:55", fare:"約1,350円", note:"全線が対象（推定）" },
+ { name:"千葉", line:"総武快速", lat:35.6135, lng:140.1135, dep:"5:00", arr:"6:30", fare:"約990円", note:"推定" },
+ { name:"銚子", line:"総武本線", lat:35.7322, lng:140.8581, dep:"4:37", arr:"8:00", fare:"約2,640円", note:"全線が対象（推定）" },
+ { name:"三崎口", line:"京急線", lat:35.1797, lng:139.6611, dep:"5:02", arr:"6:45", fare:"約980円", note:"全線が対象（推定）" },
+ { name:"元町・中華街", line:"東急東横線", lat:35.4428, lng:139.6455, dep:"4:55", arr:"6:20", fare:"約840円", note:"全線が対象（推定）" },
+ { name:"小田原", line:"小田急線", lat:35.2564, lng:139.1556, dep:"4:50", arr:"7:15", fare:"約1,500円", note:"全線が対象（推定）" },
+ { name:"京王八王子", line:"京王線", lat:35.6639, lng:139.3425, dep:"4:47", arr:"6:30", fare:"約720円", note:"全線が対象（推定）" },
+ { name:"西武秩父", line:"西武池袋線・秩父線", lat:35.9875, lng:139.0833, dep:"5:20", arr:"8:05", fare:"約1,600円", note:"全線が対象（推定）" },
+ { name:"小川町", line:"東武東上線", lat:36.0578, lng:139.2625, dep:"4:50", arr:"7:15", fare:"約1,450円", note:"全線が対象（推定）" },
+ { name:"東武日光", line:"東武日光線", lat:36.7483, lng:139.6206, dep:"5:35", arr:"8:35", fare:"約2,300円", note:"全線が対象（推定）。余裕は小さめ" },
+ { name:"成田空港", line:"京成線", lat:35.7720, lng:140.3929, dep:"5:18", arr:"6:59", fare:"約1,450円", note:"全線が対象（推定）。スカイアクセス経由" },
+ { name:"つくば", line:"つくばエクスプレス", lat:36.0825, lng:140.1114, dep:"5:05", arr:"6:40", fare:"約1,700円", note:"全線が対象（推定）" }
+];
+const LIMITS_GENERAL_EXTRA = [
+ { name:"松本", line:"中央線（特急あずさ）", lat:36.2304, lng:137.9643, dep:"6:00", arr:"9:40", fare:"約6,620円", note:"★一般開場では ここまで（特急利用）。サークル締切は不可" },
+ { name:"郡山", line:"東北本線", lat:37.3983, lng:140.3887, dep:"4:55", arr:"9:30", fare:"約3,410円", note:"★一般開場の限界（推定）。サークル締切は不可" },
+ { name:"桐生", line:"両毛線→高崎線", lat:36.4111, lng:139.3333, dep:"5:10", arr:"8:50", fare:"約2,970円", note:"★一般開場の限界（推定）" },
+ { name:"浜松", line:"東海道線", lat:34.7037, lng:137.7348, dep:"4:40", arr:"9:05", fare:"約4,510円", note:"★一般開場の限界（推定）。サークル締切は境界" }
+];
+
+/* ---------- 終了締切（逆算） ---------- */
+const LIMITS_END = [
+ { name:"仙台", mode:"東北新幹線＋りんかい線", lat:38.2601, lng:140.8824, dep:"13:30", fare:"約11,410円" },
+ { name:"名古屋", mode:"東海道新幹線＋りんかい線", lat:35.1709, lng:136.8815, dep:"13:25", fare:"約11,300円" },
+ { name:"新潟", mode:"上越新幹線＋りんかい線", lat:37.9120, lng:139.0619, dep:"13:40", fare:"約10,770円" },
+ { name:"長野", mode:"北陸新幹線＋りんかい線", lat:36.6433, lng:138.1886, dep:"13:50", fare:"約8,340円" },
+ { name:"静岡", mode:"東海道新幹線（在来線なら約12:30発）", lat:34.9717, lng:138.3889, dep:"14:05", fare:"約6,580円" },
+ { name:"松本", mode:"特急あずさ", lat:36.2304, lng:137.9643, dep:"12:20", fare:"約6,620円" },
+ { name:"郡山", mode:"東北新幹線", lat:37.3983, lng:140.3887, dep:"13:50", fare:"約8,200円" },
+ { name:"いわき", mode:"特急ひたち", lat:37.0579, lng:140.8920, dep:"12:55", fare:"約6,290円" },
+ { name:"水戸", mode:"常磐線（普通）", lat:36.3709, lng:140.4764, dep:"12:55", fare:"約2,420円" },
+ { name:"高崎", mode:"高崎線（新幹線なら約14:30発）", lat:36.3228, lng:139.0129, dep:"13:10", fare:"2,430円" },
+ { name:"銚子", mode:"総武本線", lat:35.7322, lng:140.8581, dep:"12:50", fare:"約2,640円" },
+ { name:"小田原", mode:"東海道線", lat:35.2564, lng:139.1556, dep:"13:50", fare:"約1,700円" },
+ { name:"千葉", mode:"総武快速", lat:35.6135, lng:140.1135, dep:"14:35", fare:"約990円" },
+ { name:"横浜", mode:"JR＋りんかい線", lat:35.4662, lng:139.6226, dep:"14:45", fare:"約640円" },
+ { name:"大宮", mode:"埼京線直通", lat:35.9064, lng:139.6237, dep:"14:50", fare:"約950円" },
+ { name:"川越", mode:"埼京・川越線直通", lat:35.9076, lng:139.4825, dep:"14:30", fare:"約860円" },
+ { name:"八王子", mode:"中央線", lat:35.6556, lng:139.3389, dep:"14:20", fare:"約1,000円" },
+ { name:"つくば", mode:"TX＋JR", lat:36.0825, lng:140.1114, dep:"14:30", fare:"約1,700円" },
+ { name:"成田空港", mode:"スカイアクセス", lat:35.7720, lng:140.3929, dep:"14:15", fare:"約1,450円" }
+];
+
+/* ---------- バス ---------- */
+const BUSES = [
+ { name:"都05-2", from:"東京駅丸の内南口", first:"休日 6:50（平日6:40）", arr:"約7:30", note:"銀座・勝どき・新豊洲経由。初発は通常ダイヤで確認", color:"#2e7d32", path:[[35.6812,139.7671],[35.6751,139.7633],[35.6719,139.7650],[35.6653,139.7703],[35.6586,139.7772],[35.6486,139.7831],[35.6466,139.7920],[35.6299,139.7944]] },
+ { name:"東16", from:"東京駅八重洲口", first:"未確認（6時台）", arr:"約7:15（推定）", note:"月島・豊洲経由", color:"#2e7d32", path:[[35.6812,139.7671],[35.6819,139.7744],[35.6647,139.7842],[35.6550,139.7956],[35.6299,139.7944]] },
+ { name:"門19", from:"門前仲町／深川車庫前", first:"未確認", arr:"—", note:"豊洲経由", color:"#558b2f", path:[[35.6719,139.7961],[35.6550,139.7956],[35.6299,139.7944]] },
+ { name:"海01", from:"門前仲町", first:"未確認", arr:"—", note:"豊洲・台場経由、東京テレポート駅前まで（会場へ徒歩約15分）", color:"#558b2f", path:[[35.6719,139.7961],[35.6550,139.7956],[35.6283,139.7719],[35.6254,139.7786]] }
+];
+
+/* ---------- ホテル（会期中中央値） ---------- */
+const HOTELS = [
+ { name:"有明", lat:35.6330, lng:139.7970, median:"40,760円", detail:"会期中（12/28〜30泊）中央値・4軒（2名1室・税込、HotelBank実測）。内訳：ワシントン 21,500円（12/28泊のみ）／トラスティ 28,500円／相鉄グランドフレッサ 53,020円／ダブルツリーbyヒルトン 64,436円。キャビンタイプは 12,000円" },
+ { name:"豊洲", lat:35.6550, lng:139.7956, median:"未確認", detail:"会期中の中央値は実測できていない（通常期サンプルは research.md）" },
+ { name:"台場", lat:35.6283, lng:139.7719, median:"未確認", detail:"会期中の中央値は実測できていない" },
+ { name:"新橋・汐留", lat:35.6626, lng:139.7634, median:"未確認", detail:"会期中の中央値は実測できていない" },
+ { name:"品川", lat:35.6284, lng:139.7387, median:"未確認", detail:"会期中の中央値は実測できていない" },
+ { name:"錦糸町", lat:35.6961, lng:139.8139, median:"未確認", detail:"会期中の中央値は実測できていない" },
+ { name:"浅草橋", lat:35.6977, lng:139.7856, median:"未確認", detail:"会期中の中央値は実測できていない" }
+];
+
+const WALK_RINGS = [
+ { min:30, km:1.85, roadKm:2.4, stations:"国際展示場、有明、有明テニスの森、東京ビッグサイト、青海、テレコムセンター、台場、お台場海浜公園、新豊洲、市場前、東雲、東京テレポート" },
+ { min:45, km:2.77, roadKm:3.6, stations:"豊洲、辰巳、新木場、潮見" },
+ { min:60, km:3.69, roadKm:4.8, stations:"勝どき、月島、芝浦ふ頭（レインボーブリッジ遊歩道）。門前仲町は約5.0kmで圏の縁" }
+];
+const CAR_RINGS = [
+ { min:30, km:15, note:"都心・品川・深川・江東・台場・羽田方面（早朝・首都高が空いている前提の概算）" },
+ { min:60, km:30, note:"横浜北部・川崎・船橋・市川・松戸・大宮南部・調布方面まで（概算）" }
+];
+</script>
+<script>
+"use strict";
+/* ---------- 多言語（辞書方式。地名・駅名・都市名は日本語の原表記を正とし、英語のみ国際都市にローマ字を併記） ---------- */
+const LANGS = ["ja","en","ko","zhs","zht"];
+let LANG = "ja";
+/* 各キーは [日本語, English, 한국어, 简体中文, 繁體中文] の順 */
+const STR = {
+ title:["コミケ C109 始発到達圏マップ｜東京ビッグサイト","Comiket C109 First-Train Reach Map | Tokyo Big Sight","코미케 C109 첫차 도달권 지도 | 도쿄 빅사이트","Comic Market C109 首班车可达地图｜东京国际展示场","Comic Market C109 首班車可達地圖｜東京國際展示場"],
+ h1:["コミケ C109「始発で間に合う範囲」マップ","Comiket C109 First-Train Reach Map","코미케 C109 첫차로 갈 수 있는 범위 지도","C109「首班车能赶上的范围」地图","C109「首班車能趕上的範圍」地圖"],
+ note1:["徒歩圏と車圏は概算。時刻は公式時刻表ベース。","Walking and driving zones are approximate. Times are based on official timetables.","도보권과 차량권은 개산입니다. 시각은 공식 시간표 기준입니다.","步行圈和车行圈为概算。时间以官方时刻表为准。","步行圈和車行圈為概算。時間以官方時刻表為準。"],
+ fallback:["地図を表示できませんでした。下の表に全データを掲載しています。","The map could not be displayed. All data is in the tables below.","지도를 표시할 수 없습니다. 모든 데이터는 아래 표에 있습니다.","地图无法显示。全部数据见下方表格。","地圖無法顯示。全部數據見下方表格。"],
+ footer:["出典・計算方法・未確認事項の詳細は research.md を参照。","See research.md for sources, methods, and unverified items.","출처·계산 방법·미확인 사항은 research.md를 참조하세요.","来源、计算方法和未确认事项详见 research.md。","來源、計算方法和未確認事項詳見 research.md。"],
+ vw_local:["周辺・始発","Nearby · First trains","주변·첫차","周边·首班车","周邊·首班車"],
+ vw_zone:["区分","Zones","구분","区分","區分"],
+ vw_band:["到着の帯","Arrival times","도착 시간대","到达时段","到達時段"],
+ vw_intl:["世界","World","세계","世界","世界"],
+ dl_circle:["始発・サークル入場","First train · Circle entry","첫차·서클 입장","首班车·社团入场","首班車·社團入場"],
+ dl_general:["始発・一般開場","First train · General opening","첫차·일반 개장","首班车·一般开场","首班車·一般開場"],
+ dl_end:["終了16:00（逆算）","Closing 16:00 (back-calc.)","종료 16:00 (역산)","闭幕16:00（倒推）","閉幕16:00（倒推）"],
+ ly_walk:["徒歩","Walk","도보","步行","步行"],
+ ly_car:["車","Car","자동차","汽车","汽車"],
+ ly_bus:["バス","Bus","버스","巴士","巴士"],
+ ly_hotel:["ホテル","Hotels","호텔","酒店","飯店"],
+ ly_print:["印刷","Print","인쇄","打印","列印"],
+ sum_print:["🖨 当日に印刷できる場所","🖨 Print on the day","🖨 당일 인쇄할 수 있는 곳","🖨 当天可以打印的地方","🖨 當天可以列印的地方"],
+ sum_limit:["🚃 限界駅（始発）","🚃 Limit stations (first train)","🚃 한계역 (첫차)","🚃 极限站（首班车）","🚃 極限站（首班車）"],
+ sum_end:["🕓 終了16:00 からの逆算（最終出発）","🕓 Back from 16:00 closing (latest departure)","🕓 종료 16:00 역산 (최종 출발)","🕓 从闭幕16:00倒推（最晚出发）","🕓 從閉幕16:00倒推（最晚出發）"],
+ sum_band:["🕐 到着の帯（何時台に会場へ着くか）","🕐 Arrival bands (what hour you reach the venue)","🕐 도착 시간대 (몇 시대에 회장에 도착하는가)","🕐 到达时段（几点到达会场）","🕐 到達時段（幾點到達會場）"],
+ sum_intl:["✈ 世界から（その日中に着けるか）","✈ From the world (can you arrive the same day?)","✈ 세계에서 (당일 도착 가능?)","✈ 从世界各地（当天能到吗）","✈ 從世界各地（當天能到嗎）"],
+ sum_walk:["🚶 徒歩圏で着ける駅","🚶 Stations within walking range","🚶 도보로 닿는 역","🚶 步行可达的车站","🚶 步行可達的車站"],
+ sum_bus:["🚌 バス（都営バス・片道210円）","🚌 Buses (Toei bus, ¥210 one way)","🚌 버스 (도에이 버스·편도 210엔)","🚌 巴士（都营巴士·单程210日元）","🚌 巴士（都營巴士·單程210日圓）"],
+ sum_hotel:["🛏 ホテル（会期中 12/29〜31 の中央値）","🛏 Hotels (median price, Dec 29–31)","🛏 호텔 (행사 기간 12/29~31 중앙값)","🛏 酒店（会期12/29〜31中位数）","🛏 飯店（會期12/29〜31中位數）"],
+ th_station:["限界駅","Limit station","한계역","极限站","極限站"],
+ th_line:["路線","Line","노선","线路","線路"],
+ th_dep:["初電 出発","First dep.","첫차 출발","首班车出发","首班車出發"],
+ th_arr:["最速到着（最寄り駅）","Earliest arrival","가장 빠른 도착","最早到达","最早到達"],
+ th_home:["家を出る目安","Leave home by","집에서 나설 시간","出门参考时间","出門參考時間"],
+ th_fare:["片道運賃","One-way fare","편도 운임","单程票价","單程票價"],
+ th_note:["注記","Notes","비고","备注","備註"],
+ th_from:["出発地","From","출발지","出发地","出發地"],
+ th_latest:["最終出発の目安","Latest departure","최종 출발","最晚出发","最晚出發"],
+ th_mode:["手段","Via","수단","交通方式","交通方式"],
+ th_road:["道路距離","Road distance","도로 거리","道路距离","道路距離"],
+ th_wstations:["着ける駅（目安）","Stations in range","닿을 수 있는 역","可达车站","可達車站"],
+ th_start:["起点","Starts at","기점","起点","起點"],
+ th_first:["初発","First bus","첫차","首班车","首班車"],
+ th_busarr:["ビッグサイト到着","Arrives Big Sight","빅사이트 도착","到达国际展示场","到達國際展示場"],
+ th_area:["エリア","Area","지역","区域","區域"],
+ th_median:["会期中 1泊中央値","Median / night (event days)","행사 기간 1박 중앙값","会期每晚中位数","會期每晚中位數"],
+ th_detail:["内訳・条件","Details","내역·조건","明细·条件","明細·條件"],
+ th_place:["場所","Place","장소","地点","地點"],
+ th_hours:["営業時間","Hours","영업시간","营业时间","營業時間"],
+ th_what:["できること","Services","가능한 서비스","可办理业务","可辦理業務"],
+ th_limit:["ここで刷るなら","If printing here","여기서 인쇄한다면","在这里打印的话","在這裡列印的話"],
+ th_band:["会場に着く帯","Arrival band","도착 시간대","到达时段","到達時段"],
+ th_city:["都市","City","도시","出发城市","出發城市"],
+ th_cls:["区分","Class","구분","类别","類別"],
+ th_flight:["最速の便","Fastest flight","가장 빠른 항공편","最快航班","最快航班"],
+ th_venue:["会場着目安","Venue arrival","회장 도착 예상","预计到达会场","預計到達會場"],
+ clsA:["開場に間に合う","In time for opening","개장 전 도착","能赶上开场","能趕上開場"],
+ clsB:["終了までに着く","Arrives by closing","종료 전 도착","闭幕前到达","閉幕前到達"],
+ clsC:["着けない","Can't make it","도착 불가","无法当天到达","無法當天到達"],
+ zone_c:["：鉄道では当日中に間に合わない（空路なら当日可）",": no same-day arrival by rail (by air is possible)",": 철도로는 당일 도착 불가 (항공은 가능)","：铁路当天无法到达（飞机可以）","：鐵路當天無法到達（飛機可以）"],
+ p_first:["初電","First train","첫차","首班车","首班車"],
+ p_dep:["発","dep.","출발","出发","出發"],
+ p_arrst:["最寄り駅","nearest station","인근 역","最近车站","最近車站"],
+ p_arr:["着","arr.","도착","到达","到達"],
+ p_home:["家を出る目安","Leave home","집에서 나설 시간","出门参考","出門參考"],
+ p_fare1:["片道","one way","편도","单程","單程"],
+ p_latest:["最終出発の目安","Latest departure","최종 출발","最晚出发","最晚出發"],
+ end_suffix:["（終了締切 16:00 会場着）"," (arrive by 16:00 closing)"," (종료 16:00 회장 도착)","（闭幕16:00到达会场）","（閉幕16:00到達會場）"],
+ hotel_of:["のホテル"," hotels"," 호텔","的酒店","的飯店"],
+ hotel_median:["会期中（12/29〜31）1泊中央値：","Median per night, Dec 29–31: ","행사 기간(12/29~31) 1박 중앙값: ","会期（12/29〜31）每晚中位数：","會期（12/29〜31）每晚中位數："],
+ walk_tip:["徒歩{n}分","{n} min walk","도보 {n}분","步行{n}分钟","步行{n}分鐘"],
+ car_tip:["車・タクシー {n}分","{n} min by car/taxi","자동차·택시 {n}분","汽车·出租车{n}分钟","汽車·計程車{n}分鐘"],
+ band_tip:["{name}：会場着 {n}時台","{name}: venue arrival in the {n}:00 hour","{name}: 회장 도착 {n}시대","{name}：{n}点到达会场","{name}：{n}點到達會場"],
+ print_eta:["目安：","Guide: ","기준: ","参考：","參考："],
+ legend_limit:["限界駅","Limit stations","한계역","极限站","極限站"],
+ lg_zone_a:["始発で間に合う","By first train","첫차로 가능","首班车能赶上","首班車能趕上"],
+ lg_zone_b:["会期中に間に合う","During the event","행사 중 도착","会期内能赶上","會期內能趕上"],
+ lg_zone_c:["鉄道では間に合わない","Not by rail","철도로는 불가","铁路赶不上","鐵路趕不上"],
+ legend_band:["色と数字＝会場に着く時刻の帯（○時台）","Color + number = the hour you reach the venue","색과 숫자 = 회장에 도착하는 시간대","颜色和数字＝到达会场的时段","顏色和數字＝到達會場的時段"],
+ hour_band:["{n}時台","{n}:00 hour","{n}시대","{n}点档","{n}點檔"],
+ min_ring:["{n}分圏","{n}-min zone","{n}분권","{n}分钟圈","{n}分鐘圈"],
+ approx:["約","≈","약 ","约","約"],
+ unknown:["未確認","Unverified","미확인","未确认","未確認"],
+ band_suffix:["時台","h","시대","点档","點檔"],
+ word_walk:["徒歩","Walk","도보","步行","步行"],
+ word_car:["車","Car","자동차","汽车","汽車"],
+ ring_lab:["{w} {n}分","{w} {n} min","{w} {n}분","{w}{n}分钟","{w}{n}分鐘"],
+ vws_local:["路線と限界駅だけを表示","Lines & limit stations only","노선과 한계역만 표시","只显示线路和极限站","只顯示線路和極限站"],
+ vws_zone:["間に合う・間に合わないを色分け","Color-coded: can / can't make it","가능·불가를 색으로 구분","按能否赶上分色","按能否趕上分色"],
+ vws_band:["何時台に会場へ着くかで色分け","Color-coded by arrival hour","도착 시간대별로 색 구분","按到达会场的时段分色","按到達會場的時段分色"],
+ vws_intl:["世界30都市からその日中に着けるか","Same-day arrival from 30 cities","세계 30개 도시에서 당일 도착?","从世界30个城市当天能到吗","從世界30個城市當天能到嗎"],
+ goto_map:["地図で見る","Show on map","지도에서 보기","在地图上看","在地圖上看"],
+ sort_limit:["並び：最寄り駅への到着が早い順","Order: earliest arrival at the nearest station first","순서: 인근 역 도착이 빠른 순","排序：按到达最近车站的时间从早到晚","排序：按到達最近車站的時間從早到晚"],
+ sort_end:["並び：最終出発が遅い順（遅く出られる順）","Order: latest departure first","순서: 최종 출발이 늦은 순","排序：最晚出发从晚到早（越靠前越能晚出发）","排序：最晚出發從晚到早（越靠前越能晚出發）"],
+ sort_band:["並び：会場に着くのが早い順","Order: earliest venue arrival first","순서: 회장 도착이 빠른 순","排序：按到达会场时间从早到晚","排序：按到達會場時間從早到晚"],
+ sort_walk:["並び：徒歩時間が短い順","Order: shortest walk first","순서: 도보 시간이 짧은 순","排序：步行时间从短到长","排序：步行時間從短到長"],
+ sort_bus:["並び：会場到着が早い順（未確認は末尾）","Order: earliest venue arrival first (unverified last)","순서: 회장 도착이 빠른 순 (미확인은 맨 뒤)","排序：按到达会场时间从早到晚（未确认在最后）","排序：按到達會場時間從早到晚（未確認在最後）"],
+ sort_hotel:["並び：中央値を実測できたエリアを先頭に","Order: areas with a measured median first","순서: 중앙값을 실측한 지역 먼저","排序：已实测中位数的区域在前","排序：已實測中位數的區域在前"],
+ sort_print:["並び：朝、使えるようになる時刻順","Order: by the time they become usable in the morning","순서: 아침에 이용할 수 있는 시각 순","排序：按早上可使用的时间从早到晚","排序：按早上可使用的時間從早到晚"],
+ print_gate:["🖨 本は刷った？ 当日の印刷マップ →","🖨 Printed your book yet? Same-day printing map →","🖨 책은 인쇄했어? 당일 인쇄 지도 →","🖨 本子印好了吗？当天打印地图 →","🖨 本子印好了嗎？當天列印地圖 →"]
+};
+function t(k){ const v = STR[k]; return v ? v[LANGS.indexOf(LANG)] : k; }
+function tpl(k, o){ let s = t(k); Object.keys(o||{}).forEach(x => { s = s.split("{"+x+"}").join(String(o[x])); }); return s; }
+function fareDisp(s){
+  if(LANG==="ja") return s;
+  let r = String(s);
+  if(LANG==="en") r = r.replace(/約/g,"≈").replace(/円/g," yen");
+  else if(LANG==="ko") r = r.replace(/約/g,"약 ").replace(/円/g,"엔");
+  else if(LANG==="zhs") r = r.replace(/円/g,"日元");
+  else if(LANG==="zht") r = r.replace(/円/g,"日圓");
+  return r;
+}
+/* 国際都市の英語ローマ字併記（英語表示のときだけ） */
+const INTL_EN = { "台北（桃園）":"Taipei (Taoyuan)", "マニラ":"Manila", "香港":"Hong Kong", "ニューヨーク":"New York", "シドニー":"Sydney", "上海・浦東":"Shanghai Pudong", "バンコク":"Bangkok", "シンガポール":"Singapore", "デリー":"Delhi", "ハノイ":"Hanoi", "ホーチミン":"Ho Chi Minh City", "ジャカルタ":"Jakarta", "クアラルンプール":"Kuala Lumpur", "ロンドン":"London", "パース":"Perth", "ソウル・金浦":"Seoul Gimpo", "グアム":"Guam", "ソウル・仁川":"Seoul Incheon", "北京":"Beijing", "ヘルシンキ":"Helsinki", "上海・虹橋":"Shanghai Hongqiao", "サンフランシスコ":"San Francisco", "ロサンゼルス":"Los Angeles", "バンクーバー":"Vancouver", "ホノルル":"Honolulu", "メルボルン":"Melbourne", "オークランド":"Auckland", "パリ":"Paris", "ドーハ":"Doha", "ドバイ":"Dubai" };
+function dispName(o){ return (LANG==="en" && o && INTL_EN[o.name]) ? INTL_EN[o.name] : (o ? o.name : ""); }
+
+/* ---------- ユーティリティ ---------- */
+function homeTime(dep){ const m = dep.match(/^(\d+):(\d+)$/); if(!m) return "—"; let t = (+m[1])*60 + (+m[2]) - 10; if(t<0) t += 1440; return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); }
+function circlePolygon(lat, lng, radiusKm, steps){
+  const pts = [], R = 6371, d = radiusKm / R, la = lat*Math.PI/180, lo = lng*Math.PI/180;
+  const n = steps || 72;
+  for(let i=0;i<=n;i++){
+    const br = 2*Math.PI*i/n;
+    const la2 = Math.asin(Math.sin(la)*Math.cos(d) + Math.cos(la)*Math.sin(d)*Math.cos(br));
+    const lo2 = lo + Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(la), Math.cos(d) - Math.sin(la)*Math.sin(la2));
+    pts.push([lo2*180/Math.PI, la2*180/Math.PI]);
+  }
+  return { type:"Feature", properties:{}, geometry:{ type:"Polygon", coordinates:[pts] } };
+}
+function ptsFC(list, extra){
+  return { type:"FeatureCollection", features: list.map(p => ({ type:"Feature", properties:Object.assign({}, p, extra||{}), geometry:{ type:"Point", coordinates:[p.lng, p.lat] } })) };
+}
+function tipLimit(f){ const p=f.properties; return p.name+(LANG==="ja" ? "（"+p.line+"）" : " ("+p.line+")")+"\n"+t("p_first")+" "+p.dep+" "+t("p_dep")+" → "+t("p_arrst")+" "+p.arr+" "+t("p_arr")+"\n"+t("p_home")+" "+homeTime(p.dep)+" / "+t("p_fare1")+" "+fareDisp(p.fare)+"\n"+p.note; }
+function tipEnd(f){ const p=f.properties; return p.name+t("end_suffix")+"\n"+t("p_latest")+" "+p.dep+" / "+p.mode+"\n"+t("p_fare1")+" "+fareDisp(p.fare); }
+function tipHotel(f){ const p=f.properties; return p.name+" "+t("hotel_of")+"\n"+t("hotel_median")+(p.median==="未確認" ? t("unknown") : fareDisp(p.median))+"\n"+p.detail; }
+
+
+/* ---------- 追加データ：区分C・国際・印刷 ---------- */
+const ZONE_C = [
+ { name:"札幌", lat:43.0687, lng:141.3508 },
+ { name:"那覇", lat:26.2124, lng:127.6809 }
+];
+const INTL = [
+ { name:"台北（桃園）", lat:25.0797, lng:121.2342, cls:"A", band:5, flight:"タイガーエア台湾 IT216：桃園 00:10 発 → 羽田 04:00", venue:"約5:45" },
+ { name:"マニラ", lat:14.5086, lng:121.0194, cls:"A", band:6, flight:"JAL JL78：23:25 発 → 羽田 04:45", venue:"約6:10" },
+ { name:"香港", lat:22.3080, lng:113.9185, cls:"A", band:6, flight:"ANA NH814：00:05 発 → 羽田 04:55", venue:"約6:15" },
+ { name:"ニューヨーク", lat:40.6413, lng:-73.7781, cls:"A", band:6, flight:"JAL JL3：JFK 00:35 発 → 羽田 05:10（前日発）", venue:"約6:35" },
+ { name:"シドニー", lat:-33.9399, lng:151.1753, cls:"A", band:6, flight:"ANA NH880：21:45 発 → 羽田 05:20", venue:"約6:45" },
+ { name:"上海・浦東", lat:31.1443, lng:121.8083, cls:"A", band:7, flight:"ANA NH968：02:35 発 → 羽田 06:15", venue:"約7:45" },
+ { name:"バンコク", lat:13.6900, lng:100.7501, cls:"A", band:7, flight:"JAL JL34：前日 22:05 発 → 羽田 05:40", venue:"約7:15" },
+ { name:"シンガポール", lat:1.3644, lng:103.9915, cls:"A", band:7, flight:"ANA NH844：22:20 発 → 羽田 05:55", venue:"約7:20" },
+ { name:"デリー", lat:28.5562, lng:77.1000, cls:"A", band:7, flight:"ANA NH838：18:55 発 → 羽田 05:55", venue:"約7:20" },
+ { name:"ハノイ", lat:21.2142, lng:105.8020, cls:"A", band:8, flight:"ANA NH898：→ 成田 06:45", venue:"約8:55" },
+ { name:"ホーチミン", lat:10.8188, lng:106.6520, cls:"A", band:8, flight:"JAL JL70：23:45 発 → 羽田 06:50", venue:"約8:15" },
+ { name:"ジャカルタ", lat:-6.1256, lng:106.6559, cls:"A", band:8, flight:"ANA NH856：21:45 発 → 羽田 06:50", venue:"約8:15" },
+ { name:"クアラルンプール", lat:2.7456, lng:101.7099, cls:"A", band:9, flight:"JAL JL724：→ 成田 06:55", venue:"約9:05" },
+ { name:"ロンドン", lat:51.4700, lng:-0.4543, cls:"A", band:9, flight:"JAL JL42：前日 08:50 発 → 羽田 07:40", venue:"約9:05" },
+ { name:"パース", lat:-31.9403, lng:115.9672, cls:"B", band:10, flight:"ANA NH882：21:35 発 → 成田 08:15", venue:"約10:25" },
+ { name:"ソウル・金浦", lat:37.5583, lng:126.7906, cls:"B", band:11, flight:"ANA NH862：07:45 発 → 羽田 09:45", venue:"約11:15" },
+ { name:"グアム", lat:13.4833, lng:144.7956, cls:"B", band:12, flight:"ユナイテッド UA828：07:00 発 → 成田 09:55", venue:"約12:05" },
+ { name:"ソウル・仁川", lat:37.4602, lng:126.4407, cls:"B", band:13, flight:"アシアナ OZ102：→ 成田 10:50", venue:"約13:10" },
+ { name:"北京", lat:40.0799, lng:116.6031, cls:"B", band:14, flight:"JAL JL20：08:30 発 → 羽田 13:00", venue:"約14:20" },
+ { name:"ヘルシンキ", lat:60.3183, lng:24.9633, cls:"B", band:15, flight:"JAL JL48：前日 17:30 発 → 羽田 14:25", venue:"約15:50（際どい）" },
+ { name:"上海・虹橋", lat:31.1979, lng:121.3363, cls:"C", band:null, flight:"JAL JL82：→ 羽田 16:50", venue:"間に合わない（浦東からはA）" },
+ { name:"サンフランシスコ", lat:37.6213, lng:-122.3790, cls:"C", band:null, flight:"最速 UA875：→ 羽田 14:50", venue:"約16:15 で終了に届かない" },
+ { name:"ロサンゼルス", lat:33.9416, lng:-118.4085, cls:"C", band:null, flight:"羽田 15時台着が最速帯", venue:"間に合わない" },
+ { name:"バンクーバー", lat:49.1967, lng:-123.1815, cls:"C", band:null, flight:"成田 16時台着", venue:"間に合わない" },
+ { name:"ホノルル", lat:21.3245, lng:-157.9251, cls:"C", band:null, flight:"最速でも羽田 16:05 着", venue:"間に合わない" },
+ { name:"メルボルン", lat:-37.6690, lng:144.8410, cls:"C", band:null, flight:"JAL JL774：→ 成田 15:20", venue:"約17:30 で間に合わない" },
+ { name:"オークランド", lat:-37.0082, lng:174.7850, cls:"C", band:null, flight:"成田へ夕方着のみ", venue:"間に合わない" },
+ { name:"パリ", lat:49.0097, lng:2.5479, cls:"C", band:null, flight:"JAL JL46：→ 羽田 14:50", venue:"約16:15（際どい）" },
+ { name:"ドーハ", lat:25.2731, lng:51.6081, cls:"C", band:null, flight:"羽田へ夕方着のみ", venue:"間に合わない" },
+ { name:"ドバイ", lat:25.2532, lng:55.3657, cls:"C", band:null, flight:"羽田へ夜着のみ", venue:"間に合わない" }
+];
+const BAND_DOM = { "豊洲":5, "新橋":6, "大崎":6, "いわき":9, "黒磯":8, "前橋":8, "甲府":8, "静岡":8, "仙台":8, "名古屋":8, "新潟":8, "長野":8, "郡山":9, "桐生":9, "松本":9, "浜松":9 };
+const BAND_COLORS = { "5":"#2e7d32", "6":"#43a047", "7":"#7cb342", "8":"#c0ca33", "9":"#e6c619", "10":"#ffb300", "11":"#fb8c00", "12":"#f4511e", "13":"#e53935", "14":"#c62828", "15":"#8e24aa" };
+
+/* ---------- 表とカードの生成（並び基準は各一覧の見出し下に明記する） ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function toMin(s){ const m = String(s).match(/(\d+):(\d+)/); return m ? (+m[1])*60 + (+m[2]) : 9999; }
+function zoomFor(lat, lng){ const d = Math.max(Math.abs(lat-BS.lat)*111, Math.abs(lng-BS.lng)*91); if(d>150) return 6; if(d>60) return 8; if(d>20) return 10; if(d>5) return 12; return 14; }
+/* クリック連動の登録簿：キー → {lat,lng,view,setup,title,text,zoom}（gotoPlace は地図側で定義） */
+const GOTO = {};
+function setSortNote(id, key){ const el = document.getElementById(id); if(el) el.textContent = t(key); }
+function cardHTML(title, pairs, gotoKey){
+  let h = '<div class="card">';
+  h += gotoKey
+    ? '<button class="cardttl" data-goto="'+gotoKey+'">'+esc(title)+' <span class="gomark">📍'+esc(t("goto_map"))+'</span></button>'
+    : '<div class="cardttl static">'+esc(title)+'</div>';
+  h += '<dl class="kv">';
+  pairs.forEach(pr=>{ h += '<div class="kvrow"><dt>'+esc(pr[0])+'</dt><dd>'+esc(pr[1])+'</dd></div>'; });
+  h += '</dl></div>';
+  return h;
+}
+function renderLimitTable(mode){
+  const wrap = mode==="general"
+    ? LIMITS_CIRCLE.map(p=>({ p:p, m:"circle" })).concat(LIMITS_GENERAL_EXTRA.map(p=>({ p:p, m:"general" })))
+    : LIMITS_CIRCLE.map(p=>({ p:p, m:"circle" }));
+  const rows = wrap.slice().sort((a,b)=> toMin(a.p.arr)-toMin(b.p.arr) || toMin(a.p.dep)-toMin(b.p.dep) || a.p.name.localeCompare(b.p.name,"ja"));
+  setSortNote("sn-limit", "sort_limit");
+  let h = "<tr><th>"+t("th_station")+"</th><th>"+t("th_line")+"</th><th>"+t("th_dep")+"</th><th>"+t("th_arr")+"</th><th>"+t("th_home")+"</th><th>"+t("th_fare")+"</th><th>"+t("th_note")+"</th></tr>";
+  let c = "";
+  rows.forEach((r, i)=>{
+    const p = r.p, key = "lim:"+mode+":"+i;
+    GOTO[key] = { lat:p.lat, lng:p.lng, view:"local", zoom:zoomFor(p.lat, p.lng), title:p.name, text:tipLimit({ properties:p }),
+      setup:()=>{ setDeadline(r.m); } };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(p.name)+'</td><td>'+esc(p.line)+'</td><td>'+p.dep+'</td><td>'+p.arr+'</td><td>'+homeTime(p.dep)+'</td><td>'+esc(fareDisp(p.fare))+'</td><td>'+esc(p.note)+'</td></tr>';
+    c += cardHTML(p.name, [[t("th_line"), p.line],[t("th_dep"), p.dep],[t("th_arr"), p.arr],[t("th_home"), homeTime(p.dep)],[t("th_fare"), fareDisp(p.fare)],[t("th_note"), p.note]], key);
+  });
+  document.getElementById("tbl-limit").innerHTML = h;
+  document.getElementById("cards-limit").innerHTML = c;
+}
+function bandPoints(){
+  const pts = [];
+  LIMITS_CIRCLE.concat(LIMITS_GENERAL_EXTRA).forEach(p=>{ if(BAND_DOM[p.name] != null) pts.push({ name:p.name, lat:p.lat, lng:p.lng, band:BAND_DOM[p.name], intl:false }); });
+  INTL.forEach(c=>{ if(c.band != null) pts.push({ name:c.name, lat:c.lat, lng:c.lng, band:c.band, intl:true }); });
+  return pts;
+}
+function renderTables(){
+  /* 終了逆算：最終出発が遅い順 */
+  const endRows = LIMITS_END.slice().sort((a,b)=> toMin(b.dep)-toMin(a.dep) || a.name.localeCompare(b.name,"ja"));
+  setSortNote("sn-end", "sort_end");
+  let h = "<tr><th>"+t("th_from")+"</th><th>"+t("th_latest")+"</th><th>"+t("th_mode")+"</th><th>"+t("th_fare")+"</th></tr>";
+  let c = "";
+  endRows.forEach((p, i)=>{
+    const key = "end:"+i;
+    GOTO[key] = { lat:p.lat, lng:p.lng, view:"local", zoom:zoomFor(p.lat, p.lng), title:p.name, text:tipEnd({ properties:p }),
+      setup:()=>{ setDeadline("end"); } };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(p.name)+'</td><td>'+t("approx")+p.dep+'</td><td>'+esc(p.mode)+'</td><td>'+esc(fareDisp(p.fare))+'</td></tr>';
+    c += cardHTML(p.name, [[t("th_latest"), t("approx")+p.dep],[t("th_mode"), p.mode],[t("th_fare"), fareDisp(p.fare)]], key);
+  });
+  document.getElementById("tbl-end").innerHTML = h;
+  document.getElementById("cards-end").innerHTML = c;
+  /* 徒歩圏：時間が短い順（データ順のまま） */
+  setSortNote("sn-walk", "sort_walk");
+  h = "<tr><th>"+t("ly_walk")+"</th><th>"+t("th_road")+"</th><th>"+t("th_wstations")+"</th></tr>";
+  c = "";
+  WALK_RINGS.forEach((r, i)=>{
+    const key = "walk:"+i, ttl = tpl("ring_lab",{ w:t("word_walk"), n:r.min });
+    GOTO[key] = { lat:BS.lat, lng:BS.lng, view:"local", zoom:13, title:ttl, text:r.stations,
+      setup:()=>{ setTgl("walk", true); } };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(tpl("min_ring",{n:r.min}))+'</td><td>'+t("approx")+r.roadKm+'km</td><td>'+esc(r.stations)+'</td></tr>';
+    c += cardHTML(ttl, [[t("th_road"), t("approx")+r.roadKm+"km"],[t("th_wstations"), r.stations]], key);
+  });
+  document.getElementById("tbl-walk").innerHTML = h;
+  document.getElementById("cards-walk").innerHTML = c;
+  /* バス：会場到着が早い順（到着未確認は末尾） */
+  const busRows = BUSES.slice().sort((a,b)=> toMin(a.arr)-toMin(b.arr) || a.name.localeCompare(b.name,"ja"));
+  setSortNote("sn-bus", "sort_bus");
+  h = "<tr><th>"+t("th_line")+"</th><th>"+t("th_start")+"</th><th>"+t("th_first")+"</th><th>"+t("th_busarr")+"</th><th>"+t("th_note")+"</th></tr>";
+  c = "";
+  busRows.forEach((b, i)=>{
+    const key = "bus:"+i, org = b.path[0];
+    GOTO[key] = { lat:org[0], lng:org[1], view:"local", zoom:12, title:b.name, text:b.name+"（"+b.from+"〜）\n"+t("th_first")+" "+b.first+" → "+t("th_busarr")+" "+b.arr+"\n"+b.note,
+      setup:()=>{ setTgl("bus", true); } };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(b.name)+'</td><td>'+esc(b.from)+'</td><td>'+esc(b.first)+'</td><td>'+esc(b.arr)+'</td><td>'+esc(b.note)+'</td></tr>';
+    c += cardHTML(b.name, [[t("th_start"), b.from],[t("th_first"), b.first],[t("th_busarr"), b.arr],[t("th_note"), b.note]], key);
+  });
+  document.getElementById("tbl-bus").innerHTML = h;
+  document.getElementById("cards-bus").innerHTML = c;
+  /* ホテル：中央値を実測できたエリアを先頭に */
+  const hotelRows = HOTELS.slice().sort((a,b)=> ((a.median==="未確認")-(b.median==="未確認")) || a.name.localeCompare(b.name,"ja"));
+  setSortNote("sn-hotel", "sort_hotel");
+  h = "<tr><th>"+t("th_area")+"</th><th>"+t("th_median")+"</th><th>"+t("th_detail")+"</th></tr>";
+  c = "";
+  hotelRows.forEach((p, i)=>{
+    const key = "hotel:"+i, med = p.median==="未確認" ? t("unknown") : fareDisp(p.median);
+    GOTO[key] = { lat:p.lat, lng:p.lng, view:"local", zoom:12, title:p.name, text:tipHotel({ properties:p }),
+      setup:()=>{ setTgl("hotel", true); } };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(p.name)+'</td><td>'+esc(med)+'</td><td>'+esc(p.detail)+'</td></tr>';
+    c += cardHTML(p.name, [[t("th_median"), med],[t("th_detail"), p.detail]], key);
+  });
+  document.getElementById("tbl-hotel").innerHTML = h;
+  document.getElementById("cards-hotel").innerHTML = c;
+  /* 到着の帯：帯（時台）が早い順 */
+  const bp = bandPoints().slice().sort((a,b)=> a.band-b.band || a.name.localeCompare(b.name,"ja"));
+  setSortNote("sn-band", "sort_band");
+  h = "<tr><th>"+t("th_place")+"</th><th>"+t("th_band")+"</th></tr>";
+  c = "";
+  bp.forEach((p, i)=>{
+    const key = "band:"+i;
+    GOTO[key] = { lat:p.lat, lng:p.lng, view:"band", zoom:p.intl ? 4 : zoomFor(p.lat, p.lng), title:dispName(p), text:tpl("band_tip",{ name:dispName(p), n:p.band }) };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(dispName(p))+'</td><td>'+tpl("hour_band",{n:p.band})+'</td></tr>';
+    c += cardHTML(dispName(p), [[t("th_band"), tpl("hour_band",{n:p.band})]], key);
+  });
+  document.getElementById("tbl-band").innerHTML = h;
+  document.getElementById("cards-band").innerHTML = c;
+  /* 世界：会場着が早い順（帯なし＝着けない、は末尾） */
+  const intlRows = INTL.slice().sort((a,b)=> ((a.band==null?99:a.band)-(b.band==null?99:b.band)) || a.name.localeCompare(b.name,"ja"));
+  setSortNote("sn-intl", "sort_band");
+  h = "<tr><th>"+t("th_city")+"</th><th>"+t("th_cls")+"</th><th>"+t("th_flight")+"</th><th>"+t("th_venue")+"</th></tr>";
+  c = "";
+  intlRows.forEach((cc, i)=>{
+    const key = "intl:"+i, clsTx = cc.cls==="A" ? t("clsA") : cc.cls==="B" ? t("clsB") : t("clsC");
+    GOTO[key] = { lat:cc.lat, lng:cc.lng, view:"intl", zoom:4, title:dispName(cc), text:dispName(cc)+" ("+clsTx+")\n"+cc.flight+"\n"+t("th_venue")+" "+cc.venue };
+    h += '<tr><td class="goto" data-goto="'+key+'">'+esc(dispName(cc))+'</td><td>'+clsTx+'</td><td>'+esc(cc.flight)+'</td><td>'+esc(cc.venue)+'</td></tr>';
+    c += cardHTML(dispName(cc), [[t("th_cls"), clsTx],[t("th_flight"), cc.flight],[t("th_venue"), cc.venue]], key);
+  });
+  document.getElementById("tbl-intl").innerHTML = h;
+  document.getElementById("cards-intl").innerHTML = c;
+}
+renderTables();
+renderLimitTable("circle");
+
+/* ---------- 地図 ---------- */
+function lineFeatures(list){ return list.map(L => ({ type:"Feature", properties:{ name:L.name, color:L.color }, geometry:{ type:"LineString", coordinates:L.path.map(q=>[q[1],q[0]]) } })); }
+function ringLabelFC(rings, kind, color){
+  const word = kind==="walk" ? t("word_walk") : t("word_car");
+  return { type:"FeatureCollection", features: rings.map(r => ({ type:"Feature", properties:{ lab:tpl("ring_lab",{w:word, n:r.min}), color:color }, geometry:{ type:"Point", coordinates:[BS.lng, BS.lat + r.km/111.32] } })) };
+}
+function bandLabelExpr(){ return ["concat",["get","name"]," ",["get","band"], t("band_suffix")]; }
+function clsColorExpr(){ return ["match",["get","cls"],"A","#2e9e4f","B","#e6a817","#d43d2a"]; }
+const zoneFC = { type:"FeatureCollection", features:
+  ptsFC(LIMITS_CIRCLE, { cls:"A" }).features
+  .concat(ptsFC(LIMITS_GENERAL_EXTRA, { cls:"B" }).features)
+  .concat(ptsFC(ZONE_C, { cls:"C" }).features) };
+const bandFC = ptsFC(bandPoints().map(p=>({ name:p.name, lat:p.lat, lng:p.lng, band:String(p.band) })));
+const bandMatch = ["match",["get","band"]].concat(Object.keys(BAND_COLORS).flatMap(k=>[k, BAND_COLORS[k]])).concat(["#999999"]);
+/* オーバーレイ定義はマウントのたびに新しいオブジェクトで作る（§18：表示切替はこのオブジェクトの差し替えで駆動するため、使い回しはしない） */
+function allOverlays(){ return [
+ { id:"walk", data:{ type:"FeatureCollection", features: WALK_RINGS.slice().reverse().map(r => { const f = circlePolygon(BS.lat, BS.lng, r.km); f.properties = { band:String(r.min) }; return f; }) },
+   layers:[
+     { id:"walk-fill", type:"fill", source:"walk", paint:{ "fill-color":["match",["get","band"],"30","#e03a8c","45","#f2a03d","#3d9be0"], "fill-opacity":0.18 } },
+     { id:"walk-line", type:"line", source:"walk", paint:{ "line-color":["match",["get","band"],"30","#e03a8c","45","#f2a03d","#3d9be0"], "line-width":1.6 } }
+   ], tooltip:(f)=> tpl("walk_tip",{n:f.properties.band}) },
+ { id:"walklab", data: ringLabelFC(WALK_RINGS, "walk", "#b02a6b"),
+   layers:[ { id:"walk-lab", type:"symbol", source:"walklab", layout:{ "text-field":["get","lab"], "text-size":12.5, "text-anchor":"center", "text-optional":true }, paint:{ "text-color":["get","color"], "text-halo-color":"#ffffff", "text-halo-width":2 } } ] },
+ { id:"car", data:{ type:"FeatureCollection", features: CAR_RINGS.slice().reverse().map(r => { const f = circlePolygon(BS.lat, BS.lng, r.km); f.properties = { band:String(r.min), note:r.note }; return f; }) },
+   layers:[
+     { id:"car-fill", type:"fill", source:"car", paint:{ "fill-color":["match",["get","band"],"30","#7c3aed","#a78bfa"], "fill-opacity":0.10 } },
+     { id:"car-line", type:"line", source:"car", paint:{ "line-color":["match",["get","band"],"30","#7c3aed","#a78bfa"], "line-width":1.4, "line-dasharray":[3,2] } }
+   ], tooltip:(f)=> tpl("car_tip",{n:f.properties.band})+"\n"+f.properties.note },
+ { id:"carlab", data: ringLabelFC(CAR_RINGS, "car", "#5b21b6"),
+   layers:[ { id:"car-lab", type:"symbol", source:"carlab", layout:{ "text-field":["get","lab"], "text-size":12.5, "text-anchor":"center", "text-optional":true }, paint:{ "text-color":["get","color"], "text-halo-color":"#ffffff", "text-halo-width":2 } } ] },
+ { id:"rail", data:{ type:"FeatureCollection", features: lineFeatures(LINES) },
+   layers:[
+     { id:"rail-casing", type:"line", source:"rail", paint:{ "line-color":"#ffffff", "line-width":4.4, "line-opacity":0.75 } },
+     { id:"rail-line", type:"line", source:"rail", paint:{ "line-color":["get","color"], "line-width":2.4 } }
+   ], tooltip:(f)=> f.properties.name },
+ { id:"bus", data:{ type:"FeatureCollection", features: lineFeatures(BUSES.map(b=>({ name:b.name+"（"+b.from+"〜）", color:b.color, path:b.path }))) },
+   layers:[ { id:"bus-line", type:"line", source:"bus", paint:{ "line-color":["get","color"], "line-width":2.6, "line-dasharray":[2,1.6] } } ],
+   tooltip:(f)=> f.properties.name },
+ { id:"limc", data: ptsFC(LIMITS_CIRCLE), layers:[
+     { id:"limc-circle", type:"circle", source:"limc", paint:{ "circle-radius":7, "circle-color":"#d43d2a", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"limc-label", type:"symbol", source:"limc", layout:{ "text-field":["get","name"], "text-size":11, "text-offset":[0,1.15], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#7a1f14", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip: tipLimit },
+ { id:"limg", data: ptsFC(LIMITS_GENERAL_EXTRA), layers:[
+     { id:"limg-circle", type:"circle", source:"limg", paint:{ "circle-radius":7, "circle-color":"#2563eb", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"limg-label", type:"symbol", source:"limg", layout:{ "text-field":["get","name"], "text-size":11, "text-offset":[0,1.15], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#173a75", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip: tipLimit },
+ { id:"lime", data: ptsFC(LIMITS_END), layers:[
+     { id:"lime-circle", type:"circle", source:"lime", paint:{ "circle-radius":7, "circle-color":"#7c3aed", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"lime-label", type:"symbol", source:"lime", layout:{ "text-field":["get","name"], "text-size":11, "text-offset":[0,1.15], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#4c1d95", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip: tipEnd },
+ { id:"hotel", data: ptsFC(HOTELS), layers:[
+     { id:"hotel-circle", type:"circle", source:"hotel", paint:{ "circle-radius":8, "circle-color":"#b45309", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"hotel-label", type:"symbol", source:"hotel", layout:{ "text-field":["get","name"], "text-size":11, "text-offset":[0,1.2], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#7c4a03", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip: tipHotel },
+ { id:"zone", data: zoneFC, layers:[
+     { id:"zone-circle", type:"circle", source:"zone", paint:{ "circle-radius":8, "circle-color":clsColorExpr(), "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"zone-label", type:"symbol", source:"zone", layout:{ "text-field":["get","name"], "text-size":11.5, "text-offset":[0,1.2], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#333333", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip:(f)=> f.properties.cls==="C" ? f.properties.name+t("zone_c") : tipLimit(f) },
+ { id:"band", data: bandFC, layers:[
+     { id:"band-circle", type:"circle", source:"band", paint:{ "circle-radius":9, "circle-color":bandMatch, "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"band-label", type:"symbol", source:"band", layout:{ "text-field":bandLabelExpr(), "text-size":11.5, "text-offset":[0,1.25], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#333333", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip:(f)=> tpl("band_tip",{name:dispName(f.properties), n:f.properties.band}) },
+ { id:"intl", data: ptsFC(INTL), layers:[
+     { id:"intl-circle", type:"circle", source:"intl", paint:{ "circle-radius":8, "circle-color":clsColorExpr(), "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } },
+     { id:"intl-label", type:"symbol", source:"intl", layout:{ "text-field":["get","name"], "text-size":11.5, "text-offset":[0,1.2], "text-anchor":"top", "text-optional":true }, paint:{ "text-color":"#333333", "text-halo-color":"#ffffff", "text-halo-width":1.4 } }
+   ], tooltip:(f)=>{ const p=f.properties; return dispName(p)+" ("+(p.cls==="A"?t("clsA"):p.cls==="B"?t("clsB"):t("clsC"))+")\n"+p.flight+"\n"+t("th_venue")+" "+p.venue; } },
+ { id:"hl", data:{ type:"FeatureCollection", features:[] }, layers:[
+     { id:"hl-ring", type:"circle", source:"hl", paint:{ "circle-radius":20, "circle-color":"rgba(212,61,42,0.12)", "circle-stroke-color":"#d43d2a", "circle-stroke-width":3 } },
+     { id:"hl-dot", type:"circle", source:"hl", paint:{ "circle-radius":6, "circle-color":"#d43d2a", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } }
+   ] }
+]; }
+
+const VIEW_OVERLAYS = {
+  local:["walk","walklab","car","carlab","rail","bus","limc","limg","lime","hotel","hl"],
+  zone:["zone","hl"], band:["band","hl"], intl:["intl","hl"]
+};
+function buildOverlays(view){
+  const ids = VIEW_OVERLAYS[view] || VIEW_OVERLAYS.local;
+  return allOverlays().filter(ov => ids.indexOf(ov.id) >= 0);
+}
+const PLACES = [
+  { id:"bigsight", label:"東京ビッグサイト", address:"東京都江東区有明3-11-1", lat:BS.lat, lng:BS.lng },
+  { id:"kokusai", label:"国際展示場駅（りんかい線）", address:"東京都江東区有明3-10", lat:35.6344, lng:139.7917 },
+  { id:"toyosu", label:"豊洲駅", address:"東京都江東区豊洲2-2", lat:35.6550, lng:139.7956 }
+];
+const GROUPS = {
+  walk:["walk-fill","walk-line","walk-lab"], car:["car-fill","car-line","car-lab"], bus:["bus-line"],
+  hotel:["hotel-circle","hotel-label"],
+  limc:["limc-circle","limc-label"], limg:["limg-circle","limg-label"], lime:["lime-circle","lime-label"]
+};
+const state = { view:"local", deadline:"circle", walk:false, car:false, bus:false, hotel:false };
+
+/* ---------- §18 地図の駆動方式（実測に基づく全面組み替え） ----------
+   hatch-maps のハンドルは { destroy, selectPlace } だけで、地図インスタンス自体は返らない
+   （§17 まで使っていた rawMap() 経由の setLayoutProperty / flyTo / Popup は全て無言で無効だった）。
+   ランタイムの実物コードで確認できた、ページ側から効く経路は次の3つだけ：
+   1. マウント時に渡した options の共有オブジェクト（overlays のレイヤー定義・data、center の {lat,lng}）は
+      内部の再描画のたびに読み直され、差分（paint の変更・data の差し替え）が地図へ適用される。
+      ただしレイヤー定義は「新しいオブジェクトへの差し替え」でないと差分として届かない（paint の直接書き換えは届かない）。
+      なお layout.visibility はランタイム側で常時 visible に上書きされるため、隠すのは paint の不透明度 0 で行う。
+   2. 再描画の引き金は handle.selectPlace()。null → 0（会場ピン）と呼ぶと必ず1回再描画され、上の差分が着地する。
+      副作用として会場ピンが「選択中」の見た目になるが、会場がこのページの主役なのでそのままにする。
+   3. カメラは center オブジェクトの値が変わると jumpTo で追従する（アニメーション移動 flyTo は公開されていない）。
+      ズームはマウント時の値で固定されるため、ビューごとに地図を分けてマウントし、切替は重ねた容器の表示切替で行う。 */
+const MV = {};
+function hideVariant(spec){
+  const c = JSON.parse(JSON.stringify(spec));
+  c.paint = c.paint || {};
+  if(spec.type === "fill") c.paint["fill-opacity"] = 0;
+  else if(spec.type === "line") c.paint["line-opacity"] = 0;
+  else if(spec.type === "circle"){ c.paint["circle-opacity"] = 0; c.paint["circle-stroke-opacity"] = 0; }
+  else if(spec.type === "symbol"){ c.paint["text-opacity"] = 0; c.paint["icon-opacity"] = 0; }
+  return c;
+}
+function setLayersVisible(mv, ids, on){
+  if(!mv) return;
+  mv.overlays.forEach(ov => {
+    ov.layers = ov.layers.map(spec => {
+      if(ids.indexOf(spec.id) < 0) return spec;
+      return on ? mv.showSpecs[spec.id] : mv.hideSpecs[spec.id];
+    });
+  });
+}
+function replaceLayerSpec(mv, id, newSpec){
+  mv.showSpecs[id] = newSpec;
+  mv.hideSpecs[id] = hideVariant(newSpec);
+  mv.overlays.forEach(ov => { ov.layers = ov.layers.map(s => s.id === id ? newSpec : s); });
+}
+function poke(view){
+  const mv = MV[view];
+  if(!mv || !mv.handle || typeof mv.handle.selectPlace !== "function") return;
+  try { mv.handle.selectPlace(null); } catch(e) {}
+  try { mv.handle.selectPlace(0); } catch(e) {}
+}
+function pokeLater(view){ [400, 1500].forEach(ms => setTimeout(()=> poke(view), ms)); }
+function mountView(view){
+  if(MV[view]) return MV[view];
+  const mv = { view:view, handle:null, centerObj:{ lat:VIEWS[view].lat, lng:VIEWS[view].lng },
+    overlays:buildOverlays(view), showSpecs:{}, hideSpecs:{}, hlOverlay:null, gotoFlip:false };
+  mv.overlays.forEach(ov => {
+    if(ov.id === "hl") mv.hlOverlay = ov;
+    ov.layers.forEach(spec => { mv.showSpecs[spec.id] = spec; mv.hideSpecs[spec.id] = hideVariant(spec); });
+  });
+  MV[view] = mv;
+  if(view === "local"){
+    /* 初期表示は核だけ：範囲円・バス・ホテル・一般／終了の点は、最初から隠した定義でマウントする */
+    setLayersVisible(mv, GROUPS.walk, state.walk);
+    setLayersVisible(mv, GROUPS.car, state.car);
+    setLayersVisible(mv, GROUPS.bus, state.bus);
+    setLayersVisible(mv, GROUPS.hotel, state.hotel);
+    setLayersVisible(mv, GROUPS.limc, state.deadline === "circle");
+    setLayersVisible(mv, GROUPS.limg, state.deadline === "general");
+    setLayersVisible(mv, GROUPS.lime, state.deadline === "end");
+  }
+  try {
+    mv.handle = window.MapHelpers && MapHelpers.mountMap(document.getElementById("map-"+view), {
+      places: PLACES, center: mv.centerObj, zoom: VIEWS[view].zoom,
+      overlays: mv.overlays, selectedId: "bigsight"
+    }, function(){ document.getElementById("mapFallback").style.display = "block"; });
+  } catch(e) { document.getElementById("mapFallback").style.display = "block"; }
+  if(mv.handle === null) document.getElementById("mapFallback").style.display = "block";
+  return mv;
+}
+function applyLocalLayers(){
+  const mv = MV.local; if(!mv) return;
+  setLayersVisible(mv, GROUPS.walk, state.walk);
+  setLayersVisible(mv, GROUPS.car, state.car);
+  setLayersVisible(mv, GROUPS.bus, state.bus);
+  setLayersVisible(mv, GROUPS.hotel, state.hotel);
+  setLayersVisible(mv, GROUPS.limc, state.deadline === "circle");
+  setLayersVisible(mv, GROUPS.limg, state.deadline === "general");
+  setLayersVisible(mv, GROUPS.lime, state.deadline === "end");
+  poke("local"); pokeLater("local");
+}
+function legendFor(view){
+  if(view==="local") return "🚶"+t("ly_walk")+"　🚗"+t("ly_car")+"　🚌"+t("ly_bus")+"　🛏"+t("ly_hotel")+"　<span><span class=\"dot\" style=\"background:#d43d2a\"></span>"+t("legend_limit")+"</span>";
+  if(view==="zone") return "<span><span class=\"dot\" style=\"background:#2e9e4f\"></span>"+t("lg_zone_a")+"</span><span><span class=\"dot\" style=\"background:#e6a817\"></span>"+t("lg_zone_b")+"</span><span><span class=\"dot\" style=\"background:#d43d2a\"></span>"+t("lg_zone_c")+"</span>";
+  if(view==="band") return t("legend_band");
+  return "<span><span class=\"dot\" style=\"background:#2e9e4f\"></span>"+t("clsA")+"</span><span><span class=\"dot\" style=\"background:#e6a817\"></span>"+t("clsB")+"</span><span><span class=\"dot\" style=\"background:#d43d2a\"></span>"+t("clsC")+"</span>";
+}
+const VIEWS = {
+  local:{ lat:BS.lat, lng:BS.lng, zoom:11 }, zone:{ lat:37.0, lng:138.3, zoom:5 },
+  band:{ lat:37.0, lng:138.3, zoom:5 }, intl:{ lat:27.0, lng:121.0, zoom:3 }
+};
+/* ビューごとの既定の表示セット：ビューへ切り替えるたび既定に戻す（そのビュー内での変更は保持される） */
+function resetLocalDefaults(){
+  state.deadline = "circle";
+  ["walk","car","bus","hotel"].forEach(k => { state[k] = false; const el = document.getElementById("ly-"+k); if(el) el.checked = false; });
+  ["circle","general","end"].forEach(k => document.getElementById("dl-"+k).setAttribute("aria-pressed", k==="circle" ? "true" : "false"));
+  renderLimitTable("circle");
+}
+let viewNoteTimer = null;
+function swapWithFade(els, swap){
+  /* Nintendo モデル：退場 0.09s → 中身の差し替え → 入場 0.09s。決定フィードバック（ボタンの 0.2s）と並行し、体感の合計は約0.2s */
+  let done = false;
+  const run = ()=>{ if(done) return; done = true; swap(); els.forEach(el => { if(el) el.classList.remove("vfade"); }); };
+  els.forEach(el => { if(el) el.classList.add("vfade"); });
+  setTimeout(run, 90);
+  setTimeout(run, 450); /* フォールバック：どんな環境でも必ず着地させる */
+}
+function showViewNote(view){
+  const el = document.getElementById("viewNote");
+  if(!el) return;
+  el.textContent = t("vw_"+view) + "：" + t("vws_"+view);
+  el.classList.add("show");
+  if(viewNoteTimer) clearTimeout(viewNoteTimer);
+  viewNoteTimer = setTimeout(()=>{ el.classList.remove("show"); }, 1500);
+}
+function setView(view){
+  mountView(view);
+  /* ビューを切り替えたら、前のビューの地点の詳細帯とハイライトは閉じる（残ると今の地図と無関係な説明が残る） */
+  const si = document.getElementById("spotInfo");
+  if(si) si.style.display = "none";
+  if(hlView && MV[hlView]){ setHl(hlView, null); poke(hlView); }
+  hlView = null;
+  if(view === "local") resetLocalDefaults();
+  state.view = view;
+  ["local","zone","band","intl"].forEach(k => {
+    document.getElementById("vw-"+k).setAttribute("aria-pressed", k===view ? "true" : "false");
+    document.getElementById("map-"+k).classList.toggle("on", k===view);
+  });
+  document.getElementById("localControls").classList.toggle("off", view !== "local");
+  const lg = document.getElementById("legend");
+  swapWithFade([lg], ()=>{ lg.innerHTML = legendFor(view); });
+  showViewNote(view);
+  if(view === "local") applyLocalLayers();
+}
+function setDeadline(mode){
+  state.deadline = mode;
+  ["circle","general","end"].forEach(k => document.getElementById("dl-"+k).setAttribute("aria-pressed", k===mode ? "true" : "false"));
+  renderLimitTable(mode==="general" ? "general" : "circle");
+  applyLocalLayers();
+}
+function setTgl(name, on){
+  state[name] = on;
+  const el = document.getElementById("ly-"+name);
+  if(el) el.checked = on;
+  applyLocalLayers();
+}
+/* ---------- 表・カードの地名クリック → 地図へ移動＋ハイライト＋詳細表示 ---------- */
+let hlView = null;
+function setHl(view, lat, lng, title){
+  const mv = MV[view]; if(!mv || !mv.hlOverlay) return;
+  mv.hlOverlay.data = (lat == null)
+    ? { type:"FeatureCollection", features:[] }
+    : ptsFC([{ lat:lat, lng:lng, name:title }]);
+  hlView = view;
+}
+function showSpot(g){
+  const el = document.getElementById("spotInfo");
+  el.innerHTML = '<button class="x" id="spotX" aria-label="close">×</button><b>'+esc(g.title)+'</b><br>'+esc(g.text).replace(/\n/g, "<br>");
+  el.style.display = "block";
+  document.getElementById("spotX").addEventListener("click", ()=>{
+    el.style.display = "none";
+    if(hlView && MV[hlView]){ setHl(hlView, null); poke(hlView); }
+  });
+}
+function gotoPlace(key){
+  const g = GOTO[key]; if(!g) return;
+  const view = g.view || "local";
+  if(view !== state.view) setView(view);
+  if(g.setup) g.setup();
+  const mv = mountView(view);
+  setHl(view, g.lat, g.lng, g.title);
+  /* カメラ：center の値を書き換えると再描画時に jumpTo が追従する。同じ地点の再タップでも
+     必ず効くよう、緯度に目に見えない ±1e-7（約1cm）を交互に足して「値の変化」を保証する。
+     ズームはマウント時のビュー既定のまま（ランタイムに途中変更の経路がないため） */
+  mv.gotoFlip = !mv.gotoFlip;
+  mv.centerObj.lat = g.lat + (mv.gotoFlip ? 1e-7 : 0);
+  mv.centerObj.lng = g.lng;
+  poke(view); pokeLater(view);
+  showSpot(g);
+  document.getElementById("mapstack").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+document.addEventListener("click", (e)=>{
+  const n = e.target && e.target.closest ? e.target.closest("[data-goto]") : null;
+  if(n) gotoPlace(n.getAttribute("data-goto"));
+});
+document.getElementById("legend").innerHTML = legendFor("local");
+mountView("local");
+document.getElementById("map-local").classList.add("on");
+["local","zone","band","intl"].forEach(k => document.getElementById("vw-"+k).addEventListener("click", ()=> setView(k)));
+document.getElementById("dl-circle").addEventListener("click", ()=> setDeadline("circle"));
+document.getElementById("dl-general").addEventListener("click", ()=> setDeadline("general"));
+document.getElementById("dl-end").addEventListener("click", ()=> setDeadline("end"));
+document.getElementById("ly-walk").addEventListener("change", e=>{ state.walk = e.target.checked; applyLocalLayers(); });
+document.getElementById("ly-car").addEventListener("change", e=>{ state.car = e.target.checked; applyLocalLayers(); });
+document.getElementById("ly-bus").addEventListener("change", e=>{ state.bus = e.target.checked; applyLocalLayers(); });
+document.getElementById("ly-hotel").addEventListener("change", e=>{ state.hotel = e.target.checked; applyLocalLayers(); });
+
+/* ---------- 言語切替（ビュー・レイヤーの選択状態は保持する） ---------- */
+function relabelRings(){
+  const lm = MV.local;
+  if(lm){
+    lm.overlays.forEach(ov => {
+      if(ov.id === "walklab") ov.data = ringLabelFC(WALK_RINGS, "walk", "#b02a6b");
+      if(ov.id === "carlab") ov.data = ringLabelFC(CAR_RINGS, "car", "#5b21b6");
+    });
+    poke("local");
+  }
+  const bm = MV.band;
+  if(bm && bm.showSpecs["band-label"]){
+    const c = JSON.parse(JSON.stringify(bm.showSpecs["band-label"]));
+    c.layout = Object.assign({}, c.layout, { "text-field": bandLabelExpr() });
+    replaceLayerSpec(bm, "band-label", c);
+    poke("band");
+  }
+}
+function applyLang(lang){
+  if(LANGS.indexOf(lang) < 0) return;
+  LANG = lang;
+  document.documentElement.lang = lang==="zhs" ? "zh-Hans" : lang==="zht" ? "zh-Hant" : lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t(el.getAttribute("data-i18n")); if(v) el.textContent = v; });
+  document.querySelectorAll("button.lang").forEach(b => b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false"));
+  renderTables();
+  renderLimitTable(state.deadline==="general" ? "general" : "circle");
+  document.getElementById("legend").innerHTML = legendFor(state.view);
+  const vn = document.getElementById("viewNote");
+  if(vn && vn.classList.contains("show")) vn.textContent = t("vw_"+state.view) + "：" + t("vws_"+state.view);
+  relabelRings();
+}
+document.querySelectorAll("button.lang").forEach(b => b.addEventListener("click", ()=> applyLang(b.getAttribute("data-lang"))));
+
+</script>
+</body>
+</html>
