@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>およその かずは、ちかいほう | 算数ショート 第14話</title>
+<meta name="description" content="数直線の上で、点が近い方の端に滑って倒れるのが四捨五入です。43は40に近いので約40、47は50に近いので約50。ちょうど真ん中の45は上へ。およその数の決め方を、滑る動きで見せます。名前と答えは最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 30px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第14話</div>
+  <h1>およその かずは、ちかいほう</h1>
+  <p class="lede">数をぴったりの端に寄せたものが、およその数（概数）です。数直線の上で近い方の端に倒す決め方を四捨五入といいます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">ちかいほうに たおれる</div>
+    <div class="caption" id="cap-b">ひだりの ほうが ちかい</div>
+    <div class="caption" id="cap-c">みぎの ほうが ちかい</div>
+    <div class="caption" id="cap-d">ちょうど まんなか</div>
+    <div class="caption" id="cap-e">まんなかは うえへ</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g transform="translate(0,-10)">
+          
+          <g id="lineG">
+            <line x1="-176" y1="30" x2="176" y2="30" stroke="#4A7DD4" stroke-width="6" stroke-linecap="round"/>
+            <g stroke="#4A7DD4" stroke-width="4" stroke-linecap="round"><line x1="-160" y1="22" x2="-160" y2="38"/><line x1="-128" y1="22" x2="-128" y2="38"/><line x1="-96" y1="22" x2="-96" y2="38"/><line x1="-64" y1="22" x2="-64" y2="38"/><line x1="-32" y1="22" x2="-32" y2="38"/><line x1="0" y1="15" x2="0" y2="45"/><line x1="32" y1="22" x2="32" y2="38"/><line x1="64" y1="22" x2="64" y2="38"/><line x1="96" y1="22" x2="96" y2="38"/><line x1="128" y1="22" x2="128" y2="38"/><line x1="160" y1="22" x2="160" y2="38"/></g>
+            <circle cx="-160" cy="30" r="17" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/>
+            <circle cx="160" cy="30" r="17" fill="#FFFFFF" stroke="#4A7DD4" stroke-width="6"/>
+            <text x="-160" y="102" text-anchor="middle" font-size="32" font-weight="bold" fill="#4A7DD4">40</text>
+            <text x="160" y="102" text-anchor="middle" font-size="32" font-weight="bold" fill="#4A7DD4">50</text>
+            <circle id="ghostA" cx="-160" cy="30" r="13" fill="#FF7A59" opacity="0"/>
+            <circle id="ghostB" cx="160" cy="30" r="13" fill="#FF7A59" opacity="0"/>
+            <g id="dotA" opacity="0">
+              <circle cx="-64" cy="30" r="13" fill="#FF7A59"/>
+              <text x="-64" y="-2" text-anchor="middle" font-size="30" font-weight="bold" fill="#555">43</text>
+            </g>
+            <g id="dotB" opacity="0">
+              <circle cx="64" cy="30" r="13" fill="#FF7A59"/>
+              <text x="64" y="-2" text-anchor="middle" font-size="30" font-weight="bold" fill="#555">47</text>
+            </g>
+            <g id="dotC" opacity="0">
+              <circle cx="0" cy="30" r="13" fill="#FF7A59"/>
+              <text x="0" y="-2" text-anchor="middle" font-size="30" font-weight="bold" fill="#555">45</text>
+            </g>
+          </g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">43 → 約40</div><div id="f2">47 → 約50</div></div>
+    <div id="curri"><span class="curri-main">およその かず</span><span class="curri-sub">小学校4年・概数</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">43は40と50のどちらに近いでしょう。数直線の上に置くと、40までの距離は3、50までの距離は7で、40の方が近いと一目で分かります。だから43のおよその数は約40です。47は逆に50の方が近いので、約50になります。</p>
+  <p class="body">ちょうど真ん中の45は、どちらにも同じ近さです。四捨五入では、真ん中のときは上の数に寄せる約束になっています。だから45は約50です。位を大きくして、十の位や百の位で寄せる場合も、決め方は同じです。</p>
+  <p class="body">この話にはショート動画版もあります。サイトでは、自分のペースで何度でも再生して触れます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <!-- 広告スクリプトは公開時にここへ -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var lineG = document.getElementById("lineG");
+  var dotA = document.getElementById("dotA"), dotB = document.getElementById("dotB"), dotC = document.getElementById("dotC");
+  var ghostA = document.getElementById("ghostA"), ghostB = document.getElementById("ghostB");
+  // タイムライン(ms): 2600-7000 点43が40へ / 7200-11400 点47が50へ / 11800-17400 点45が真ん中で迷って50へ
+  // 17600-19200 答えとラベル / 19200-19900 フェードアウト
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var sA = easeIO(seg(t, 3400, 5400));
+    dotA.setAttribute("transform", "translate(" + (-96 * sA).toFixed(1) + " 0)");
+    dotA.setAttribute("opacity", (seg(t, 2600, 3100) * (1 - seg(t, 6400, 7000))).toFixed(3));
+    ghostA.setAttribute("opacity", (0.45 * seg(t, 5500, 6000)).toFixed(3));
+    var sB = easeIO(seg(t, 8000, 10000));
+    dotB.setAttribute("transform", "translate(" + (64 * sB).toFixed(1) + " 0)");
+    dotB.setAttribute("opacity", (seg(t, 7200, 7700) * (1 - seg(t, 10800, 11400))).toFixed(3));
+    ghostB.setAttribute("opacity", (0.45 * seg(t, 10100, 10600) * (1 - seg(t, 11800, 12400)) + 0.45 * seg(t, 16500, 17000)).toFixed(3));
+    var wob = Math.sin(seg(t, 12600, 14200) * Math.PI * 4) * 5 * seg(t, 12600, 13200) * (1 - seg(t, 13800, 14200));
+    var sC = easeIO(seg(t, 14400, 16400));
+    dotC.setAttribute("transform", "translate(" + (160 * sC).toFixed(1) + " 0) rotate(" + wob.toFixed(2) + " 0 30)");
+    dotC.setAttribute("opacity", (seg(t, 11800, 12300) * (1 - seg(t, 16800, 17400))).toFixed(3));
+    lineG.setAttribute("opacity", (fadeIn).toFixed(3));
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 2900, 3400) * (1 - seg(t, 5200, 5600)) * gFade;
+    caps.c.style.opacity = seg(t, 7500, 8000) * (1 - seg(t, 9800, 10200)) * gFade;
+    caps.d.style.opacity = seg(t, 11900, 12400) * (1 - seg(t, 13700, 14100)) * gFade;
+    caps.e.style.opacity = seg(t, 14700, 15200) * (1 - seg(t, 16600, 17000)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    f2.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
