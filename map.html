@@ -64,6 +64,45 @@
   #spotInfo{ display:none; padding:9px 14px; background:#fff8e1; border-bottom:1px solid var(--line); font-size:13px; overflow-wrap:anywhere; }
   #spotInfo b{ font-size:14px; }
   #spotInfo .x{ float:right; border:1px solid var(--line); background:#fff; border-radius:999px; width:24px; height:24px; font-size:13px; line-height:1; cursor:pointer; }
+  /* ---------- 駅起点の入口（駅名検索＋判定カード） ---------- */
+  .searchbox{ background:#fff; border-bottom:1px solid var(--line); padding:12px 14px 13px; }
+  .sb-h{ font-size:16.5px; margin:0 0 3px; }
+  .sb-sub{ margin:0 0 9px; color:var(--mut); font-size:12.5px; }
+  .sb-row{ display:flex; gap:6px; }
+  #stInput{ flex:1 1 auto; min-width:0; font-size:16px; font-family:inherit; padding:10px 12px; border:2px solid var(--ink); border-radius:10px; background:#fff; box-shadow:0 1px 5px rgba(20,30,40,.15); }
+  #stInput:focus{ outline:2px solid var(--acc); outline-offset:1px; }
+  .sb-dl{ display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; align-items:center; }
+  .sb-dl .lab{ font-size:12px; color:var(--mut); }
+  button.chip2{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+  button.chip2[aria-pressed="true"]{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sb-cands{ margin-top:8px; display:flex; flex-direction:column; gap:5px; }
+  .cand{ display:flex; align-items:baseline; gap:8px; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 11px; cursor:pointer; font-family:inherit; }
+  .cand:hover{ border-color:var(--acc); }
+  .cand .cn{ font-size:15px; font-weight:700; }
+  .cand .cl{ font-size:12.5px; color:var(--ink); }
+  .cand .cp{ font-size:11.5px; color:var(--mut); margin-left:auto; white-space:nowrap; }
+  .cand .cb{ font-size:10.5px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+  .cb.v0{ background:#fdecea; color:#a3271a; } .cb.v1{ background:#e8f5e9; color:#256b33; }
+  .cb.v2{ background:#e3f2fd; color:#0d4f7c; } .cb.nd{ background:#eef1f4; color:var(--mut); }
+  .sb-msg{ margin-top:8px; font-size:12.5px; color:var(--mut); }
+  .sb-card{ margin-top:10px; border:1px solid var(--line); border-radius:12px; padding:12px 13px 10px; background:#fff; }
+  .sb-card.ok{ background:#eef7ee; border-color:#bcd8bc; }
+  .sb-card.warn{ background:#fff8e1; border-color:#ead9a0; }
+  .sb-card.ng{ background:#fdecea; border-color:#efc4bd; }
+  .sb-card.nd{ background:#f2f5f7; }
+  .vc-head{ font-size:20px; font-weight:800; line-height:1.35; }
+  .sb-card.ok .vc-head{ color:#256b33; } .sb-card.warn .vc-head{ color:#8a6d00; }
+  .sb-card.ng .vc-head{ color:#b3261e; } .sb-card.nd .vc-head{ color:var(--ink); font-size:17px; }
+  .vc-margin{ font-size:14.5px; font-weight:700; margin-top:2px; }
+  .vc-rows{ margin-top:8px; }
+  .vc-basis{ margin:8px 0 0; font-size:12.5px; line-height:1.55; }
+  .vc-caution{ margin:6px 0 0; font-size:11.5px; color:var(--mut); line-height:1.5; }
+  .vc-next{ margin-top:10px; border-top:1px dashed rgba(0,0,0,.18); padding-top:8px; }
+  .vc-next h3{ margin:0 0 6px; font-size:13.5px; }
+  .vc-next .nx{ display:block; width:100%; text-align:left; margin-top:5px; border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 11px; font-size:13px; font-family:inherit; cursor:pointer; color:var(--acc); font-weight:700; text-decoration:none; }
+  .vc-others{ margin-top:10px; }
+  .vc-others summary{ font-size:12.5px; padding:4px 2px; }
+  .vc-others .cand{ margin-top:5px; }
   @media (max-width:900px){ th{ white-space:normal; } }
   @media (max-width:700px){
     details .scroll{ display:none; }
@@ -87,6 +126,22 @@
     <button class="lang" data-lang="zht" aria-pressed="false">繁體</button>
   </div>
 </header>
+<!-- 先行参照: /home/hatch/workspace/ref_gate/records/2026-12-23_cmap_search_ref2.md -->
+<section class="searchbox" id="searchBox" aria-label="駅名検索">
+  <h2 class="sb-h" id="sbH">あなたの最寄り駅から、始発で間に合う？</h2>
+  <p class="sb-sub" id="sbSub">駅名を入力して、C109当日の始発で東京ビッグサイトに間に合うか調べよう。</p>
+  <div class="sb-row">
+    <input id="stInput" type="text" autocomplete="off" enterkeyhint="search" placeholder="駅名を入力（例：新宿）" aria-label="駅名を入力">
+  </div>
+  <div class="sb-dl" role="group" aria-label="締切">
+    <span class="lab" id="sbDlLab">判定する入場区分：</span>
+    <button class="chip2" id="dl2-circle" aria-pressed="true">サークル入場（締切 9:30）</button>
+    <button class="chip2" id="dl2-general" aria-pressed="false">一般開場（締切 10:30）</button>
+  </div>
+  <div class="sb-cands" id="stCands" role="listbox" aria-label="駅の候補"></div>
+  <div class="sb-card" id="stCard" style="display:none"></div>
+  <div class="sb-msg" id="stMsg" role="status"></div>
+</section>
 
 <div class="views" role="group" aria-label="ビュー切替">
   <button class="vw" id="vw-local" aria-pressed="true"><span data-i18n="vw_local">周辺・始発</span><span class="vwsub" data-i18n="vws_local">路線と限界駅だけを表示</span></button>
@@ -898,6 +953,366 @@ function applyLang(lang){
 }
 document.querySelectorAll("button.lang").forEach(b => b.addEventListener("click", ()=> applyLang(b.getAttribute("data-lang"))));
 
+</script>
+<script>
+/* ================= 駅起点の入口：駅名検索＋判定カード =================
+   データは data/ 配下の静的JSON（第1層＝判定つき索引＋全駅索引、第2層＝経路別詳細）。
+   地図の読み込みには依存しない。判定は索引のコードと詳細の実測だけで作り、
+   時刻のない駅では発車時刻を出さない（捏造しない）。 */
+const SB = { ready:false, loading:false, mode:"circle", sel:null, details:{}, detProm:{} };
+let SB_IDX = [], SB_ALL = null, SB_GROUPS = {};
+const SB_DL = { circle: 9*60+30, general: 10*60+30 };
+const SB_DL_TXT = { circle:"9:30", general:"10:30" };
+const SSTR = {
+ sb_h:["あなたの最寄り駅から、始発で間に合う？","Can you make it by first train from your station?","가까운 역에서 첫차로 닿을 수 있을까?","从离你最近的车站坐首班车能赶上吗？","從離你最近的車站坐首班車能趕上嗎？"],
+ sb_sub:["駅名を入力して、C109当日の始発で東京ビッグサイトに間に合うか調べよう。","Type a station name to check whether the first train on the C109 day gets you to Tokyo Big Sight in time.","역 이름을 입력하면 C109 당일 첫차로 도쿄 빅사이트에 닿을 수 있는지 확인할 수 있습니다.","输入站名，即可查询 C109 当天首班车能否赶到东京国际展示场。","輸入站名，即可查詢 C109 當天首班車能否趕到東京國際展示場。"],
+ sb_ph:["駅名を入力（例：新宿）","Station name (e.g. Shinjuku)","역 이름 입력 (예: 신주쿠)","输入站名（例：新宿）","輸入站名（例：新宿）"],
+ sb_dl_lab:["判定する入場区分：","Check for:","판정할 입장 구분:","判定入场类别：","判定入場類別："],
+ dl2_circle:["サークル入場（締切 9:30）","Circle entry (deadline 9:30)","서클 입장 (마감 9:30)","社团入场（截止 9:30）","社團入場（截止 9:30）"],
+ dl2_general:["一般開場（締切 10:30）","General opening (deadline 10:30)","일반 개장 (마감 10:30)","一般开场（截止 10:30）","一般開場（截止 10:30）"],
+ vc_ok:["この駅から、始発で間に合います！","You can make it by first train from this station!","이 역에서 첫차로 닿을 수 있습니다!","从这站坐首班车能赶上！","從這站坐首班車能趕上！"],
+ vc_ng:["この駅からの始発では、間に合わない見込みです。","The first train from this station is not expected to make it.","이 역의 첫차로는 닿지 못할 전망입니다.","从这站坐首班车预计赶不上。","從這站坐首班車預計趕不上。"],
+ vc_genonly_h:["サークル入場には間に合わない見込みです","Not in time for circle entry","서클 입장에는 닿지 못할 전망입니다","预计赶不上社团入场","預計趕不上社團入場"],
+ vc_genonly_sub:["一般開場（締切 10:30）なら間に合います。","You can still make the general opening (deadline 10:30).","일반 개장(마감 10:30)이라면 닿을 수 있습니다.","一般开场（截止 10:30）则能赶上。","一般開場（截止 10:30）則能趕上。"],
+ vc_nodata_h:["この駅の始発データはありません","No first-train data for this station","이 역의 첫차 데이터는 없습니다","这站没有首班车数据","這站沒有首班車數據"],
+ vc_margin:["締切 {dl} まで {n}分","{n} min to spare before the {dl} deadline","마감 {dl}까지 {n}분","距截止 {dl} 还有 {n} 分钟","距截止 {dl} 還有 {n} 分鐘"],
+ vc_over:["締切 {dl} を {n}分 超過","{n} min past the {dl} deadline","마감 {dl}를 {n}분 초과","超过截止 {dl} {n} 分钟","超過截止 {dl} {n} 分鐘"],
+ vc_venue_arr:["会場到着目安","Venue arrival (guide)","회장 도착 예상","预计到达会场","預計到達會場"],
+ vc_deadline:["締切","Deadline","마감","截止","截止"],
+ vc_caution_tier:["路線単位の判定です。この駅の始発時刻は未収集のため表示していません。駅の時刻表は各社で確認してください。","This is a line-level judgement. This station's own first-train time has not been collected and is not shown. Please check the timetable with the operator.","노선 단위의 판정입니다. 이 역의 첫차 시각은 수집되지 않아 표시하지 않습니다. 역 시간표는 각 회사에서 확인하세요.","这是按线路作出的判定。本站首班车时间尚未收集，故不显示。请向各铁路公司确认本站时刻表。","這是按線路作出的判定。本站首班車時間尚未收集，故不顯示。請向各鐵路公司確認本站時刻表。"],
+ vc_caution_est:["推定時刻による判定です。実際の運行状況も確認してください。","This judgement uses estimated times. Please also check actual service status.","추정 시각에 의한 판정입니다. 실제 운행 상황도 확인하세요.","这是按推定时间作出的判定。也请确认实际运行情况。","這是按推定時間作出的判定。也請確認實際運行情況。"],
+ vc_next_h:["まだ方法はあります。","There are still other ways.","아직 방법은 있습니다.","还有办法。","還有辦法。"],
+ vc_next_hotel:["① 前泊を検討する（ホテル情報を見る）","1. Stay the night before (see hotel info)","① 전날 숙박 검토 (호텔 정보 보기)","① 考虑提前一天住宿（查看酒店信息）","① 考慮提前一天住宿（查看酒店資訊）"],
+ vc_next_print:["② 当日の印刷マップを確認する","2. Check the printable map for the day","② 당일 인쇄 지도 확인","② 查看当天的打印地图","② 查看當天的列印地圖"],
+ vc_others:["この駅の他の路線（{n}件）","Other lines at this station ({n})","이 역의 다른 노선 ({n}건)","这站的其他线路（{n} 条）","這站的其他線路（{n} 條）"],
+ vc_others_nd:["同じ駅で判定がある路線","Lines at this station with data","같은 역에서 판정이 있는 노선","同一车站有判定的线路","同一車站有判定的線路"],
+ vc_limit_btn:["この路線で間に合う限界駅：{name}駅を見る","Limit station that works on this line: {name}","이 노선에서 닿을 수 있는 한계역: {name}역 보기","查看这条线路能赶上的极限站：{name}站","查看這條線路能趕上的極限站：{name}站"],
+ vc_switch_general:["一般開場で判定し直す","Re-check for general opening","일반 개장으로 다시 판정","改按一般开场重新判定","改按一般開場重新判定"],
+ sb_loading:["検索データを読み込み中です…","Loading search data…","검색 데이터를 불러오는 중입니다…","正在加载搜索数据…","正在載入搜尋數據…"],
+ sb_loadfail:["検索データを読み込めませんでした。ページ下の表に全データを掲載しています。","Search data could not be loaded. All data is in the tables below.","검색 데이터를 불러오지 못했습니다. 모든 데이터는 아래 표에 있습니다.","搜索数据加载失败。全部数据见页面下方表格。","搜尋數據載入失敗。全部數據見頁面下方表格。"],
+ sb_notfound:["「{q}」に合う駅が見つかりませんでした。駅名の漢字を確認してください。","No station matched “{q}”. Please check the station name.","「{q}」에 맞는 역이 없습니다. 역 이름의 한자를 확인하세요.","没有找到与“{q}”相符的车站。请确认站名的汉字。","沒有找到與「{q}」相符的車站。請確認站名的漢字。"],
+ sb_kana:["かな検索は未対応です。漢字で入力してください。","Kana search is not supported yet. Please type the name in kanji.","가나 검색은 아직 지원하지 않습니다. 한자로 입력하세요.","暂不支持假名搜索。请输入汉字站名。","暫不支援假名搜尋。請輸入漢字站名。"],
+ sb_more:["候補が多いため先頭のみ表示しています。駅名を続けると絞れます。","Many matches — showing the first ones only. Keep typing to narrow down.","후보가 많아 앞부분만 표시합니다. 역 이름을 계속 입력하면 좁혀집니다.","候选较多，仅显示前面的。继续输入站名可缩小范围。","候選較多，僅顯示前面的。繼續輸入站名可縮小範圍。"],
+ vc_term:["終端の{name}駅からでも間に合う路線です（{dep}発 → {arr}着目安）。あなたの駅はその内側です。","The whole line works: even from the terminus {name} you can make it ({dep} dep. → {arr} arr.). Your station is inside that.","종점인 {name}역에서 출발해도 닿을 수 있는 노선입니다({dep} 출발 → {arr} 도착 예상). 당신의 역은 그 안쪽입니다.","这条线路从终点站{name}出发也能赶上（{dep} 发 → {arr} 到）。你的车站在其内侧。","這條線路從終點站{name}出發也能趕上（{dep} 發 → {arr} 到）。你的車站在其內側。"],
+ vc_in:["限界駅の{name}（{dep}発 → {arr}着目安）より内側の駅です。","Inside the limit station {name} ({dep} dep. → {arr} arr.).","한계역인 {name}({dep} 출발 → {arr} 도착 예상)보다 안쪽 역입니다.","在这条线路的极限站{name}（{dep} 发 → {arr} 到）内侧。","在這條線路的極限站{name}（{dep} 發 → {arr} 到）內側。"],
+ vc_genin:["一般開場の限界駅・{name}（{dep}発 → {arr}着目安）より内側の駅です。","Inside the general-opening limit station {name} ({dep} dep. → {arr} arr.).","일반 개장의 한계역인 {name}({dep} 출발 → {arr} 도착 예상)보다 안쪽 역입니다.","在一般开场的极限站{name}（{dep} 发 → {arr} 到）内侧。","在一般開場的極限站{name}（{dep} 發 → {arr} 到）內側。"],
+ b_v0:["時刻あり","Times","시각 있음","有时刻","有時刻"],
+ b_v1:["全線OK","Whole line OK","전 구간 OK","全线可","全線可"],
+ b_v2a:["限界内側","Inside limit","한계 안쪽","极限内侧","極限內側"],
+ b_v2b:["一般のみ","General only","일반만","仅一般开场","僅一般開場"],
+ b_v2x:["調査済み","Checked","조사 완료","已调查","已調查"],
+ b_nd:["未調査","No data","미조사","未调查","未調查"]
+};
+function st(k){ const v = SSTR[k]; return v ? v[LANGS.indexOf(LANG)] : k; }
+function stpl(k, o){ let s = st(k); Object.keys(o||{}).forEach(x => { s = s.split("{"+x+"}").join(String(o[x])); }); return s; }
+function sbMsg(s){ document.getElementById("stMsg").textContent = s || ""; }
+function sbBadge(v){
+  if(v === "0") return '<span class="cb v0">'+st("b_v0")+'</span>';
+  if(v === "1") return '<span class="cb v1">'+st("b_v1")+'</span>';
+  if(v === "2A") return '<span class="cb v2">'+st("b_v2a")+'</span>';
+  if(v === "2B") return '<span class="cb v2">'+st("b_v2b")+'</span>';
+  if(v === "2X") return '<span class="cb v2">'+st("b_v2x")+'</span>';
+  return '<span class="cb nd">'+st("b_nd")+'</span>';
+}
+function sbLoad(){
+  if(SB.loading || SB.ready) return;
+  SB.loading = true;
+  Promise.all([
+    fetch("data/stations_index.json?v=20261223").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("data/search_index.json?v=20261223").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  ]).then(([idx, all]) => {
+    SB_IDX = idx; SB_ALL = all;
+    SB_IDX.forEach(r => { const key = r.n + "|" + r.p; (SB_GROUPS[key] = SB_GROUPS[key] || []).push(r); });
+    SB.ready = true;
+    const q = document.getElementById("stInput").value.trim();
+    if(q) sbRenderCands(q);
+    else sbMsg("");
+  }).catch(() => { SB.loading = false; sbMsg(st("sb_loadfail")); });
+}
+function sbLoadDetail(route){
+  if(SB.details[route]) return Promise.resolve(SB.details[route]);
+  if(SB.detProm[route]) return SB.detProm[route];
+  SB.detProm[route] = fetch("data/detail/" + route + ".json?v=20261223")
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { SB.details[route] = d; return d; })
+    .catch(() => null);
+  return SB.detProm[route];
+}
+/* 判定：時刻がある駅は到着と締切の実比較、無い駅は終端・限界駅との位置関係だけを使う */
+function sbJudge(rec, det, dst){
+  if(!rec || rec.v == null) return { state:"nodata" };
+  const dl = SB_DL[SB.mode];
+  if(rec.v === "0"){
+    if(!dst || !dst.t0) return { state:"ok" };
+    const a = toMin(dst.t0.arr);
+    if(a <= dl) return { state:"ok", arr:a, t0:dst.t0 };
+    if(SB.mode === "circle" && a <= SB_DL.general) return { state:"general_only", arr:a, t0:dst.t0 };
+    return { state:"ng", arr:a, t0:dst.t0 };
+  }
+  if(rec.v === "1"){
+    const b = det && det.basis ? det.basis.terminal : null;
+    return { state:"ok", bound:b, arr: b ? toMin(b.arr) : null, kind:"1" };
+  }
+  if(rec.v === "2A"){
+    const b = det && det.basis ? det.basis.d1 : null;
+    return { state:"ok", bound:b, arr: b ? toMin(b.arr) : null, kind:"2A" };
+  }
+  if(rec.v === "2B"){
+    const b = det && det.basis ? det.basis.d2 : null;
+    if(SB.mode === "circle") return { state:"general_only", bound:b, arr: b ? toMin(b.arr) : null, kind:"2B" };
+    return { state:"ok", bound:b, arr: b ? toMin(b.arr) : null, kind:"2B" };
+  }
+  if(rec.v === "2X") return { state:"ng" };
+  return { state:"nodata" };
+}
+function sbScore(rec){
+  const det = SB.details[rec.id.split(":")[1]];
+  const dst = det ? det.stations.find(s => s.cd === rec.id.split(":")[0]) : null;
+  const j = sbJudge(rec, det, dst);
+  const rank = { ok:3, general_only:2, ng:1, nodata:0 }[j.state];
+  return rank * 100000 - (j.arr != null ? j.arr : 9999);
+}
+function sbGroupOf(rec){ return SB_GROUPS[rec.n + "|" + rec.p] || []; }
+function sbSearch(q){
+  const vRank = { "0":0, "1":1, "2A":2, "2B":3, "2X":4 };
+  const rank = n => (n === q ? 0 : n.startsWith(q) ? 1 : 2);
+  const vrecs = SB_IDX.filter(r => r.n.includes(q))
+    .sort((a, b) => rank(a.n) - rank(b.n) || (vRank[a.v] - vRank[b.v]) || a.l.localeCompare(b.l, "ja"));
+  const out = vrecs.map(r => ({ rec:r }));
+  const seen = new Set();
+  if(SB_ALL){
+    SB_ALL.stations.forEach(row => {
+      if(!row[4] && row[0].includes(q)){
+        const key = row[0] + "|" + row[1] + "|" + row[2];
+        if(seen.has(key)) return;
+        seen.add(key);
+        out.push({ nd:{ n:row[0], l:row[1], p:row[2], cd:row[3], v:null } });
+      }
+    });
+  }
+  out.sort((a, b) => {
+    const an = a.rec ? a.rec.n : a.nd.n, bn = b.rec ? b.rec.n : b.nd.n;
+    return rank(an) - rank(bn) || ((a.rec ? 0 : 1) - (b.rec ? 0 : 1));
+  });
+  return { items: out.slice(0, 24), more: out.length > 24 };
+}
+function sbCandButton(item){
+  const b = document.createElement("button");
+  b.className = "cand"; b.type = "button"; b.setAttribute("role", "option");
+  const d = item.rec || item.nd;
+  b.innerHTML = '<span class="cn">' + esc(d.n) + '</span><span class="cl">' + esc(d.l) + '</span>' + sbBadge(d.v) + '<span class="cp">' + esc(d.p) + '</span>';
+  b.addEventListener("click", () => sbSelect(item.rec || item.nd, false));
+  return b;
+}
+function sbRenderCands(q){
+  const box = document.getElementById("stCands");
+  box.innerHTML = "";
+  if(!q){ sbMsg(""); return; }
+  if(!SB.ready){ sbMsg(st("sb_loading")); sbLoad(); return; }
+  if(/^[\u3040-\u30ffー]+$/.test(q)){ sbMsg(st("sb_kana")); return; }
+  const res = sbSearch(q);
+  if(!res.items.length){ sbMsg(stpl("sb_notfound", { q:q })); return; }
+  res.items.forEach(it => box.appendChild(sbCandButton(it)));
+  sbMsg(res.more ? st("sb_more") : "");
+}
+function sbSelect(rec, explicit){
+  SB.sel = rec;
+  document.getElementById("stCands").innerHTML = "";
+  sbMsg("");
+  if(!rec || rec.v == null){
+    /* 未調査の駅でも、同名駅の他路線に判定があれば根拠つきで並べるため詳細まで読む */
+    const g0 = SB_GROUPS[rec.n + "|" + rec.p] || [];
+    Promise.all(g0.map(g => sbLoadDetail(g.id.split(":")[1]))).then(() => sbRenderCard(rec, null, null));
+    return;
+  }
+  const group = sbGroupOf(rec).length ? sbGroupOf(rec) : [rec];
+  Promise.all(group.map(g => sbLoadDetail(g.id.split(":")[1]))).then(() => {
+    let target = rec;
+    if(!explicit && group.length > 1){
+      let best = null, bs = -Infinity;
+      group.forEach(g => { const s = sbScore(g); if(s > bs){ bs = s; best = g; } });
+      if(best) target = best;
+    }
+    SB.sel = target;
+    const det = SB.details[target.id.split(":")[1]] || null;
+    const dst = det ? det.stations.find(s => s.cd === target.id.split(":")[0]) : null;
+    sbRenderCard(target, det, dst || null);
+    if(dst && dst.lat != null && typeof MV !== "undefined" && MV.local && typeof setHl === "function"){
+      setHl("local", dst.lat, dst.lon, target.n);
+      MV.local.centerObj.lat = dst.lat; MV.local.centerObj.lng = dst.lon;
+      poke("local"); pokeLater("local");
+    }
+  });
+}
+function sbNextSteps(rec, det, j){
+  let h = '<div class="vc-next"><h3>' + st("vc_next_h") + '</h3>';
+  h += '<button type="button" class="nx" id="vcHotel">' + st("vc_next_hotel") + '</button>';
+  h += '<a class="nx" href="print.html">' + st("vc_next_print") + '</a>';
+  if(SB.mode === "circle" && j.state === "general_only")
+    h += '<button type="button" class="nx" id="vcToGeneral">' + st("vc_switch_general") + '</button>';
+  if(det && det.d1 && SB.mode === "circle"){
+    const lim = SB_IDX.find(r => r.id.split(":")[1] === det.routeId && r.n === det.d1);
+    if(lim && (!SB.sel || lim.id !== SB.sel.id))
+      h += '<button type="button" class="nx" id="vcLimit">' + stpl("vc_limit_btn", { name:det.d1 }) + '</button>';
+  }
+  h += '</div>';
+  return h;
+}
+function sbWireNext(rec, det){
+  const hotel = document.getElementById("vcHotel");
+  if(hotel) hotel.addEventListener("click", () => {
+    const tbl = document.getElementById("tbl-hotel");
+    const d = tbl ? tbl.closest("details") : null;
+    if(d){ d.open = true; d.scrollIntoView({ behavior:"smooth", block:"start" }); }
+  });
+  const tg = document.getElementById("vcToGeneral");
+  if(tg) tg.addEventListener("click", () => sbSetMode("general"));
+  const lim = document.getElementById("vcLimit");
+  if(lim && det) lim.addEventListener("click", () => {
+    const r = SB_IDX.find(x => x.id.split(":")[1] === det.routeId && x.n === det.d1);
+    if(r) sbSelect(r, true);
+  });
+}
+function sbOthers(rec, excludeId){
+  const group = sbGroupOf(rec).filter(g => g.id !== excludeId);
+  if(!group.length) return "";
+  let h = '<details class="vc-others"><summary>' + stpl(rec.v == null ? "vc_others_nd" : "vc_others", { n:group.length }) + '</summary>';
+  group.forEach(g => {
+    const det = SB.details[g.id.split(":")[1]];
+    const dst = det ? det.stations.find(s => s.cd === g.id.split(":")[0]) : null;
+    const j = sbJudge(g, det, dst);
+    const mark = j.state === "ok" ? "○" : j.state === "general_only" ? "△" : j.state === "ng" ? "×" : "？";
+    h += '<button type="button" class="cand" data-sb-other="' + esc(g.id) + '"><span class="cn">' + esc(g.n) + '</span><span class="cl">' + esc(g.l) + '</span>' + sbBadge(g.v) + '<span class="cp">' + mark + '</span></button>';
+  });
+  h += '</details>';
+  return h;
+}
+function sbWireOthers(){
+  document.querySelectorAll("[data-sb-other]").forEach(b => {
+    b.addEventListener("click", () => {
+      const g = SB_IDX.find(x => x.id === b.getAttribute("data-sb-other"));
+      if(g) sbSelect(g, true);
+    });
+  });
+}
+function sbRenderCard(rec, det, dst){
+  const card = document.getElementById("stCard");
+  if(!rec){ card.style.display = "none"; return; }
+  const j = sbJudge(rec, det, dst);
+  const dl = SB_DL[SB.mode], dlTxt = SB_DL_TXT[SB.mode];
+  let cls = "nd", head = "", sub = "", rows = "", basis = "", caution = "";
+  const rowTop = '<div class="kvrow"><dt>' + t("th_station") + '</dt><dd>' + esc(rec.n) + '</dd></div>'
+    + '<div class="kvrow"><dt>' + t("th_line") + '</dt><dd>' + esc(rec.l) + '</dd></div>';
+  if(j.state === "nodata"){
+    cls = "nd";
+    head = "？ " + st("vc_nodata_h");
+    basis = '「' + esc(rec.n) + '」は駅データにはありますが、C109当日の始発で間に合うかはまだ調べていません。対象は28経路（中央線・東海道線など）です。「間に合わない」という判定ではありません。路線別の限界駅は下の表で確認してください。';
+    rows = rowTop;
+  } else if(j.state === "ok"){
+    cls = "ok"; head = "○ " + st("vc_ok");
+    if(j.t0){
+      if(j.arr != null) sub = stpl("vc_margin", { dl:dlTxt, n:dl - j.arr });
+      rows = rowTop
+        + '<div class="kvrow"><dt>' + st("vc_venue_arr") + '</dt><dd>' + j.t0.arr + '</dd></div>'
+        + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>'
+        + '<div class="kvrow"><dt>' + t("p_first") + '</dt><dd>' + esc(j.t0.line_label || rec.l) + " " + j.t0.dep + t("p_dep") + '</dd></div>'
+        + '<div class="kvrow"><dt>' + t("th_fare") + '</dt><dd>' + esc(fareDisp(j.t0.fare)) + '</dd></div>';
+      basis = esc(j.t0.note || "");
+      if(j.t0.note && j.t0.note.includes("推定")) caution = st("vc_caution_est");
+    } else if(j.bound){
+      rows = rowTop
+        + '<div class="kvrow"><dt>' + st("vc_venue_arr") + '</dt><dd>' + j.bound.arr + '（' + esc(j.bound.name) + '）</dd></div>'
+        + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>';
+      if(j.kind === "1") basis = stpl("vc_term", { name:j.bound.name, dep:j.bound.dep, arr:j.bound.arr });
+      else if(j.kind === "2A") basis = stpl("vc_in", { name:j.bound.name, dep:j.bound.dep, arr:j.bound.arr });
+      else if(j.kind === "2B") basis = stpl("vc_genin", { name:j.bound.name, dep:j.bound.dep, arr:j.bound.arr });
+      caution = st("vc_caution_tier");
+    }
+  } else if(j.state === "general_only"){
+    cls = "warn"; head = "× " + st("vc_genonly_h");
+    sub = st("vc_genonly_sub");
+    if(j.t0){
+      rows = rowTop
+        + '<div class="kvrow"><dt>' + st("vc_venue_arr") + '</dt><dd>' + j.t0.arr + '</dd></div>'
+        + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>'
+        + '<div class="kvrow"><dt>' + t("p_first") + '</dt><dd>' + esc(j.t0.line_label || rec.l) + " " + j.t0.dep + t("p_dep") + '</dd></div>'
+        + '<div class="kvrow"><dt>' + t("th_fare") + '</dt><dd>' + esc(fareDisp(j.t0.fare)) + '</dd></div>';
+      basis = esc(j.t0.note || "");
+      if(j.t0.note && j.t0.note.includes("推定")) caution = st("vc_caution_est");
+    } else if(j.bound){
+      rows = rowTop
+        + '<div class="kvrow"><dt>' + st("vc_venue_arr") + '</dt><dd>' + j.bound.arr + '（' + esc(j.bound.name) + '）</dd></div>'
+        + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>';
+      basis = stpl("vc_genin", { name:j.bound.name, dep:j.bound.dep, arr:j.bound.arr });
+      caution = st("vc_caution_tier");
+    }
+  } else if(j.state === "ng"){
+    cls = "ng"; head = "× " + st("vc_ng");
+    if(j.t0 && j.arr != null){
+      sub = stpl("vc_over", { dl:dlTxt, n:j.arr - dl });
+      rows = rowTop
+        + '<div class="kvrow"><dt>' + st("vc_venue_arr") + '</dt><dd>' + j.t0.arr + '</dd></div>'
+        + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>';
+      basis = esc(j.t0.note || "");
+    }
+  }
+  let h = '<div class="vc-head">' + head + '</div>';
+  if(sub) h += '<div class="vc-margin">' + sub + '</div>';
+  if(rows) h += '<dl class="kv vc-rows">' + rows + '</dl>';
+  if(basis) h += '<p class="vc-basis">' + basis + '</p>';
+  if(caution) h += '<p class="vc-caution">' + caution + '</p>';
+  if(j.state === "ng" || j.state === "general_only") h += sbNextSteps(rec, det, j);
+  h += sbOthers(rec, rec.id || "");
+  card.className = "sb-card " + cls;
+  card.innerHTML = h;
+  card.style.display = "block";
+  sbWireNext(rec, det);
+  sbWireOthers();
+}
+function sbSyncChips(){
+  document.getElementById("dl2-circle").setAttribute("aria-pressed", SB.mode === "circle" ? "true" : "false");
+  document.getElementById("dl2-general").setAttribute("aria-pressed", SB.mode === "general" ? "true" : "false");
+}
+function sbSetMode(m){
+  if(SB.mode === m) return;
+  SB.mode = m;
+  sbSyncChips();
+  setDeadline(m);
+  if(SB.sel) sbSelect(SB.sel, true);
+}
+document.getElementById("dl2-circle").addEventListener("click", () => sbSetMode("circle"));
+document.getElementById("dl2-general").addEventListener("click", () => sbSetMode("general"));
+/* 既存の締切チップ（地図上の操作部）と検索側の締切を同期させる */
+if(typeof setDeadline === "function"){
+  const SB_ORIG_SETDEADLINE = setDeadline;
+  setDeadline = function(mode){
+    SB_ORIG_SETDEADLINE(mode);
+    if((mode === "circle" || mode === "general") && SB.mode !== mode){
+      SB.mode = mode; sbSyncChips();
+      if(SB.sel) sbSelect(SB.sel, true);
+    }
+  };
+}
+const sbInput = document.getElementById("stInput");
+sbInput.addEventListener("focus", sbLoad);
+sbInput.addEventListener("input", () => sbRenderCands(sbInput.value.trim()));
+if(window.requestIdleCallback) requestIdleCallback(() => sbLoad(), { timeout: 2500 });
+else setTimeout(sbLoad, 1800);
+function sbRelabel(){
+  document.getElementById("sbH").textContent = st("sb_h");
+  document.getElementById("sbSub").textContent = st("sb_sub");
+  sbInput.placeholder = st("sb_ph");
+  document.getElementById("sbDlLab").textContent = st("sb_dl_lab");
+  document.getElementById("dl2-circle").textContent = st("dl2_circle");
+  document.getElementById("dl2-general").textContent = st("dl2_general");
+  const q = sbInput.value.trim();
+  if(q && SB.ready) sbRenderCands(q);
+  if(SB.sel) sbSelect(SB.sel, true);
+}
+if(typeof applyLang === "function"){
+  const SB_ORIG_APPLYLANG = applyLang;
+  applyLang = function(lang){ SB_ORIG_APPLYLANG(lang); sbRelabel(); };
+}
 </script>
 </body>
 </html>
