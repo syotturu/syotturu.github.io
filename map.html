@@ -479,6 +479,9 @@ function renderLimitTable(mode){
 function bandPoints(){
   const pts = [];
   LIMITS_CIRCLE.concat(LIMITS_GENERAL_EXTRA).forEach(p=>{ if(BAND_DOM[p.name] != null) pts.push({ name:p.name, lat:p.lat, lng:p.lng, band:BAND_DOM[p.name], intl:false }); });
+  /* 新幹線4都市（仙台・名古屋・新潟・長野）は LIMITS_END 側にしか座標が無い。
+     帯番号は BAND_DOM に定義済みなので、未登録の分だけここで拾う（重複は名前で除外） */
+  LIMITS_END.forEach(p=>{ if(BAND_DOM[p.name] != null && !pts.some(q=>q.name===p.name)) pts.push({ name:p.name, lat:p.lat, lng:p.lng, band:BAND_DOM[p.name], intl:false }); });
   INTL.forEach(c=>{ if(c.band != null) pts.push({ name:c.name, lat:c.lat, lng:c.lng, band:c.band, intl:true }); });
   return pts;
 }
@@ -576,9 +579,12 @@ function ringLabelFC(rings, kind, color){
 }
 function bandLabelExpr(){ return ["concat",["get","name"]," ",["get","band"], t("band_suffix")]; }
 function clsColorExpr(){ return ["match",["get","cls"],"A","#2e9e4f","B","#e6a817","#d43d2a"]; }
+/* 新幹線4都市は research.md §11 で区分B（仙台・名古屋・新潟・長野） */
+const ZONE_B_SHINKANSEN = LIMITS_END.filter(p=>["仙台","名古屋","新潟","長野"].includes(p.name));
 const zoneFC = { type:"FeatureCollection", features:
   ptsFC(LIMITS_CIRCLE, { cls:"A" }).features
   .concat(ptsFC(LIMITS_GENERAL_EXTRA, { cls:"B" }).features)
+  .concat(ptsFC(ZONE_B_SHINKANSEN, { cls:"B" }).features)
   .concat(ptsFC(ZONE_C, { cls:"C" }).features) };
 const bandFC = ptsFC(bandPoints().map(p=>({ name:p.name, lat:p.lat, lng:p.lng, band:String(p.band) })));
 const bandMatch = ["match",["get","band"]].concat(Object.keys(BAND_COLORS).flatMap(k=>[k, BAND_COLORS[k]])).concat(["#999999"]);
