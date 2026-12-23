@@ -1,0 +1,14 @@
+{
+ "generated": "2026-12-23",
+ "source": "駅データ.jp 無料版CSV (company/line/station/join) + map.html LIMITS_*",
+ "routes": 28,
+ "index_records": 820,
+ "unique_stations": 743,
+ "tier_counts": {
+  "0": 37,
+  "1": 554,
+  "2B": 55,
+  "2A": 174
+ },
+ "kana": "未収録（無料版は station_name_k 空欄のため k は空文字）"
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "rinkai",
+  "name": "りんかい線",
+  "mode": "full",
+  "terminal": "大崎",
+  "d1": null,
+  "d2": null,
+  "stations": 6
+ },
+ {
+  "id": "saikyo",
+  "name": "埼京・川越線→りんかい線",
+  "mode": "full",
+  "terminal": "川越",
+  "d1": null,
+  "d2": null,
+  "stations": 29
+ },
+ {
+  "id": "yurikamome_shimbashi",
+  "name": "ゆりかもめ（新橋方面）",
+  "mode": "full",
+  "terminal": "新橋",
+  "d1": null,
+  "d2": null,
+  "stations": 16
+ },
+ {
+  "id": "yurikamome_toyosu",
+  "name": "ゆりかもめ（豊洲方面）",
+  "mode": "full",
+  "terminal": "豊洲",
+  "d1": null,
+  "d2": null,
+  "stations": 5
+ },
+ {
+  "id": "yurakucho_toyosu",
+  "name": "有楽町線→豊洲乗換",
+  "mode": "full",
+  "terminal": "和光市",
+  "d1": null,
+  "d2": null,
+  "stations": 22
+ },
+ {
+  "id": "yurakucho_shinkiba",
+  "name": "有楽町線（新木場方面）",
+  "mode": "full",
+  "terminal": "豊洲",
+  "d1": null,
+  "d2": null,
+  "stations": 3
+ },
+ {
+  "id": "keiyo",
+  "name": "京葉線→新木場乗換",
+  "mode": "full",
+  "terminal": "蘇我",
+  "d1": null,
+  "d2": null,
+  "stations": 18
+ },
+ {
+  "id": "oedo",
+  "name": "都営大江戸線",
+  "mode": "full",
+  "terminal": "光が丘",
+  "d1": null,
+  "d2": null,
+  "stations": 20
+ },
+ {
+  "id": "tozai",
+  "name": "東西線→門前仲町・東陽町",
+  "mode": "full",
+  "terminal": "西船橋",
+  "d1": null,
+  "d2": null,
+  "stations": 23
+ },
+ {
+  "id": "chuo",
+  "name": "中央線→新宿・大崎",
+  "mode": "tier2",
+  "terminal": "松本",
+  "d1": "甲府",
+  "d2": "松本",
+  "stations": 54
+ },
+ {
+  "id": "takasaki",
+  "name": "高崎線→赤羽・大崎",
+  "mode": "tier2",
+  "terminal": "桐生",
+  "d1": "前橋",
+  "d2": "桐生",
+  "stations": 35
+ },
+ {
+  "id": "joban",
+  "name": "常磐線→上野",
+  "mode": "tier2",
+  "terminal": "いわき",
+  "d1": "いわき",
+  "d2": null,
+  "stations": 53
+ },
+ {
+  "id": "tohoku",
+  "name": "東北本線（宇都宮線）→上野",
+  "mode": "tier2",
+  "terminal": "郡山",
+  "d1": "黒磯",
+  "d2": "郡山",
+  "stations": 47
+ },
+ {
+  "id": "tokaido",
+  "name": "東海道線→品川・大崎",
+  "mode": "tier2",
+  "terminal": "浜松",
+  "d1": "静岡",
+  "d2": "浜松",
+  "stations": 55
+ },
+ {
+  "id": "yokosuka",
+  "name": "横須賀線・総武快速→東京",
+  "mode": "full",
+  "terminal": "久里浜",
+  "d1": null,
+  "d2": null,
+  "stations": 28
+ },
+ {
+  "id": "sobu_choshi",
+  "name": "総武本線（佐倉・銚子方面）",
+  "mode": "full",
+  "terminal": "銚子",
+  "d1": null,
+  "d2": null,
+  "stations": 22
+ },
+ {
+  "id": "sobu_narita",
+  "name": "総武本線（成田方面）",
+  "mode": "full",
+  "terminal": "成田空港",
+  "d1": null,
+  "d2": null,
+  "stations": 10
+ },
+ {
+  "id": "keikyu",
+  "name": "京急線→品川",
+  "mode": "full",
+  "terminal": "三崎口",
+  "d1": null,
+  "d2": null,
+  "stations": 54
+ },
+ {
+  "id": "tokyoko",
+  "name": "東急東横線→渋谷・大崎",
+  "mode": "full",
+  "terminal": "元町・中華街",
+  "d1": null,
+  "d2": null,
+  "stations": 26
+ },
+ {
+  "id": "odakyu",
+  "name": "小田急線→新宿",
+  "mode": "full",
+  "terminal": "小田原",
+  "d1": null,
+  "d2": null,
+  "stations": 47
+ },
+ {
+  "id": "enoshima",
+  "name": "小田急江ノ島線",
+  "mode": "full",
+  "terminal": "片瀬江ノ島",
+  "d1": null,
+  "d2": null,
+  "stations": 17
+ },
+ {
+  "id": "keio",
+  "name": "京王線→新宿",
+  "mode": "full",
+  "terminal": "京王八王子",
+  "d1": null,
+  "d2": null,
+  "stations": 32
+ },
+ {
+  "id": "seibu",
+  "name": "西武池袋線・秩父線→池袋",
+  "mode": "full",
+  "terminal": "西武秩父",
+  "d1": null,
+  "d2": null,
+  "stations": 36
+ },
+ {
+  "id": "tojo",
+  "name": "東武東上線→池袋",
+  "mode": "full",
+  "terminal": "小川町",
+  "d1": null,
+  "d2": null,
+  "stations": 33
+ },
+ {
+  "id": "nikko",
+  "name": "東武日光線→浅草",
+  "mode": "full",
+  "terminal": "東武日光",
+  "d1": null,
+  "d2": null,
+  "stations": 55
+ },
+ {
+  "id": "skyaccess",
+  "name": "京成スカイアクセス→押上",
+  "mode": "full",
+  "terminal": "成田空港",
+  "d1": null,
+  "d2": null,
+  "stations": 14
+ },
+ {
+  "id": "keisei",
+  "name": "京成本線→上野",
+  "mode": "full",
+  "terminal": "京成成田",
+  "d1": null,
+  "d2": null,
+  "stations": 40
+ },
+ {
+  "id": "tx",
+  "name": "つくばエクスプレス→秋葉原",
+  "mode": "full",
+  "terminal": "つくば",
+  "d1": null,
+  "d2": null,
+  "stations": 20
+ }
+]
