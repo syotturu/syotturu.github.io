@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 50,50" fill="#FFC800"/><polygon points="100,0 100,100 50,50" fill="#FEDB27"/><polygon points="0,100 100,100 50,50" fill="#E6001F"/><polygon points="0,0 0,100 50,50" fill="#FAF9F5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 100,100" fill="#FFC800"/><polygon points="0,0 100,100 0,100" fill="#FAF9F5"/><polygon points="0,100 100,100 50,50" fill="#E6001F"/></svg>
