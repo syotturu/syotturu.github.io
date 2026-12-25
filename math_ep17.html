@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>へいこうは、はなれても おなじ | 算数ショート 第17話</title>
+<meta name="description" content="2本の直線は、傾いても、離れても、間の距離がずっと同じです。これが平行です。直角に交わるのが垂直です。平行な辺を持つ四角形が平行四辺形です。名前と記号は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 23px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第17話</div>
+  <h1>へいこうは、はなれても おなじ</h1>
+  <p class="lede">2本の直線の間は、どこで測っても同じ幅です。傾いても、離れても、その幅は変わりません。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">ふたつの せん</div>
+    <div class="caption" id="cap-b">かたむいても おなじ</div>
+    <div class="caption" id="cap-c">はなれても おなじ</div>
+    <div class="caption" id="cap-d">ちょっかくに まじわる</div>
+    <div class="caption" id="cap-e">へいこうと すいちょく</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="tiltG">
+            <g id="topG"><line x1="-140" y1="-60" x2="140" y2="-60" stroke="#FF7A59" stroke-width="10" stroke-linecap="round"/></g>
+            <g id="botG"><line x1="-140" y1="60" x2="140" y2="60" stroke="#3FA46A" stroke-width="10" stroke-linecap="round"/></g>
+            <g id="distG" stroke="#4A7DD4" stroke-width="5" stroke-linecap="round">
+              <line id="distL" x1="-95" y1="-60" x2="-95" y2="60"/>
+              <line id="distR" x1="95" y1="-60" x2="95" y2="60"/>
+              <path id="ahL1" d="M -95 -60 l -7 14 M -95 -60 l 7 14" fill="none"/>
+              <path id="ahL2" d="M -95 60 l -7 -14 M -95 60 l 7 -14" fill="none"/>
+              <path id="ahR1" d="M 95 -60 l -7 14 M 95 -60 l 7 14" fill="none"/>
+              <path id="ahR2" d="M 95 60 l -7 -14 M 95 60 l 7 -14" fill="none"/>
+            </g>
+            <g id="perpG" opacity="0">
+              <line x1="0" y1="-135" x2="0" y2="135" stroke="#4A7DD4" stroke-width="10" stroke-linecap="round"/>
+              <path id="raTop" d="M 0 -38 L 22 -38 L 22 -60" fill="none" stroke="#4A7DD4" stroke-width="5" stroke-linecap="round"/>
+              <path id="raBot" d="M 0 38 L 22 38 L 22 60" fill="none" stroke="#4A7DD4" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">へいこう ∥　すいちょく ⊥</div></div>
+    <div id="curri"><span class="curri-main">へいこう と すいちょく</span><span class="curri-sub">小学校4年・平面図形</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">1つの面の上で、2本の直線がどこまで伸ばしても交わらないとき、この2本は平行であるといいます。平行かどうかは、間の距離で確かめられます。左で測っても右で測っても距離が同じなら平行です。記号では ∥ と書きます。</p>
+  <p class="body">2本の直線が直角に交わるとき、この2本は垂直であるといいます。記号では ⊥ と書きます。動画の青い縦の線は、2本の平行な線の両方と直角に交わっています。</p>
+  <p class="body">平行な辺を持つ四角形もあります。向かい合う2組の辺がどちらも平行な四角形が平行四辺形、向かい合う1組の辺だけが平行な四角形が台形、4つの辺の長さがみんな同じ四角形がひし形です。どの四角形も、辺が平行かどうか・直角かどうかで見分けられます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var tiltG = document.getElementById("tiltG");
+  var topG = document.getElementById("topG");
+  var botG = document.getElementById("botG");
+  var perpG = document.getElementById("perpG");
+  var distL = document.getElementById("distL"), distR = document.getElementById("distR");
+  var ah = { l1: document.getElementById("ahL1"), l2: document.getElementById("ahL2"),
+             r1: document.getElementById("ahR1"), r2: document.getElementById("ahR2") };
+  var raTop = document.getElementById("raTop"), raBot = document.getElementById("raBot");
+  function arrow(path, x, y, dir) {
+    path.setAttribute("d", "M " + x + " " + y + " l -7 " + (14 * dir) + " M " + x + " " + y + " l 7 " + (14 * dir));
+  }
+  // Timeline(ms): 400-2300 two lines / 2900-5600 tilt together / 6300-8800 move apart
+  // 9500-12400 back level + perpendicular crosses / 13100-15600 names settle
+  // 17600-19200 formula / 19200-19900 fade
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var tilt = easeIO(seg(t, 2900, 5400)) * (1 - easeIO(seg(t, 9500, 11000)));
+    var apart = easeIO(seg(t, 6300, 8600)) * (1 - easeIO(seg(t, 9500, 11000)));
+    var sh = 22 * apart;
+    tiltG.setAttribute("transform", "rotate(" + (-12 * tilt).toFixed(2) + ")");
+    topG.setAttribute("transform", "translate(0 " + (-sh).toFixed(1) + ")");
+    botG.setAttribute("transform", "translate(0 " + (sh).toFixed(1) + ")");
+    var yT = -60 - sh, yB = 60 + sh;
+    distL.setAttribute("y1", yT); distL.setAttribute("y2", yB);
+    distR.setAttribute("y1", yT); distR.setAttribute("y2", yB);
+    arrow(ah.l1, -95, yT, 1); arrow(ah.l2, -95, yB, -1);
+    arrow(ah.r1, 95, yT, 1); arrow(ah.r2, 95, yB, -1);
+    var pIn = seg(t, 10200, 11500);
+    perpG.setAttribute("opacity", pIn.toFixed(3));
+    var ra = seg(t, 11400, 12400);
+    raTop.setAttribute("opacity", ra.toFixed(3));
+    raBot.setAttribute("opacity", ra.toFixed(3));
+    var pulse = 1 + 0.03 * Math.sin(seg(t, 12800, 14200) * Math.PI);
+    tiltG.setAttribute("transform", "rotate(" + (-12 * tilt).toFixed(2) + ") scale(" + pulse.toFixed(4) + ")");
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 2900, 3400) * (1 - seg(t, 5200, 5600)) * gFade;
+    caps.c.style.opacity = seg(t, 6300, 6800) * (1 - seg(t, 8400, 8800)) * gFade;
+    caps.d.style.opacity = seg(t, 9500, 10000) * (1 - seg(t, 12000, 12400)) * gFade;
+    caps.e.style.opacity = seg(t, 13100, 13600) * (1 - seg(t, 15200, 15600)) * gFade;
+    f1.style.opacity = seg(t, 17600, 18200) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
