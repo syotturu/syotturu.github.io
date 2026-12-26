@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ひらくと はこに なる | 算数ショート 第18話</title>
+<meta name="description" content="十字にひらいた6つの正方形は、1面ずつ折り上げると立方体になります。ひらいた形が展開図です。直方体の展開図と、立体をそのまま描いた見取図も紹介します。名前は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 92px; font-size: 23px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第18話</div>
+  <h1>ひらくと はこに なる</h1>
+  <p class="lede">十字にひらいた6つの正方形は、折り上げると箱になります。ひらいた形が展開図です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">ひらいた かたち</div>
+    <div class="caption" id="cap-b">よこが おれる</div>
+    <div class="caption" id="cap-c">たてが おれる</div>
+    <div class="caption" id="cap-d">ふたが しまる</div>
+    <div class="caption" id="cap-e">はこに なった</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="cubeG">
+            <polygon id="face-topArm" points="" fill="#FFB59F" stroke="#FFF8EE" stroke-width="3"/>
+            <polygon id="face-leftArm" points="" fill="#8FD0A8" stroke="#FFF8EE" stroke-width="3"/>
+            <polygon id="face-bottomArm" points="" fill="#9DBFEC" stroke="#FFF8EE" stroke-width="3"/>
+            <polygon id="face-center" points="" fill="#FF7A59" stroke="#FFF8EE" stroke-width="3"/>
+            <polygon id="face-rightArm" points="" fill="#3FA46A" stroke="#FFF8EE" stroke-width="3"/>
+            <polygon id="face-lid" points="" fill="#4A7DD4" stroke="#FFF8EE" stroke-width="3"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">てんかいず</div></div>
+    <div id="curri"><span class="curri-main">てんかいず</span><span class="curri-sub">小学校4年・立体図形</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">立体を切り開いて平面にひらいた図を、展開図といいます。動画の十字の形は立方体の展開図で、6つの正方形が6つの面になります。折る順番に決まりはなく、どの面がどの面と向かい合うかは、ひらいた形のまま見て確かめられます。</p>
+  <p class="body">辺の長さがそろっていない箱が直方体です。直方体の展開図は、向かい合う面どうしが同じ長方形になる形にひらきます。面の形と大きさが合っていない展開図は、折っても箱になりません。</p>
+  <p class="body">立体をひらかずに、そのままの姿を描いた図を見取図といいます。見取図は姿を見るための図、展開図は作るための図です。箱を作るときは展開図に描いて切り、折り上げると見取図の姿になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  // Flat net (cross): center + top/bottom/bottom2 + left/right. Square 96px, step 100px, net shifted up 50px.
+  function sq(gx, gy) {
+    var x = gx * 100 - 48, y = gy * 100 - 48 - 50;
+    return [[x, y], [x + 96, y], [x + 96, y + 96], [x, y + 96]];
+  }
+  // Cube (isometric, x1.3): front-left / front-right / top faces.
+  var FL = [[-117, -45], [0, 13], [0, 143], [-117, 85]];
+  var FR = [[0, 13], [117, -45], [117, 85], [0, 143]];
+  var TP = [[0, -104], [117, -45], [0, 13], [-117, -45]];
+  var FACES = {
+    center:    { flat: sq(0, 0),  end: FL, w: [2900, 7800] },
+    leftArm:   { flat: sq(-1, 0), end: FR, w: [2900, 5100] },
+    rightArm:  { flat: sq(1, 0),  end: FR, w: [5600, 7800] },
+    bottomArm: { flat: sq(0, 1),  end: TP, w: [8300, 10500] },
+    topArm:    { flat: sq(0, -1), end: FL, w: [11000, 13200] },
+    lid:       { flat: sq(0, 2),  end: TP, w: [13700, 15900] }
+  };
+  var faceEls = {};
+  for (var k in FACES) faceEls[k] = document.getElementById("face-" + k);
+  function lerpPt(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+  // Timeline(ms): 400-2300 net shown / folds: left 2900-5100, right 5600-7800,
+  // bottom 8300-10500, top 11000-13200, lid 13700-15900 / name 17900-18500 / fade 19200-19900
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    for (var key in FACES) {
+      var F = FACES[key];
+      var u = easeIO(seg(t, F.w[0], F.w[1]));
+      var pts = [];
+      for (var i = 0; i < 4; i++) {
+        var p = lerpPt(F.flat[i], F.end[i], u);
+        pts.push(p[0].toFixed(1) + "," + p[1].toFixed(1));
+      }
+      faceEls[key].setAttribute("points", pts.join(" "));
+    }
+    var pulse = 1 + 0.03 * Math.sin(seg(t, 16000, 17400) * Math.PI);
+    var cubeG = document.getElementById("cubeG");
+    cubeG.setAttribute("transform", "scale(" + pulse.toFixed(4) + ")");
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    caps.a.style.opacity = seg(t, 400, 900) * (1 - seg(t, 1900, 2300)) * gFade;
+    caps.b.style.opacity = seg(t, 2900, 3400) * (1 - seg(t, 7400, 7800)) * gFade;
+    caps.c.style.opacity = seg(t, 8700, 9200) * (1 - seg(t, 12800, 13200)) * gFade;
+    caps.d.style.opacity = seg(t, 14100, 14600) * (1 - seg(t, 16200, 16600)) * gFade;
+    caps.e.style.opacity = seg(t, 16900, 17200) * (1 - seg(t, 17400, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
