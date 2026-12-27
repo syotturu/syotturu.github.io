@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>めんせきは、しかくの あつまり | 算数ショート 第19話</title>
+<meta name="description" content="1cm×1cmの小さな正方形を横4×縦3に敷き詰めると、長方形の面積は12平方センチメートルになります。面積は単位正方形の集まりです。正方形の面積も紹介します。名前と式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 110px; font-size: 34px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1 { opacity: 0; }
+  #formula .f2 { font-size: 19px; margin-top: 4px; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 122, 89, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第19話</div>
+  <h1>めんせきは、しかくの あつまり</h1>
+  <p class="lede">小さな正方形を敷き詰めた数が、そのまま面積になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">ちいさい しかく</div>
+    <div class="caption" id="cap-b">よこに ならぶ</div>
+    <div class="caption" id="cap-c">たてにも ならぶ</div>
+    <div class="caption" id="cap-d">すきまなく しきつめる</div>
+    <div class="caption" id="cap-e">ぜんぶで めんせき</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="gridG">
+            <rect id="outline" x="-160" y="-122" width="320" height="244" rx="10" fill="none" stroke="#555" stroke-width="4" opacity="0"/>
+            <rect id="tile-0-0" x="0" y="0" width="72" height="72" rx="6" fill="#FF7A59" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-0-1" x="0" y="0" width="72" height="72" rx="6" fill="#FF7A59" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-0-2" x="0" y="0" width="72" height="72" rx="6" fill="#FF7A59" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-0-3" x="0" y="0" width="72" height="72" rx="6" fill="#FF7A59" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-1-0" x="0" y="0" width="72" height="72" rx="6" fill="#3FA46A" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-1-1" x="0" y="0" width="72" height="72" rx="6" fill="#3FA46A" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-1-2" x="0" y="0" width="72" height="72" rx="6" fill="#3FA46A" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-1-3" x="0" y="0" width="72" height="72" rx="6" fill="#3FA46A" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-2-0" x="0" y="0" width="72" height="72" rx="6" fill="#4A7DD4" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-2-1" x="0" y="0" width="72" height="72" rx="6" fill="#4A7DD4" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-2-2" x="0" y="0" width="72" height="72" rx="6" fill="#4A7DD4" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+            <rect id="tile-2-3" x="0" y="0" width="72" height="72" rx="6" fill="#4A7DD4" stroke="#FFF8EE" stroke-width="3" opacity="0"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">4 × 3 = 12<div class="f2">めんせきは 12㎠</div></div></div>
+    <div id="curri"><span class="curri-main">めんせき</span><span class="curri-sub">小学校4年・平面図形の面積</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">面積は、1辺が1cmの正方形（面積1平方センチメートル）が何個分あるかで表します。動画の長方形は横4cm・縦3cmで、この小さな正方形が横に4個、縦に3段、全部で12個敷き詰まります。だから面積は 4 × 3 = 12 で、12平方センチメートルです。長方形の面積が「縦 × 横」の式になるのは、敷き詰めた正方形の数を数える代わりに、行と列のかけ算で求められるからです。</p>
+  <p class="body">正方形の面積も同じ考え方です。1辺が3cmの正方形には、小さな正方形が横3個×縦3段で9個入るので、面積は 3 × 3 = 9 で、9平方センチメートルになります。正方形は縦と横の長さが同じなので、式は「1辺 × 1辺」になります。</p>
+  <p class="body">敷き詰める正方形の大きさを変えれば、もっと大きな形や細かい形の面積も表せます。面積の考え方は、この「単位の正方形が何個分」という敷き詰めが土台です。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  // Grid: cell 72px, step 76px, 4 cols x 3 rows. Top-left of tile (0,0) = (-150,-112).
+  function cellX(c) { return -150 + c * 76; }
+  function cellY(r) { return -112 + r * 76; }
+  // Row start times (ms): row0 fills after hero lands, rows 1-2 follow.
+  var ROW_START = [3200, 5800, 8600];
+  var tileEls = {};
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) tileEls[r + "-" + c] = document.getElementById("tile-" + r + "-" + c);
+  var outline = document.getElementById("outline");
+  // Timeline(ms): hero appears 300-800 at center (132px), moves to cell (0,0) 1600-3000 /
+  // row0 rest 3200+, row1 5800+, row2 8600+ (180ms stagger inside a row) /
+  // outline 11800-12400 / pulse 13000-14500 / formula+dims 17900-18500 / fade 19200-19900
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    // hero tile (0,0): center big -> its own cell
+    var hero = tileEls["0-0"];
+    var mu = easeIO(seg(t, 1600, 3000));
+    var hx = -66 + (cellX(0) + 66) * mu;
+    var hy = -66 + (cellY(0) + 66) * mu;
+    var hs = 132 + (72 - 132) * mu;
+    hero.setAttribute("x", hx.toFixed(1)); hero.setAttribute("y", hy.toFixed(1));
+    hero.setAttribute("width", hs.toFixed(1)); hero.setAttribute("height", hs.toFixed(1));
+    hero.setAttribute("opacity", (seg(t, 300, 800) * fadeIn * gFade).toFixed(3));
+    // other tiles: slide in from the left with a small stagger, row by row
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) {
+      if (r === 0 && c === 0) continue;
+      var el = tileEls[r + "-" + c];
+      var st = ROW_START[r] + (r === 0 ? (c - 1) * 180 : c * 180);
+      var u = easeIO(seg(t, st, st + 500));
+      el.setAttribute("x", (cellX(c) - 40 * (1 - u)).toFixed(1));
+      el.setAttribute("y", cellY(r));
+      el.setAttribute("width", 72); el.setAttribute("height", 72);
+      el.setAttribute("opacity", (u * gFade).toFixed(3));
+    }
+    outline.setAttribute("opacity", (seg(t, 11800, 12400) * gFade).toFixed(3));
+    var pulse = 1 + 0.02 * Math.sin(seg(t, 13000, 14500) * Math.PI);
+    var gridG = document.getElementById("gridG");
+    gridG.setAttribute("transform", "scale(" + pulse.toFixed(4) + ")");
+    var scene = document.getElementById("scene");
+    scene.setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 1700, 2100)) * gFade;
+    caps.b.style.opacity = seg(t, 2400, 2900) * (1 - seg(t, 5200, 5600)) * gFade;
+    caps.c.style.opacity = seg(t, 5900, 6400) * (1 - seg(t, 11100, 11500)) * gFade;
+    caps.d.style.opacity = seg(t, 11800, 12300) * (1 - seg(t, 14400, 14800)) * gFade;
+    caps.e.style.opacity = seg(t, 15100, 15400) * (1 - seg(t, 17200, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
