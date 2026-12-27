@@ -1,0 +1,1 @@
+{"routeId":"tobu_koizumi_e","name":"東武小泉線（太田〜竜舞）","mode":"full","d1":null,"d2":null,"basis":{"terminal":{"name":"竜舞","dep":"5:15","arr":"7:00","fare":"","note":"竜舞5:15頃発→太田経由で国際展示場7:00頃着（導出）"}},"stations":[{"cd":"2101209","g":"2101209","n":"竜舞","line":"東武小泉線","line_cd":"21012","pref":"群馬県","lon":139.409002,"lat":36.278894,"v":"1"}]}

@@ -1,16 +1,17 @@
 {
  "generated": "2026-12-27",
  "source": "駅データ.jp 無料版CSV (company/line/station/join) + map.html LIMITS_*",
- "routes": 28,
- "index_records": 921,
- "unique_stations": 743,
+ "routes": 155,
+ "index_records": 8996,
+ "unique_stations": 8925,
  "tier_counts": {
   "0": 37,
-  "1": 554,
-  "2B": 55,
-  "2A": 174
+  "1": 1886,
+  "2B": 216,
+  "2A": 178,
+  "E": 6679
  },
  "kana": "未収録（無料版は station_name_k 空欄のため k は空文字）",
- "estimates": 101,
- "note_est": "2026-12-27 推定機構: tier2限界駅より外側の同路線駅に v=E（推定）レコード101件を追加。根拠は限界駅の時刻と駅順のみ"
+ "estimates": 6679,
+ "note_est": "2026-12-27 全駅判定化: 未調査を全廃。新規ルート（実測アンカー）追加＋限界駅の外側は推定E（根拠=限界駅の実測時刻と駅順、駅自身の時刻は作らない）。伝播Eは bk=cut/far/iso/noconv で根拠種別を区別"
 }

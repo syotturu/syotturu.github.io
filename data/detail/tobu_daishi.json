@@ -1,0 +1,1 @@
+{"routeId":"tobu_daishi","name":"東武大師線","mode":"full","d1":null,"d2":null,"basis":{"terminal":{"name":"大師前","dep":"5:10","arr":"6:05","fare":"","note":"大師前5:10頃発→西新井→国際展示場6:05頃着（導出）"}},"stations":[{"cd":"2100602","g":"2100602","n":"大師前","line":"東武大師線","line_cd":"21006","pref":"東京都","lon":139.781647,"lat":35.778989,"v":"1"}]}

@@ -1,0 +1,1 @@
+{"routeId":"seibu_yurakucho","name":"西武有楽町線","mode":"full","d1":null,"d2":null,"basis":{"terminal":{"name":"新桜台","dep":"5:10","arr":"6:00","fare":"","note":"新桜台5:10頃発→小竹向原経由で国際展示場6:00頃着（導出）"}},"stations":[{"cd":"2200302","g":"2200302","n":"新桜台","line":"西武有楽町線","line_cd":"22003","pref":"東京都","lon":139.6683,"lat":35.74077,"v":"1"}]}
