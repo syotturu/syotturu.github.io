@@ -84,6 +84,7 @@
   .cand .cb{ font-size:10.5px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; }
   .cb.v0{ background:#fdecea; color:#a3271a; } .cb.v1{ background:#e8f5e9; color:#256b33; }
   .cb.v2{ background:#e3f2fd; color:#0d4f7c; } .cb.nd{ background:#eef1f4; color:var(--mut); }
+  .cb.ve{ background:#fff3e0; color:#9a5b00; }
   .sb-msg{ margin-top:8px; font-size:12.5px; color:var(--mut); }
   .sb-card{ margin-top:10px; border:1px solid var(--line); border-radius:12px; padding:12px 13px 10px; background:#fff; }
   .sb-card.ok{ background:#eef7ee; border-color:#bcd8bc; }
@@ -1001,7 +1002,13 @@ const SSTR = {
  b_v2a:["限界内側","Inside limit","한계 안쪽","极限内侧","極限內側"],
  b_v2b:["一般のみ","General only","일반만","仅一般开场","僅一般開場"],
  b_v2x:["調査済み","Checked","조사 완료","已调查","已調查"],
- b_nd:["未調査","No data","미조사","未调查","未調查"]
+ b_nd:["未調査","No data","미조사","未调查","未調查"],
+ b_ve:["推定","Estimate","추정","推定","推定"],
+ vc_est_basis_d2:["この駅から会場へ向かう列車は、すべて限界駅の{limit}を通ります。{limit}は「{route}」で一般開場（締切 10:30）に間に合う一番外側の駅として調査済みです（始発 {dep}発 → 会場 {arr}着目安）。駅順の計算ではこの駅は{limit}より外側にあるため、始発でも間に合わない見込みと推定しました。","Every train from this station toward the venue passes the limit station {limit}. {limit} is the outermost station confirmed to make the general opening (deadline 10:30) on “{route}” (first train {dep} dep. → venue {arr}). By station order, this station lies beyond {limit}, so it is estimated that even the first train will not make it.","이 역에서 회장으로 향하는 열차는 모두 한계역인 {limit}을(를) 지납니다. {limit}은(는) 「{route}」에서 일반 개장(마감 10:30)에 닿을 수 있는 가장 바깥쪽 역으로 조사되어 있습니다(첫차 {dep} 출발 → 회장 {arr} 도착 예상). 역 순서 계산으로는 이 역이 {limit}보다 바깥쪽에 있어, 첫차로도 닿지 못할 것으로 추정했습니다.","从本站前往会场的列车全部经过极限站{limit}。{limit}是“{route}”中经调查能赶上一般开场（截止 10:30）的最外侧车站（首班车 {dep} 发 → 会场 {arr} 到）。按站序计算，本站在{limit}外侧，因此推定即使坐首班车也赶不上。","從本站前往會場的列車全部經過極限站{limit}。{limit}是「{route}」中經調查能趕上一般開場（截止 10:30）的最外側車站（首班車 {dep} 發 → 會場 {arr} 到）。按站序計算，本站在{limit}外側，因此推定即使坐首班車也趕不上。"],
+ vc_est_basis_d1:["この駅から会場へ向かう列車は、すべて限界駅の{limit}を通ります。{limit}は「{route}」でサークル入場（締切 9:30）に間に合う一番外側の駅として調査済みです（始発 {dep}発 → 会場 {arr}着目安）。駅順の計算ではこの駅は{limit}より外側にあるため、サークル入場には間に合わない見込みと推定しました。一般開場（締切 10:30）については、この駅の推定は出ていません。","Every train from this station toward the venue passes the limit station {limit}. {limit} is the outermost station confirmed to make circle entry (deadline 9:30) on “{route}” (first train {dep} dep. → venue {arr}). By station order, this station lies beyond {limit}, so it is estimated that it cannot make circle entry. No estimate is given for the general opening (10:30) for this station.","이 역에서 회장으로 향하는 열차는 모두 한계역인 {limit}을(를) 지납니다. {limit}은(는) 「{route}」에서 서클 입장(마감 9:30)에 닿을 수 있는 가장 바깥쪽 역으로 조사되어 있습니다(첫차 {dep} 출발 → 회장 {arr} 도착 예상). 역 순서 계산으로는 이 역이 {limit}보다 바깥쪽에 있어, 서클 입장에는 닿지 못할 것으로 추정했습니다. 일반 개장(마감 10:30)에 대해서는 이 역의 추정을 내지 않았습니다.","从本站前往会场的列车全部经过极限站{limit}。{limit}是“{route}”中经调查能赶上社团入场（截止 9:30）的最外侧车站（首班车 {dep} 发 → 会场 {arr} 到）。按站序计算，本站在{limit}外侧，因此推定赶不上社团入场。关于一般开场（截止 10:30），本站没有推定。","從本站前往會場的列車全部經過極限站{limit}。{limit}是「{route}」中經調查能趕上社團入場（截止 9:30）的最外側車站（首班車 {dep} 發 → 會場 {arr} 到）。按站序計算，本站在{limit}外側，因此推定趕不上社團入場。關於一般開場（截止 10:30），本站沒有推定。"],
+ vc_est_caution:["推定による判定です。この駅自身の始発時刻は未収集のため表示していません。根拠は限界駅の時刻と駅順だけです。駅の時刻表は各社で確認してください。","This is an estimate. This station's own first-train time has not been collected and is not shown. The basis is only the limit station's time and the station order. Please check the timetable with the operator.","추정에 의한 판정입니다. 이 역 자체의 첫차 시각은 수집되지 않아 표시하지 않습니다. 근거는 한계역의 시각과 역 순서뿐입니다. 역 시간표는 각 회사에서 확인하세요.","这是推定判定。本站自身的首班车时间尚未收集，故不显示。依据仅为极限站的时间与站序。请向各铁路公司确认本站时刻表。","這是推定判定。本站自身的首班車時間尚未收集，故不顯示。依據僅為極限站的時間與站序。請向各鐵路公司確認本站時刻表。"],
+ vc_est_sk:["新幹線を使う場合は、この推定の対象外です。","This estimate does not apply if you use the Shinkansen.","신칸센을 이용하는 경우는 이 추정의 대상이 아닙니다.","使用新干线时，不在此推定范围内。","使用新幹線時，不在此推定範圍內。"],
+ vc_est_nd_note:["なお、サークル入場（締切 9:30）については、この駅の推定が出ています。上の入場区分を「サークル入場」に切り替えると表示されます。","An estimate is available for circle entry (deadline 9:30). Switch the entry type above to “Circle entry” to see it.","서클 입장(마감 9:30)에 대해서는 이 역의 추정이 있습니다. 위의 입장 구분을 「서클 입장」으로 바꾸면 표시됩니다.","另外，关于社团入场（截止 9:30），本站有推定。将上方入场类别切换为“社团入场”即可显示。","另外，關於社團入場（截止 9:30），本站有推定。將上方入場類別切換為「社團入場」即可顯示。"]
 };
 function st(k){ const v = SSTR[k]; return v ? v[LANGS.indexOf(LANG)] : k; }
 function stpl(k, o){ let s = st(k); Object.keys(o||{}).forEach(x => { s = s.split("{"+x+"}").join(String(o[x])); }); return s; }
@@ -1012,14 +1019,15 @@ function sbBadge(v){
   if(v === "2A") return '<span class="cb v2">'+st("b_v2a")+'</span>';
   if(v === "2B") return '<span class="cb v2">'+st("b_v2b")+'</span>';
   if(v === "2X") return '<span class="cb v2">'+st("b_v2x")+'</span>';
+  if(v === "E") return '<span class="cb ve">'+st("b_ve")+'</span>';
   return '<span class="cb nd">'+st("b_nd")+'</span>';
 }
 function sbLoad(){
   if(SB.loading || SB.ready) return;
   SB.loading = true;
   Promise.all([
-    fetch("data/stations_index.json?v=20261223").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch("data/search_index.json?v=20261223").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    fetch("data/stations_index.json?v=20261227").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("data/search_index.json?v=20261227").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   ]).then(([idx, all]) => {
     SB_IDX = idx; SB_ALL = all;
     SB_IDX.forEach(r => { const key = r.n + "|" + r.p; (SB_GROUPS[key] = SB_GROUPS[key] || []).push(r); });
@@ -1063,18 +1071,23 @@ function sbJudge(rec, det, dst){
     return { state:"ok", bound:b, arr: b ? toMin(b.arr) : null, kind:"2B" };
   }
   if(rec.v === "2X") return { state:"ng" };
+  if(rec.v === "E"){
+    const mv = SB.mode === "circle" ? rec.ec : rec.eg;
+    if(mv === "ng") return { state:"est_ng", est:rec };
+    return { state:"est_nd", est:rec };
+  }
   return { state:"nodata" };
 }
 function sbScore(rec){
   const det = SB.details[rec.id.split(":")[1]];
   const dst = det ? det.stations.find(s => s.cd === rec.id.split(":")[0]) : null;
   const j = sbJudge(rec, det, dst);
-  const rank = { ok:3, general_only:2, ng:1, nodata:0 }[j.state];
+  const rank = { ok:3, general_only:2, ng:1, est_ng:1, nodata:0, est_nd:0 }[j.state];
   return rank * 100000 - (j.arr != null ? j.arr : 9999);
 }
 function sbGroupOf(rec){ return SB_GROUPS[rec.n + "|" + rec.p] || []; }
 function sbSearch(q){
-  const vRank = { "0":0, "1":1, "2A":2, "2B":3, "2X":4 };
+  const vRank = { "0":0, "1":1, "2A":2, "2B":3, "2X":4, "E":5 };
   const rank = n => (n === q ? 0 : n.startsWith(q) ? 1 : 2);
   const vrecs = SB_IDX.filter(r => r.n.includes(q))
     .sort((a, b) => rank(a.n) - rank(b.n) || (vRank[a.v] - vRank[b.v]) || a.l.localeCompare(b.l, "ja"));
@@ -1181,7 +1194,7 @@ function sbOthers(rec, excludeId){
     const det = SB.details[g.id.split(":")[1]];
     const dst = det ? det.stations.find(s => s.cd === g.id.split(":")[0]) : null;
     const j = sbJudge(g, det, dst);
-    const mark = j.state === "ok" ? "○" : j.state === "general_only" ? "△" : j.state === "ng" ? "×" : "？";
+    const mark = j.state === "ok" ? "○" : j.state === "general_only" ? "△" : (j.state === "ng" || j.state === "est_ng") ? "×" : "？";
     h += '<button type="button" class="cand" data-sb-other="' + esc(g.id) + '"><span class="cn">' + esc(g.n) + '</span><span class="cl">' + esc(g.l) + '</span>' + sbBadge(g.v) + '<span class="cp">' + mark + '</span></button>';
   });
   h += '</details>';
@@ -1255,13 +1268,26 @@ function sbRenderCard(rec, det, dst){
         + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>';
       basis = esc(j.t0.note || "");
     }
+  } else if(j.state === "est_ng"){
+    cls = "ng"; head = "× " + st("vc_ng") + ' <span class="cb ve">' + st("b_ve") + '</span>';
+    rows = rowTop
+      + '<div class="kvrow"><dt>' + st("vc_deadline") + '</dt><dd>' + dlTxt + '</dd></div>';
+    basis = stpl(rec.bk === "d2" ? "vc_est_basis_d2" : "vc_est_basis_d1",
+      { route:(det && det.name) || rec.l, limit:rec.bl, dep:rec.bd, arr:rec.ba });
+    caution = st("vc_est_caution") + (rec.sk ? " " + st("vc_est_sk") : "");
+  } else if(j.state === "est_nd"){
+    cls = "nd";
+    head = "？ " + st("vc_nodata_h");
+    basis = '「' + esc(rec.n) + '」は駅データにはありますが、C109当日の始発で間に合うかはまだ調べていません。対象は28経路（中央線・東海道線など）です。「間に合わない」という判定ではありません。路線別の限界駅は下の表で確認してください。'
+      + " " + st("vc_est_nd_note");
+    rows = rowTop;
   }
   let h = '<div class="vc-head">' + head + '</div>';
   if(sub) h += '<div class="vc-margin">' + sub + '</div>';
   if(rows) h += '<dl class="kv vc-rows">' + rows + '</dl>';
   if(basis) h += '<p class="vc-basis">' + basis + '</p>';
   if(caution) h += '<p class="vc-caution">' + caution + '</p>';
-  if(j.state === "ng" || j.state === "general_only") h += sbNextSteps(rec, det, j);
+  if(j.state === "ng" || j.state === "general_only" || j.state === "est_ng") h += sbNextSteps(rec, det, j);
   h += sbOthers(rec, rec.id || "");
   card.className = "sb-card " + cls;
   card.innerHTML = h;
