@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かどは、ひらいた おおきさ | 算数ショート 第20話</title>
+<meta name="description" content="角の大きさは、1本の線が回って開いた大きさです。半分まで開くと直角（90度）、まっすぐまで開くと180度になります。分度器の使い方も紹介します。名前と数字は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #4A7DD4; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 110px; font-size: 27px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1 { opacity: 0; }
+  #formula .f2 { font-size: 19px; margin-top: 4px; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #4A7DD4; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(74, 125, 212, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第20話</div>
+  <h1>かどは、ひらいた おおきさ</h1>
+  <p class="lede">線が開いた大きさが、そのまま角の大きさになります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">2ほんの せん</div>
+    <div class="caption" id="cap-b">1ほんが まわる</div>
+    <div class="caption" id="cap-c">ひらくと おおきく なる</div>
+    <div class="caption" id="cap-d">まっすぐまで ひらく</div>
+    <div class="caption" id="cap-e">かどの おおきさ</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="angG">
+            <path id="wedge" d="" fill="#4A7DD4" opacity="0"/>
+            <path id="arc" d="" fill="none" stroke="#4A7DD4" stroke-width="5" stroke-linecap="round" opacity="0"/>
+            <path id="raMark" d="M 38 30 L 38 -8 L 0 -8" fill="none" stroke="#555" stroke-width="5" opacity="0"/>
+            <line id="rayA" x1="0" y1="30" x2="150" y2="30" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+            <line id="rayB" x1="0" y1="30" x2="150" y2="30" stroke="#4A7DD4" stroke-width="11" stroke-linecap="round"/>
+            <circle id="hub" cx="0" cy="30" r="11" fill="#555"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">90°は ちょっかく<div class="f2">180°は まっすぐ</div></div></div>
+    <div id="curri"><span class="curri-main">かどの おおきさ</span><span class="curri-sub">小学校4年・角の大きさ</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">角の大きさは、2本の線の間の「開き具合」です。1本の線を止めて、もう1本を回していくと、回した量の分だけ角が大きくなります。時計の針が動くのも同じ回転で、針が開いた大きさが角の大きさになります。動画では、重なった2本の線が少しずつ開いていく様子を見せています。</p>
+  <p class="body">ちょうど半分まで開いた角を直角といい、大きさは90度です。紙の角や本の角は直角になっていて、比べる時のものさしになります。さらに開いて2本の線がまっすぐ一本の線になると180度で、直角の2つ分です。1周回ると360度になります。</p>
+  <p class="body">角の大きさを細かく測る道具が分度器です。分度器の中心を角の頂点に合わせ、0の線を片方の線に重ねて、もう片方の線が指す目盛りを読みます。まず「開いた大きさ」として角をつかんでおくと、分度器の目盛りが何を測っているのかが分かりやすくなります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var CX = 0, CY = 30, RAY = 150, RW = 112, RA = 92;
+  // Angle (deg): 0 until 1600 / ease to 45 by 5800 / to 90 by 8600 /
+  // hold (right-angle mark 9000-9400) / ease to 180 by 14400 / hold.
+  function angleAt(t) {
+    if (t < 1600) return 0;
+    if (t < 5800) return 45 * easeIO(seg(t, 1600, 5800));
+    if (t < 8600) return 45 + 45 * easeIO(seg(t, 5800, 8600));
+    if (t < 9800) return 90;
+    if (t < 14400) return 90 + 90 * easeIO(seg(t, 9800, 14400));
+    return 180;
+  }
+  function pt(r, deg) {
+    var a = deg * Math.PI / 180;
+    return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+  }
+  function sectorPath(r, deg) {
+    if (deg <= 0.01) return "";
+    var p = pt(r, deg);
+    var large = deg > 180 ? 1 : 0;
+    return "M " + CX + " " + CY + " L " + (CX + r) + " " + CY +
+           " A " + r + " " + r + " 0 " + large + " 0 " + p[0].toFixed(1) + " " + p[1].toFixed(1) + " Z";
+  }
+  function arcPath(r, deg) {
+    if (deg <= 0.01) return "";
+    var p = pt(r, deg);
+    var large = deg > 180 ? 1 : 0;
+    return "M " + (CX + r) + " " + CY + " A " + r + " " + r + " 0 " + large + " 0 " + p[0].toFixed(1) + " " + p[1].toFixed(1);
+  }
+  var rayB = document.getElementById("rayB");
+  var wedge = document.getElementById("wedge");
+  var arc = document.getElementById("arc");
+  var raMark = document.getElementById("raMark");
+  // Timeline(ms): rays appear 300-800 / rayB turns 1600-14400 /
+  // formula 17900-18500 / fade 19200-19900
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var th = angleAt(t);
+    var tip = pt(RAY, th);
+    rayB.setAttribute("x2", tip[0].toFixed(1)); rayB.setAttribute("y2", tip[1].toFixed(1));
+    wedge.setAttribute("d", sectorPath(RW, th));
+    wedge.setAttribute("opacity", (0.30 * seg(t, 1900, 2600) * fadeIn * gFade).toFixed(3));
+    arc.setAttribute("d", arcPath(RA, th));
+    arc.setAttribute("opacity", (0.9 * seg(t, 1900, 2600) * fadeIn * gFade).toFixed(3));
+    raMark.setAttribute("opacity", (seg(t, 9000, 9400) * gFade).toFixed(3));
+    var appear = seg(t, 300, 800) * fadeIn * gFade;
+    document.getElementById("rayA").setAttribute("opacity", appear.toFixed(3));
+    rayB.setAttribute("opacity", appear.toFixed(3));
+    document.getElementById("hub").setAttribute("opacity", appear.toFixed(3));
+    var pulse = 1 + 0.02 * Math.sin(seg(t, 15000, 16500) * Math.PI);
+    document.getElementById("angG").setAttribute("transform", "scale(" + pulse.toFixed(4) + ")");
+    document.getElementById("scene").setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 1700, 2100)) * gFade;
+    caps.b.style.opacity = seg(t, 2400, 2900) * (1 - seg(t, 5200, 5600)) * gFade;
+    caps.c.style.opacity = seg(t, 5900, 6400) * (1 - seg(t, 11100, 11500)) * gFade;
+    caps.d.style.opacity = seg(t, 11800, 12300) * (1 - seg(t, 14400, 14800)) * gFade;
+    caps.e.style.opacity = seg(t, 15100, 15400) * (1 - seg(t, 17200, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
