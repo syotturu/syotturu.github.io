@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>いっしょに かわる、ふたり | 算数ショート 第21話</title>
+<meta name="description" content="時間が進むと、水そうの水の深さも同じペースで増えていきます。片方が増えるともう片方も増える、伴って変わる二つの数量の話です。表の見方も紹介します。名前は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #4A7DD4; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 110px; font-size: 27px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.45; }
+  #formula #f1 { opacity: 0; }
+  #formula .f2 { font-size: 19px; margin-top: 4px; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #4A7DD4; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(74, 125, 212, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第21話</div>
+  <h1>いっしょに かわる、ふたり</h1>
+  <p class="lede">時間が進むと、水の深さも同じペースで増えていきます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">みずが はいる</div>
+    <div class="caption" id="cap-b">じかんが すすむ</div>
+    <div class="caption" id="cap-c">みずも あがっていく</div>
+    <div class="caption" id="cap-d">うきも いっしょに あがる</div>
+    <div class="caption" id="cap-e">いっしょに かわる</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="tankG">
+            <g id="sunG" opacity="0">
+              <g id="sunRays" stroke="#E8A020" stroke-width="5" stroke-linecap="round">
+                <line x1="0" y1="-34" x2="0" y2="-44"/><line x1="0" y1="34" x2="0" y2="44"/>
+                <line x1="-34" y1="0" x2="-44" y2="0"/><line x1="34" y1="0" x2="44" y2="0"/>
+                <line x1="-24" y1="-24" x2="-31" y2="-31"/><line x1="24" y1="-24" x2="31" y2="-31"/>
+                <line x1="-24" y1="24" x2="-31" y2="31"/><line x1="24" y1="24" x2="31" y2="31"/>
+              </g>
+              <circle id="sun" cx="0" cy="0" r="24" fill="#E8A020"/>
+            </g>
+            <path id="faucet" d="M -168 -118 L -70 -118 L -70 -96" fill="none" stroke="#999" stroke-width="11" stroke-linecap="round" opacity="0"/>
+            <line id="stream" x1="-70" y1="-92" x2="-70" y2="140" stroke="#4A7DD4" stroke-width="6" stroke-linecap="round" opacity="0"/>
+            <rect id="water" x="-102" y="144" width="204" height="0" fill="#4A7DD4" opacity="0.45"/>
+            <circle id="ball" cx="34" cy="134" r="20" fill="#FF7A59" opacity="0"/>
+            <path id="tank" d="M -110 -80 L -110 150 L 110 150 L 110 -80" fill="none" stroke="#888" stroke-width="7" stroke-linejoin="round"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">じかんが ふえると<div class="f2">みずも ふえる</div></div></div>
+    <div id="curri"><span class="curri-main">いっしょに かわる</span><span class="curri-sub">小学校4年・伴って変わる二つの数量</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">水そうに水を入れ続けると、時間がたつにつれて水の深さが増えていきます。時間と水の深さのように、片方が変わるともう片方もそれに伴って変わる二つの数量があります。動画では、太陽が空を進む様子（時間の流れ）と、水面が同じペースで上がっていく様子を、同時に並べて見せています。水面に浮いたボールも、水と一緒に上がっていきます。</p>
+  <p class="body">この関係は、表にまとめるとよく見えます。時間を1分、2分、3分と進めるごとに、水の深さも一定の量ずつ増えていく、という並び方です。表の二つの行を並べて見ることで、「片方が増える時、もう片方はどう増えるか」という増え方の決まりに気づけます。動画の「同じペースで一緒に上がる」感じが、そのまま表の並びになっています。</p>
+  <p class="body">身の回りにも、伴って変わる二つの数量はたくさんあります。歩いた時間と進んだ距離、買い物の個数と代金、ろうそくが燃えた時間と残りの長さ（こちらは片方が増えるともう片方が減ります）などです。まず「一緒に変わる」様子を目でつかんでおくと、表やグラフで関係を読む時にも、増え方の決まりが見えやすくなります。この先の比例の学習の土台にもなります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  // Water level: 0 until 3000 / steady linear pace to 1 by 15000 / hold.
+  // Sun: crosses from 2000 to 16000 on the same steady pace.
+  function levelAt(t) { return seg(t, 3000, 15000); }
+  function sunAt(t) { return seg(t, 2000, 16000); }
+  var water = document.getElementById("water");
+  var ball = document.getElementById("ball");
+  var sunG = document.getElementById("sunG");
+  var stream = document.getElementById("stream");
+  var faucet = document.getElementById("faucet");
+  // Timeline(ms): scene appears 300-800 / sun moves 2000-16000 /
+  // water rises 3000-15000 / formula 17900-18500 / fade 19200-19900
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var p = levelAt(t);
+    var surfY = 144 - 204 * p;
+    water.setAttribute("y", surfY.toFixed(1));
+    water.setAttribute("height", (144 - surfY).toFixed(1));
+    ball.setAttribute("cy", (surfY - 10).toFixed(1));
+    ball.setAttribute("opacity", (seg(t, 300, 800) * fadeIn * gFade).toFixed(3));
+    var s = sunAt(t);
+    sunG.setAttribute("transform", "translate(" + (-148 + 296 * s).toFixed(1) + " -152)");
+    sunG.setAttribute("opacity", (seg(t, 300, 800) * fadeIn * gFade).toFixed(3));
+    stream.setAttribute("y2", surfY.toFixed(1));
+    stream.setAttribute("opacity", (0.55 * seg(t, 3300, 3800) * (1 - seg(t, 15000, 15500)) * fadeIn * gFade).toFixed(3));
+    faucet.setAttribute("opacity", (seg(t, 300, 800) * fadeIn * gFade).toFixed(3));
+    document.getElementById("tank").setAttribute("opacity", (seg(t, 300, 800) * fadeIn * gFade).toFixed(3));
+    document.getElementById("scene").setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 2000, 2400)) * gFade;
+    caps.b.style.opacity = seg(t, 2700, 3200) * (1 - seg(t, 5800, 6200)) * gFade;
+    caps.c.style.opacity = seg(t, 6500, 7000) * (1 - seg(t, 10800, 11200)) * gFade;
+    caps.d.style.opacity = seg(t, 11500, 12000) * (1 - seg(t, 14600, 15000)) * gFade;
+    caps.e.style.opacity = seg(t, 15300, 15600) * (1 - seg(t, 17200, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
