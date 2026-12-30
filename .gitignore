@@ -1,0 +1,7 @@
+# Amber: unpublished 2026-12-30 at semb's direction - hand-over is by file package only; keep these out of the public repo
+amber_home.html
+amber_original.html
+amber-itzw*.html
+amber_assets/
+amber_assets_v3/
+amber_assets_v4/
