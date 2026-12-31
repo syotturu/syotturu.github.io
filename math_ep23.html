@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きりかたを かえても、おなじ おおきさ | 算数ショート 第23話</title>
+<meta name="description" content="帯の切り方を変えても色の長さは同じままです。切り方を揃えると上下の仕切りが揃う様子から、約分と通分を紹介します。名前と式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #4A7DD4; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 130px; font-size: 25px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.5; }
+  #formula #f1 { opacity: 0; }
+  #formula .f2 { font-size: 19px; margin-top: 5px; }
+  #formula .fname { color: #4A7DD4; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #4A7DD4; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(74, 125, 212, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第23話</div>
+  <h1>きりかたを かえても、おなじ おおきさ</h1>
+  <p class="lede">切り方を変えても、色の長さは同じままです。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">こまかく きる</div>
+    <div class="caption" id="cap-b">あわせて きる</div>
+    <div class="caption" id="cap-c">おなじ おおきさ</div>
+    <div class="caption" id="cap-d">きりかたを そろえる</div>
+    <div class="caption" id="cap-e">しきりが そろう</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="bandA">
+            <rect x="-170" y="-55" width="340" height="110" fill="#F3E9D7"/>
+            <rect x="-170" y="-55" width="226.7" height="110" fill="#FF7A59"/>
+            <g id="aDiv6">            <line id="a6_0" x1="-113.3" y1="-55" x2="-113.3" y2="55" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="a6_1" x1="-56.7" y1="-55" x2="-56.7" y2="55" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="a6_2" x1="0" y1="-55" x2="0" y2="55" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="a6_3" x1="56.7" y1="-55" x2="56.7" y2="55" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="a6_4" x1="113.3" y1="-55" x2="113.3" y2="55" stroke="#FFFFFF" stroke-width="6"/></g>
+            <g id="aDiv3" opacity="0">            <line id="a3_0" x1="-56.7" y1="-55" x2="-56.7" y2="55" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="a3_1" x1="56.7" y1="-55" x2="56.7" y2="55" stroke="#FFFFFF" stroke-width="6"/></g>
+            <rect x="-170" y="-55" width="340" height="110" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+          </g>
+          <g id="bandB" opacity="0">
+            <rect x="-170" y="-140" width="340" height="90" fill="#F3E9D7"/>
+            <rect x="-170" y="-140" width="170" height="90" fill="#FF7A59"/>
+            <g id="bDiv2">            <line id="b2_0" x1="0" y1="-140" x2="0" y2="-50" stroke="#FFFFFF" stroke-width="6"/></g>
+            <g id="bDiv6u" opacity="0">            <line id="b6u_0" x1="-113.3" y1="-140" x2="-113.3" y2="-50" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6u_1" x1="-56.7" y1="-140" x2="-56.7" y2="-50" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6u_2" x1="0" y1="-140" x2="0" y2="-50" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6u_3" x1="56.7" y1="-140" x2="56.7" y2="-50" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6u_4" x1="113.3" y1="-140" x2="113.3" y2="-50" stroke="#FFFFFF" stroke-width="6"/></g>
+            <rect x="-170" y="-140" width="340" height="90" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+            <rect x="-170" y="50" width="340" height="90" fill="#F3E9D7"/>
+            <rect x="-170" y="50" width="113.3" height="90" fill="#4A7DD4"/>
+            <g id="bDiv3">            <line id="b3_0" x1="-56.7" y1="50" x2="-56.7" y2="140" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b3_1" x1="56.7" y1="50" x2="56.7" y2="140" stroke="#FFFFFF" stroke-width="6"/></g>
+            <g id="bDiv6l" opacity="0">            <line id="b6l_0" x1="-113.3" y1="50" x2="-113.3" y2="140" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6l_1" x1="-56.7" y1="50" x2="-56.7" y2="140" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6l_2" x1="0" y1="50" x2="0" y2="140" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6l_3" x1="56.7" y1="50" x2="56.7" y2="140" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6l_4" x1="113.3" y1="50" x2="113.3" y2="140" stroke="#FFFFFF" stroke-width="6"/></g>
+            <rect x="-170" y="50" width="340" height="90" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1"><span class="fname">やくぶん</span> 4/6 = 2/3<div class="f2"><span class="fname">つうぶん</span> 1/2 = 3/6 ・ 1/3 = 2/6</div></div></div>
+    <div id="curri"><span class="curri-main">きりかた</span><span class="curri-sub">小学校5年・分数（約分・通分・小数との相互変換）</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">帯を6つに切って4つ分に色を付けると 4/6 です。仕切りを2つずつ合わせ直して3つに切ると、色の部分は2つ分になり 2/3 と書けます。切り方は変わっても色の長さは同じままです。このように、分数の切り方を粗く直すことを約分といいます。</p>
+  <p class="body">上の帯の 1/2 と下の帯の 1/3 は、仕切りの位置がずれていて比べにくい形です。両方を6つに切り直すと 3/6 と 2/6 になり、仕切りが上下で揃って比べられるようになります。切り方を揃えることを通分といい、次の異分母の分数のたし算・ひき算の土台になります。</p>
+  <p class="body">分数と小数は行き来できます。たとえば 1/2 は 0.5、1/4 は 0.25 と同じ大きさを小数でも書けます。帯を10に切り直す見方（第11話の小数）とつなげると、切り方を変えるたびに書き方が変わり、大きさは変わらないことが見えてきます。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  var bandA = document.getElementById("bandA");
+  var bandB = document.getElementById("bandB");
+  var aDiv6 = document.getElementById("aDiv6");
+  var aDiv3 = document.getElementById("aDiv3");
+  var bDiv2 = document.getElementById("bDiv2");
+  var bDiv3 = document.getElementById("bDiv3");
+  var bDiv6u = document.getElementById("bDiv6u");
+  var bDiv6l = document.getElementById("bDiv6l");
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var mixA = smooth(seg(t, 2500, 5500));
+    aDiv6.setAttribute("opacity", ((1 - mixA) * fadeIn * gFade).toFixed(3));
+    aDiv3.setAttribute("opacity", (mixA * fadeIn * gFade).toFixed(3));
+    var bIn = seg(t, 9500, 10000);
+    bandA.setAttribute("opacity", (fadeIn * (1 - seg(t, 9000, 9500)) * gFade).toFixed(3));
+    bandB.setAttribute("opacity", (bIn * gFade).toFixed(3));
+    var mixB = smooth(seg(t, 10800, 14500));
+    bDiv2.setAttribute("opacity", (1 - mixB).toFixed(3));
+    bDiv3.setAttribute("opacity", (1 - mixB).toFixed(3));
+    bDiv6u.setAttribute("opacity", mixB.toFixed(3));
+    bDiv6l.setAttribute("opacity", mixB.toFixed(3));
+    document.getElementById("scene").setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 2000, 2400)) * gFade;
+    caps.b.style.opacity = seg(t, 2700, 3200) * (1 - seg(t, 5500, 5900)) * gFade;
+    caps.c.style.opacity = seg(t, 6200, 6700) * (1 - seg(t, 8500, 8900)) * gFade;
+    caps.d.style.opacity = seg(t, 9800, 10300) * (1 - seg(t, 13300, 13700)) * gFade;
+    caps.e.style.opacity = seg(t, 14800, 15300) * (1 - seg(t, 17200, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
