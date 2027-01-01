@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きりなおして、あわせる | 算数ショート 第24話</title>
+<meta name="description" content="切り方が違う分数はそのままでは合わせられません。両方を6つに切り直すと片が合わさり 5/6 になる様子から、異分母の分数のたし算を紹介します。式は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #4A7DD4; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 130px; font-size: 25px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.5; }
+  #formula #f1 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #4A7DD4; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(74, 125, 212, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第24話</div>
+  <h1>きりなおして、あわせる</h1>
+  <p class="lede">切り方が違うと、そのままでは合わせられません。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">きりかたが ちがう</div>
+    <div class="caption" id="cap-b">そのままでは あわない</div>
+    <div class="caption" id="cap-c">りょうほう きりなおす</div>
+    <div class="caption" id="cap-d">しきりが そろう</div>
+    <div class="caption" id="cap-e">あわせられる</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="bandTop">
+            <rect x="-170" y="-150" width="340" height="85" fill="#F3E9D7"/>
+            <rect x="-170" y="-150" width="170" height="85" fill="#FF7A59"/>
+            <g id="tDiv2">            <line id="t2_0" x1="0" y1="-150" x2="0" y2="-65" stroke="#FFFFFF" stroke-width="6"/></g>
+            <g id="tDiv6" opacity="0">            <line id="t6_0" x1="-113.3" y1="-150" x2="-113.3" y2="-65" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="t6_1" x1="-56.7" y1="-150" x2="-56.7" y2="-65" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="t6_2" x1="0" y1="-150" x2="0" y2="-65" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="t6_3" x1="56.7" y1="-150" x2="56.7" y2="-65" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="t6_4" x1="113.3" y1="-150" x2="113.3" y2="-65" stroke="#FFFFFF" stroke-width="6"/></g>
+            <rect x="-170" y="-150" width="340" height="85" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+          </g>
+          <g id="bandBot">
+            <rect x="-170" y="65" width="340" height="85" fill="#F3E9D7"/>
+            <g id="bDiv3">            <line id="b3_0" x1="-56.7" y1="65" x2="-56.7" y2="150" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b3_1" x1="56.7" y1="65" x2="56.7" y2="150" stroke="#FFFFFF" stroke-width="6"/></g>
+            <g id="bDiv6" opacity="0">            <line id="b6_0" x1="-113.3" y1="65" x2="-113.3" y2="150" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6_1" x1="-56.7" y1="65" x2="-56.7" y2="150" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6_2" x1="0" y1="65" x2="0" y2="150" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6_3" x1="56.7" y1="65" x2="56.7" y2="150" stroke="#FFFFFF" stroke-width="6"/>
+            <line id="b6_4" x1="113.3" y1="65" x2="113.3" y2="150" stroke="#FFFFFF" stroke-width="6"/></g>
+            <rect x="-170" y="65" width="340" height="85" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+          </g>
+          <g id="pieceB">
+            <rect x="-170" y="65" width="113.3" height="85" fill="#4A7DD4"/>
+            <line id="pDiv" x1="-113.3" y1="65" x2="-113.3" y2="150" stroke="#FFFFFF" stroke-width="6" opacity="0"/>
+          </g>
+          <g id="joinFrame" opacity="0">
+            <rect x="-170" y="-42" width="340" height="85" fill="none" stroke="#8A7A5F" stroke-width="4"/>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">1/2 + 1/3 = 3/6 + 2/6 = 5/6</div></div>
+    <div id="curri"><span class="curri-main">あわせる</span><span class="curri-sub">小学校5年・分数の加法及び減法（異分母）</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">2つに切った帯の1片分（1/2）と、3つに切った帯の1片分（1/3）は、切り方が違うので仕切りの位置がずれ、そのままでは合わせられません。片の大きさがそろっていないと、合わせた大きさを分数で書けないからです。</p>
+  <p class="body">両方を6つに切り直すと、1/2 は 3/6、1/3 は 2/6 になり、仕切りがそろいます（第23話の通分）。切り直した青い片がオレンジの帯へ滑って合わさると、色の部分は6つ分のうち5つ分、つまり 1/2 + 1/3 = 3/6 + 2/6 = 5/6 になります。</p>
+  <p class="body">ひき算も考え方は同じです。たとえば 1/2 − 1/3 は、切り直して 3/6 − 2/6 とすると、残りは1片分で 1/6 と分かります。切り方が違う分数の計算は、まず切り直して片の大きさをそろえることが入口になります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  var bandTop = document.getElementById("bandTop");
+  var bandBot = document.getElementById("bandBot");
+  var pieceB = document.getElementById("pieceB");
+  var tDiv2 = document.getElementById("tDiv2");
+  var tDiv6 = document.getElementById("tDiv6");
+  var bDiv3 = document.getElementById("bDiv3");
+  var bDiv6 = document.getElementById("bDiv6");
+  var pDiv = document.getElementById("pDiv");
+  var joinFrame = document.getElementById("joinFrame");
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var mix = smooth(seg(t, 6800, 10200));
+    tDiv2.setAttribute("opacity", ((1 - mix) * fadeIn * gFade).toFixed(3));
+    tDiv6.setAttribute("opacity", (mix * fadeIn * gFade).toFixed(3));
+    var botFade = (1 - seg(t, 14800, 16200)) * fadeIn * gFade;
+    bandBot.setAttribute("opacity", botFade.toFixed(3));
+    bDiv3.setAttribute("opacity", (1 - mix).toFixed(3));
+    bDiv6.setAttribute("opacity", mix.toFixed(3));
+    pDiv.setAttribute("opacity", (mix * fadeIn * gFade).toFixed(3));
+    var slide = smooth(seg(t, 14800, 16800));
+    bandTop.setAttribute("transform", "translate(0 " + (108 * slide * fadeIn).toFixed(2) + ")");
+    bandTop.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    pieceB.setAttribute("transform", "translate(" + (170 * slide).toFixed(2) + " " + (-107 * slide).toFixed(2) + ")");
+    pieceB.setAttribute("opacity", (fadeIn * gFade).toFixed(3));
+    joinFrame.setAttribute("opacity", (seg(t, 15800, 16800) * fadeIn * gFade).toFixed(3));
+    document.getElementById("scene").setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 2000, 2400)) * gFade;
+    caps.b.style.opacity = seg(t, 2700, 3200) * (1 - seg(t, 5500, 5900)) * gFade;
+    caps.c.style.opacity = seg(t, 6200, 6700) * (1 - seg(t, 8500, 8900)) * gFade;
+    caps.d.style.opacity = seg(t, 9800, 10300) * (1 - seg(t, 13300, 13700)) * gFade;
+    caps.e.style.opacity = seg(t, 14300, 14800) * (1 - seg(t, 17200, 17600)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
