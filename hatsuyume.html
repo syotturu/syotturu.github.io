@@ -131,6 +131,13 @@
   .item .t{ font-size:14px; font-weight:700; line-height:1.5; }
   .item .d{ font-size:12px; color:var(--sub); line-height:1.5; }
   .item .p{ color:var(--gold); font-weight:800; font-size:14px; white-space:nowrap; }
+  .wiznav{ margin-top:20px; }
+  .wiznav .btn{ margin-bottom:10px; }
+  .pagerow{ display:flex; gap:8px; margin-bottom:10px; }
+  .pagerow .btn{ flex:1; margin-bottom:0; padding:12px; font-size:14px; }
+  .pagemeta{ text-align:center; color:var(--sub); font-size:12px; margin:2px 0 10px; }
+  .picked{ font-size:12.5px; color:var(--sub); line-height:1.7; margin:10px 0 2px; }
+  .picked b{ color:var(--gold2); font-weight:700; }
 </style>
 </head>
 <body>
@@ -143,65 +150,27 @@
       <p class="lead">夢に出てきたものを、<b>場面ごとに全部</b>選ぶだけ。<br>3,007の夢の言葉から、あなたの夢の全体を読みます。<br>文字は打ちません。タップだけです。</p>
     </header>
     <div class="steps">STEP <b>1</b> / 2</div>
-    <h2 class="sec">夢全体のこと</h2>
-    <p class="secsub">場面はいくつありましたか？</p>
+    <h2 class="sec">夢のこと、聞かせてください</h2>
+    <p class="secsub">場面はいくつありましたか？タップすると始まります。</p>
     <div class="chips" id="q-scenes">
-      <span class="chip" data-v="one">ひとつだけ</span>
-      <span class="chip" data-v="some">いくつか</span>
-      <span class="chip" data-v="many">コロコロ変わった</span>
+      <span class="chip" data-v="1">1つ</span>
+      <span class="chip" data-v="2">2つ</span>
+      <span class="chip" data-v="3">3つ</span>
+      <span class="chip" data-v="more">もっと</span>
     </div>
-    <p class="secsub" style="margin-top:16px">夢の感じ（いくつでも）</p>
-    <div class="chips" id="q-senses">
-      <span class="chip" data-v="visual">映像がはっきり</span>
-      <span class="chip" data-v="sound">音があった</span>
-      <span class="chip" data-v="touch">匂い・手触りがあった</span>
-      <span class="chip" data-v="text">文字が出てきた</span>
-      <span class="chip" data-v="color">色が印象的</span>
-    </div>
-    <p class="secsub" style="margin-top:16px">夢の中の気持ち（いくつでも）</p>
-    <div class="chips" id="q-emotions">
-      <span class="chip" data-v="嬉しい">嬉しい</span>
-      <span class="chip" data-v="楽しい">楽しい</span>
-      <span class="chip" data-v="ドキドキ">ドキドキ</span>
-      <span class="chip" data-v="懐かしい">懐かしい</span>
-      <span class="chip" data-v="不思議">不思議</span>
-      <span class="chip" data-v="不安">不安</span>
-      <span class="chip" data-v="怖い">怖い</span>
-      <span class="chip" data-v="悲しい">悲しい</span>
-    </div>
-    <button class="btn primary" id="btn-start" style="margin-top:26px">次へ：場面を思い出す</button>
-    <button class="btn ghost" id="btn-nodream" style="margin-top:10px">夢を見なかった人の占いはこちら</button>
+    <button class="btn ghost" id="btn-nodream" style="margin-top:26px">夢を見なかった人の占いはこちら</button>
     <footer>SHOTTOOL</footer>
   </div>
 
   <div class="screen" id="screen-scene">
-    <div class="steps">STEP <b>2</b> / 2</div>
-    <div class="scene-title" id="scene-title">場面1</div>
-    <p class="scene-sub">この場面に出てきたものを、全部タップしてください。<br>上の検索で探すか、分類→近い仲間の順に押していくだけです。</p>
-    <input id="search" type="text" placeholder="言葉で探す（例：鏡、こけし、元彼）" autocomplete="off" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-family:inherit;margin-bottom:10px">
-    <div class="elgrid" id="searchresults"></div>
-    <div class="catgrid" id="catgrid"></div>
-    <div class="chips" id="subrow" style="margin-bottom:10px"></div>
-    <div class="elgrid" id="elgrid"></div>
-    <div id="detailarea"></div>
-    <button class="btn ghost" id="btn-states" type="button" style="margin-top:14px">その場面の様子も足す（任意）▽</button>
-    <div id="stateswrap" style="display:none;margin-top:10px">
-    <p class="secsub">当てはまるものを全部タップ（なくても大丈夫です）</p>
-    <div class="chips" id="statechips"></div>
-    </div>
+    <div class="steps" id="wiz-steps"></div>
+    <div class="scene-title" id="wiz-title"></div>
+    <p class="scene-sub" id="wiz-sub"></p>
+    <div id="wiz-body"></div>
+    <div class="wiznav" id="wiz-nav"></div>
     <div style="height:16px"></div>
   </div>
 
-</div>
-
-<div class="actionbar" id="actionbar" style="display:none">
-  <div class="inner">
-    <div class="memo" id="memo"></div>
-    <div class="abtns">
-      <button class="btn next" id="btn-nextscene">次の場面へ →</button>
-      <button class="btn primary go" id="btn-go" disabled>これで占う</button>
-    </div>
-  </div>
 </div>
 
 <div class="overlay" id="overlay">
@@ -389,104 +358,116 @@ var BY_CAT = {};
 CATS.forEach(function(c){ BY_CAT[c] = []; });
 Object.keys(CATALOG).forEach(function(n){ BY_CAT[CATALOG[n].c].push(n); });
 
-var dream = { sceneCount: null, senses: [], emotions: [] };
-function singleSelect(id, key){
-  var box = $(id);
-  box.addEventListener("click", function(e){
-    var t = e.target.closest(".chip"); if (!t) return;
-    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(c){ c.classList.remove("on"); });
-    t.classList.add("on");
-    dream[key] = t.dataset.v;
-  });
-}
-function multiSelect(id, key){
-  var box = $(id);
-  box.addEventListener("click", function(e){
-    var t = e.target.closest(".chip"); if (!t) return;
-    t.classList.toggle("on");
-    var v = t.dataset.v, arr = dream[key], i = arr.indexOf(v);
-    if (i >= 0) arr.splice(i, 1); else arr.push(v);
-  });
-}
-singleSelect("q-scenes", "sceneCount");
-multiSelect("q-senses", "senses");
-multiSelect("q-emotions", "emotions");
+var SENSES = [
+  ["visual", "映像がはっきり"],
+  ["sound", "音があった"],
+  ["text", "文字が出てきた"],
+  ["touch", "匂い・手触りがあった"],
+  ["color", "色が印象的"]
+];
+var EMOTIONS = ["嬉しい", "楽しい", "ドキドキ", "懐かしい", "不思議", "不安", "怖い", "悲しい"];
 
-var committed = [];
-var current = null;
-function newCurrent(){ return { elements: new Set(), details: {}, states: new Set(), cat: null, sub: null, showAll: false }; }
-current = newCurrent();
+var dream = { sceneCount: "one", emotions: new Set() };
+var planTotal = 1, planMore = false;
+var scenesData = [];
+var cur = null;
+var step = "cat";
 
-var catgrid = $("catgrid");
-CATS.forEach(function(c){
+function newSceneData(){ return { elements: new Set(), details: {}, states: new Set(), senses: new Set(), cat: null, page: 0 }; }
+
+function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function setHead(stepsText, title, sub){
+  $("wiz-steps").innerHTML = stepsText;
+  $("wiz-title").textContent = title;
+  $("wiz-sub").innerHTML = sub;
+}
+function pickedHtml(){
+  if (!cur || !cur.elements.size) return "";
+  var arr = [];
+  cur.elements.forEach(function(n){
+    var d = cur.details[n];
+    arr.push(d ? n + "（" + d.label + "）" : n);
+  });
+  return '<div class="picked">選んだもの：<b>' + esc(arr.join("、")) + '</b></div>';
+}
+function navBtn(label, cls, fn){
   var b = document.createElement("button");
-  b.className = "catbtn"; b.dataset.c = c;
-  b.innerHTML = CAT_JA[c] + "<small>" + HINTS[c] + "・" + BY_CAT[c].length + "件</small>";
-  b.addEventListener("click", function(){
-    current.cat = c; current.sub = null; current.showAll = false;
-    Array.prototype.forEach.call(catgrid.querySelectorAll(".catbtn"), function(x){ x.classList.toggle("on", x.dataset.c === c); });
-    renderSubrow(); renderGrid();
-  });
-  catgrid.appendChild(b);
-});
-function chipFor(grid, name){
-    var ch = document.createElement("span");
-    ch.className = "chip" + (current.elements.has(name) ? " on" : "");
-    ch.textContent = name;
-    ch.addEventListener("click", function(){
-      if (current.elements.has(name)) { current.elements.delete(name); delete current.details[name]; }
-      else current.elements.add(name);
-      syncSceneUI();
-    });
-    grid.appendChild(ch);
+  b.className = "btn " + cls;
+  b.type = "button";
+  b.textContent = label;
+  b.addEventListener("click", fn);
+  return b;
 }
-function renderSubrow(){
-  var row = $("subrow");
-  row.innerHTML = "";
-  if (!current.cat || !SUB_JA[current.cat]) return;
-  SUB_JA[current.cat].forEach(function(pair){
-    var cnt = BY_CAT[current.cat].filter(function(n){ return CATALOG[n].g === pair[0]; }).length;
-    if (!cnt) return;
-    var s = document.createElement("span");
-    s.className = "chip" + (current.sub === pair[0] ? " on" : "");
-    s.textContent = pair[1] + "（" + cnt + "）";
-    s.addEventListener("click", function(){ current.sub = pair[0]; current.showAll = false; renderSubrow(); renderGrid(); });
-    row.appendChild(s);
-  });
-  var all = document.createElement("span");
-  all.className = "chip" + (current.showAll ? " on" : "");
-  all.textContent = "全部見る";
-  all.addEventListener("click", function(){ current.showAll = true; current.sub = null; renderSubrow(); renderGrid(); });
-  row.appendChild(all);
+function goStep(s){
+  step = s;
+  renderStep();
+  window.scrollTo(0, 0);
 }
-function renderGrid(){
-  var grid = $("elgrid");
-  grid.innerHTML = "";
-  if (!current.cat) return;
-  var names = BY_CAT[current.cat];
-  if (SUB_JA[current.cat] && !current.showAll) {
-    if (!current.sub) {
-      var hint = document.createElement("div");
-      hint.className = "secsub";
-      hint.textContent = "↑ 近い仲間を選ぶと、その中身が出ます";
-      grid.appendChild(hint);
-      return;
-    }
-    names = names.filter(function(n){ return CATALOG[n].g === current.sub; });
+
+function renderStep(){
+  var body = $("wiz-body"), nav = $("wiz-nav");
+  body.innerHTML = "";
+  nav.innerHTML = "";
+  var idx = scenesData.length + 1;
+  var totalLabel = planMore ? "" : " / " + planTotal;
+  if (step === "cat") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
+      "この場面に出てきたものを選んでください。<br>まず大きな分類をタップします。");
+    renderCat(body, nav);
+  } else if (step === "words") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
+      "「" + CAT_JA[cur.cat] + "」の言葉です。<br>当てはまるものを全部タップしてください。");
+    renderWords(body, nav);
+  } else if (step === "states") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ その場面の様子", "場面" + idx + "の様子",
+      "その場面は、どんな様子でしたか？<br>当てはまるものを全部タップしてください。");
+    renderStates(body, nav);
+  } else if (step === "senses") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 覚えている感覚", "場面" + idx + "の感覚",
+      "その場面で、覚えている感覚はありますか？<br>当てはまるものを全部タップしてください。");
+    renderSenses(body, nav);
+  } else if (step === "more") {
+    setHead("場面は <b>" + scenesData.length + "</b> つ終わりました", "場面はまだありますか？",
+      "思い出せる場面がまだあれば、足してください。（場面は5つまで）");
+    nav.appendChild(navBtn("場面をもう一つ足す", "ghost", function(){
+      cur = newSceneData();
+      goStep("cat");
+    }));
+    nav.appendChild(navBtn("場面はこれで終わり", "primary", function(){ goStep("emotions"); }));
+  } else if (step === "emotions") {
+    setHead("最後の質問です", "目覚めたときの気持ち",
+      "目覚めたとき、どんな気持ちでしたか？<br>当てはまるものを全部タップしてください。");
+    renderEmotions(body, nav);
   }
-  names.forEach(function(name){ chipFor(grid, name); });
 }
-function renderGridLegacy(){
-  var grid = $("elgrid");
-  grid.innerHTML = "";
-  if (!current.cat) return;
-  BY_CAT[current.cat].forEach(function(name){
+
+function renderCat(body, nav){
+  var grid = document.createElement("div");
+  grid.className = "catgrid";
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "catbtn" + (cur.cat === c ? " on" : "");
+    b.type = "button";
+    b.innerHTML = CAT_JA[c] + "<small>" + HINTS[c] + "・" + BY_CAT[c].length + "件</small>";
+    b.addEventListener("click", function(){
+      cur.cat = c;
+      cur.page = 0;
+      step = "words";
+      renderStep();
+    });
+    grid.appendChild(b);
   });
+  body.appendChild(grid);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("states"); }));
 }
-function renderDetails(){
-  var area = $("detailarea");
+
+function renderDetailsInto(area){
   area.innerHTML = "";
-  current.elements.forEach(function(name){
+  cur.elements.forEach(function(name){
     var ds = DETAILS[name];
     if (!ds) return;
     var box = document.createElement("div");
@@ -499,11 +480,11 @@ function renderDetails(){
     row.className = "chips";
     var mk = function(label, val){
       var s = document.createElement("span");
-      s.className = "chip" + ((current.details[name] === val || (!current.details[name] && val === null)) ? " on" : "");
+      s.className = "chip" + ((cur.details[name] === val || (!cur.details[name] && val === null)) ? " on" : "");
       s.textContent = label;
       s.addEventListener("click", function(){
-        if (val === null) delete current.details[name]; else current.details[name] = val;
-        renderDetails(); renderMemo();
+        if (val === null) delete cur.details[name]; else cur.details[name] = val;
+        renderStep();
       });
       row.appendChild(s);
     };
@@ -514,92 +495,138 @@ function renderDetails(){
   });
 }
 
-$("search").addEventListener("input", function(){
-  var q = this.value.trim();
-  var box = $("searchresults");
-  box.innerHTML = "";
-  if (!q) return;
-  var hits = Object.keys(CATALOG).filter(function(n){ return n.indexOf(q) >= 0 || CATALOG[n].t.indexOf(q) >= 0; }).slice(0, 24);
-  if (!hits.length) {
-    var d = document.createElement("div");
-    d.className = "secsub";
-    d.textContent = "「" + q + "」は言葉の一覧にありませんでした。近い言葉で探してみてください";
-    box.appendChild(d);
-    return;
-  }
-  hits.forEach(function(n){ chipFor(box, n); });
-});
-$("btn-states").addEventListener("click", function(){
-  var w = $("stateswrap");
-  var open = w.style.display !== "none";
-  w.style.display = open ? "none" : "block";
-  this.textContent = open ? "その場面の様子も足す（任意）▽" : "その場面の様子も足す（任意）△";
-});
+function renderWords(body, nav){
+  var names = BY_CAT[cur.cat];
+  var per = 8;
+  var pages = Math.max(1, Math.ceil(names.length / per));
+  if (cur.page >= pages) cur.page = pages - 1;
+  if (cur.page < 0) cur.page = 0;
+  var meta = document.createElement("div");
+  meta.className = "pagemeta";
+  meta.textContent = "「" + CAT_JA[cur.cat] + "」の言葉 " + names.length + "件中 " + (cur.page * per + 1) + "〜" + Math.min(names.length, (cur.page + 1) * per) + "件目";
+  body.appendChild(meta);
+  var grid = document.createElement("div");
+  grid.className = "elgrid";
+  names.slice(cur.page * per, (cur.page + 1) * per).forEach(function(name){
+    var ch = document.createElement("span");
+    ch.className = "chip" + (cur.elements.has(name) ? " on" : "");
+    ch.textContent = name;
+    ch.addEventListener("click", function(){
+      if (cur.elements.has(name)) { cur.elements.delete(name); delete cur.details[name]; }
+      else cur.elements.add(name);
+      renderStep();
+    });
+    grid.appendChild(ch);
+  });
+  body.appendChild(grid);
+  var det = document.createElement("div");
+  renderDetailsInto(det);
+  body.appendChild(det);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  var pager = document.createElement("div");
+  pager.className = "pagerow";
+  var prev = navBtn("← 前の8件", "ghost", function(){ cur.page--; renderStep(); });
+  prev.disabled = cur.page <= 0;
+  var next = navBtn("もっと見る（次の8件）", "ghost", function(){ cur.page++; renderStep(); });
+  next.disabled = cur.page >= pages - 1;
+  pager.appendChild(prev);
+  pager.appendChild(next);
+  nav.appendChild(pager);
+  nav.appendChild(navBtn("分類を選び直す", "ghost", function(){ step = "cat"; renderStep(); }));
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("states"); }));
+}
 
-var stateBox = $("statechips");
-Object.keys(STATES).forEach(function(k){
-  var s = document.createElement("span");
-  s.className = "chip state"; s.dataset.k = k;
-  s.textContent = STATES[k].label;
-  s.addEventListener("click", function(){
-    if (current.states.has(k)) current.states.delete(k); else current.states.add(k);
-    s.classList.toggle("on", current.states.has(k));
-    renderMemo(); refreshGo();
+function renderStates(body, nav){
+  var box = document.createElement("div");
+  box.className = "chips";
+  Object.keys(STATES).forEach(function(k){
+    var s = document.createElement("span");
+    s.className = "chip state" + (cur.states.has(k) ? " on" : "");
+    s.textContent = STATES[k].label;
+    s.addEventListener("click", function(){
+      if (cur.states.has(k)) cur.states.delete(k); else cur.states.add(k);
+      s.classList.toggle("on", cur.states.has(k));
+    });
+    box.appendChild(s);
   });
-  stateBox.appendChild(s);
-});
-function sceneSummary(sc){
-  var parts = [];
-  sc.elements.forEach(function(n){
-    var d = sc.details[n];
-    parts.push(d ? n + "（" + d.label + "）" : n);
+  body.appendChild(box);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("senses"); }));
+}
+
+function renderSenses(body, nav){
+  var box = document.createElement("div");
+  box.className = "chips";
+  SENSES.forEach(function(pair){
+    var s = document.createElement("span");
+    s.className = "chip" + (cur.senses.has(pair[0]) ? " on" : "");
+    s.textContent = pair[1];
+    s.addEventListener("click", function(){
+      if (cur.senses.has(pair[0])) cur.senses.delete(pair[0]); else cur.senses.add(pair[0]);
+      s.classList.toggle("on", cur.senses.has(pair[0]));
+    });
+    box.appendChild(s);
   });
-  sc.states.forEach(function(k){ parts.push(STATES[k].label); });
-  return parts.join("・");
+  body.appendChild(box);
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ commitScene(); }));
 }
-function renderMemo(){
-  var lines = [];
-  committed.forEach(function(sc, i){ lines.push("<b>場面" + (i + 1) + "</b>：" + (sceneSummary(sc) || "（なし）")); });
-  lines.push("<b>場面" + (committed.length + 1) + "（いま）</b>：" + (sceneSummary(current) || "まだ選んでいません"));
-  $("memo").innerHTML = "あなたの夢メモ　" + lines.join("　｜　");
+
+function renderEmotions(body, nav){
+  var box = document.createElement("div");
+  box.className = "chips";
+  EMOTIONS.forEach(function(em){
+    var s = document.createElement("span");
+    s.className = "chip" + (dream.emotions.has(em) ? " on" : "");
+    s.textContent = em;
+    s.addEventListener("click", function(){
+      if (dream.emotions.has(em)) dream.emotions.delete(em); else dream.emotions.add(em);
+      s.classList.toggle("on", dream.emotions.has(em));
+    });
+    box.appendChild(s);
+  });
+  body.appendChild(box);
+  nav.appendChild(navBtn("これで占う", "primary", function(){ finish(); }));
 }
-function refreshGo(){
-  var n = current.elements.size + current.states.size;
-  committed.forEach(function(s){ n += s.elements.size + s.states.size; });
-  $("btn-go").disabled = n === 0;
-  var nb = $("btn-nextscene");
-  var cur = current.elements.size + current.states.size;
-  if (dream.sceneCount === "one") { nb.style.display = "none"; }
-  else {
-    nb.style.display = "";
-    nb.disabled = cur === 0 || committed.length >= 4;
-    nb.textContent = committed.length >= 4 ? "場面は5つまで" : "次の場面へ →";
+
+function commitScene(){
+  scenesData.push(cur);
+  cur = null;
+  if (planMore) {
+    if (scenesData.length >= 5) step = "emotions";
+    else step = "more";
+  } else if (scenesData.length < planTotal) {
+    cur = newSceneData();
+    step = "cat";
+  } else {
+    step = "emotions";
   }
+  renderStep();
+  window.scrollTo(0, 0);
 }
-function syncSceneUI(){
-  renderGrid(); renderSubrow(); renderDetails(); renderMemo(); refreshGo();
-  var q = $("search").value.trim();
-  if (q) $("search").dispatchEvent(new Event("input"));
-}
-function resetSceneUI(){
-  $("search").value = ""; $("searchresults").innerHTML = ""; $("subrow").innerHTML = "";
-  $("stateswrap").style.display = "none";
-  Array.prototype.forEach.call(stateBox.querySelectorAll(".chip"), function(c){ c.classList.remove("on"); });
-  Array.prototype.forEach.call(catgrid.querySelectorAll(".catbtn"), function(x){ x.classList.remove("on"); });
-  $("scene-title").textContent = "場面" + (committed.length + 1);
-  syncSceneUI();
-}
-$("btn-start").addEventListener("click", function(){
+
+$("q-scenes").addEventListener("click", function(e){
+  var t = e.target.closest(".chip");
+  if (!t) return;
+  var v = t.dataset.v;
+  if (v === "more") { planMore = true; planTotal = 5; dream.sceneCount = "many"; }
+  else {
+    planMore = false;
+    planTotal = parseInt(v, 10);
+    dream.sceneCount = v === "1" ? "one" : v === "2" ? "some" : "many";
+  }
+  Array.prototype.forEach.call($("q-scenes").querySelectorAll(".chip"), function(c){ c.classList.remove("on"); });
+  t.classList.add("on");
+  scenesData = [];
+  dream.emotions = new Set();
+  cur = newSceneData();
+  step = "cat";
   $("screen-start").classList.remove("on");
   $("screen-scene").classList.add("on");
-  $("actionbar").style.display = "block";
-  window.scrollTo(0, 0);
-  resetSceneUI();
-});
-$("btn-nextscene").addEventListener("click", function(){
-  committed.push(current);
-  current = newCurrent();
-  resetSceneUI();
+  renderStep();
   window.scrollTo(0, 0);
 });
 
@@ -611,19 +638,20 @@ function shopHtml(){
   h += '<a class="item" href="https://line.me/S/sticker/38282379" target="_blank" rel="noopener"><span><span class="t">ブロッコリーの芯スタンプ</span><br><span class="d">LINEスタンプ・32点セット</span></span><span class="p">LINE</span></a>';
   return h + '</div>';
 }
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function showResult(html){
   $("modal").innerHTML = html;
   $("overlay").classList.add("open");
   $("modal").scrollTop = 0;
   $("again").addEventListener("click", function(){ location.reload(); });
 }
-$("btn-go").addEventListener("click", function(){
-  var all = committed.slice();
-  if (current.elements.size || current.states.size) all.push(current);
+function finish(){
+  var senseUnion = [], seenSense = {};
+  scenesData.forEach(function(s){
+    s.senses.forEach(function(v){ if (!seenSense[v]) { seenSense[v] = 1; senseUnion.push(v); } });
+  });
   var input = {
-    sceneCount: dream.sceneCount, senses: dream.senses, emotions: dream.emotions,
-    scenes: all.map(function(s){
+    sceneCount: dream.sceneCount, senses: senseUnion, emotions: Array.from(dream.emotions),
+    scenes: scenesData.map(function(s){
       return { elements: Array.from(s.elements), states: Array.from(s.states), details: s.details };
     })
   };
@@ -675,7 +703,7 @@ $("btn-go").addEventListener("click", function(){
   h += '<button class="again" id="again">もう一度占う</button>';
   h += shopHtml();
   showResult(h);
-});
+}
 $("btn-nodream").addEventListener("click", function(){
   var h = '';
   h += '<div class="m-kicker">夢を見なかった人の、今年は</div>';
@@ -694,7 +722,6 @@ $("btn-nodream").addEventListener("click", function(){
 $("overlay").addEventListener("click", function(e){
   if (e.target === this) this.classList.remove("open");
 });
-renderMemo();
 </script>
 </body>
 </html>
