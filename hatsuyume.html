@@ -423,8 +423,8 @@ var PREDS = [
   P("それは、恋愛のことですか？", "love"),
   P("それは、何かをしている行動ですか？", "action"),
   P("それは、できごとや場面そのものですか？", "event"),
-  P("誰か人が関わっていますか？", null, /人|彼|彼女|友|先生|母|父|子供|子ども|恋人|夫|妻/),
-  P("水に関係していますか？", null, /水|海|川|雨|泳|魚|湖|池|滝|波|潜水|沈む/),
+  P("誰か人が関わっていますか？", null, /人|彼|彼女|友|先生|母|父|子供|子ども|恋人|夫|妻|女|男|大人|学生|若者|おじ|おば/),
+  P("水に関係していますか？", null, /水|海|川|雨|泳|魚|湖|池|滝|波|潜水|沈む|雪|氷|霜|凍/),
   P("空に関係していますか？", null, /空|星|月|太陽|雲|鳥|飛ぶ|飛行/),
   P("火に関係していますか？", null, /火事|火災|燃え|焼け|炎|火の|火を|火に/),
   P("学校や仕事に関係していますか？", null, /学校|職場|仕事|会社|試験|授業|先生|上司|同僚|部活|勉強|就職|転職/),
@@ -433,7 +433,7 @@ var PREDS = [
   P("怖い感じのものですか？", null, /怖|恐怖|襲わ|呪|罪|刑務|監獄|牢屋/),
   P("嬉しい・明るい感じのものですか？", null, /嬉しい|楽しい|感動|幸せ|合格|成功|祝福|おめでとう/),
   P("家族に関係していますか？", null, /母|父|祖母|祖父|兄|姉|弟|妹|家族|子供|子ども|息子|娘|夫|妻|赤ちゃん|両親|親子/),
-  P("知っている人ですか？", null, /母|父|祖母|祖父|兄|姉|弟|妹|家族|子供|子ども|息子|娘|夫|妻|友|先生|先輩|後輩|上司|同僚|知人|恋人|彼氏|彼女/),
+  P("知っている人ですか？", null, /母|父|祖母|祖父|兄|姉|弟|妹|家族|子供|子ども|息子|娘|夫|妻|友|先生|先輩|後輩|上司|同僚|知人|恋人|彼氏|彼女|女性|男性|女の人|男の人/),
   P("男の人ですか？", null, /男|彼氏|父親|兄|弟|祖父|息子|夫|少年|おじ/),
   P("女の人ですか？", null, /女|彼女|母親|姉|妹|祖母|娘|妻|少女|おば|花嫁/),
   P("自分自身のことですか？", null, /自分|別人になる|姿が変わ|性別が変わ/),
@@ -454,7 +454,7 @@ var PREDS = [
   P("山や大地のものですか？", null, /山|砂|岩|崖|大地|島|ジャングル|丘|谷|洞窟|砂漠/),
   P("家の中や、家の場所ですか？", null, /家|部屋|実家|自宅|キッチン|台所|お風呂|風呂|トイレ|寝室|玄関|屋根裏|子供部屋|ベランダ|庭/),
   P("学校や公共の場所ですか？", null, /学校|病院|駅|空港|図書館|美術館|博物館|役所|教室|体育館|プール|公園/),
-  P("街やお店の場所ですか？", null, /街|店|コンビニ|レストラン|居酒屋|バー|カフェ|ホテル|旅館|温泉|市場|デパート|映画館|商店|喫茶/),
+  P("街やお店の場所ですか？", null, /街|店|コンビニ|レストラン|居酒屋|バー|カフェ|ホテル|旅館|温泉|市場|デパート|映画館|商店|喫茶|花屋|本屋|酒屋|パン屋|質屋|八百屋|魚屋|肉屋|靴屋|時計屋|美容室|理髪|呉服屋|薬局/),
   P("神社やお寺など、神聖な場所ですか？", null, /神社|お寺|寺院|教会|神殿|墓地|霊園|天国|地獄|神宮|大社/),
   P("自然の中の場所ですか？", null, /山|海|森|川|島|崖|洞窟|砂漠|草原|畑|果樹園|植物園|スキー場|キャンプ|浜|海岸/),
   P("お金や貴重品ですか？", null, /お金|財布|札束|小銭|切符|貯金箱|宝くじ|金庫|通帳|宝石|ダイヤ|真珠/),
@@ -526,72 +526,81 @@ var PREDS = [
   P("追われる・追うことですか？", null, /追われ|追いかけ|追跡|追う|追っ/),
   P("祈る・願うことですか？", null, /祈る|祈り|願う|願い|お参り|参拝/),
   P("謝ることですか？", null, /謝る|謝罪|謝って|謝られ/),
-  P("家そのもの（建物）ですか？", null, /^(家|実家|自宅|一軒家|マンション|アパート|知らない家|家の中|新しい家|古い家|自分の家|家全体)/)
+  P("家そのもの（建物）ですか？", null, /^(家|実家|自宅|一軒家|マンション|アパート|知らない家|家の中|新しい家|古い家|自分の家|家全体)/),
+  P("歯ですか？", null, /歯/),
+  P("目ですか？", null, /^目|目が|目を|目玉|瞳/),
+  P("髪ですか？", null, /髪|頭髪|白髪|髪の毛/),
+  P("手ですか？", null, /^手|手が|手を|手首|手のひら/),
+  P("足ですか？", null, /^足|足が|足を|足首|足の裏|足音/)
 ];
 function predTest(p, name){
   if (p.cat) return CATALOG[name].c === p.cat;
   return p.re.test(name);
 }
 function newNarrow(){
-  var w = {};
-  ALL_NAMES.forEach(function(n){ w[n] = 1; });
-  return { w: w, asked: {}, qn: 0, curQ: -1 };
+  var banned = {};
+  if (cur && cur.retryAsked) cur.retryAsked.forEach(function(i){ banned[i] = 1; });
+  return {
+    remain: ALL_NAMES.filter(function(n){ return !(cur && cur.elements.has(n)); }),
+    asked: {}, banned: banned, qn: 0, curQ: -1, hist: [], expanded: false
+  };
 }
-function nzActiveNames(sess){
-  var out = [];
-  ALL_NAMES.forEach(function(n){
-    if (cur && cur.elements.has(n)) return;
-    if (sess.w[n] >= 0.1) out.push(n);
-  });
-  return out;
-}
-function nzTop(sess, n){
-  var arr = ALL_NAMES.filter(function(name){ return !(cur && cur.elements.has(name)); });
-  arr.sort(function(a, b){ return sess.w[b] - sess.w[a]; });
-  return arr.slice(0, n);
+function nzYesCount(sess, i){
+  var p = PREDS[i], c = 0;
+  for (var j = 0; j < sess.remain.length; j++) if (predTest(p, sess.remain[j])) c++;
+  return c;
 }
 function nzNextQuestion(sess){
-  var total = 0, i, n;
-  var names = nzActiveNames(sess);
-  for (i = 0; i < names.length; i++) total += sess.w[names[i]];
-  if (!total) return -1;
-  var bounds = [[0.04, 0.96], [0.015, 0.985], [0.005, 0.995]];
-  for (var b = 0; b < bounds.length; b++){
+  if (!sess.remain.length) return -1;
+  var floors = [0.12, 0.06, 0.03];
+  for (var f = 0; f < floors.length; f++){
     var best = -1, bestScore = 1e9;
-    for (i = 0; i < PREDS.length; i++){
-      if (sess.asked[i]) continue;
-      var p = PREDS[i], yes = 0;
-      for (var j = 0; j < names.length; j++){
-        n = names[j];
-        if (predTest(p, n)) yes += sess.w[n];
-      }
-      var r = yes / total;
-      if (r < bounds[b][0] || r > bounds[b][1]) continue;
-      var score = Math.abs(r - 0.5);
+    for (var i = 0; i < PREDS.length; i++){
+      if (sess.asked[i] || sess.banned[i]) continue;
+      var share = nzYesCount(sess, i) / sess.remain.length;
+      if (Math.min(share, 1 - share) < floors[f]) continue;
+      var score = Math.abs(share - 0.5);
       if (score < bestScore){ bestScore = score; best = i; }
     }
     if (best >= 0) return best;
   }
-  return -1;
+  var fb = -1, fbMinor = 0;
+  for (var k = 0; k < PREDS.length; k++){
+    if (sess.asked[k] || sess.banned[k]) continue;
+    var yc = nzYesCount(sess, k);
+    if (yc < 3) continue;
+    var minor = Math.min(yc, sess.remain.length - yc);
+    if (minor > fbMinor){ fbMinor = minor; fb = k; }
+  }
+  return fb;
 }
 function nzApply(sess, predIdx, ans){
+  sess.hist.push({ remain: sess.remain, predIdx: predIdx });
   sess.asked[predIdx] = true;
   sess.qn++;
+  if (cur){ if (!cur.retryAsked) cur.retryAsked = new Set(); cur.retryAsked.add(predIdx); }
   if (ans === "unknown") return;
   var p = PREDS[predIdx];
-  ALL_NAMES.forEach(function(n){
+  var next = sess.remain.filter(function(n){
     var m = predTest(p, n);
-    if (ans === "yes"){ if (!m) sess.w[n] *= 0.03; }
-    else if (ans === "no"){ if (m) sess.w[n] *= 0.03; }
+    return ans === "yes" ? m : !m;
   });
+  if (!next.length){ sess.banned[predIdx] = true; return; }
+  sess.remain = next;
+}
+function nzBack(sess){
+  var snap = sess.hist.pop();
+  if (!snap) return false;
+  sess.remain = snap.remain;
+  delete sess.asked[snap.predIdx];
+  sess.qn--;
+  sess.curQ = -1;
+  sess.expanded = false;
+  return true;
 }
 function nzShouldConfirm(sess){
-  var act = nzActiveNames(sess);
-  if (act.length <= 8) return true;
+  if (sess.remain.length <= 8) return true;
   if (sess.qn >= 20) return true;
-  var total = 0, top = nzTop(sess, 1)[0];
-  act.forEach(function(n){ total += sess.w[n]; });
-  if (sess.qn >= 5 && top && total > 0 && sess.w[top] / total >= 0.8) return true;
   if (nzNextQuestion(sess) < 0) return true;
   return false;
 }
@@ -662,10 +671,10 @@ function renderNarrow(body, nav){
     if (nz.curQ < 0 || nzShouldConfirm(nz)) { goStep("confirm"); return; }
   }
   var p = PREDS[nz.curQ];
-  var remain = nzActiveNames(nz).length;
+  var remain = nz.remain.length;
   var meta = document.createElement("div");
   meta.className = "pagemeta";
-  meta.innerHTML = "質問 " + (nz.qn + 1) + " ・ 候補は あと約 <b>" + remain + "</b> 件";
+  meta.innerHTML = "質問 " + (nz.qn + 1) + " ・ 候補は あと <b>" + remain + "</b> 件";
   body.appendChild(meta);
   var bar = document.createElement("div");
   bar.style.cssText = "height:8px;background:#141b3d;border-radius:99px;overflow:hidden;margin:0 0 16px;";
@@ -686,6 +695,9 @@ function renderNarrow(body, nav){
   nav.appendChild(navBtn("いいえ", "ghost", function(){ answerNarrow(qi, "no"); }));
   nav.appendChild(navBtn("わからない", "ghost", function(){ answerNarrow(qi, "unknown"); }));
   nav.appendChild(navBtn("分類から選んで探す", "ghost", function(){ goStep("cat"); }));
+  if (nz.hist.length) {
+    nav.appendChild(navBtn("一つ戻る", "ghost", function(){ if (nzBack(nz)) renderStep(); }));
+  }
 }
 function answerNarrow(qi, ans){
   nzApply(nz, qi, ans);
@@ -694,7 +706,8 @@ function answerNarrow(qi, ans){
   else goStep("narrow");
 }
 function renderConfirm(body, nav){
-  var tops = nzTop(nz, 8);
+  var sortedAll = nz.remain.slice().sort(function(a, b){ return (CATALOG[b].p || 0) - (CATALOG[a].p || 0); });
+  var tops = nz.expanded ? sortedAll : sortedAll.slice(0, 8);
   var grid = document.createElement("div");
   grid.className = "elgrid";
   tops.forEach(function(name){
@@ -711,6 +724,9 @@ function renderConfirm(body, nav){
   var picked = document.createElement("div");
   picked.innerHTML = pickedHtml();
   body.appendChild(picked);
+  if (!nz.expanded && sortedAll.length > 8) {
+    nav.appendChild(navBtn("候補を全部見る（" + sortedAll.length + "件）", "ghost", function(){ nz.expanded = true; renderStep(); }));
+  }
   nav.appendChild(navBtn("この中にはない", "ghost", function(){ goStep("giveup"); }));
 }
 function renderGiveup(body, nav){
@@ -733,6 +749,7 @@ function renderMoreQ(body, nav){
   picked.innerHTML = pickedHtml();
   body.appendChild(picked);
   nav.appendChild(navBtn("ある（もう一つ当てる）", "primary", function(){
+    cur.retryAsked = new Set();
     nz = newNarrow();
     goStep("narrow");
   }));
@@ -987,9 +1004,23 @@ function finish(){
   scenesData.forEach(function(s){
     s.senses.forEach(function(v){ if (!seenSense[v]) { seenSense[v] = 1; senseUnion.push(v); } });
   });
+  var keptScenes = [], skippedIdx = [];
+  scenesData.forEach(function(s, i){
+    if (s.elements.size) keptScenes.push(s); else skippedIdx.push(i + 1);
+  });
+  if (!keptScenes.length) {
+    var nh = '';
+    nh += '<div class="m-kicker">今回は、読みを作りませんでした</div>';
+    nh += '<div class="msg">出てきたものを決められなかったので、それらしい読みを作って出すことはしませんでした。場面の様子だけでは、占いにはならないからです。</div>';
+    nh += '<div class="msg">思い浮かべていたものが言葉の一覧にあるはずです。分類から選ぶ探し方でもう一度どうぞ。</div>';
+    nh += '<button class="again" id="again">もう一度占う</button>';
+    nh += shopHtml();
+    showResult(nh);
+    return;
+  }
   var input = {
     sceneCount: dream.sceneCount, senses: senseUnion, emotions: Array.from(dream.emotions),
-    scenes: scenesData.map(function(s){
+    scenes: keptScenes.map(function(s){
       return { elements: Array.from(s.elements), states: Array.from(s.states), details: s.details };
     })
   };
@@ -999,9 +1030,12 @@ function finish(){
   h += '<div class="m-sec">あなたの夢</div><div class="narr">';
   r.scenes.forEach(function(sc){
     var line = "場面" + sc.idx + "：";
-    line += sc.keys.length ? sc.keys.map(function(k){ return k.name; }).join("、") + "が出てきました。" : "（ものは思い出せない場面）";
+    line += sc.keys.map(function(k){ return k.name; }).join("、") + "が出てきました。";
     if (sc.states.length) line += "あなたは" + sc.states.map(function(k){ return STATES[k].label; }).join("、") + "。";
     h += esc(line) + "<br>";
+  });
+  skippedIdx.forEach(function(ix){
+    h += esc("場面" + ix + "：出てきたものを決められなかったので、読みに入れていません。") + "<br>";
   });
   h += '</div>';
   h += '<div class="m-kicker">あなたの夢の運勢は</div>';
