@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うらがえしても、ぴったり | 算数ショート 第25話</title>
+<meta name="description" content="三角形は裏返して初めてぴったり重なることがあります。円周をほどくと直径の3つ分と少しになります。合同と円周率を動きで紹介します。名前と数字は最後にだけ。触って何度でも再生できます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF8EE; color: #444; line-height: 1.8; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  .series { font-size: 13px; letter-spacing: 0.14em; color: #FF7A59; font-weight: bold; }
+  h1 { font-size: 30px; letter-spacing: 0.04em; margin: 6px 0 10px; color: #444; }
+  .lede { font-size: 15px; color: #666; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: #444; }
+  p.body { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .adslot { margin: 26px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #E3D9C8; border-radius: 12px; color: #C9BBA3; font-size: 12px; letter-spacing: 0.2em; }
+  #anim-area { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
+  #caption-area { position: relative; height: 44px; width: min(92vw, 400px); margin-bottom: 10px; }
+  .caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 27px; letter-spacing: 0.06em; color: #555; opacity: 0; white-space: nowrap; }
+  #stage-wrap { width: min(92vw, 400px); }
+  #stage-scale { width: 400px; height: 400px; transform-origin: top left; }
+  #stage { position: relative; width: 400px; height: 400px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 24px rgba(180, 140, 90, 0.18); overflow: hidden; }
+  #formula { margin-top: 20px; height: 130px; font-size: 24px; font-weight: bold; letter-spacing: 0.02em; color: #555; white-space: nowrap; text-align: center; line-height: 1.5; }
+  #formula #f1, #formula #f2 { opacity: 0; }
+  #curri { margin-top: 14px; text-align: center; opacity: 0; }
+  #curri .curri-main { display: block; font-size: 22px; font-weight: bold; letter-spacing: 0.04em; color: #555; }
+  #curri .curri-sub { display: block; font-size: 13px; letter-spacing: 0.02em; color: #999; margin-top: 5px; }
+  #play { margin-top: 14px; font-family: inherit; font-size: 17px; letter-spacing: 0.08em; color: #fff; background: #FF7A59; border: none; border-radius: 999px; padding: 10px 26px; cursor: pointer; box-shadow: 0 3px 10px rgba(232, 90, 58, 0.4); }
+  #play:active { transform: scale(0.97); }
+  footer { margin-top: 36px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series">算数ショート 第25話</div>
+  <h1>うらがえしても、ぴったり</h1>
+  <p class="lede">裏返して、ぴったり重なる形があります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <div id="anim-area">
+    <div id="caption-area">
+    <div class="caption" id="cap-a">2つの さんかく</div>
+    <div class="caption" id="cap-b">まわして うらがえす</div>
+    <div class="caption" id="cap-c">ぴったり かさなる</div>
+    <div class="caption" id="cap-d">まるを ほどくと</div>
+    <div class="caption" id="cap-e">ちょっけいの 3つと すこし</div>
+    </div>
+    <div id="stage-wrap"><div id="stage-scale"><div id="stage">
+        <svg id="scene" viewBox="-200 -200 400 400" width="400" height="400" aria-hidden="true">
+          <g id="triG">
+            <polygon points="90,70 -60,70 30,-80" fill="#4A7DD4" fill-opacity="0.35" stroke="#4A7DD4" stroke-width="5" stroke-linejoin="round"/>
+            <g id="triMover">
+              <polygon points="-90,70 60,70 -30,-80" fill="#FF7A59" fill-opacity="0.6" stroke="#E85A3A" stroke-width="5" stroke-linejoin="round"/>
+            </g>
+            <ellipse id="matchRing" cx="0" cy="0" rx="122" ry="108" fill="none" stroke="#3FA46A" stroke-width="6" opacity="0"/>
+          </g>
+          <g id="circG" opacity="0">
+            <circle id="circ" cx="0" cy="-55" r="54" fill="none" stroke="#FF7A59" stroke-width="7" stroke-dasharray="339.3" stroke-dashoffset="0" transform="rotate(-90 0 -55)"/>
+            <line id="diaLine" x1="-54" y1="-55" x2="54" y2="-55" stroke="#4A7DD4" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-55" r="6" fill="#4A7DD4"/>
+            <rect id="stringRect" x="-170" y="66" width="0" height="13" rx="6" fill="#FF7A59"/>
+            <g id="rulers">
+              <rect id="r1" x="-170" y="106" width="108" height="16" rx="4" fill="#4A7DD4" opacity="0"/>
+              <rect id="r2" x="-62" y="106" width="108" height="16" rx="4" fill="#4A7DD4" opacity="0"/>
+              <rect id="r3" x="46" y="106" width="108" height="16" rx="4" fill="#4A7DD4" opacity="0"/>
+              <rect id="rRem" x="154" y="106" width="15.2" height="16" rx="4" fill="#3FA46A" opacity="0"/>
+            </g>
+          </g>
+        </svg>
+    </div></div></div>
+    <div id="formula"><div id="f1">ぴったり重なれば 合同</div><div id="f2">円周 ÷ 直径 = 3.14</div></div>
+    <div id="curri"><span class="curri-main">ぴったり かさなる</span><span class="curri-sub">小学校5年・平面図形（合同・多角形・円周率）</span></div>
+    <button id="play" type="button">▶ みる</button>
+  </div>
+  <h2>この話について</h2>
+  <p class="body">2つの三角形がぴったり重なるとき、その2つは合同だと言います。動画の三角形は左右が非対称なので、回すだけでは重ならず、裏返して初めてぴったり重なります。重なるかどうかは、辺の長さと角の大きさがすべて等しいかどうかで決まります。</p>
+  <p class="body">円周の長さは、円の大きさが変わっても直径の約3.14倍です。動画では円周をほどいてまっすぐな紐にし、直径の物差しと比べています。3つ分より少し長く、その少しまで合わせた比が円周率 3.14 です。</p>
+  <p class="body">辺が3つ以上のまっすぐな線で囲まれた形は多角形と呼ばれ、三角形も四角形もその仲間です。合同な多角形どうしは、回したり裏返したりするとぴったり重なります。</p>
+  <div class="adslot">
+    <!-- admax -->
+    <span>広告枠</span>
+    <!-- admax -->
+  </div>
+  <footer>算数ショートシリーズ — 映像で先に、名前は最後に</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var CYCLE = 20000;
+  var f1 = document.getElementById("f1");
+  var f2 = document.getElementById("f2");
+  var curri = document.getElementById("curri");
+  var caps = { a: document.getElementById("cap-a"), b: document.getElementById("cap-b"), c: document.getElementById("cap-c"),
+               d: document.getElementById("cap-d"), e: document.getElementById("cap-e") };
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  var triG = document.getElementById("triG");
+  var triMover = document.getElementById("triMover");
+  var matchRing = document.getElementById("matchRing");
+  var circG = document.getElementById("circG");
+  var circ = document.getElementById("circ");
+  var diaLine = document.getElementById("diaLine");
+  var stringRect = document.getElementById("stringRect");
+  function renderAnim(t) {
+    var gFade = 1 - seg(t, 19200, 19900);
+    var fadeIn = seg(t, 100, 600);
+    var triOp = fadeIn * (1 - seg(t, 9200, 9800)) * gFade;
+    triG.setAttribute("opacity", triOp.toFixed(3));
+    var p = smooth(seg(t, 2600, 7000));
+    var sx = 1 - 2 * p;
+    triMover.setAttribute("transform", "translate(" + (115 * (1 - p)).toFixed(2) + " " + (-45 * (1 - p)).toFixed(2) + ") rotate(" + (28 * (1 - p)).toFixed(2) + ") scale(" + sx.toFixed(3) + " 1)");
+    matchRing.setAttribute("opacity", (seg(t, 7100, 7600) * (1 - seg(t, 8600, 9200))).toFixed(3));
+    circG.setAttribute("opacity", (seg(t, 9800, 10400) * gFade).toFixed(3));
+    var u = smooth(seg(t, 10600, 14000));
+    circ.setAttribute("stroke-dashoffset", (339.3 * u).toFixed(1));
+    diaLine.setAttribute("opacity", (1 - u).toFixed(3));
+    stringRect.setAttribute("width", (339.3 * u).toFixed(1));
+    document.getElementById("r1").setAttribute("opacity", (seg(t, 14300, 14800) * gFade).toFixed(3));
+    document.getElementById("r2").setAttribute("opacity", (seg(t, 14600, 15100) * gFade).toFixed(3));
+    document.getElementById("r3").setAttribute("opacity", (seg(t, 14900, 15400) * gFade).toFixed(3));
+    document.getElementById("rRem").setAttribute("opacity", (seg(t, 15600, 16100) * gFade).toFixed(3));
+    document.getElementById("scene").setAttribute("opacity", gFade.toFixed(3));
+    caps.a.style.opacity = seg(t, 300, 800) * (1 - seg(t, 2000, 2400)) * gFade;
+    caps.b.style.opacity = seg(t, 2700, 3200) * (1 - seg(t, 5500, 5900)) * gFade;
+    caps.c.style.opacity = seg(t, 6200, 6700) * (1 - seg(t, 8500, 8900)) * gFade;
+    caps.d.style.opacity = seg(t, 9900, 10400) * (1 - seg(t, 12000, 12400)) * gFade;
+    caps.e.style.opacity = seg(t, 12700, 13200) * (1 - seg(t, 15800, 16200)) * gFade;
+    f1.style.opacity = seg(t, 17900, 18500) * gFade;
+    f2.style.opacity = seg(t, 18200, 18800) * gFade;
+    curri.style.opacity = f1.style.opacity;
+    return gFade;
+  }
+
+  function render(t) {
+    renderAnim(t);
+    curri.style.opacity = Math.max(seg(t, 0, 400) * (1 - seg(t, 1900, 2500)), parseFloat(f1.style.opacity) || 0);
+  }
+  window.__renderAt = render;
+  var start = 0, running = false;
+  var freeze = new URLSearchParams(location.search).get("freeze");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) { render((now - start) % CYCLE); if (running) requestAnimationFrame(loop); }
+  function play() {
+    start = performance.now();
+    document.getElementById("play").textContent = "▶ もういちど";
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  if (freeze !== null) render(parseFloat(freeze) || 0);
+  else if (reduced) render(18500);
+  else render(1400);
+  document.getElementById("play").addEventListener("click", play);
+  function fit() {
+    var w = document.getElementById("stage-wrap").clientWidth;
+    document.getElementById("stage-scale").style.transform = "scale(" + (w / 400) + ")";
+    document.getElementById("stage-scale").style.height = (400 * (w / 400)) + "px";
+  }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>
