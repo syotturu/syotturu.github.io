@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>初夢占い 2027｜初夢に出てきたもので占う、2027年の運勢</title>
-<meta name="description" content="今年の初夢に出てきたものを3つまで選ぶだけ。富士山・鷹・茄子から、元カレ・歯が抜ける・追いかけられるまで、2027年の運勢を読みます。覚えていない人も占えます。">
-<meta property="og:title" content="初夢占い 2027">
-<meta property="og:description" content="初夢に出てきたものを選ぶだけ。2027年の運勢を読みます。">
+<title>あなたの初夢、当てます。｜初夢占い 2027</title>
+<meta name="description" content="質問にタップで答えるだけ。文字は打ちません。あなたの初夢に出てきたものを当てて、2027年の運勢を読みます。初夢を見なかった人も、そのまま占えます。">
+<meta property="og:title" content="あなたの初夢、当てます。">
+<meta property="og:description" content="質問にタップで答えるだけ。初夢に出てきたものを当てて、2027年を占います。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://syotturu.github.io/hatsuyume.html">
 <style>
@@ -24,36 +24,43 @@
   .wrap{ max-width:560px; margin:0 auto; }
   header{ text-align:center; padding:18px 0 6px; }
   .kicker{ color:var(--gold); font-size:13px; letter-spacing:.35em; margin-bottom:8px; }
-  h1{ font-size:38px; font-weight:800; letter-spacing:.06em; }
+  h1{ font-size:34px; font-weight:800; letter-spacing:.04em; line-height:1.35; }
   h1 .yr{ color:var(--gold); }
   .lead{ color:var(--sub); font-size:14px; line-height:1.8; margin:12px 4px 4px; }
   .lead b{ color:var(--ink); }
-  .count{ text-align:center; font-size:13px; color:var(--sub); margin:16px 0 10px; }
-  .count b{ color:var(--gold); font-size:16px; }
-  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
-  .chip{
-    background:var(--card); border:1.5px solid var(--line); color:var(--ink);
-    border-radius:14px; padding:13px 4px; font-size:15px; font-weight:600;
-    cursor:pointer; text-align:center; line-height:1.3; user-select:none;
-    transition:transform .08s, background .15s, border-color .15s;
-  }
-  .chip:active{ transform:scale(.96); }
-  .chip small{ display:block; font-size:10px; color:var(--sub); font-weight:400; margin-top:3px; }
-  .chip.on{ background:var(--gold); border-color:var(--gold2); color:#2a2000; }
-  .chip.on small{ color:#6b5510; }
-  .chip.wide{ grid-column:1 / -1; }
-  .go{
-    display:block; width:100%; margin:20px 0 6px; padding:17px;
+  footer{ text-align:center; color:var(--sub); font-size:12px; margin-top:30px; letter-spacing:.2em; }
+  .screen{ display:none; }
+  .screen.on{ display:block; }
+  .start-btn{
+    display:block; width:100%; margin:26px 0 8px; padding:18px;
     background:var(--accent); color:#fff; border:none; border-radius:16px;
-    font-size:19px; font-weight:800; letter-spacing:.15em; cursor:pointer;
+    font-size:20px; font-weight:800; letter-spacing:.12em; cursor:pointer;
     box-shadow:0 6px 18px rgba(232,86,122,.35);
   }
-  .go:disabled{ background:#3a4170; color:#8b93bd; box-shadow:none; cursor:default; }
   .note{ text-align:center; font-size:12px; color:var(--sub); line-height:1.7; }
-  footer{ text-align:center; color:var(--sub); font-size:12px; margin-top:30px; letter-spacing:.2em; }
+
+  .prog{ height:8px; background:#232c5c; border-radius:99px; margin:18px 0 6px; overflow:hidden; }
+  .prog i{ display:block; height:100%; background:var(--gold); border-radius:99px; transition:width .3s; }
+  .qcount{ text-align:right; font-size:12px; color:var(--sub); margin-bottom:10px; }
+  .qbox{
+    background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+    padding:26px 18px; text-align:center; margin-bottom:16px;
+  }
+  .qbox .q{ font-size:21px; font-weight:800; line-height:1.6; }
+  .qbox .qs{ font-size:13px; color:var(--sub); margin-top:8px; line-height:1.6; }
+  .answers{ display:grid; gap:9px; }
+  .answers.two{ grid-template-columns:1fr 1fr; }
+  .ans{
+    background:#252e63; border:1.5px solid var(--line); color:var(--ink);
+    border-radius:14px; padding:16px 8px; font-size:16px; font-weight:700;
+    cursor:pointer; text-align:center; line-height:1.4; user-select:none; width:100%;
+    font-family:inherit;
+  }
+  .ans:active{ transform:scale(.97); }
+  .ans.main{ background:var(--gold); border-color:var(--gold2); color:#2a2000; }
 
   .overlay{
-    position:fixed; inset:0; background:rgba(8,10,26,.78);
+    position:fixed; inset:0; background:rgba(8,10,26,.8);
     display:none; align-items:flex-end; justify-content:center; z-index:50;
   }
   .overlay.open{ display:flex; }
@@ -64,8 +71,9 @@
   }
   @keyframes up{ from{ transform:translateY(30px); opacity:.4;} to{ transform:none; opacity:1;} }
   .m-kicker{ text-align:center; color:var(--gold); font-size:12px; letter-spacing:.3em; }
-  .m-fortune{ text-align:center; font-size:44px; font-weight:900; margin:6px 0 2px; color:var(--gold2); }
-  .m-dreams{ text-align:center; color:var(--sub); font-size:13px; margin-bottom:14px; }
+  .m-fortune{ text-align:center; font-size:42px; font-weight:900; margin:6px 0 2px; color:var(--gold2); }
+  .m-type{ text-align:center; font-size:16px; font-weight:800; margin:4px 0 2px; line-height:1.6; }
+  .m-dreams{ text-align:center; color:var(--sub); font-size:13px; margin-bottom:14px; line-height:1.7; }
   .reading{ background:#252e63; border-radius:14px; padding:13px 14px; margin-bottom:9px; }
   .reading .rn{ color:var(--gold); font-weight:800; font-size:15px; margin-bottom:4px; }
   .reading .rt{ font-size:14px; line-height:1.75; }
@@ -83,6 +91,7 @@
   .again{
     display:block; width:100%; background:transparent; color:var(--sub);
     border:1.5px solid var(--line); padding:13px; border-radius:14px; font-size:15px; cursor:pointer;
+    font-family:inherit;
   }
   .shop{ margin-top:24px; border-top:1px solid var(--line); padding-top:18px; }
   .shop h3{ font-size:14px; letter-spacing:.15em; color:var(--gold); text-align:center; margin-bottom:12px; }
@@ -94,21 +103,45 @@
   .item .t{ font-size:14px; font-weight:700; line-height:1.5; }
   .item .d{ font-size:12px; color:var(--sub); line-height:1.5; }
   .item .p{ color:var(--gold); font-weight:800; font-size:14px; white-space:nowrap; }
+  .big-guess{ text-align:center; font-size:30px; font-weight:900; line-height:1.5; margin:10px 0; }
+  .big-guess .g{ color:var(--gold2); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">HATSUYUME URANAI</div>
-    <h1>初夢占い <span class="yr">2027</span></h1>
-    <p class="lead">今年の初夢、なにが出てきましたか？<br>出てきたものを<b>3つまで</b>選ぶだけ。2027年の運勢を読みます。<br>覚えていない人も、そのまま占えます。</p>
+    <div class="kicker">HATSUYUME 2027</div>
+    <h1>あなたの初夢、<br><span class="yr">当てます。</span></h1>
   </header>
 
-  <div class="count">選んだ夢：<b id="cnt">0</b> / 3</div>
-  <div class="grid" id="grid"></div>
+  <div class="screen on" id="scr-start">
+    <p class="lead">質問に<b>タップで答えるだけ</b>。文字は打ちません。<br>答えていくと、あなたの初夢に出てきたものを当てて、<br>2027年の運勢を読みます。</p>
+    <button class="start-btn" id="btn-start">はじめる</button>
+    <p class="note">初夢を見なかった人も、そのままで占えます。<br>だいたい10問くらいです。</p>
+  </div>
 
-  <button class="go" id="go" disabled>占う</button>
-  <p class="note">初夢は、元日の夜から2日の朝に見る夢のこと（諸説あります）。<br>2日の夜に見る人も、今日のうちにどうぞ。</p>
+  <div class="screen" id="scr-q">
+    <div class="prog"><i id="prog-bar" style="width:0%"></i></div>
+    <div class="qcount" id="qcount"></div>
+    <div class="qbox">
+      <div class="q" id="q-text"></div>
+      <div class="qs" id="q-sub"></div>
+    </div>
+    <div class="answers" id="answers"></div>
+  </div>
+
+  <div class="screen" id="scr-guess">
+    <div class="qbox">
+      <div class="q">わかりました。</div>
+      <div class="qs">あなたの初夢に出てきたのは…</div>
+      <div class="big-guess">【<span class="g" id="guess-name"></span>】</div>
+      <div class="qs">…ですね？</div>
+    </div>
+    <div class="answers two">
+      <button class="ans main" id="btn-hit">当たってる</button>
+      <button class="ans" id="btn-miss">ちがう</button>
+    </div>
+  </div>
 
   <footer>SHOTTOOL</footer>
 </div>
@@ -117,75 +150,316 @@
   <div class="modal" id="modal"></div>
 </div>
 
+<script id="core">
+"use strict";
+/* ===== データ：夢の候補（大きな分類→候補）と、分類ごとの質問 ===== */
+/* v: その質問への「はい」らしさ 0..1 */
+var BUCKETS = {
+  person: { label:"人", questions:[
+    {k:"known", q:"知っている人だった？"},
+    {k:"male",  q:"相手は男性だった？"},
+    {k:"female",q:"相手は女性だった？"},
+    {k:"happy", q:"嬉しい・ドキドキする感じだった？"},
+    {k:"love",  q:"恋愛っぽい雰囲気だった？"},
+    {k:"sad",   q:"悲しい・懐かしい感じだった？"},
+    {k:"celeb", q:"有名人や、憧れの人だった？"},
+    {k:"baby",  q:"小さい子や赤ちゃんが出てきた？"}
+  ], items:[
+    {n:"好きな人", p:3, a:"恋愛", v:{known:.95,male:.5,female:.5,happy:.9,love:.95,sad:.2,celeb:.05,baby:.02}, t:"願望がそのまま出てきた夢。思っているだけの時間が長い人ほど、今年は小さな一歩の年。連絡1本から。"},
+    {n:"元彼・元カレ", p:2, a:"恋愛", v:{known:.95,male:.95,female:.05,happy:.3,love:.5,sad:.6,celeb:.02,baby:.02}, t:"未練の夢とは限りません。今の自分と昔の自分を比べている夢。過去より今の方が進んでいる確認の年です。"},
+    {n:"知らない人", p:3, a:"対人", v:{known:.05,male:.5,female:.5,happy:.4,love:.2,sad:.3,celeb:.05,baby:.02}, t:"まだ会っていない自分の顔、とも言われます。新しい出会いと、新しい役割が来る年。"},
+    {n:"赤ちゃん", p:4, a:"仕事", v:{known:.4,male:.3,female:.4,happy:.75,love:.2,sad:.1,celeb:.02,baby:.98}, t:"始まりの象徴。新しい計画、作品、仕事の芽が出る年。芽は小さいうちに人に見せるのが吉。"},
+    {n:"亡くなった人", p:3, a:"対人", v:{known:.9,male:.5,female:.5,happy:.45,love:.2,sad:.85,celeb:.05,baby:.02}, t:"見守りの夢と読みます。迷ったとき、その人なら何と言うか。それが今年の答え合わせになります。"},
+    {n:"芸能人", p:2, a:"仕事", v:{known:.8,male:.5,female:.5,happy:.8,love:.4,sad:.05,celeb:.98,baby:.02}, t:"注目されたい気持ちの表れ。人に見られる場所に、今年は1回出てみるのが吉。"},
+    {n:"結婚する夢", p:4, a:"恋愛", v:{known:.85,male:.5,female:.5,happy:.9,love:.9,sad:.1,celeb:.05,baby:.1}, t:"区切りと約束の夢。恋愛に限らず、何かと正式に結ばれる年。契約ごとには良い配置です。"},
+    {n:"キスする夢", p:3, a:"恋愛", v:{known:.85,male:.5,female:.5,happy:.85,love:.98,sad:.05,celeb:.1,baby:.01}, t:"秘密と願望の夢。相手が誰だったかより、嬉しかったかどうかが今年の恋の天気予報です。"}
+  ]},
+  animal: { label:"生き物", questions:[
+    {k:"fly",   q:"空を飛んでいた？"},
+    {k:"water", q:"水の中にいた？"},
+    {k:"long",  q:"細長い生き物だった？"},
+    {k:"fur",   q:"毛が生えていた？"},
+    {k:"scary", q:"怖かった？"},
+    {k:"cute",  q:"なつく・かわいい感じだった？"},
+    {k:"nolegs",q:"足がない生き物だった？"},
+    {k:"small", q:"小さかった？"}
+  ], items:[
+    {n:"鷹", p:4, a:"仕事", v:{fly:.98,water:.05,long:.3,fur:.1,scary:.3,cute:.4,nolegs:.3,small:.3}, t:"高いところから獲物を見つける鳥。チャンスを掴む目が冴える年。見つけたら、迷わず掴みにいくのが吉。"},
+    {n:"白蛇", p:4, a:"金運", v:{fly:.02,water:.3,long:.98,fur:.02,scary:.45,cute:.4,nolegs:.98,small:.4}, t:"金運の使いとして有名な夢。お金の流れが変わる年。入ってくる話には、まず耳を澄まして。"},
+    {n:"蛇", p:3, a:"金運", v:{fly:.02,water:.25,long:.98,fur:.02,scary:.7,cute:.2,nolegs:.98,small:.4}, t:"生命力と金運の象徴。脱皮するように、古いやり方を1つ脱ぐと運が回り始めます。"},
+    {n:"猫", p:3, a:"対人", v:{fly:.02,water:.05,long:.2,fur:.98,scary:.15,cute:.9,nolegs:.02,small:.6}, t:"気まぐれな存在は、あなたの自由を大事にしなさいという合図。縛られない距離感が、今年の人間関係を楽にします。"},
+    {n:"犬", p:3, a:"対人", v:{fly:.02,water:.1,long:.2,fur:.98,scary:.1,cute:.95,nolegs:.02,small:.4}, t:"身近な味方の象徴。近くにいる人を1人、大事にする。それだけで回り始める年です。"},
+    {n:"魚", p:3, a:"金運", v:{fly:.05,water:.98,long:.3,fur:.02,scary:.1,cute:.5,nolegs:.98,small:.6}, t:"豊かさの象徴。水の中の獲物は、まだ表に出ていない収入や話の芽。静かに育てて。"},
+    {n:"鳥", p:3, a:"仕事", v:{fly:.95,water:.1,long:.2,fur:.15,scary:.1,cute:.7,nolegs:.1,small:.7}, t:"自由と知らせの象徴。遠くからの連絡に良い話が混ざっています。返事は早めが吉。"},
+    {n:"虫", p:1, a:"健康", v:{fly:.4,water:.05,long:.2,fur:.3,scary:.7,cute:.15,nolegs:.05,small:.98}, t:"小さな不調や、小さな引っかかりの知らせ。大きくなる前に片付けると、すっと軽くなる年です。"}
+  ]},
+  nature: { label:"自然・場所", questions:[
+    {k:"water", q:"水があった？"},
+    {k:"sky",   q:"空にあったものだった？"},
+    {k:"high",  q:"高いものだった？"},
+    {k:"weather",q:"天気みたいなものだった？"},
+    {k:"indoor",q:"建物の中の話だった？"},
+    {k:"scary", q:"怖い・危ない感じだった？"},
+    {k:"bright",q:"明るかった？"},
+    {k:"pretty",q:"きれいだった？"}
+  ], items:[
+    {n:"富士山", p:5, a:"仕事", v:{water:.1,sky:.4,high:.98,weather:.5,indoor:.02,scary:.05,bright:.8,pretty:.9}, t:"初夢の王様です。てっぺんが見える夢は、今年の目標がはっきりする年。大きく出て大丈夫な配置です。"},
+    {n:"海", p:3, a:"健康", v:{water:.98,sky:.3,high:.05,weather:.6,indoor:.02,scary:.2,bright:.7,pretty:.8}, t:"心の広さそのもの。穏やかな海なら心も安定、荒れた海なら休む合図。波に逆らわない年です。"},
+    {n:"津波", p:2, a:"仕事", v:{water:.98,sky:.2,high:.6,weather:.6,indoor:.05,scary:.98,bright:.3,pretty:.1}, t:"大きな変化が押し寄せる夢。逃げるより、高い場所＝準備のできた場所へ移っておく年。備えが効きます。"},
+    {n:"虹", p:4, a:"恋愛", v:{water:.3,sky:.98,high:.6,weather:.9,indoor:.01,scary:.02,bright:.95,pretty:.98}, t:"雨のあとの架け橋。止まっていた話が、思いがけない形でつながる年。"},
+    {n:"月", p:3, a:"恋愛", v:{water:.05,sky:.98,high:.8,weather:.7,indoor:.01,scary:.1,bright:.8,pretty:.9}, t:"満ち欠けのリズムの夢。焦らなくていい時期と、満ちる時期が交互に来ます。今は溜める時期かもしれません。"},
+    {n:"雪", p:3, a:"健康", v:{water:.4,sky:.5,high:.1,weather:.98,indoor:.05,scary:.1,bright:.8,pretty:.8}, t:"静けさと仕切り直しの象徴。白く覆われると、古いことが一旦リセットされます。新しい足跡をつける年。"},
+    {n:"花", p:3, a:"恋愛", v:{water:.1,sky:.2,high:.05,weather:.5,indoor:.3,scary:.02,bright:.8,pretty:.98}, t:"咲く時期が来たものの夢。あなたの何かが、人に見える形で開く年です。"},
+    {n:"火事", p:3, a:"金運", v:{water:.02,sky:.3,high:.5,weather:.2,indoor:.4,scary:.9,bright:.9,pretty:.2}, t:"勢いの夢。燃え上がる火は、情熱と金運の急上昇の象徴とも読みます。火の元＝始めたことを途中で消さないこと。"},
+    {n:"家", p:2, a:"対人", v:{water:.05,sky:.05,high:.1,weather:.05,indoor:.98,scary:.15,bright:.5,pretty:.4}, t:"自分の居場所の夢。今の場所の居心地が、そのまま今年の土台。整えるところから運が入ります。"},
+    {n:"学校・教室", p:2, a:"仕事", v:{water:.02,sky:.05,high:.1,weather:.05,indoor:.95,scary:.3,bright:.6,pretty:.3}, t:"学びと評価の場所の夢。今年は「習う側」に戻ると伸びる年。アンケートや課題が出てきたなら、それは人からの本音の聞き取りの暗示です。"}
+  ]},
+  thing: { label:"物・できごと", questions:[
+    {k:"money", q:"お金に関係した？"},
+    {k:"hurry", q:"急いでいた・追われていた？"},
+    {k:"body",  q:"体のことだった？"},
+    {k:"text",  q:"文字や紙が出てきた？"},
+    {k:"vehicle",q:"乗り物が出てきた？"},
+    {k:"food",  q:"食べ物だった？"},
+    {k:"move",  q:"自分が動いていた？"},
+    {k:"scary", q:"怖かった？"},
+    {k:"look",  q:"物をじっと見る場面だった？"}
+  ], items:[
+    {n:"鏡", p:3, a:"対人", v:{money:.05,hurry:.05,body:.6,text:.05,vehicle:.02,food:.02,move:.3,scary:.3,look:.98}, t:"自分を映すものの夢。今の自分の状態を、そのまま見なさいという合図。見た目を整えると、運の入口も整います。横長が気になるなら、90度回して縦に。"},
+    {n:"お金", p:3, a:"金運", v:{money:.98,hurry:.1,body:.02,text:.2,vehicle:.02,food:.05,move:.4,scary:.2,look:.5}, t:"価値そのものの夢。拾う夢なら思わぬ入り方、払う夢なら良い使い道の年。お金の居場所を決めるのが吉。"},
+    {n:"財布", p:2, a:"金運", v:{money:.95,hurry:.15,body:.02,text:.1,vehicle:.05,food:.02,move:.5,scary:.3,look:.6}, t:"お金の入れ物の夢。入れ物を整える＝支出の置き場所を決める年。小さい整理が効きます。"},
+    {n:"試験", p:2, a:"仕事", v:{money:.05,hurry:.7,body:.05,text:.9,vehicle:.02,food:.01,move:.6,scary:.6,look:.4}, t:"評価される場面の夢。準備不足の不安が出やすいけれど、見るということは本番が近い証拠。仕上げの年です。"},
+    {n:"遅刻する夢", p:1, a:"仕事", v:{money:.05,hurry:.98,body:.05,text:.1,vehicle:.6,food:.01,move:.95,scary:.5,look:.05}, t:"焦りの夢。でも夢の中で焦る人は、現実では間に合わせたい人。予定を1つ減らすと、全部が回り始めます。"},
+    {n:"追いかけられる夢", p:1, a:"健康", v:{money:.02,hurry:.98,body:.1,text:.01,vehicle:.1,food:.01,move:.98,scary:.95,look:.02}, t:"向き合う前のものの夢。追ってくるものの正体は、だいたい後回しにした用事。1つ片付けるたびに、足が軽くなります。"},
+    {n:"空を飛ぶ夢", p:4, a:"仕事", v:{money:.01,hurry:.1,body:.3,text:.01,vehicle:.05,food:.01,move:.95,scary:.15,look:.3}, t:"束縛から抜ける夢。視点が一段上がる年。今まで下から見ていた問題が、上から見ると小さくなります。"},
+    {n:"落ちる夢", p:2, a:"健康", v:{money:.01,hurry:.3,body:.4,text:.01,vehicle:.05,food:.01,move:.6,scary:.9,look:.05}, t:"切り替わりの夢。落ちきる前に目が覚めるのは、現実で踏みとどまれる証拠。足場の確認が効く年です。"},
+    {n:"歯が抜ける夢", p:1, a:"健康", v:{money:.02,hurry:.1,body:.98,text:.01,vehicle:.01,food:.3,move:.3,scary:.6,look:.4}, t:"変化の前に見る人が多い夢。古いものが抜けて、新しいものが生える途中。体は正直なので、休息を厚めに。"},
+    {n:"茄子", p:4, a:"金運", v:{money:.1,hurry:.02,body:.05,text:.01,vehicle:.01,food:.95,move:.2,scary:.02,look:.6}, t:"「成す」にかけた縁起物。小さく見えることを、今年ほんとうに成し遂げる暗示。コツコツが実る年です。"},
+    {n:"紙・手紙", p:2, a:"対人", v:{money:.1,hurry:.05,body:.02,text:.98,vehicle:.01,food:.01,move:.3,scary:.2,look:.8}, t:"言葉が届く夢。書いたもの・書かれたものが今年の鍵。秘密の共有は、距離が縮まる合図でもあります。"},
+    {n:"車・電車", p:2, a:"仕事", v:{money:.1,hurry:.4,body:.02,text:.05,vehicle:.98,food:.01,move:.8,scary:.3,look:.2}, t:"進み方の夢。運転していたら自分で決める年、乗せてもらっていたら流れに乗る年。遅れは、焦らなくていいの合図。"},
+    {n:"買い物", p:3, a:"金運", v:{money:.95,hurry:.1,body:.02,text:.05,vehicle:.05,food:.3,move:.8,scary:.05,look:.7}, t:"選ぶことそのものの夢。今年は「何を買うか」より「何を買わないか」で差がつく年。"},
+    {n:"食べる夢", p:3, a:"健康", v:{money:.1,hurry:.05,body:.3,text:.01,vehicle:.01,food:.98,move:.7,scary:.05,look:.5}, t:"取り込む夢。知識でも経験でも、今年は吸収したものがそのまま力になります。よく噛んで。"}
+  ]}
+};
+
+/* ===== 推論エンジン（純粋関数・テスト可能） ===== */
+function createEngine(bucketKey){
+  var B = BUCKETS[bucketKey];
+  var scores = B.items.map(function(){ return 0; });
+  var asked = {};
+  var askedCount = 0;
+  var unknownCount = 0;
+  function probs(){
+    var max = Math.max.apply(null, scores);
+    var exps = scores.map(function(s){ return Math.exp((s - max) / 1.6); });
+    var sum = exps.reduce(function(a,b){ return a+b; }, 0);
+    return exps.map(function(e){ return e / sum; });
+  }
+  function nextQuestion(){
+    var ps = probs();
+    var best = null, bestGain = -1;
+    B.questions.forEach(function(q){
+      if (asked[q.k]) return;
+      var mean = 0;
+      B.items.forEach(function(it, i){ mean += ps[i] * (it.v[q.k] != null ? it.v[q.k] : .5); });
+      var gain = 0;
+      B.items.forEach(function(it, i){
+        var p = it.v[q.k] != null ? it.v[q.k] : .5;
+        gain += ps[i] * Math.abs(p - mean);
+      });
+      if (gain > bestGain) { bestGain = gain; best = q; }
+    });
+    return best;
+  }
+  function answer(k, v){ /* v: 1, .75, .5, .25, 0 */
+    asked[k] = true; askedCount++;
+    if (v === .5) unknownCount++;
+    B.items.forEach(function(it, i){
+      var p = it.v[k] != null ? it.v[k] : .5;
+      scores[i] += (v - .5) * (p - .5) * 4;
+    });
+  }
+  function ranking(){
+    var ps = probs();
+    return B.items.map(function(it, i){ return { item: it, prob: ps[i] }; })
+      .sort(function(a, b){ return b.prob - a.prob; });
+  }
+  function shouldGuess(){
+    var r = ranking();
+    return (askedCount >= 5 && r[0].prob >= .5) || askedCount >= 8;
+  }
+  return {
+    nextQuestion: nextQuestion, answer: answer, ranking: ranking,
+    shouldGuess: shouldGuess,
+    askedCount: function(){ return askedCount; },
+    unknownRatio: function(){ return askedCount ? unknownCount / askedCount : 0; }
+  };
+}
+</script>
 <script>
-var ITEMS = [
-  {n:"富士山", s:"一富士", p:5, a:"仕事", t:"初夢の王様です。てっぺんが見える夢は、今年の目標がはっきりする年。大きく出て大丈夫な配置です。"},
-  {n:"鷹", s:"二鷹", p:4, a:"仕事", t:"高いところから獲物を見つける鳥。チャンスを掴む目が冴える年。見つけたら、迷わず掴みにいくのが吉。"},
-  {n:"茄子", s:"三茄子", p:4, a:"金運", t:"「成す」にかけた縁起物。小さく見えることを、今年ほんとうに成し遂げる暗示。コツコツが実る年です。"},
-  {n:"白蛇", s:"", p:4, a:"金運", t:"金運の使いとして有名な夢。お金の流れが変わる年。入ってくる話には、まず耳を澄まして。"},
-  {n:"蛇", s:"", p:3, a:"金運", t:"生命力と金運の象徴。脱皮するように、古いやり方を1つ脱ぐと運が回り始めます。"},
-  {n:"猫", s:"", p:3, a:"対人", t:"気まぐれな存在は、あなたの自由を大事にしなさいという合図。縛られない距離感が、今年の人間関係を楽にします。"},
-  {n:"犬", s:"", p:3, a:"対人", t:"身近な味方の象徴。近くにいる人を1人、大事にする。それだけで回り始める年です。"},
-  {n:"魚", s:"", p:3, a:"金運", t:"豊かさの象徴。水の中の獲物は、まだ表に出ていない収入や話の芽。静かに育てて。"},
-  {n:"鳥", s:"", p:3, a:"仕事", t:"自由と知らせの象徴。遠くからの連絡に良い話が混ざっています。返事は早めが吉。"},
-  {n:"虫", s:"", p:1, a:"健康", t:"小さな不調や、小さな引っかかりの知らせ。大きくなる前に片付けると、すっと軽くなる年です。"},
-  {n:"好きな人", s:"", p:3, a:"恋愛", t:"願望がそのまま出てきた夢。思っているだけの時間が長い人ほど、今年は小さな一歩の年。連絡1本から。"},
-  {n:"元彼・元カレ", s:"", p:2, a:"恋愛", t:"未練の夢とは限りません。今の自分と昔の自分を比べている夢。過去より今の方が進んでいる確認の年です。"},
-  {n:"知らない人", s:"", p:3, a:"対人", t:"まだ会っていない自分の顔、とも言われます。新しい出会いと、新しい役割が来る年。"},
-  {n:"赤ちゃん", s:"", p:4, a:"仕事", t:"始まりの象徴。新しい計画、作品、仕事の芽が出る年。芽は小さいうちに人に見せるのが吉。"},
-  {n:"亡くなった人", s:"", p:3, a:"対人", t:"見守りの夢と読みます。迷ったとき、その人なら何と言うか。それが今年の答え合わせになります。"},
-  {n:"芸能人", s:"", p:2, a:"仕事", t:"注目されたい気持ちの表れ。人に見られる場所に、今年は1回出てみるのが吉。"},
-  {n:"海", s:"", p:3, a:"健康", t:"心の広さそのもの。穏やかな海なら心も安定、荒れた海なら休む合図。波に逆らわない年です。"},
-  {n:"津波", s:"", p:2, a:"仕事", t:"大きな変化が押し寄せる夢。逃げるより、高い場所＝準備のできた場所へ移っておく年。備えが効きます。"},
-  {n:"虹", s:"", p:4, a:"恋愛", t:"雨のあとの架け橋。止まっていた話が、思いがけない形でつながる年。"},
-  {n:"月", s:"", p:3, a:"恋愛", t:"満ち欠けのリズムの夢。焦らなくていい時期と、満ちる時期が交互に来ます。今は溜める時期かもしれません。"},
-  {n:"雪", s:"", p:3, a:"健康", t:"静けさと仕切り直しの象徴。白く覆われると、古いことが一旦リセットされます。新しい足跡をつける年。"},
-  {n:"花", s:"", p:3, a:"恋愛", t:"咲く時期が来たものの夢。あなたの何かが、人に見える形で開く年です。"},
-  {n:"火事", s:"", p:3, a:"金運", t:"勢いの夢。燃え上がる火は、情熱と金運の急上昇の象徴とも読みます。火の元＝始めたことを途中で消さないこと。"},
-  {n:"歯が抜ける", s:"", p:1, a:"健康", t:"変化の前に見る人が多い夢。古いものが抜けて、新しいものが生える途中。体は正直なので、休息を厚めに。"},
-  {n:"鏡", s:"", p:3, a:"対人", t:"自分を映すものの夢。今の自分の状態を、そのまま見なさいという合図。見た目を整えると、運の入口も整います。横長が気になるなら、90度回して縦に。"},
-  {n:"お金", s:"", p:3, a:"金運", t:"価値そのものの夢。拾う夢なら思わぬ入り方、払う夢なら良い使い道の年。お金の居場所を決めるのが吉。"},
-  {n:"財布", s:"", p:2, a:"金運", t:"お金の入れ物の夢。入れ物を整える＝支出の置き場所を決める年。小さい整理が効きます。"},
-  {n:"試験", s:"", p:2, a:"仕事", t:"評価される場面の夢。準備不足の不安が出やすいけれど、見るということは本番が近い証拠。仕上げの年です。"},
-  {n:"遅刻する", s:"", p:1, a:"仕事", t:"焦りの夢。でも夢の中で焦る人は、現実では間に合わせたい人。予定を1つ減らすと、全部が回り始めます。"},
-  {n:"空を飛ぶ", s:"", p:4, a:"仕事", t:"束縛から抜ける夢。視点が一段上がる年。今まで下から見ていた問題が、上から見ると小さくなります。"},
-  {n:"追いかけられる", s:"", p:1, a:"健康", t:"向き合う前のものの夢。追ってくるものの正体は、だいたい後回しにした用事。1つ片付けるたびに、足が軽くなります。"},
-  {n:"落ちる", s:"", p:2, a:"健康", t:"切り替わりの夢。落ちきる前に目が覚めるのは、現実で踏みとどまれる証拠。足場の確認が効く年です。"},
-  {n:"結婚する", s:"", p:4, a:"恋愛", t:"区切りと約束の夢。恋愛に限らず、何かと正式に結ばれる年。契約ごとには良い配置です。"},
-  {n:"キスする", s:"", p:3, a:"恋愛", t:"秘密と願望の夢。相手が誰だったかより、嬉しかったかどうかが今年の恋の天気予報です。"},
-  {n:"覚えていない", s:"見ていない", p:3, a:"健康", t:"夢を覚えていないのは、よく眠れた証拠とも言われます。今年は「ちゃんと休める人」が強い年。眠りを味方につけて。", solo:true}
-];
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var state = {
+  step: 0, seen: null, scenes: null, sound: null, touch: null,
+  bucket: null, engine: null, rejected: {}, guessCount: 0, extraAsked: 0,
+  currentQ: null, suspicious: false, nd: {}
+};
+var TOTAL_EST = 14;
 
-var picked = [];
-var grid = document.getElementById('grid');
-var cnt = document.getElementById('cnt');
-var go = document.getElementById('go');
-
-ITEMS.forEach(function(it, i){
-  var d = document.createElement('div');
-  d.className = 'chip' + (it.solo ? ' wide' : '');
-  d.innerHTML = it.n + (it.s ? '<small>' + it.s + '</small>' : '');
-  d.addEventListener('click', function(){
-    var pos = picked.indexOf(i);
-    if (pos >= 0) { picked.splice(pos,1); d.classList.remove('on'); }
-    else {
-      if (it.solo) {
-        picked = [i];
-        Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove('on'); });
-        d.classList.add('on');
-      } else {
-        var soloPos = picked.findIndex(function(x){ return ITEMS[x].solo; });
-        if (soloPos >= 0) { grid.children[picked[soloPos]].classList.remove('on'); picked.splice(soloPos,1); }
-        if (picked.length >= 3) { return; }
-        picked.push(i); d.classList.add('on');
-      }
-    }
-    cnt.textContent = picked.length;
-    go.disabled = picked.length === 0;
+function show(id){
+  ["scr-start","scr-q","scr-guess"].forEach(function(s){ $(s).classList.toggle("on", s === id); });
+}
+function setProgress(done){
+  $("prog-bar").style.width = Math.min(100, Math.round(done / TOTAL_EST * 100)) + "%";
+  $("qcount").textContent = done > 0 ? "質問 " + done : "";
+}
+function ask(qText, sub, options, cols){
+  show("scr-q");
+  $("q-text").textContent = qText;
+  $("q-sub").textContent = sub || "";
+  var box = $("answers");
+  box.className = "answers" + (cols === 2 ? " two" : "");
+  box.innerHTML = "";
+  options.forEach(function(o){
+    var b = document.createElement("button");
+    b.className = "ans" + (o.main ? " main" : "");
+    b.textContent = o.label;
+    b.addEventListener("click", function(){ o.fn(); });
+    box.appendChild(b);
   });
-  grid.appendChild(d);
+}
+
+var FIXED = [
+  function(){
+    ask("初夢、見ましたか？", "正直にどうぞ。見なかった人も、このまま占えます。", [
+      {label:"見た", main:true, fn:function(){ state.seen = true; next(); }},
+      {label:"見てない・覚えてない", fn:function(){ state.seen = false; ndStep(0); }}
+    ], 2);
+  },
+  function(){
+    ask("場面はいくつあった？", "夢の途中で、場所や話が変わりましたか。", [
+      {label:"ひとつだけ", main:true, fn:function(){ state.scenes = "one"; next(); }},
+      {label:"いくつか", fn:function(){ state.scenes = "some"; next(); }},
+      {label:"コロコロ変わった", fn:function(){ state.scenes = "many"; next(); }}
+    ]);
+  },
+  function(){
+    ask("夢の中で、音はしましたか？", "声、音楽、物音。どれかありましたか。", [
+      {label:"した", main:true, fn:function(){ state.sound = "yes"; next(); }},
+      {label:"しなかった", fn:function(){ state.sound = "no"; next(); }},
+      {label:"覚えてない", fn:function(){ state.sound = "unk"; next(); }}
+    ]);
+  },
+  function(){
+    ask("匂いや、手触りはありましたか？", "触った感じ、空気の匂い、温度。", [
+      {label:"あった", main:true, fn:function(){ state.touch = "yes"; next(); }},
+      {label:"なかった", fn:function(){ state.touch = "no"; next(); }},
+      {label:"覚えてない", fn:function(){ state.touch = "unk"; next(); }}
+    ]);
+  },
+  function(){
+    ask("夢の真ん中にいたのは、どっち？", "いちばん印象に残っている方で。", [
+      {label:"だれか・生き物", main:true, fn:function(){ split2(true); }},
+      {label:"場所・物・できごと", fn:function(){ split2(false); }}
+    ], 2);
+  }
+];
+function split2(livingSide){
+  if (livingSide) {
+    ask("その「だれか・生き物」は、どっち？", "", [
+      {label:"人", main:true, fn:function(){ startBucket("person"); }},
+      {label:"生き物", fn:function(){ startBucket("animal"); }}
+    ], 2);
+  } else {
+    ask("その「場所・物・できごと」は、どっち？", "", [
+      {label:"自然・場所", main:true, fn:function(){ startBucket("nature"); }},
+      {label:"物・できごと", fn:function(){ startBucket("thing"); }}
+    ], 2);
+  }
+  state.step++;
+  setProgress(state.step);
+}
+function next(){
+  state.step++;
+  setProgress(state.step);
+  if (state.step < FIXED.length) FIXED[state.step]();
+}
+
+function startBucket(key){
+  state.bucket = key;
+  state.engine = createEngine(key);
+  adaptive();
+}
+function adaptive(){
+  var e = state.engine;
+  if (e.shouldGuess() || !e.nextQuestion()) { doGuess(); return; }
+  var q = e.nextQuestion();
+  state.currentQ = q;
+  var opts = [
+    {label:"はい", main:true, v:1},
+    {label:"たぶんそう", v:.75},
+    {label:"わからない", v:.5},
+    {label:"たぶんちがう", v:.25},
+    {label:"いいえ", v:0}
+  ];
+  ask(q.q, "思い出せる範囲で大丈夫です。", opts.map(function(o){
+    return { label:o.label, main:o.main, fn:function(){
+      e.answer(q.k, o.v);
+      state.step++; setProgress(state.step);
+      if (state.guessCount > 0) {
+        state.extraAsked++;
+        if (state.extraAsked >= 3 || !e.nextQuestion()) { doGuess(); return; }
+      }
+      adaptive();
+    }};
+  }));
+}
+function topCandidate(){
+  var r = state.engine.ranking();
+  for (var i = 0; i < r.length; i++) {
+    if (!state.rejected[r[i].item.n]) return r[i];
+  }
+  return r[0];
+}
+function doGuess(){
+  var top = topCandidate();
+  state.currentGuess = top;
+  if (top.prob < .35) state.suspicious = true;
+  $("guess-name").textContent = top.item.n;
+  show("scr-guess");
+}
+$("btn-hit").addEventListener("click", function(){
+  resultDream(state.currentGuess.item, true);
+});
+$("btn-miss").addEventListener("click", function(){
+  state.rejected[state.currentGuess.item.n] = true;
+  state.guessCount++;
+  if (state.guessCount >= 2) { resultDream(topCandidate().item, false); return; }
+  state.extraAsked = 0;
+  if (!state.engine.nextQuestion()) { doGuess(); return; }
+  adaptive();
 });
 
+/* ===== 見なかった人ルート ===== */
+var ND_Q = [
+  {q:"寝つきはどうでしたか？", key:"fall", opts:[
+    {label:"すぐ寝た", v:1}, {label:"なかなか寝つけなかった", v:0}, {label:"覚えてない", v:.5}]},
+  {q:"寝起きはどうでしたか？", key:"wake", opts:[
+    {label:"すっきり", v:1}, {label:"まだ眠い", v:0}, {label:"ぼんやり", v:.5}]},
+  {q:"今年の気分は、どれに近い？", key:"mood", opts:[
+    {label:"がんばりたい", v:1}, {label:"ゆっくりしたい", v:0}, {label:"流れにまかせたい", v:.5}]}
+];
+function ndStep(i){
+  show("scr-q");
+  setProgress(i + 1);
+  if (i >= ND_Q.length) { resultNoDream(); return; }
+  var s = ND_Q[i];
+  ask(s.q, i === 0 ? "初夢を見なかった人用の、短い占いです。" : "", s.opts.map(function(o, j){
+    return { label:o.label, main: j === 0, fn:function(){ state.nd[s.key] = o.v; state.nd[s.key + "Label"] = o.label; ndStep(i + 1); } };
+  }));
+}
+
+/* ===== 結果 ===== */
 var HITOKOTO = {
   "金運":"お金の居場所を決めた人から、今年は回り始めます。",
   "恋愛":"隠している気持ちほど、少しだけ見せる。それが今年の恋の作法です。",
@@ -194,58 +468,87 @@ var HITOKOTO = {
   "健康":"休める人が強い年。眠りと休息を、先に予定へ入れてください。"
 };
 var LUCKY = ["縦に置いた鏡","新しい財布","白い花","駅までの徒歩","温かいお茶","青い表紙の本","小さな鈴","よく眠れる枕"];
-
-function fortune(total, hasFuji){
-  if (hasFuji && total >= 9) return "特大吉";
-  if (total >= 8) return "大吉";
-  if (total >= 6) return "中吉";
-  if (total >= 4) return "吉";
+function fortuneOf(points, name){
+  if (name === "富士山" && points >= 5) return "特大吉";
+  if (points >= 4) return "大吉";
+  if (points >= 3) return "中吉";
+  if (points >= 2) return "吉";
   return "末吉";
 }
+function typeDream(){
+  var scene = { one:"一つの場面をじっくり見る", some:"場面をつないで物語にする", many:"場面転換の速い、映画みたいな夢を見る" }[state.scenes] || "映像で夢を見る";
+  var mod;
+  if (state.sound === "yes" && state.touch === "yes") mod = "音も手触りも覚えている五感タイプ";
+  else if (state.sound === "yes") mod = "音で覚えているタイプ";
+  else if (state.touch === "yes") mod = "手触りと匂いで覚えているタイプ";
+  else if (state.engine && state.engine.unknownRatio() >= .5) mod = "起きると薄れる、儚いタイプ";
+  else mod = "映像で覚えているタイプ";
+  return scene + "、" + mod;
+}
+function shopHtml(){
+  var h = '<div class="shop"><h3>作った人の本とスタンプ</h3>';
+  h += '<a class="item" href="https://www.amazon.co.jp/dp/B0HXMD8NDZ" target="_blank" rel="noopener"><span><span class="t">『わがまま主人』</span><br><span class="d">AIの執事に一日分の仕事を任せた実録（Kindle）</span></span><span class="p">¥500</span></a>';
+  h += '<a class="item" href="https://www.amazon.co.jp/dp/A1OMCBFZXSDVCV" target="_blank" rel="noopener"><span><span class="t">『MUSE 100 LOOKS』</span><br><span class="d">AIモデルの着せ替え公式ムック（Kindle）</span></span><span class="p">¥800</span></a>';
+  h += '<a class="item" href="https://www.amazon.co.jp/dp/B0HTKMWP48" target="_blank" rel="noopener"><span><span class="t">『そのまま使えるAI指示書 74選』</span><br><span class="d">コピペで使えるAIへの指示文集（Kindle）</span></span><span class="p">¥498</span></a>';
+  h += '<a class="item" href="https://line.me/S/sticker/38282379" target="_blank" rel="noopener"><span><span class="t">ブロッコリーの芯スタンプ</span><br><span class="d">LINEスタンプ・32点セット</span></span><span class="p">LINE</span></a>';
+  return h + '</div>';
+}
+function showResult(html){
+  $("modal").innerHTML = html;
+  $("overlay").classList.add("open");
+  $("modal").scrollTop = 0;
+  $("again").addEventListener("click", function(){ location.reload(); });
+}
+function resultDream(item, hit){
+  var f = fortuneOf(item.p, item.n);
+  var type = typeDream();
+  var lucky = LUCKY[(item.p * 7 + item.n.length * 3) % LUCKY.length];
+  var h = '';
+  h += '<div class="m-kicker">' + (hit ? "当てました。2027年の運勢は" : "2027年の運勢は") + '</div>';
+  h += '<div class="m-fortune">' + f + '</div>';
+  h += '<div class="m-type">あなたは【' + type + '】</div>';
+  h += '<div class="m-dreams">出てきた夢：' + item.n + '</div>';
+  h += '<div class="reading"><div class="rn">' + item.n + '</div><div class="rt">' + item.t + '</div></div>';
+  if (!hit || state.suspicious) {
+    h += '<div class="reading"><div class="rn">正直なところ</div><div class="rt">答えがだいぶ散らかりました。その夢、さっき作りましたね？ 作れる人は想像力の人です。今年はその想像力、作品の方に使うと当たります。</div></div>';
+  }
+  h += '<div class="hitokoto"><small>2027年のひとこと</small>' + HITOKOTO[item.a] + '</div>';
+  h += '<div class="lucky">ラッキーアイテム：<b>' + lucky + '</b></div>';
+  var shareText = hit
+    ? "初夢アキネーターに当てられた。出てきた夢は【" + item.n + "】、2027年は【" + f + "】。 #初夢占い"
+    : "初夢アキネーターで占った。2027年は【" + f + "】、タイプは【" + type + "】。 #初夢占い";
+  h += '<a class="share" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent("https://syotturu.github.io/hatsuyume.html") + '" target="_blank" rel="noopener">結果をXで共有する</a>';
+  h += '<button class="again" id="again">もう一度占う</button>';
+  h += shopHtml();
+  showResult(h);
+}
+function resultNoDream(){
+  var score = (state.nd.fall || 0) + (state.nd.wake || 0) + (state.nd.mood || 0);
+  var f = score >= 2.5 ? "大吉" : score >= 1.5 ? "中吉" : score >= .5 ? "吉" : "末吉";
+  var moodT = { "がんばりたい":"今年は動いた分だけ返ってきます", "ゆっくりしたい":"今年は溜める年。焦らない人が最後に強い", "流れにまかせたい":"今年は流れの読みが冴える年" }[state.nd.moodLabel] || "";
+  var type = "夢を見ない代わりに、現実を先に動かす人";
+  var h = '';
+  h += '<div class="m-kicker">初夢を見なかった人の、2027年は</div>';
+  h += '<div class="m-fortune">' + f + '</div>';
+  h += '<div class="m-type">あなたは【' + type + '】</div>';
+  h += '<div class="m-dreams">寝つき：' + (state.nd.fallLabel || "") + '／寝起き：' + (state.nd.wakeLabel || "") + '</div>';
+  h += '<div class="reading"><div class="rn">夢を見なかった、ということ</div><div class="rt">夢を覚えていないのは、よく眠れた証拠とも言われます。見なかった人にも、ちゃんと今年の読みがあります。' + moodT + '。</div></div>';
+  h += '<div class="hitokoto"><small>2027年のひとこと</small>眠りを味方につけた人が、今年は強いです。</div>';
+  h += '<div class="lucky">ラッキーアイテム：<b>よく眠れる枕</b></div>';
+  var shareText = "初夢は見なかったけど占ってもらえた。2027年は【" + f + "】、タイプは【" + type + "】。 #初夢占い";
+  h += '<a class="share" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent("https://syotturu.github.io/hatsuyume.html") + '" target="_blank" rel="noopener">結果をXで共有する</a>';
+  h += '<button class="again" id="again">もう一度占う</button>';
+  h += shopHtml();
+  showResult(h);
+}
 
-go.addEventListener('click', function(){
-  var sel = picked.map(function(i){ return ITEMS[i]; });
-  var total = sel.reduce(function(s,x){ return s + x.p; }, 0);
-  var hasFuji = sel.some(function(x){ return x.n === "富士山"; });
-  var f = fortune(total, hasFuji);
-  var axisCount = {};
-  sel.forEach(function(x){ axisCount[x.a] = (axisCount[x.a]||0) + x.p; });
-  var axis = Object.keys(axisCount).sort(function(a,b){ return axisCount[b]-axisCount[a]; })[0];
-  var lucky = LUCKY[(total * 7 + sel.length * 3) % LUCKY.length];
-  var names = sel.map(function(x){ return x.n; }).join("・");
-
-  var html = '';
-  html += '<div class="m-kicker">2027年の運勢は</div>';
-  html += '<div class="m-fortune">' + f + '</div>';
-  html += '<div class="m-dreams">出てきた夢：' + names + '</div>';
-  sel.forEach(function(x){
-    html += '<div class="reading"><div class="rn">' + x.n + '</div><div class="rt">' + x.t + '</div></div>';
-  });
-  html += '<div class="hitokoto"><small>2027年のひとこと</small>' + HITOKOTO[axis] + '</div>';
-  html += '<div class="lucky">ラッキーアイテム：<b>' + lucky + '</b></div>';
-
-  var shareText = "初夢占い2027、わたしの結果は【" + f + "】でした。出てきた夢は " + names + "。 #初夢占い";
-  var shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent("https://syotturu.github.io/hatsuyume.html");
-  html += '<a class="share" href="' + shareUrl + '" target="_blank" rel="noopener">結果をXで共有する</a>';
-  html += '<button class="again" id="again">もう一度占う</button>';
-
-  html += '<div class="shop"><h3>作った人の本とスタンプ</h3>';
-  html += '<a class="item" href="https://www.amazon.co.jp/dp/B0HXMD8NDZ" target="_blank" rel="noopener"><span><span class="t">『わがまま主人』</span><br><span class="d">AIの執事に一日分の仕事を任せた実録（Kindle）</span></span><span class="p">¥500</span></a>';
-  html += '<a class="item" href="https://www.amazon.co.jp/dp/A1OMCBFZXSDVCV" target="_blank" rel="noopener"><span><span class="t">『MUSE 100 LOOKS』</span><br><span class="d">AIモデルの着せ替え公式ムック（Kindle）</span></span><span class="p">¥800</span></a>';
-  html += '<a class="item" href="https://www.amazon.co.jp/dp/B0HTKMWP48" target="_blank" rel="noopener"><span><span class="t">『そのまま使えるAI指示書 74選』</span><br><span class="d">コピペで使えるAIへの指示文集（Kindle）</span></span><span class="p">¥498</span></a>';
-  html += '<a class="item" href="https://line.me/S/sticker/38282379" target="_blank" rel="noopener"><span><span class="t">ブロッコリーの芯スタンプ</span><br><span class="d">LINEスタンプ・32点セット</span></span><span class="p">LINE</span></a>';
-  html += '</div>';
-
-  var modal = document.getElementById('modal');
-  modal.innerHTML = html;
-  document.getElementById('overlay').classList.add('open');
-  modal.scrollTop = 0;
-  document.getElementById('again').addEventListener('click', function(){
-    document.getElementById('overlay').classList.remove('open');
-  });
+$("btn-start").addEventListener("click", function(){
+  state.step = 0;
+  setProgress(0);
+  FIXED[0]();
 });
-document.getElementById('overlay').addEventListener('click', function(e){
-  if (e.target === this) this.classList.remove('open');
+$("overlay").addEventListener("click", function(e){
+  if (e.target === this) this.classList.remove("open");
 });
 </script>
 </body>
