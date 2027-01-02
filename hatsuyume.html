@@ -223,16 +223,16 @@ var AXIS_PAIR = {
  "恋愛×健康": "今年は、気持ちの充実がそのまま体の調子に出る年です。ときめきや安心は栄養で、我慢はそのまま疲れになります",
 };
 var STATE_MOD = {
- chase: "しかも、その場面では追いかけられていました。主役のテーマは、正面から向き合うより先に「距離を取りたいもの」として表に出てきています",
- secret: "しかも、その場面には秘密がありました。主役のテーマは、まだ表に出していない・出せていないことと結びついています",
- together: "その場面は誰かと一緒でした。主役のテーマは一人で抱える話でなく、誰かと共有して初めて動く類のものです",
- alone: "その場面は一人でした。主役のテーマは、今年は自分の内側で決着をつける類のものとして出てきています",
- henshin: "その場面では姿が変わっていました。主役のテーマは「今のまま」ではなく、形を変えて続いていくものとして夢が描いています",
- denied: "その場面では、相談や願いが断られていました。主役のテーマには、やり方を変えれば通る、という裏面があります",
- consult: "その場面では相談していました。主役のテーマは、答えを一人で出すより、誰かの一言でほどける類のものです",
- game: "その場面はどこかゲームのようでした。主役のテーマは、真剣になりすぎず「攻略する遊び」として扱うと進む類のものです",
- wind: "その場面には強い風が吹いていました。主役のテーマは、外からの追い風か向かい風か——流れの側に味方がいるかどうかの話です",
- hide: "その場面では隠れていました。主役のテーマは、今は表に出る時期ではなく、力を蓄える時期として夢が描いています",
+ chase: "しかも、その場面では追いかけられていました。いちばん目立っていたものは、正面から向き合うより先に「距離を取りたいもの」として表に出てきています",
+ secret: "しかも、その場面には秘密がありました。いちばん目立っていたものは、まだ表に出していない・出せていないことと結びついています",
+ together: "その場面は誰かと一緒でした。いちばん目立っていたものは一人で抱える話でなく、誰かと共有して初めて動く類のものです",
+ alone: "その場面は一人でした。いちばん目立っていたものは、今年は自分の内側で決着をつける類のものとして出てきています",
+ henshin: "その場面では姿が変わっていました。いちばん目立っていたものは「今のまま」ではなく、形を変えて続いていくものとして夢が描いています",
+ denied: "その場面では、相談や願いが断られていました。いちばん目立っていたものには、やり方を変えれば通る、という裏面があります",
+ consult: "その場面では相談していました。いちばん目立っていたものは、答えを一人で出すより、誰かの一言でほどける類のものです",
+ game: "その場面はどこかゲームのようでした。いちばん目立っていたものは、真剣になりすぎず「攻略する遊び」として扱うと進む類のものです",
+ wind: "その場面には強い風が吹いていました。いちばん目立っていたものは、外からの追い風か向かい風か——流れの側に味方がいるかどうかの話です",
+ hide: "その場面では隠れていました。いちばん目立っていたものは、今は表に出る時期ではなく、力を蓄える時期として夢が描いています",
 };
 var AXIS_ADVICE = { "対人": "気になる人への連絡を、思ったその日に済ませる", "仕事": "抱えた仕事を小さく切って、先に一つ終わらせる", "金運": "お金の出入りを、流れが見える場所に置く", "恋愛": "気持ちを、言葉にして届ける", "健康": "眠る時間を先に確保する" };
 var LUCKY_BY_CAT = { person: "人との約束を守るための小さなメモ帳", animal: "生き物のモチーフの小物", nature: "窓から見える景色の写真", place: "いつもより一駅手前で降りて歩く散歩", thing: "毎日使う道具を一つ新しくすること", food: "温かい飲み物", body: "よく眠れる枕カバー", vehicle: "いつもと違う路線の切符", love: "大切な人への短い手紙", action: "朝の5分の片付け", event: "カレンダーに先に入れる楽しみな予定", color: "差し色の小物" };
@@ -326,8 +326,8 @@ function buildReading(input){
   var negEl = allKeys.filter(function(e){ return e.p <= 1; }).sort(function(a, b){ return a.p - b.p; })[0] || null;
   var syn = [];
   if (topEl) {
-    var head = "この夢の主役は「" + topEl.base + "」";
-    if (secondEl) head += "、脇を固めるのが「" + secondEl.base + "」";
+    var head = "この夢でいちばん目立っていたのは「" + topEl.base + "」";
+    if (secondEl) head += "、次に目立っていたのが「" + secondEl.base + "」";
     head += "です。";
     syn.push(head + topEl.t);
     var mod = null;
@@ -339,9 +339,9 @@ function buildReading(input){
   if (axisSecond && allKeys.length >= 2) {
     var pk = [axisTop, axisSecond].sort().join("×");
     var pt = AXIS_PAIR[pk] || AXIS_PAIR[axisSecond + "×" + axisTop] || AXIS_PAIR[axisTop + "×" + axisSecond];
-    if (pt) syn.push("軸の掛け算で見ると、今年は「" + axisTop + "」と「" + axisSecond + "」の重なりがテーマです。" + pt + "。");
+    if (pt) syn.push("「" + axisTop + "」と「" + axisSecond + "」。今年はこの2つが重なります。" + pt + "。");
   }
-  if (negEl && topEl && negEl !== topEl) syn.push("一方で、引っかかりの核は「" + negEl.base + "」です。" + negEl.t.split("。")[0] + "。良い流れの真ん中にこの核があるので、ここを先にほどいた人から全体が動き出します。");
+  if (negEl && topEl && negEl !== topEl) syn.push("一方で、気になるところが「" + negEl.base + "」です。" + negEl.t.split("。")[0] + "。良い流れの中にこれが混ざっているので、ここを先にほどくと全体が動き出します。");
   var catCount = {};
   allKeys.forEach(function(k){ catCount[k.c] = (catCount[k.c] || 0) + 1; });
   var domCat = Object.keys(catCount).sort(function(a, b){ return catCount[b] - catCount[a]; })[0];
@@ -642,26 +642,26 @@ $("btn-go").addEventListener("click", function(){
   h += '</div>';
   var maxA = 1;
   Object.keys(r.axisScore).forEach(function(a){ if (r.axisScore[a] > maxA) maxA = r.axisScore[a]; });
-  h += '<div class="m-sec">テーマの強さ</div>';
+  h += '<div class="m-sec">どれが強く出ているか</div>';
   Object.keys(r.axisScore).sort(function(a,b){ return r.axisScore[b]-r.axisScore[a]; }).forEach(function(a){
     h += '<div class="axisrow"><span class="an">' + a + '</span><span class="bar"><i style="width:' + Math.round(r.axisScore[a]/maxA*100) + '%"></i></span><span class="av">' + r.axisCount[a] + '件</span></div>';
   });
   h += '<div class="m-sec">' + esc(r.headline) + '</div>';
   h += '<div class="msg">' + r.synthesis.map(function(s){ return esc(s); }).join('<br><br>') + '</div>';
   if (r.elementReadings.length) {
-    h += '<div class="m-sec">出てきたものの読み解き</div>';
+    h += '<div class="m-sec">出てきたものの意味</div>';
     r.elementReadings.forEach(function(e){
       h += '<div class="reading"><div class="rn">' + esc(e.name) + '</div><div class="rt">' + esc(e.t) + '</div></div>';
     });
   }
   if (r.stateReadings.length) {
-    h += '<div class="m-sec">状態の読み解き</div>';
+    h += '<div class="m-sec">その場面の様子から</div>';
     r.stateReadings.forEach(function(s){
       h += '<div class="reading"><div class="rn">' + esc(s.label) + '</div><div class="rt">' + esc(s.t) + '</div></div>';
     });
   }
   if (r.emotionReadings.length) {
-    h += '<div class="m-sec">気持ちの読み解き</div>';
+    h += '<div class="m-sec">目覚めたときの気持ちから</div>';
     r.emotionReadings.forEach(function(s){
       h += '<div class="reading"><div class="rn">' + esc(s.label) + '</div><div class="rt">' + esc(s.t) + '</div></div>';
     });
@@ -669,7 +669,7 @@ $("btn-go").addEventListener("click", function(){
   h += '<div class="hitokoto"><small>今年のひとこと</small>' + esc(r.hitokoto) + '</div>';
   h += '<div class="lucky">ラッキーアイテム：<b>' + esc(r.lucky) + '</b></div>';
   var top3 = r.allElements.slice(0, 3).join("・");
-  var shareText = "夢占いで占った。夢に出てきたのは【" + top3 + "】、運勢は【" + r.fortune + "】、今年の軸は「" + r.axisTop + "」。 #夢占い";
+  var shareText = "夢占いで占った。夢に出てきたのは【" + top3 + "】、運勢は【" + r.fortune + "】、今年の中心は「" + r.axisTop + "」。 #夢占い";
   h += '<a class="share" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent("https://syotturu.github.io/hatsuyume.html") + '" target="_blank" rel="noopener">結果をXで共有する</a>';
   h += '<button class="again" id="again">もう一度占う</button>';
   h += shopHtml();
