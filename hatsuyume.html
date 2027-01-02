@@ -147,7 +147,7 @@
     <header>
       <div class="kicker">YUME URANAI 2027</div>
       <h1>あなたの夢、<br><span class="yr">全部占います。</span></h1>
-      <p class="lead">夢に出てきたものを、<b>場面ごとに全部</b>選ぶだけ。<br>3,007の夢の言葉から、あなたの夢の全体を読みます。<br>文字は打ちません。タップだけです。</p>
+      <p class="lead">夢に出てきたものを、<b>質問に答えるだけ</b>で当てます。<br>3,007の夢の言葉から、あなたの夢の全体を読みます。<br>文字は打ちません。タップだけです。</p>
     </header>
     <div class="steps">STEP <b>1</b> / 2</div>
     <h2 class="sec">夢のこと、聞かせてください</h2>
@@ -357,6 +357,7 @@ var HINTS = {person:"家族・友達・先生", animal:"犬・猫・蛇", nature
 var BY_CAT = {};
 CATS.forEach(function(c){ BY_CAT[c] = []; });
 Object.keys(CATALOG).forEach(function(n){ BY_CAT[CATALOG[n].c].push(n); });
+var ALL_NAMES = Object.keys(CATALOG);
 
 var SENSES = [
   ["visual", "映像がはっきり"],
@@ -371,9 +372,10 @@ var dream = { sceneCount: "one", emotions: new Set() };
 var planTotal = 1, planMore = false;
 var scenesData = [];
 var cur = null;
-var step = "cat";
+var step = "narrow";
+var nz = null;
 
-function newSceneData(){ return { elements: new Set(), details: {}, states: new Set(), senses: new Set(), cat: null, page: 0 }; }
+function newSceneData(){ return { elements: new Set(), details: {}, states: new Set(), senses: new Set(), cat: null, page: 0, sg: 0, detDone: false }; }
 
 function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -405,13 +407,223 @@ function goStep(s){
   window.scrollTo(0, 0);
 }
 
+/* ================= アキネーター式の絞り込み ================= */
+/* 述語: {q: 質問文, cat: 分類キー or null, re: 単語名への正規表現 or null} */
+function P(q, cat, re){ return { q: q, cat: cat || null, re: re || null }; }
+var PREDS = [
+  P("それは、人ですか？", "person"),
+  P("それは、生き物ですか？", "animal"),
+  P("それは、場所ですか？", "place"),
+  P("それは、物ですか？", "thing"),
+  P("それは、食べ物ですか？", "food"),
+  P("それは、乗り物ですか？", "vehicle"),
+  P("それは、色ですか？", "color"),
+  P("それは、体のことですか？", "body"),
+  P("それは、自然のものですか？", "nature"),
+  P("それは、恋愛のことですか？", "love"),
+  P("それは、何かをしている行動ですか？", "action"),
+  P("それは、できごとや場面そのものですか？", "event"),
+  P("誰か人が関わっていますか？", null, /人|彼|彼女|友|先生|母|父|子供|子ども|恋人|夫|妻/),
+  P("水に関係していますか？", null, /水|海|川|雨|泳|魚|湖|池|滝|波|潜水|沈む/),
+  P("空に関係していますか？", null, /空|星|月|太陽|雲|鳥|飛ぶ|飛行/),
+  P("火に関係していますか？", null, /火事|火災|燃え|焼け|炎|火の|火を|火に/),
+  P("学校や仕事に関係していますか？", null, /学校|職場|仕事|会社|試験|授業|先生|上司|同僚|部活|勉強|就職|転職/),
+  P("お金に関係していますか？", null, /お金|財布|買う|売る|給料|宝くじ|貯金|札束|小銭|通帳|金庫/),
+  P("死や霊に関係していますか？", null, /死|葬|墓|幽霊|霊|亡くなった|天国|地獄/),
+  P("怖い感じのものですか？", null, /怖|恐怖|襲わ|呪|罪|刑務|監獄|牢屋/),
+  P("嬉しい・明るい感じのものですか？", null, /嬉しい|楽しい|感動|幸せ|合格|成功|祝福|おめでとう/),
+  P("家族に関係していますか？", null, /母|父|祖母|祖父|兄|姉|弟|妹|家族|子供|子ども|息子|娘|夫|妻|赤ちゃん|両親|親子/),
+  P("知っている人ですか？", null, /母|父|祖母|祖父|兄|姉|弟|妹|家族|子供|子ども|息子|娘|夫|妻|友|先生|先輩|後輩|上司|同僚|知人|恋人|彼氏|彼女/),
+  P("男の人ですか？", null, /男|彼氏|父親|兄|弟|祖父|息子|夫|少年|おじ/),
+  P("女の人ですか？", null, /女|彼女|母親|姉|妹|祖母|娘|妻|少女|おば|花嫁/),
+  P("自分自身のことですか？", null, /自分|別人になる|姿が変わ|性別が変わ/),
+  P("有名な人や、憧れの人ですか？", null, /有名|芸能|アイドル|憧れ|あこがれ|俳優|歌手|スター/),
+  P("不思議な存在（幽霊・神様など）ですか？", null, /幽霊|神様|女神|仏|天使|悪魔|霊|妖怪|天狗|龍神|宇宙人|未来人|神殿|守護/),
+  P("仕事で関わる人（医者・警察・先生など）ですか？", null, /医者|警察|先生|店員|弁護士|占い師|配達員|看護|消防士|運転手|美容師|農家/),
+  P("ペットや身近な動物ですか？", null, /犬|猫|ペット|金魚|ハムスター|ウサギ|兎|うさぎ/),
+  P("鳥ですか？", null, /鳥|鳩|カラス|鶴|鷹|フクロウ|雀|鴨|鶏|ペンギン|白鳥|燕/),
+  P("水の中の生き物ですか？", null, /魚|鮭|マグロ|鯨|クジラ|イルカ|亀|カメ|蛙|カエル|タコ|イカ|エビ|蟹|カニ|貝|ヒトデ|シャチ|鯛|鯉|サメ|鮫|海老/),
+  P("虫や小さな生き物ですか？", null, /虫|蝶|蜂|蟻|蜘蛛|クモ|蚊|蝿|毛虫|イモムシ|ムカデ|サソリ|トンボ|蝉|セミ|蛍|ナメクジ|ミミズ|ゴキブリ|ダニ|ノミ|幼虫/),
+  P("大きな動物や、野生の動物ですか？", null, /象|ライオン|虎|熊|クマ|狼|オオカミ|鹿|馬|牛|豚|羊|山羊|ヤギ|キリン|カンガルー|パンダ|猿|サル|狐|キツネ|狸|タヌキ|猪|イノシシ|ワニ|ビーバー|アライグマ|カワウソ|鼠|ねずみ|ネズミ|コウモリ|豹|ヒョウ/),
+  P("架空の生き物ですか？", null, /龍|ドラゴン|ユニコーン|ケンタウロス|人魚|河童|鳳凰|麒麟|ペガサス/),
+  P("蛇ですか？", null, /蛇|ヘビ/),
+  P("天気に関係していますか？", null, /雨|雪|雲|風|雷|嵐|台風|晴れ|曇り|霧|雹|天気|稲光|虹/),
+  P("空や宇宙のものですか？", null, /空|星|月|太陽|虹|夕焼け|朝焼け|日食|月食|隕石|惑星|宇宙|銀河|オーロラ/),
+  P("花や植物ですか？", null, /花|木|草|葉|桜|紫陽花|ラベンダー|紅葉|芝生|植物|種|ぶどうの木|チューリップ|向日葵|ひまわり/),
+  P("水のある景色ですか？", null, /海|川|湖|滝|池|泉|波|水辺/),
+  P("山や大地のものですか？", null, /山|砂|岩|崖|大地|島|ジャングル|丘|谷|洞窟|砂漠/),
+  P("家の中や、家の場所ですか？", null, /家|部屋|実家|自宅|キッチン|台所|お風呂|風呂|トイレ|寝室|玄関|屋根裏|子供部屋|ベランダ|庭/),
+  P("学校や公共の場所ですか？", null, /学校|病院|駅|空港|図書館|美術館|博物館|役所|教室|体育館|プール|公園/),
+  P("街やお店の場所ですか？", null, /街|店|コンビニ|レストラン|居酒屋|バー|カフェ|ホテル|旅館|温泉|市場|デパート|映画館|商店|喫茶/),
+  P("神社やお寺など、神聖な場所ですか？", null, /神社|お寺|寺院|教会|神殿|墓地|霊園|天国|地獄|神宮|大社/),
+  P("自然の中の場所ですか？", null, /山|海|森|川|島|崖|洞窟|砂漠|草原|畑|果樹園|植物園|スキー場|キャンプ|浜|海岸/),
+  P("お金や貴重品ですか？", null, /お金|財布|札束|小銭|切符|貯金箱|宝くじ|金庫|通帳|宝石|ダイヤ|真珠/),
+  P("紙のもの（本・手紙など）ですか？", null, /本|手紙|ノート|教科書|新聞|写真|絵画|地図|書類|日記|手帳|アルバム/),
+  P("家で使うものですか？", null, /傘|時計|鏡|鍵|椅子|机|ベッド|布団|テレビ|冷蔵庫|洗濯機|ほうき|扉|窓|カーテン|食器|お鍋|鍋|包丁|枕|掃除機|エアコン/),
+  P("身につけるものですか？", null, /服|靴|帽子|ドレス|パジャマ|着物|指輪|眼鏡|メガネ|鞄|カバン|バッグ|アクセサリー|ネックレス|イヤリング|腕時計|マフラー|手袋/),
+  P("機械やデジタルのものですか？", null, /スマホ|パソコン|電話|カメラ|テレビ|ゲーム機|タブレット|AI|ロボット|ドローン/),
+  P("刃物や危ないものですか？", null, /刀|剣|包丁|ナイフ|銃|針|ハサミ|斧|弓矢|爆弾/),
+  P("果物ですか？", null, /果物|りんご|リンゴ|蜜柑|みかん|メロン|いちご|イチゴ|ブドウ|ぶどう|葡萄|桃|梨|レモン|梅|柚子|ブルーベリー|バナナ|スイカ|西瓜|柿|栗|マンゴー|パイナップル/),
+  P("甘いものですか？", null, /甘い|プリン|ケーキ|クッキー|飴|チョコ|アイス|大福|団子|和菓子|スイーツ|砂糖|蜂蜜|あんこ|羊羹|カステラ/),
+  P("食事の料理ですか？", null, /ごはん|ご飯|ラーメン|うどん|そば|パン|カレー|鍋|おでん|スープ|ステーキ|ハンバーグ|ピザ|ハンバーガー|焼き魚|焼肉|肉料理|お弁当|料理|味噌汁|サラダ|パスタ/),
+  P("飲み物ですか？", null, /お茶|コーヒー|お酒|ジュース|飲み物|牛乳|ビール|ワイン|日本酒|紅茶|水割り/),
+  P("野菜ですか？", null, /野菜|にんにく|とうもろこし|トマト|きゅうり|なす|大根|人参|じゃがいも|玉ねぎ|キャベツ|白菜|ほうれん草|かぼちゃ/),
+  P("顔や頭のあたりですか？", null, /顔|目|鼻|口|耳|眉|まつげ|髭|歯|舌|頬|頭|髪|首|喉/),
+  P("体や手足のことですか？", null, /手|足|腕|指|爪|背中|肩|腰|膝|お腹|胸|体|肌|骨|筋肉|心臓/),
+  P("体のできごと（痛み・血・眠りなど）ですか？", null, /血|痛|怪我|骨折|やけど|病気|入院|注射|嘔吐|排泄|眠|汗|涙|声|裸|しびれ|傷|熱|咳/),
+  P("電車ですか？", null, /電車|列車|新幹線|終電|乗り換え/),
+  P("車の仲間ですか？", null, /車|バス|タクシー|トラック|パトカー|消防車|救急車|バイク/),
+  P("空を飛ぶ乗り物ですか？", null, /飛行機|ヘリコプター|UFO|気球|ロケット/),
+  P("船ですか？", null, /船|客船|潜水艦|ボート|ヨット|フェリー/),
+  P("自転車やバイクですか？", null, /自転車|バイク|原付/),
+  P("乗り物にまつわる出来事ですか？", null, /乗り遅れ|乗り換え|終電を逃|信号|免許|乗り物酔い|ガス欠|降り損ね|降りる夢|乗る夢|乗り物/),
+  P("移動する動きですか？", null, /走る|歩く|泳ぐ|飛ぶ|登る|運転|移動|旅行|帰る|出かける|散歩|逃げ/),
+  P("何かされる・巻き込まれることですか？", null, /される|られる|追いかけられ|怒られ|褒められ|助けられ|無視され|監視され|巻き込まれ|襲われ/),
+  P("人と関わる動きですか？", null, /話す|相談|喧嘩|看病|助ける|会う|デート|握手|ハグ|キス|謝る|怒る|褒める|誘う|待つ/),
+  P("姿や形が変わることですか？", null, /変身|転生|生まれ変わ|別人|姿が変わ|性別が変わ|若返|年をと|成長する|小さくな|巨大化|動物になる/),
+  P("ふだんの生活の動きですか？", null, /料理|買い物|仕事|勉強|掃除|洗濯|寝る|食べる|読む|見る|聴く|歌う|遊ぶ/),
+  P("災いや異常な出来事ですか？", null, /火事|地震|津波|洪水|事故|戦争|パンデミック|世界が終わ|崩れる|崩壊|襲われ|呪われ|災害|異常/),
+  P("人生の節目の出来事ですか？", null, /結婚|就職|転職|引っ越し|入学|卒業|転校|合格|出産|妊娠|葬式|成人式|退院|留学|独立/),
+  P("試される場面ですか？", null, /試験|テスト|オーディション|面接|試合|コンテスト|発表会|受験/),
+  P("集まりや行事ですか？", null, /パーティ|お祭り|祭り|式|集まり|同窓会|忘年会|新年会|バレンタイン|クリスマス|除夜の鐘|運動会|文化祭/),
+  P("昔の恋人のことですか？", null, /元彼|元カノ|元恋人/),
+  P("今の恋人やパートナーのことですか？", null, /恋人|彼氏|彼女|夫|妻|旦那|パートナー/),
+  P("好きな人・片思いのことですか？", null, /好きな人|片思い|憧れの人|あこがれ/),
+  P("結婚にまつわることですか？", null, /結婚|婚約|プロポーズ|指輪|同棲|花嫁|花婿|新婚/),
+  P("別れや、すれ違いのことですか？", null, /別れる|振られる|失恋|浮気|嫉妬|喧嘩|冷たい|無視され|すれ違い/),
+  P("数字ですか？", null, /数字|ゾロ目/),
+  P("恋人やパートナーの人ですか？", null, /恋人|彼氏|彼女|旦那/),
+  P("知らない人ですか？", null, /知らない人|知らない男|知らない女|見知らぬ/),
+  P("子どもや学生ですか？", null, /子供|子ども|赤ちゃん|少年|少女|小学生|中学生|高校生|学生|園児/),
+  P("年配の人ですか？", null, /老人|おばあちゃん|おじいちゃん|祖父|祖母|白髪|年配|お年寄り/),
+  P("犬ですか？", null, /犬/),
+  P("猫ですか？", null, /猫/),
+  P("麺類ですか？", null, /ラーメン|うどん|そば|蕎麦|麺|パスタ|そうめん/),
+  P("パンですか？", null, /パン|サンドイッチ|トースト|クロワッサン/),
+  P("肉の料理ですか？", null, /肉料理|ステーキ|ハンバーグ|焼肉|唐揚げ|とんかつ|しゃぶしゃぶ/),
+  P("魚の料理ですか？", null, /焼き魚|刺身|寿司|すし|魚料理|煮魚|フライ定食/),
+  P("逃げることですか？", null, /逃げ|逃亡|避難|逃げ切|逃げ回/),
+  P("泣くことですか？", null, /泣く|泣き|涙|号泣|泣き出す/),
+  P("笑うことですか？", null, /笑う|笑い|微笑|爆笑|笑顔/),
+  P("踊ることですか？", null, /踊る|踊り|ダンス|舞う/),
+  P("歌うことですか？", null, /歌う|歌を|カラオケ|合唱|鼻歌/),
+  P("戦うことですか？", null, /戦う|戦い|殴る|殴られ|蹴る|攻撃|格闘/),
+  P("探すことですか？", null, /探す|探し|見つける|見つかる|探索/),
+  P("買うことですか？", null, /買う|買い物|ショッピング|購入/),
+  P("作ることですか？", null, /作る|作り|手作り|製作|組み立て/),
+  P("読むことですか？", null, /読む|読書|読み聞かせ/),
+  P("書くことですか？", null, /書く|書き|書い|手紙を書|日記を書/),
+  P("会うことですか？", null, /会う|会い|再会|出会う|出会い|面会/),
+  P("もらうことですか？", null, /もらう|貰う|受け取る|プレゼントされ|贈られ/),
+  P("落とす・落ちることですか？", null, /落とす|落ちる|落下|転落|落とし|落として/),
+  P("壊れる・壊すことですか？", null, /壊れる|壊す|壊れ|壊し|破壊|割れる|割る/),
+  P("なくす・忘れることですか？", null, /なくす|失くす|無くす|忘れる|忘れ物|紛失|置き忘れ/),
+  P("怒る・怒られることですか？", null, /怒る|怒られ|怒り|叱られ|叱る|説教/),
+  P("焦ることですか？", null, /焦る|焦り|焦って|慌てる|慌て/),
+  P("迷うことですか？", null, /迷う|迷子|迷って|迷い|道に迷/),
+  P("遅れる・遅刻することですか？", null, /遅刻|遅れる|遅れて|乗り遅れ|間に合わない/),
+  P("助ける・助かることですか？", null, /助ける|助けられ|助かる|救う|救われ|救助/),
+  P("追われる・追うことですか？", null, /追われ|追いかけ|追跡|追う|追っ/),
+  P("祈る・願うことですか？", null, /祈る|祈り|願う|願い|お参り|参拝/),
+  P("謝ることですか？", null, /謝る|謝罪|謝って|謝られ/),
+  P("家そのもの（建物）ですか？", null, /^(家|実家|自宅|一軒家|マンション|アパート|知らない家|家の中|新しい家|古い家|自分の家|家全体)/)
+];
+function predTest(p, name){
+  if (p.cat) return CATALOG[name].c === p.cat;
+  return p.re.test(name);
+}
+function newNarrow(){
+  var w = {};
+  ALL_NAMES.forEach(function(n){ w[n] = 1; });
+  return { w: w, asked: {}, qn: 0, curQ: -1 };
+}
+function nzActiveNames(sess){
+  var out = [];
+  ALL_NAMES.forEach(function(n){
+    if (cur && cur.elements.has(n)) return;
+    if (sess.w[n] >= 0.1) out.push(n);
+  });
+  return out;
+}
+function nzTop(sess, n){
+  var arr = ALL_NAMES.filter(function(name){ return !(cur && cur.elements.has(name)); });
+  arr.sort(function(a, b){ return sess.w[b] - sess.w[a]; });
+  return arr.slice(0, n);
+}
+function nzNextQuestion(sess){
+  var total = 0, i, n;
+  var names = nzActiveNames(sess);
+  for (i = 0; i < names.length; i++) total += sess.w[names[i]];
+  if (!total) return -1;
+  var bounds = [[0.04, 0.96], [0.015, 0.985], [0.005, 0.995]];
+  for (var b = 0; b < bounds.length; b++){
+    var best = -1, bestScore = 1e9;
+    for (i = 0; i < PREDS.length; i++){
+      if (sess.asked[i]) continue;
+      var p = PREDS[i], yes = 0;
+      for (var j = 0; j < names.length; j++){
+        n = names[j];
+        if (predTest(p, n)) yes += sess.w[n];
+      }
+      var r = yes / total;
+      if (r < bounds[b][0] || r > bounds[b][1]) continue;
+      var score = Math.abs(r - 0.5);
+      if (score < bestScore){ bestScore = score; best = i; }
+    }
+    if (best >= 0) return best;
+  }
+  return -1;
+}
+function nzApply(sess, predIdx, ans){
+  sess.asked[predIdx] = true;
+  sess.qn++;
+  if (ans === "unknown") return;
+  var p = PREDS[predIdx];
+  ALL_NAMES.forEach(function(n){
+    var m = predTest(p, n);
+    if (ans === "yes"){ if (!m) sess.w[n] *= 0.03; }
+    else if (ans === "no"){ if (m) sess.w[n] *= 0.03; }
+  });
+}
+function nzShouldConfirm(sess){
+  var act = nzActiveNames(sess);
+  if (act.length <= 8) return true;
+  if (sess.qn >= 20) return true;
+  var total = 0, top = nzTop(sess, 1)[0];
+  act.forEach(function(n){ total += sess.w[n]; });
+  if (sess.qn >= 5 && top && total > 0 && sess.w[top] / total >= 0.8) return true;
+  if (nzNextQuestion(sess) < 0) return true;
+  return false;
+}
+
+/* ================= 画面の流れ ================= */
 function renderStep(){
   var body = $("wiz-body"), nav = $("wiz-nav");
   body.innerHTML = "";
   nav.innerHTML = "";
   var idx = scenesData.length + 1;
   var totalLabel = planMore ? "" : " / " + planTotal;
-  if (step === "cat") {
+  if (step === "narrow") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたものを当てます", "場面" + idx,
+      "この場面で出てきたものを、一つ思い浮かべてください。<br>質問に答えていくと、それが何かを当てます。");
+    renderNarrow(body, nav);
+  } else if (step === "confirm") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
+      "もしかして、この中にありますか？<br>あればタップしてください。");
+    renderConfirm(body, nav);
+  } else if (step === "giveup") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
+      "うまく絞れませんでした。<br>途中の答えが、少しずれたのかもしれません。");
+    renderGiveup(body, nav);
+  } else if (step === "moreq") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
+      "ほかに出てきたものはありますか？");
+    renderMoreQ(body, nav);
+  } else if (step === "details") {
+    setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ もう少し教えてください", "場面" + idx,
+      "選んだものについて、もう少しだけ聞かせてください。");
+    renderDetailsStep(body, nav);
+  } else if (step === "cat") {
     setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 出てきたもの", "場面" + idx,
       "この場面に出てきたものを選んでください。<br>まず大きな分類をタップします。");
     renderCat(body, nav);
@@ -421,7 +633,7 @@ function renderStep(){
     renderWords(body, nav);
   } else if (step === "states") {
     setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ その場面の様子", "場面" + idx + "の様子",
-      "その場面は、どんな様子でしたか？<br>当てはまるものを全部タップしてください。");
+      "その場面の様子を、短い質問で聞いていきます。");
     renderStates(body, nav);
   } else if (step === "senses") {
     setHead("場面 <b>" + idx + "</b>" + totalLabel + " ・ 覚えている感覚", "場面" + idx + "の感覚",
@@ -432,7 +644,8 @@ function renderStep(){
       "思い出せる場面がまだあれば、足してください。（場面は5つまで）");
     nav.appendChild(navBtn("場面をもう一つ足す", "ghost", function(){
       cur = newSceneData();
-      goStep("cat");
+      nz = newNarrow();
+      goStep("narrow");
     }));
     nav.appendChild(navBtn("場面はこれで終わり", "primary", function(){ goStep("emotions"); }));
   } else if (step === "emotions") {
@@ -440,6 +653,105 @@ function renderStep(){
       "目覚めたとき、どんな気持ちでしたか？<br>当てはまるものを全部タップしてください。");
     renderEmotions(body, nav);
   }
+}
+
+function renderNarrow(body, nav){
+  if (!nz) nz = newNarrow();
+  if (nz.curQ < 0 || nz.asked[nz.curQ]) {
+    nz.curQ = nzNextQuestion(nz);
+    if (nz.curQ < 0 || nzShouldConfirm(nz)) { goStep("confirm"); return; }
+  }
+  var p = PREDS[nz.curQ];
+  var remain = nzActiveNames(nz).length;
+  var meta = document.createElement("div");
+  meta.className = "pagemeta";
+  meta.innerHTML = "質問 " + (nz.qn + 1) + " ・ 候補は あと約 <b>" + remain + "</b> 件";
+  body.appendChild(meta);
+  var bar = document.createElement("div");
+  bar.style.cssText = "height:8px;background:#141b3d;border-radius:99px;overflow:hidden;margin:0 0 16px;";
+  var inner = document.createElement("div");
+  var pct = Math.max(1, Math.round(remain / ALL_NAMES.length * 100));
+  inner.style.cssText = "height:100%;background:var(--gold);width:" + pct + "%;";
+  bar.appendChild(inner);
+  body.appendChild(bar);
+  var q = document.createElement("div");
+  q.style.cssText = "font-size:21px;font-weight:800;text-align:center;line-height:1.6;margin:10px 0 20px;";
+  q.textContent = p.q;
+  body.appendChild(q);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  var qi = nz.curQ;
+  nav.appendChild(navBtn("はい", "primary", function(){ answerNarrow(qi, "yes"); }));
+  nav.appendChild(navBtn("いいえ", "ghost", function(){ answerNarrow(qi, "no"); }));
+  nav.appendChild(navBtn("わからない", "ghost", function(){ answerNarrow(qi, "unknown"); }));
+  nav.appendChild(navBtn("分類から選んで探す", "ghost", function(){ goStep("cat"); }));
+}
+function answerNarrow(qi, ans){
+  nzApply(nz, qi, ans);
+  nz.curQ = -1;
+  if (nzShouldConfirm(nz)) goStep("confirm");
+  else goStep("narrow");
+}
+function renderConfirm(body, nav){
+  var tops = nzTop(nz, 8);
+  var grid = document.createElement("div");
+  grid.className = "elgrid";
+  tops.forEach(function(name){
+    var ch = document.createElement("span");
+    ch.className = "chip";
+    ch.textContent = name;
+    ch.addEventListener("click", function(){
+      cur.elements.add(name);
+      goStep("moreq");
+    });
+    grid.appendChild(ch);
+  });
+  body.appendChild(grid);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  nav.appendChild(navBtn("この中にはない", "ghost", function(){ goStep("giveup"); }));
+}
+function renderGiveup(body, nav){
+  var msg = document.createElement("div");
+  msg.className = "pagemeta";
+  msg.innerHTML = "当てられなくて、ごめんなさい。<br>別の探し方も用意してあります。";
+  body.appendChild(msg);
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  nav.appendChild(navBtn("質問でやり直す", "primary", function(){
+    nz = newNarrow();
+    goStep("narrow");
+  }));
+  nav.appendChild(navBtn("分類から選んで探す", "ghost", function(){ goStep("cat"); }));
+  nav.appendChild(navBtn("出てきたものは無しで進む", "ghost", function(){ afterElements(); }));
+}
+function renderMoreQ(body, nav){
+  var picked = document.createElement("div");
+  picked.innerHTML = pickedHtml();
+  body.appendChild(picked);
+  nav.appendChild(navBtn("ある（もう一つ当てる）", "primary", function(){
+    nz = newNarrow();
+    goStep("narrow");
+  }));
+  nav.appendChild(navBtn("ない（次へ）", "ghost", function(){ afterElements(); }));
+}
+function afterElements(){
+  var need = false;
+  cur.elements.forEach(function(n){ if (DETAILS[n]) need = true; });
+  if (need && !cur.detDone) goStep("details");
+  else goStep("states");
+}
+function renderDetailsStep(body, nav){
+  var area = document.createElement("div");
+  renderDetailsInto(area);
+  body.appendChild(area);
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){
+    cur.detDone = true;
+    goStep("states");
+  }));
 }
 
 function renderCat(body, nav){
@@ -462,7 +774,7 @@ function renderCat(body, nav){
   var picked = document.createElement("div");
   picked.innerHTML = pickedHtml();
   body.appendChild(picked);
-  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("states"); }));
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ cur.detDone = true; goStep("states"); }));
 }
 
 function renderDetailsInto(area){
@@ -535,13 +847,29 @@ function renderWords(body, nav){
   pager.appendChild(next);
   nav.appendChild(pager);
   nav.appendChild(navBtn("分類を選び直す", "ghost", function(){ step = "cat"; renderStep(); }));
-  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("states"); }));
+  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ cur.detDone = true; goStep("states"); }));
 }
 
+var STATE_GROUPS = [
+  ["その場面での動きは？", ["watch", "move", "run", "chase"]],
+  ["人との関わりは？", ["talk", "together", "alone", "secret"]],
+  ["何かありましたか？", ["consult", "denied", "fight", "hide"]],
+  ["場所や空気は？", ["unknown_place", "known_place", "wind", "eat"]],
+  ["特別なことはありましたか？", ["henshin", "game"]]
+];
 function renderStates(body, nav){
+  var g = STATE_GROUPS[cur.sg];
+  var head = document.createElement("div");
+  head.className = "pagemeta";
+  head.textContent = "様子の質問 " + (cur.sg + 1) + " / " + STATE_GROUPS.length;
+  body.appendChild(head);
+  var q = document.createElement("div");
+  q.style.cssText = "font-size:18px;font-weight:800;text-align:center;line-height:1.6;margin:6px 0 14px;";
+  q.textContent = g[0];
+  body.appendChild(q);
   var box = document.createElement("div");
   box.className = "chips";
-  Object.keys(STATES).forEach(function(k){
+  g[1].forEach(function(k){
     var s = document.createElement("span");
     s.className = "chip state" + (cur.states.has(k) ? " on" : "");
     s.textContent = STATES[k].label;
@@ -552,10 +880,18 @@ function renderStates(body, nav){
     box.appendChild(s);
   });
   body.appendChild(box);
+  var note = document.createElement("div");
+  note.className = "pagemeta";
+  note.textContent = "当てはまるものを全部タップ。なければ、そのまま次へ。";
+  body.appendChild(note);
   var picked = document.createElement("div");
   picked.innerHTML = pickedHtml();
   body.appendChild(picked);
-  nav.appendChild(navBtn("決めた（次へ）", "primary", function(){ goStep("senses"); }));
+  nav.appendChild(navBtn("次へ", "primary", function(){
+    cur.sg++;
+    if (cur.sg >= STATE_GROUPS.length) { cur.sg = 0; goStep("senses"); }
+    else renderStep();
+  }));
 }
 
 function renderSenses(body, nav){
@@ -600,7 +936,8 @@ function commitScene(){
     else step = "more";
   } else if (scenesData.length < planTotal) {
     cur = newSceneData();
-    step = "cat";
+    nz = newNarrow();
+    step = "narrow";
   } else {
     step = "emotions";
   }
@@ -623,7 +960,8 @@ $("q-scenes").addEventListener("click", function(e){
   scenesData = [];
   dream.emotions = new Set();
   cur = newSceneData();
-  step = "cat";
+  nz = newNarrow();
+  step = "narrow";
   $("screen-start").classList.remove("on");
   $("screen-scene").classList.add("on");
   renderStep();
