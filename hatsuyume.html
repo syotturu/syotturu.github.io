@@ -354,6 +354,7 @@ function buildReading(input){
   if (struct.length) syn.push(struct.join("。") + "。");
   if (emotionReadings.length) syn.push("目覚めたときの気持ちは「" + (input.emotions || []).join("、") + "」。読みはこの気持ちの側から裏打ちされています。内容が派手でも、この気持ちが今年の本音です。");
 
+  var closing = "まとめると、運勢は「" + fortune + "」、今年の中心は「" + axisTop + "」です。" + (topEl ? "夢でいちばん目立っていた「" + topEl.base + "」が、今年の合言葉になります。" : "");
   var hitokoto = topEl ? "合言葉は「" + topEl.base + "」。まず" + AXIS_ADVICE[axisTop] + "こと。そして「" + topEl.base + "」にまつわる小さな引っかかりを、一つだけ片付ける年にしてください。" : AXIS_MSG[axisTop];
   var lucky = topEl ? LUCKY_BY_CAT[topEl.c] : LUCKY[0];
   var headline = topEl ? "「" + topEl.base + "」" + (secondEl ? "と「" + secondEl.base + "」" : "") + "の夢" : "";
@@ -363,7 +364,7 @@ function buildReading(input){
     elementReadings: allKeys,
     stateReadings: stateReadings, emotionReadings: emotionReadings,
     message: syn.join(""), synthesis: syn, headline: headline,
-    hitokoto: hitokoto,
+    hitokoto: hitokoto, closing: closing,
     lucky: lucky
   };
 }
@@ -629,9 +630,6 @@ $("btn-go").addEventListener("click", function(){
   var r = buildReading(input);
   var type = typeName(input, r);
   var h = '';
-  h += '<div class="m-kicker">あなたの夢の運勢は</div>';
-  h += '<div class="m-fortune">' + r.fortune + '</div>';
-  h += '<div class="m-type">あなたは【' + esc(type) + '】<br>今年の中心は「' + r.axisTop + '」</div>';
   h += '<div class="m-sec">あなたの夢</div><div class="narr">';
   r.scenes.forEach(function(sc){
     var line = "場面" + sc.idx + "：";
@@ -640,6 +638,9 @@ $("btn-go").addEventListener("click", function(){
     h += esc(line) + "<br>";
   });
   h += '</div>';
+  h += '<div class="m-kicker">あなたの夢の運勢は</div>';
+  h += '<div class="m-fortune">' + r.fortune + '</div>';
+  h += '<div class="m-type">あなたは【' + esc(type) + '】<br>今年の中心は「' + r.axisTop + '」</div>';
   var maxA = 1;
   Object.keys(r.axisScore).forEach(function(a){ if (r.axisScore[a] > maxA) maxA = r.axisScore[a]; });
   h += '<div class="m-sec">どれが強く出ているか</div>';
@@ -666,7 +667,7 @@ $("btn-go").addEventListener("click", function(){
       h += '<div class="reading"><div class="rn">' + esc(s.label) + '</div><div class="rt">' + esc(s.t) + '</div></div>';
     });
   }
-  h += '<div class="hitokoto"><small>今年のひとこと</small>' + esc(r.hitokoto) + '</div>';
+  h += '<div class="hitokoto"><small>最後に</small>' + esc(r.closing) + '<br>' + esc(r.hitokoto) + '</div>';
   h += '<div class="lucky">ラッキーアイテム：<b>' + esc(r.lucky) + '</b></div>';
   var top3 = r.allElements.slice(0, 3).join("・");
   var shareText = "夢占いで占った。夢に出てきたのは【" + top3 + "】、運勢は【" + r.fortune + "】、今年の中心は「" + r.axisTop + "」。 #夢占い";
